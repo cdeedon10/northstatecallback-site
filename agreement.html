@@ -326,8 +326,7 @@ footer a:hover{color:var(--ink)}
     </div>
     <div class="row2"><h2 id="plan-name">Growth plan</h2><span class="amt" id="plan-price">$297/month</span></div>
     <p id="plan-desc">Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report.</p>
-    <p id="term-line">Month to month. Cancel with 30 days written notice.</p>
-    <p>No setup fee.</p>
+    <p id="term-line">Month to month. Cancel with 30 days written notice. No setup fee.</p>
   </section>
 
   <section class="terms" tabindex="0" aria-label="Agreement terms">
@@ -352,12 +351,21 @@ footer a:hover{color:var(--ink)}
 
     <h3>4. Term and cancellation</h3>
     <ol>
-      <li><b>Monthly billing</b> is month to month. You can cancel with 30 days written notice (email or text is fine). We do not give partial-month refunds, except under the guarantee in section 5.</li>
+      <li><b>Monthly billing</b> is month to month. You can cancel with 30 days written notice (email or text is fine). Your service continues during those 30 days. If a billing date falls within the 30 days, that month is charged as usual and your service runs to the end of that paid month. We do not give partial-month refunds, except under the guarantee in section 5.</li>
       <li><b>3-month prepaid billing</b> runs in 3-month terms. Each term renews automatically for another 3 months at the same price unless you give us written notice at least 30 days before the renewal date. If you cancel, your service continues to the end of the term you already paid for and you will not be charged again.</li>
       <li><b>Prepaid terms are non-refundable.</b> Once a 3-month term starts, we do not refund it if you cancel early, except under the guarantee in section 5 or if we end the service as described below.</li>
       <li>We can end the service with 30 days written notice. If we do, and you prepaid, we refund every full month left in your paid term.</li>
-      <li>There are no cancellation fees. When the service ends, we will give you a copy of your contact list on request.</li>
+      <li>There are no cancellation fees.</li>
     </ol>
+
+    <h3>4a. When service ends</h3>
+    <ul>
+      <li><b>Our features stop working.</b> On the last day of service, everything we run for you turns off: missed-call text-back, the shared inbox, review requests, website chat, online booking, reminders, estimate follow-ups, reports, and the business texting number we set up for you.</li>
+      <li><b>Turn off call forwarding.</b> If your calls forward through us, turn that forwarding off with your phone carrier before your last day so callers still reach you. We will remind you and help if you ask.</li>
+      <li><b>Your contact list.</b> We will give you a copy of your contact list on request.</li>
+      <li><b>Your website (Growth plan).</b> Your domain name is registered in your business's name and belongs to you. On request, we will send you your website files at no charge so you can host the site anywhere. Our tools built into the site (chat, booking and forms) stop working when service ends.</li>
+      <li><b>Your reviews stay.</b> Reviews customers left on your Google profile belong to that profile and are not affected.</li>
+    </ul>
 
     <h3>5. Our guarantee</h3>
     <p>If we don't recover at least one job you'd have lost in the first 60 days, your second month is free. If you prepaid 3 months, we refund one third of what you paid for your first term instead. "Recovered job" means a caller who reached your voicemail or missed your call, got our automatic text, and then booked work with you. We do not guarantee any number of reviews, search rankings, calls or revenue.</p>
@@ -422,7 +430,7 @@ var PLANS = {
   var term = (new URLSearchParams(location.search).get("term") || "").toLowerCase() === "3mo" ? "3mo" : "monthly";
   document.getElementById("plan-name").textContent = PLANS[plan][0];
   document.getElementById("plan-price").textContent = term === "3mo" ? PRICES_3MO[plan] : PLANS[plan][1];
-  if (term === "3mo") document.getElementById("term-line").textContent = "Prepaid 3 months at 10% off. Renews every 3 months unless you cancel with 30 days written notice before renewal. Prepaid months are non-refundable.";
+  if (term === "3mo") document.getElementById("term-line").textContent = "Prepaid 3 months at 10% off. Renews every 3 months unless you cancel with 30 days written notice before renewal. Prepaid months are non-refundable. No setup fee.";
   document.querySelectorAll(".planpick a[data-plan]").forEach(function(a){ a.href = "?plan=" + a.dataset.plan + (term === "3mo" ? "&term=3mo" : ""); });
   document.querySelectorAll(".planpick a[data-term]").forEach(function(a){
     a.href = "?plan=" + plan + (a.dataset.term === "3mo" ? "&term=3mo" : "");
