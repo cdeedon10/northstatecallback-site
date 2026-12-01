@@ -9,4 +9,4 @@ Static one-page site for Northstate Callback (Redding, CA). No build step.
 
 Hosting: Netlify (project steady-haupia-558fce), deploys automatically from `main`. Publish directory: repository root, no build command.
 
-Last deploy test: 2026-12-01
+Last deploy test: 2026-12-01 (after repo made public)
