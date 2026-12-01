@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Northstate Callback</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Missed-call text-back, one inbox and Google review requests for trade shops in Redding and Shasta County, CA. Plans from $197/mo, month to month.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231d4ed8'/%3E%3Cpath d='M13 11 h22 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-11 l-7.5 6.5 v-6.5 h-3.5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5 z' fill='%23fff'/%3E%3Cpath d='M24 14.5 L26.2 20.3 L32 22.5 L26.2 24.7 L24 30.5 L21.8 24.7 L16 22.5 L21.8 20.3 Z' fill='%231d4ed8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<!--
+  Contact (set by Chris 2026-12-01):
+    phone (530) 377-3109 (Google Voice)
+    email set to northstatecallback@gmail.com (Chris, 2026-12-01)
+-->
+<style>
+/* Layout: clean white SaaS layout. Sticky top nav, hero with app preview, alternating white / light-gray bands, one blue accent, sticky call bar on phones. */
+:root{
+  --bg:#ffffff;
+  --band:#f6f8fb;
+  --ink:#0f172a;
+  --body:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --brand:#1d4ed8;
+  --brand-hover:#1e40af;
+  --brand-soft:#eff4ff;
+  --on-brand:#ffffff;
+  --good:#16a34a;
+  --miss:#dc2626;
+  --card:#ffffff;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px -12px rgba(15,23,42,.18);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1120;--band:#111a2e;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--line:#1e293b;
+  --brand:#3b82f6;--brand-hover:#60a5fa;--brand-soft:#132244;--on-brand:#ffffff;--good:#22c55e;--miss:#f87171;--card:#0f172a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1120;--band:#111a2e;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--line:#1e293b;
+  --brand:#3b82f6;--brand-hover:#60a5fa;--brand-soft:#132244;--on-brand:#ffffff;--good:#22c55e;--miss:#f87171;--card:#0f172a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,7vw,3.6rem);font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:700}
+h3{font-size:1.12rem;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+.band{background:var(--band)}
+.head{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:40px}
+.head.center{margin-inline:auto;text-align:center;align-items:center}
+.kicker{font-size:.85rem;font-weight:600;color:var(--brand);letter-spacing:.01em}
+.sub{font-size:1.1rem;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:10px;font:600 1rem var(--font);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--brand);color:var(--on-brand)}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn-secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn-secondary:hover{border-color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo-svg{flex:none;border-radius:8px}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--brand);display:grid;place-items:center}
+.logo-mark svg{width:17px;height:17px}
+.nav-links{display:none;gap:28px;margin-left:12px}
+.nav-links a{text-decoration:none;font-size:.95rem;font-weight:500;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav .btn{margin-left:auto;min-height:42px;padding:0 16px;font-size:.95rem}
+.nav-phone{display:none;margin-left:auto;font-weight:600;color:var(--ink);text-decoration:none;font-size:.95rem}
+
+/* hero */
+.hero{padding-block:56px 72px;background:linear-gradient(180deg,var(--brand-soft) 0%,var(--bg) 100%)}
+.hero .wrap{display:grid;gap:48px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.85rem;font-weight:500;color:var(--body)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.hero .sub{font-size:1.15rem;max-width:34em}
+.from{font-size:1rem;color:var(--body)}
+.from b{color:var(--ink)}
+@media (max-width:899px){.hero .app{display:none}.hero{padding-block:40px 48px}}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.95rem;color:var(--muted)}
+.checks li{display:flex;align-items:center;gap:6px}
+.checks svg{width:16px;height:16px;color:var(--good);flex:none}
+
+/* app preview */
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;width:100%;max-width:460px;justify-self:center}
+.app-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--ink)}
+.app-bar span:last-child{font-weight:500;color:var(--muted);font-size:.78rem;background:var(--band);padding:3px 8px;border-radius:6px}
+.app-body{padding:16px;display:flex;flex-direction:column;gap:10px}
+.event{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.event .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none}
+.event .ic svg{width:15px;height:15px}
+.ic-miss{background:color-mix(in srgb,var(--miss) 14%,transparent);color:var(--miss)}
+.event b{color:var(--ink);font-weight:600}
+.bubble{max-width:86%;padding:10px 13px;border-radius:14px;font-size:.93rem;line-height:1.45}
+.bubble small{display:block;font-size:.72rem;opacity:.75;margin-top:4px}
+.b-out{align-self:flex-end;background:var(--brand);color:var(--on-brand);border-bottom-right-radius:4px}
+.b-in{align-self:flex-start;background:var(--band);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:4px}
+.app-foot{padding:10px 16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted);text-align:center}
+
+/* facts strip */
+.facts{border-block:1px solid var(--line);padding-block:22px;background:var(--bg)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.facts li{display:flex;flex-direction:column;gap:2px}
+.facts b{color:var(--ink);font-weight:600;font-size:.98rem}
+.facts span{font-size:.88rem;color:var(--muted)}
+
+/* features */
+.grid3{display:grid;gap:20px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:10px}
+.f-ic{width:44px;height:44px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:6px}
+.f-ic svg{width:22px;height:22px}
+.feature p{color:var(--muted);font-size:.98rem}
+
+/* problem */
+.split{display:grid;gap:32px;align-items:start}
+.split p+p{margin-top:16px}
+.compare{display:grid;gap:12px}
+.row{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.row .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.row .ic svg{width:15px;height:15px}
+.row b{display:block;color:var(--ink);font-weight:600}
+.row span{color:var(--muted);font-size:.95rem}
+.ic-bad{background:color-mix(in srgb,var(--miss) 14%,transparent);color:var(--miss)}
+.ic-ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:28px;counter-reset:s}
+.steps li{display:flex;flex-direction:column;gap:8px}
+.steps li::before{counter-increment:s;content:"Step " counter(s);font-size:.82rem;font-weight:600;color:var(--brand)}
+.steps p{color:var(--muted)}
+
+/* pricing */
+.plans{display:grid;gap:20px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:18px;position:relative}
+.plan.pop{border:2px solid var(--brand);box-shadow:var(--shadow)}
+.plan .tag{position:absolute;top:-13px;left:28px;background:var(--brand);color:var(--on-brand);font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:999px}
+.plan-for{color:var(--muted);font-size:.95rem;margin-top:4px}
+.price{display:flex;align-items:baseline;gap:4px;color:var(--ink)}
+.price b{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.price span{color:var(--muted);font-size:.95rem}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:.96rem;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{width:18px;height:18px;color:var(--brand);flex:none;margin-top:3px}
+.plan .btn{width:100%}
+.plan .note{font-size:.85rem;color:var(--muted)}
+.price-terms{margin-top:24px;text-align:center;color:var(--muted);font-size:.95rem}
+
+/* guarantee */
+.guarantee{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;max-width:760px;margin:0 auto;padding:40px 24px;border-radius:20px;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent)}
+.guarantee .f-ic{margin:0}
+.guarantee p.big{font-size:clamp(1.25rem,3.4vw,1.55rem);font-weight:700;color:var(--ink);line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.guarantee p.small{color:var(--muted);font-size:.95rem;max-width:52ch}
+
+/* about */
+.about{display:grid;gap:28px;align-items:center}
+.avatar{width:88px;height:88px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:2rem;font-weight:700}
+.about-copy{display:flex;flex-direction:column;gap:14px;max-width:62ch}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;font-weight:600;color:var(--ink);font-size:1.03rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:20px;height:20px;color:var(--muted);flex:none;transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{padding-bottom:20px;color:var(--muted);max-width:64ch}
+
+/* final cta */
+.cta{background:var(--ink);color:#cbd5e1;border-radius:20px;padding:48px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.cta h2{color:#fff}
+.cta p{max-width:52ch}
+.cta .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.cta .contact-lines{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:.92rem;color:#94a3b8}
+.cta .contact-lines a{color:#e2e8f0}
+
+footer{padding-block:48px 110px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* sticky mobile call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.callbar .btn{min-height:48px}
+
+
+/* announcement bar */
+.announce{background:var(--ink);color:#e2e8f0;font-size:.88rem;text-align:center}
+.announce .wrap{padding-block:9px}
+.announce a{color:#fff;font-weight:600;text-underline-offset:3px}
+:root[data-theme="dark"] .announce{background:#1e293b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .announce{background:#1e293b}}
+
+/* mobile menu */
+@media (max-width:899px){.nav .btn{display:none}.menu-btn{margin-left:auto}}
+.menu-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-left:auto}
+.menu-btn svg{width:20px;height:20px}
+.mobile-menu{border-top:1px solid var(--line);background:var(--bg)}
+.mobile-menu nav{display:flex;flex-direction:column;padding-block:8px 16px}
+.mobile-menu a{padding:12px 0;text-decoration:none;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}
+.mobile-menu a:last-child{border-bottom:0}
+
+/* trades strip */
+.trades{padding-block:28px;border-bottom:1px solid var(--line)}
+.trades p{text-align:center;font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips li{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.9rem;font-weight:500;color:var(--ink)}
+
+/* feature rows */
+.frows{display:flex;flex-direction:column;gap:56px}
+.frow{display:grid;gap:28px;align-items:center}
+.frow-copy{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:34rem}
+.frow-copy p{color:var(--muted)}
+.frow-copy ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.96rem}
+.frow-copy li{display:flex;gap:10px}
+.frow-copy li svg{width:18px;height:18px;color:var(--brand);flex:none;margin-top:4px}
+.mock{background:var(--band);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;justify-content:center;min-width:0}
+.mock .app{box-shadow:var(--shadow);max-width:380px}
+.thread-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem}
+.thread-row:last-child{border-bottom:0}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:.85rem;flex:none;background:var(--brand-soft);color:var(--brand)}
+.thread-row div{min-width:0;flex:1}
+.thread-row b{display:block;color:var(--ink);font-weight:600}
+.thread-row span{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src{font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--band);color:var(--muted);border:1px solid var(--line);flex:none}
+.stars{color:#f59e0b;letter-spacing:2px}
+
+/* motion */
+.feature,.plan,.row{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+@media (hover:hover){.plan:hover,.row:hover{transform:translateY(-2px);box-shadow:var(--shadow)}}
+/* footer */
+.foot-grid{display:grid;gap:28px;grid-template-columns:1fr 1fr;padding-bottom:24px}
+.foot-grid h4{margin:0 0 10px;font-size:.85rem;color:var(--ink);font-weight:600}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.foot-brand{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;max-width:22rem}
+.foot-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media (min-width:720px){
+  .foot-grid{grid-template-columns:2fr 1fr 1fr 1fr}
+  .foot-brand{grid-column:auto}
+  .facts ul{grid-template-columns:repeat(4,1fr)}
+  .grid3,.steps{grid-template-columns:repeat(3,1fr)}
+  .plans{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:900px){
+  section{padding-block:104px}
+  .hero{padding-block:88px 104px}
+  .hero .wrap{grid-template-columns:1.1fr 1fr}
+  .split{grid-template-columns:1fr 1fr;gap:64px}
+  .about{grid-template-columns:auto 1fr;gap:40px}
+  .nav-links{display:flex}
+  .menu-btn,.mobile-menu{display:none!important}
+  .frow{grid-template-columns:1fr 1fr;gap:64px}
+  .frow.flip .frow-copy{order:2}
+  .nav-phone{display:inline}
+  .nav .btn{margin-left:20px}
+  .callbar{display:none}
+  footer{padding-bottom:32px}
+  .cta{padding:72px 40px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-missed" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5l6 6 4-4M21 16a14 14 0 0 0-18 0l2 3 3-1v-2.5a10 10 0 0 1 8 0V18l3 1z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<div class="announce"><div class="wrap">Now signing the first Shasta County shops. <a href="#contact">Get a free missed-call check</a></div></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Northstate Callback home">
+      <svg class="logo-svg" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1d4ed8"/><path d="M13 11 h22 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-11 l-7.5 6.5 v-6.5 h-3.5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5 z" fill="#fff"/><path d="M24 14.5 L26.2 20.3 L32 22.5 L26.2 24.7 L24 30.5 L21.8 24.7 L16 22.5 L21.8 20.3 Z" fill="#1d4ed8"/></svg>
+      <span><b style="font-weight:800">Northstate</b> <span style="color:var(--brand);font-weight:600">Callback</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#pricing">Pricing</a>
+      <a href="#features">What you get</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="nav-phone" href="tel:+15303773109">(530) 377-3109</a>
+    <a class="btn btn-primary" href="tel:+15303773109"><svg><use href="#i-phone"/></svg>Call Chris</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="wrap" aria-label="Mobile">
+      <a href="#pricing">Pricing</a>
+      <a href="#features">What you get</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="pill"><span class="dot"></span>Local to Redding and Shasta County</span>
+      <h1>Stop losing jobs to missed calls.</h1>
+      <p class="sub">When you can't get to the phone, we text the caller back right away. They wait for you instead of calling the next shop on Google.</p>
+      <p class="from">Plans from <b>$197/month</b>. Month to month.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="tel:+15303773109"><svg><use href="#i-phone"/></svg>Call (530) 377-3109</a>
+        <a class="btn btn-secondary" href="#pricing">See pricing</a>
+      </div>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg>Keep your phone number</li>
+        <li><svg><use href="#i-check"/></svg>Month to month</li>
+        <li><svg><use href="#i-check"/></svg>We set it all up</li>
+      </ul>
+    </div>
+
+    <div class="app" role="img" aria-label="Example inbox: a missed call, an automatic text back, and the customer's reply">
+      <div class="app-bar"><span>Inbox</span><span>Example</span></div>
+      <div class="app-body">
+        <div class="event"><span class="ic ic-miss"><svg><use href="#i-missed"/></svg></span><span><b>Missed call</b> · 12:07 PM</span></div>
+        <div class="bubble b-out">Hi, this is Your Shop Name. Sorry we missed your call, we're out on a job. What can we help with?<small>12:07 PM · sent automatically</small></div>
+        <div class="bubble b-in">Septic tank is backing up in Palo Cedro. Can someone come out this week?<small>12:09 PM</small></div>
+        <div class="bubble b-out">Yes, we can be there Thursday morning. Does 9 AM work?<small>12:31 PM · you, from the job</small></div>
+      </div>
+      <div class="app-foot">Sample messages. You choose the wording.</div>
+    </div>
+  </div>
+</div>
+
+<div class="trades">
+  <div class="wrap">
+    <p>Built for Shasta County trade shops</p>
+    <ul class="chips">
+      <li>Septic</li><li>Well &amp; pump</li><li>Tree service</li><li>Propane</li><li>Towing</li><li>HVAC</li><li>Plumbing</li><li>Roofing</li><li>Electrical</li>
+    </ul>
+  </div>
+</div>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="head center">
+      <span class="kicker">Pricing</span>
+      <h2>Simple monthly plans.</h2>
+      <p class="sub">Month to month. Cancel with 30 days notice.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <div><h3>Starter</h3><p class="plan-for">Catch missed calls and get more reviews.</p></div>
+        <p class="price"><b>$197</b><span>/month</span></p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Missed-call text-back</li>
+          <li><svg><use href="#i-check"/></svg>One inbox for all messages</li>
+          <li><svg><use href="#i-check"/></svg>Review request to every customer</li>
+          <li><svg><use href="#i-check"/></svg>Reviews shown on your website</li>
+          <li><svg><use href="#i-check"/></svg>Monthly text summary</li>
+        </ul>
+        <a class="btn btn-secondary" href="agreement.html?plan=starter">Get started</a>
+      </article>
+      <article class="plan pop">
+        <span class="tag">Most popular</span>
+        <div><h3>Growth</h3><p class="plan-for">Everything a busy shop needs online.</p></div>
+        <p class="price"><b>$297</b><span>/month</span></p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Everything in Starter, including:</li>
+          <li><svg><use href="#i-check"/></svg>Missed-call text-back</li>
+          <li><svg><use href="#i-check"/></svg>One inbox for all messages</li>
+          <li><svg><use href="#i-check"/></svg>Review request to every customer</li>
+          <li><svg><use href="#i-check"/></svg>A new website for your shop</li>
+          <li><svg><use href="#i-check"/></svg>Website chat that texts you</li>
+          <li><svg><use href="#i-check"/></svg>Online booking with reminders</li>
+          <li><svg><use href="#i-check"/></svg>Follow-ups on estimates</li>
+          <li><svg><use href="#i-check"/></svg>Monthly results report</li>
+        </ul>
+        <a class="btn btn-primary" href="agreement.html?plan=growth">Get started</a>
+      </article>
+      <article class="plan">
+        <div><h3>Pro</h3><p class="plan-for">For shops that miss a lot of after-hours calls.</p></div>
+        <p class="price"><b>$497</b><span>/month</span></p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Everything in Growth</li>
+          <li><svg><use href="#i-check"/></svg>AI receptionist for after-hours calls</li>
+          <li><svg><use href="#i-check"/></svg>Win-back texts to past customers</li>
+          <li><svg><use href="#i-check"/></svg>Invoice reminders and text-to-pay</li>
+          <li><svg><use href="#i-check"/></svg>Google Business posts and review replies</li>
+        </ul>
+        <p class="note">Pro is still being tested. Ask about it.</p>
+        <a class="btn btn-secondary" href="tel:+15303773109">Ask about Pro</a>
+      </article>
+    </div>
+    <p class="price-terms">Any setup cost is quoted up front before you sign. Questions first? Call <a href="tel:+15303773109">(530) 377-3109</a>.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="head" style="margin-bottom:0">
+      <span class="kicker">The problem</span>
+      <h2>Voicemail doesn't book jobs.</h2>
+      <p class="sub">Plenty of callers hang up without leaving a message and call the next number on the list. By the time you call back, they've booked someone else.</p>
+    </div>
+    <div class="compare">
+      <div class="row"><span class="ic ic-bad"><svg><use href="#i-x"/></svg></span><div><b>Without it</b><span>Missed call, no message, no idea who it was. The job goes to whoever answered.</span></div></div>
+      <div class="row"><span class="ic ic-ok"><svg><use href="#i-check"/></svg></span><div><b>With Northstate Callback</b><span>The caller gets a text from your shop in moments, tells you what they need, and waits for your reply.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head center">
+      <span class="kicker">What you get</span>
+      <h2>Three tools. Set up for you.</h2>
+      <p class="sub">Nothing to learn on your own. I set it up, test it with you, and show you the app.</p>
+    </div>
+    <div class="frows">
+      <div class="frow">
+        <div class="frow-copy">
+          <span class="f-ic"><svg><use href="#i-chat"/></svg></span>
+          <h3 style="font-size:1.5rem">Missed-call text-back</h3>
+          <p>Every missed call gets a friendly text from your business right away. The customer replies with what they need, and you answer when you're off the job.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Works on the number you already have</li>
+            <li><svg><use href="#i-check"/></svg>Your wording, your shop name</li>
+            <li><svg><use href="#i-check"/></svg>Different message after hours if you want</li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="app" role="img" aria-label="Example of an automatic text after a missed call">
+            <div class="app-bar"><span>(530) 555-0142</span><span>Example</span></div>
+            <div class="app-body">
+              <div class="event"><span class="ic ic-miss"><svg><use href="#i-missed"/></svg></span><span><b>Missed call</b> · 5:48 PM</span></div>
+              <div class="bubble b-out">Hi, this is Your Shop Name. Sorry we missed you. What can we help with? We'll text back shortly.<small>5:48 PM · automatic</small></div>
+              <div class="bubble b-in">Need a tree off my fence line in Anderson. Can you quote it?<small>5:51 PM</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frow flip">
+        <div class="frow-copy">
+          <span class="f-ic"><svg><use href="#i-inbox"/></svg></span>
+          <h3 style="font-size:1.5rem">One inbox on your phone</h3>
+          <p>Texts, website messages, and Facebook and Google messages all land in one app. No more digging through five apps to find who asked for a quote.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Reply from your phone in the truck</li>
+            <li><svg><use href="#i-check"/></svg>See every customer's history in one place</li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="app" role="img" aria-label="Example inbox with messages from text, Google and Facebook">
+            <div class="app-bar"><span>Inbox</span><span>Example</span></div>
+            <div class="thread-row"><span class="av">JM</span><div><b>J. Martinez</b><span>Can you pump the tank Friday?</span></div><span class="src">Text</span></div>
+            <div class="thread-row"><span class="av">RL</span><div><b>R. Lee</b><span>Do you service Shasta Lake?</span></div><span class="src">Google</span></div>
+            <div class="thread-row"><span class="av">KD</span><div><b>K. Davis</b><span>How much for a well pump check?</span></div><span class="src">Website</span></div>
+            <div class="thread-row"><span class="av">TB</span><div><b>T. Brooks</b><span>Saw your page, are you open Sat?</span></div><span class="src">Facebook</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="frow">
+        <div class="frow-copy">
+          <span class="f-ic"><svg><use href="#i-star"/></svg></span>
+          <h3 style="font-size:1.5rem">Google review requests</h3>
+          <p>After each job, every customer gets the same polite text with a link to leave a Google review. Most shops mean to ask and forget. This asks every time.</p>
+          <ul>
+            <li><svg><use href="#i-check"/></svg>Same request to every customer, as Google requires</li>
+            <li><svg><use href="#i-check"/></svg>No fake, paid or filtered reviews</li>
+          </ul>
+        </div>
+        <div class="mock">
+          <div class="app" role="img" aria-label="Example review request text">
+            <div class="app-bar"><span>After the job</span><span>Example</span></div>
+            <div class="app-body">
+              <div class="bubble b-out">Thanks for choosing Your Shop Name today. If you have a minute, a Google review helps a small local business a lot: [link]<small>3:15 PM · automatic</small></div>
+              <div class="bubble b-in">Done! Great crew, thanks again.<small>3:40 PM</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">How it works</span>
+      <h2>Up and running in three steps.</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>A short call</h3><p>We talk about how calls come in now, when you miss them, and what you want the text to say.</p></li>
+      <li><h3>I set it up</h3><p>I connect it to your current number and register your texting with the phone carriers. Carrier approval usually takes one to three weeks.</p></li>
+      <li><h3>You run your jobs</h3><p>Missed callers get a text, replies show up in your inbox, and finished jobs get a review request. I check in after week one.</p></li>
+    </ol>
+  </div>
+</section>
+
+
+<section>
+  <div class="wrap">
+    <div class="guarantee">
+      <span class="f-ic"><svg><use href="#i-shield"/></svg></span>
+      <span class="kicker">Our guarantee</span>
+      <p class="big">If we don't recover at least one job you'd have lost in the first 60 days, your second month is free.</p>
+      <p class="small">We don't promise a number of reviews or a spot on Google. Nobody honest can.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap about">
+    <div class="avatar" aria-hidden="true">C</div>
+    <div class="about-copy">
+      <span class="kicker">Who you're working with</span>
+      <h2>I'm Chris, and I answer my own phone.</h2>
+      <p>Northstate Callback is a one-person local business here in the North State, not a call center or an out-of-state agency. When you call, you get me. If something isn't working, text me and I'll fix it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head center">
+      <span class="kicker">FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Do I have to change my phone number?<svg><use href="#i-plus"/></svg></summary><p>No. You keep the number on your truck and your Google listing. I set this up to work with it.</p></details>
+      <details><summary>Is the texting legal?<svg><use href="#i-plus"/></svg></summary><p>Yes, when it's done right. Your texting gets registered with the phone carriers, texts only go to people who called you or are your customers, the first text names your business, and anyone can reply STOP to opt out.</p></details>
+      <details><summary>Will customers know it's automatic?<svg><use href="#i-plus"/></svg></summary><p>The first text is a short, plain message in your words. After that it's you texting them from your phone.</p></details>
+      <details><summary>Do you buy or filter reviews?<svg><use href="#i-plus"/></svg></summary><p>No. Every customer gets the same request. Buying reviews or only asking happy customers breaks Google's rules and can hurt your listing.</p></details>
+      <details><summary>Is there a contract?<svg><use href="#i-plus"/></svg></summary><p>No long contract. It's month to month with 30 days notice to cancel.</p></details>
+      <details><summary>What areas do you serve?<svg><use href="#i-plus"/></svg></summary><p>Redding, Anderson, Shasta Lake, Palo Cedro, Cottonwood, Red Bluff, and the rest of Shasta and Tehama County.</p></details>
+      <details><summary>What kinds of shops is this for?<svg><use href="#i-plus"/></svg></summary><p>Septic, well and pump, tree service, propane, towing, HVAC, plumbing, roofing and electrical. Anyone whose phone rings while their hands are busy.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <h2>See what your customers see.</h2>
+      <p>Call or text me. I'll call your shop at a busy time and show you what happens when nobody picks up. No pressure.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-primary" href="tel:+15303773109"><svg><use href="#i-phone"/></svg>Call (530) 377-3109</a>
+        <a class="btn btn-secondary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Send a text</a>
+      </div>
+      <div class="contact-lines">
+        <span>Email: <a href="mailto:northstatecallback@gmail.com">northstatecallback@gmail.com</a></span>
+        <span>Redding, CA</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top"><svg class="logo-svg" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1d4ed8"/><path d="M13 11 h22 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-11 l-7.5 6.5 v-6.5 h-3.5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5 z" fill="#fff"/><path d="M24 14.5 L26.2 20.3 L32 22.5 L26.2 24.7 L24 30.5 L21.8 24.7 L16 22.5 L21.8 20.3 Z" fill="#1d4ed8"/></svg>Northstate Callback</a>
+        <p>Missed-call text-back, one inbox and review requests for trade shops in Shasta County.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#features">What you get</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#how">How it works</a></li></ul></div>
+      <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+15303773109">(530) 377-3109</a></li><li><a href="mailto:northstatecallback@gmail.com">Email us</a></li><li>Redding, CA</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Northstate Callback · <a href="privacy.html">Privacy policy</a></span><span>Local service for North State trades</span></div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-primary" href="tel:+15303773109"><svg><use href="#i-phone"/></svg>Call</a>
+  <a class="btn btn-secondary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text</a>
+</div>
+
+<script>
+(function(){
+  var btn=document.getElementById('menu-btn'),menu=document.getElementById('mobile-menu');
+  btn.addEventListener('click',function(){var open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',String(open));});
+  menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.hidden=true;btn.setAttribute('aria-expanded','false');}});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy · Northstate Callback</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231d4ed8'/%3E%3Cpath d='M13 11 h22 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-11 l-7.5 6.5 v-6.5 h-3.5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5 z' fill='%23fff'/%3E%3Cpath d='M24 14.5 L26.2 20.3 L32 22.5 L26.2 24.7 L24 30.5 L21.8 24.7 L16 22.5 L21.8 20.3 Z' fill='%231d4ed8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: clean white SaaS layout. Sticky top nav, hero with app preview, alternating white / light-gray bands, one blue accent, sticky call bar on phones. */
+:root{
+  --bg:#ffffff;
+  --band:#f6f8fb;
+  --ink:#0f172a;
+  --body:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --brand:#1d4ed8;
+  --brand-hover:#1e40af;
+  --brand-soft:#eff4ff;
+  --on-brand:#ffffff;
+  --good:#16a34a;
+  --miss:#dc2626;
+  --card:#ffffff;
+  --shadow:0 1px 2px rgba(15,23,42,.06),0 12px 32px -12px rgba(15,23,42,.18);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1120;--band:#111a2e;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--line:#1e293b;
+  --brand:#3b82f6;--brand-hover:#60a5fa;--brand-soft:#132244;--on-brand:#ffffff;--good:#22c55e;--miss:#f87171;--card:#0f172a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1120;--band:#111a2e;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--line:#1e293b;
+  --brand:#3b82f6;--brand-hover:#60a5fa;--brand-soft:#132244;--on-brand:#ffffff;--good:#22c55e;--miss:#f87171;--card:#0f172a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 32px -12px rgba(0,0,0,.6);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,7vw,3.6rem);font-weight:800;letter-spacing:-.035em}
+h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:700}
+h3{font-size:1.12rem;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+.band{background:var(--band)}
+.head{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:40px}
+.head.center{margin-inline:auto;text-align:center;align-items:center}
+.kicker{font-size:.85rem;font-weight:600;color:var(--brand);letter-spacing:.01em}
+.sub{font-size:1.1rem;color:var(--muted)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:10px;font:600 1rem var(--font);text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-primary{background:var(--brand);color:var(--on-brand)}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn-secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn-secondary:hover{border-color:var(--muted)}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:20;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.logo-svg{flex:none;border-radius:8px}
+.logo-mark{width:30px;height:30px;border-radius:8px;background:var(--brand);display:grid;place-items:center}
+.logo-mark svg{width:17px;height:17px}
+.nav-links{display:none;gap:28px;margin-left:12px}
+.nav-links a{text-decoration:none;font-size:.95rem;font-weight:500;color:var(--muted)}
+.nav-links a:hover{color:var(--ink)}
+.nav .btn{margin-left:auto;min-height:42px;padding:0 16px;font-size:.95rem}
+.nav-phone{display:none;margin-left:auto;font-weight:600;color:var(--ink);text-decoration:none;font-size:.95rem}
+
+/* hero */
+.hero{padding-block:56px 72px;background:linear-gradient(180deg,var(--brand-soft) 0%,var(--bg) 100%)}
+.hero .wrap{display:grid;gap:48px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.85rem;font-weight:500;color:var(--body)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.hero .sub{font-size:1.15rem;max-width:34em}
+.from{font-size:1rem;color:var(--body)}
+.from b{color:var(--ink)}
+@media (max-width:899px){.hero .app{display:none}.hero{padding-block:40px 48px}}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.95rem;color:var(--muted)}
+.checks li{display:flex;align-items:center;gap:6px}
+.checks svg{width:16px;height:16px;color:var(--good);flex:none}
+
+/* app preview */
+.app{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;width:100%;max-width:460px;justify-self:center}
+.app-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--ink)}
+.app-bar span:last-child{font-weight:500;color:var(--muted);font-size:.78rem;background:var(--band);padding:3px 8px;border-radius:6px}
+.app-body{padding:16px;display:flex;flex-direction:column;gap:10px}
+.event{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.event .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none}
+.event .ic svg{width:15px;height:15px}
+.ic-miss{background:color-mix(in srgb,var(--miss) 14%,transparent);color:var(--miss)}
+.event b{color:var(--ink);font-weight:600}
+.bubble{max-width:86%;padding:10px 13px;border-radius:14px;font-size:.93rem;line-height:1.45}
+.bubble small{display:block;font-size:.72rem;opacity:.75;margin-top:4px}
+.b-out{align-self:flex-end;background:var(--brand);color:var(--on-brand);border-bottom-right-radius:4px}
+.b-in{align-self:flex-start;background:var(--band);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:4px}
+.app-foot{padding:10px 16px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted);text-align:center}
+
+/* facts strip */
+.facts{border-block:1px solid var(--line);padding-block:22px;background:var(--bg)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.facts li{display:flex;flex-direction:column;gap:2px}
+.facts b{color:var(--ink);font-weight:600;font-size:.98rem}
+.facts span{font-size:.88rem;color:var(--muted)}
+
+/* features */
+.grid3{display:grid;gap:20px}
+.feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:10px}
+.f-ic{width:44px;height:44px;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:6px}
+.f-ic svg{width:22px;height:22px}
+.feature p{color:var(--muted);font-size:.98rem}
+
+/* problem */
+.split{display:grid;gap:32px;align-items:start}
+.split p+p{margin-top:16px}
+.compare{display:grid;gap:12px}
+.row{display:flex;gap:12px;align-items:flex-start;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.row .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.row .ic svg{width:15px;height:15px}
+.row b{display:block;color:var(--ink);font-weight:600}
+.row span{color:var(--muted);font-size:.95rem}
+.ic-bad{background:color-mix(in srgb,var(--miss) 14%,transparent);color:var(--miss)}
+.ic-ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:28px;counter-reset:s}
+.steps li{display:flex;flex-direction:column;gap:8px}
+.steps li::before{counter-increment:s;content:"Step " counter(s);font-size:.82rem;font-weight:600;color:var(--brand)}
+.steps p{color:var(--muted)}
+
+/* pricing */
+.plans{display:grid;gap:20px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;display:flex;flex-direction:column;gap:18px;position:relative}
+.plan.pop{border:2px solid var(--brand);box-shadow:var(--shadow)}
+.plan .tag{position:absolute;top:-13px;left:28px;background:var(--brand);color:var(--on-brand);font-size:.75rem;font-weight:600;padding:4px 10px;border-radius:999px}
+.plan-for{color:var(--muted);font-size:.95rem;margin-top:4px}
+.price{display:flex;align-items:baseline;gap:4px;color:var(--ink)}
+.price b{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.price span{color:var(--muted);font-size:.95rem}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:.96rem;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.plan li svg{width:18px;height:18px;color:var(--brand);flex:none;margin-top:3px}
+.plan .btn{width:100%}
+.plan .note{font-size:.85rem;color:var(--muted)}
+.price-terms{margin-top:24px;text-align:center;color:var(--muted);font-size:.95rem}
+
+/* guarantee */
+.guarantee{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;max-width:760px;margin:0 auto;padding:40px 24px;border-radius:20px;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent)}
+.guarantee .f-ic{margin:0}
+.guarantee p.big{font-size:clamp(1.25rem,3.4vw,1.55rem);font-weight:700;color:var(--ink);line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
+.guarantee p.small{color:var(--muted);font-size:.95rem;max-width:52ch}
+
+/* about */
+.about{display:grid;gap:28px;align-items:center}
+.avatar{width:88px;height:88px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:2rem;font-weight:700}
+.about-copy{display:flex;flex-direction:column;gap:14px;max-width:62ch}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;font-weight:600;color:var(--ink);font-size:1.03rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:20px;height:20px;color:var(--muted);flex:none;transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq details p{padding-bottom:20px;color:var(--muted);max-width:64ch}
+
+/* final cta */
+.cta{background:var(--ink);color:#cbd5e1;border-radius:20px;padding:48px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.cta h2{color:#fff}
+.cta p{max-width:52ch}
+.cta .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.cta .contact-lines{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:.92rem;color:#94a3b8}
+.cta .contact-lines a{color:#e2e8f0}
+
+footer{padding-block:48px 110px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* sticky mobile call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.callbar .btn{min-height:48px}
+
+
+/* announcement bar */
+.announce{background:var(--ink);color:#e2e8f0;font-size:.88rem;text-align:center}
+.announce .wrap{padding-block:9px}
+.announce a{color:#fff;font-weight:600;text-underline-offset:3px}
+:root[data-theme="dark"] .announce{background:#1e293b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .announce{background:#1e293b}}
+
+/* mobile menu */
+@media (max-width:899px){.nav .btn{display:none}.menu-btn{margin-left:auto}}
+.menu-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-left:auto}
+.menu-btn svg{width:20px;height:20px}
+.mobile-menu{border-top:1px solid var(--line);background:var(--bg)}
+.mobile-menu nav{display:flex;flex-direction:column;padding-block:8px 16px}
+.mobile-menu a{padding:12px 0;text-decoration:none;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}
+.mobile-menu a:last-child{border-bottom:0}
+
+/* trades strip */
+.trades{padding-block:28px;border-bottom:1px solid var(--line)}
+.trades p{text-align:center;font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips li{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.9rem;font-weight:500;color:var(--ink)}
+
+/* feature rows */
+.frows{display:flex;flex-direction:column;gap:56px}
+.frow{display:grid;gap:28px;align-items:center}
+.frow-copy{display:flex;flex-direction:column;gap:12px;min-width:0;max-width:34rem}
+.frow-copy p{color:var(--muted)}
+.frow-copy ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.96rem}
+.frow-copy li{display:flex;gap:10px}
+.frow-copy li svg{width:18px;height:18px;color:var(--brand);flex:none;margin-top:4px}
+.mock{background:var(--band);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;justify-content:center;min-width:0}
+.mock .app{box-shadow:var(--shadow);max-width:380px}
+.thread-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem}
+.thread-row:last-child{border-bottom:0}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:.85rem;flex:none;background:var(--brand-soft);color:var(--brand)}
+.thread-row div{min-width:0;flex:1}
+.thread-row b{display:block;color:var(--ink);font-weight:600}
+.thread-row span{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.src{font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:6px;background:var(--band);color:var(--muted);border:1px solid var(--line);flex:none}
+.stars{color:#f59e0b;letter-spacing:2px}
+
+/* motion */
+.feature,.plan,.row{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+@media (hover:hover){.plan:hover,.row:hover{transform:translateY(-2px);box-shadow:var(--shadow)}}
+/* footer */
+.foot-grid{display:grid;gap:28px;grid-template-columns:1fr 1fr;padding-bottom:24px}
+.foot-grid h4{margin:0 0 10px;font-size:.85rem;color:var(--ink);font-weight:600}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.foot-brand{grid-column:1/-1;display:flex;flex-direction:column;gap:10px;max-width:22rem}
+.foot-bottom{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media (min-width:720px){
+  .foot-grid{grid-template-columns:2fr 1fr 1fr 1fr}
+  .foot-brand{grid-column:auto}
+  .facts ul{grid-template-columns:repeat(4,1fr)}
+  .grid3,.steps{grid-template-columns:repeat(3,1fr)}
+  .plans{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:900px){
+  section{padding-block:104px}
+  .hero{padding-block:88px 104px}
+  .hero .wrap{grid-template-columns:1.1fr 1fr}
+  .split{grid-template-columns:1fr 1fr;gap:64px}
+  .about{grid-template-columns:auto 1fr;gap:40px}
+  .nav-links{display:flex}
+  .menu-btn,.mobile-menu{display:none!important}
+  .frow{grid-template-columns:1fr 1fr;gap:64px}
+  .frow.flip .frow-copy{order:2}
+  .nav-phone{display:inline}
+  .nav .btn{margin-left:20px}
+  .callbar{display:none}
+  footer{padding-bottom:32px}
+  .cta{padding:72px 40px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+.doc{max-width:760px;margin:0 auto;padding-block:40px 120px;display:flex;flex-direction:column;gap:28px}
+.summary{background:var(--card);border:2px solid var(--brand);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.summary .row2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.summary h2{font-size:1.4rem}
+.summary .amt{font-size:1.6rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.summary p{color:var(--muted);font-size:.95rem}
+.planpick{display:flex;flex-wrap:wrap;gap:8px}
+.planpick a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.9rem;color:var(--ink);background:var(--card)}
+.planpick a[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.terms{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-height:60vh;overflow:auto}
+.terms h2{font-size:1.25rem;margin-bottom:4px}
+.terms h3{font-size:1rem;margin:22px 0 6px}
+.terms p,.terms li{font-size:.95rem;color:var(--body)}
+.terms ol,.terms ul{padding-left:1.2em;margin:6px 0;display:flex;flex-direction:column;gap:6px}
+.draft{background:#fef3c7;color:#78350f;border:1px solid #f59e0b;border-radius:12px;padding:14px 16px;font-size:.92rem}
+.agree{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.agree label{display:flex;gap:12px;align-items:flex-start;font-size:.98rem;color:var(--ink);cursor:pointer}
+.agree input[type=checkbox]{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--brand)}
+.agree .btn{width:100%}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.fine{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg class="logo-svg" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1d4ed8"/><path d="M13 11 h22 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-11 l-7.5 6.5 v-6.5 h-3.5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5 z" fill="#fff"/><path d="M24 14.5 L26.2 20.3 L32 22.5 L26.2 24.7 L24 30.5 L21.8 24.7 L16 22.5 L21.8 20.3 Z" fill="#1d4ed8"/></svg><span><b style="font-weight:800">Northstate</b> <span style="color:var(--brand);font-weight:600">Callback</span></span></a>
+    <a class="nav-phone" href="tel:+15303773109">(530) 377-3109</a>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <div class="head" style="margin-bottom:0">
+    <span class="kicker">Legal</span>
+    <h1 style="font-size:clamp(1.8rem,5vw,2.4rem)">Privacy policy</h1>
+    <p class="sub">Last updated December 1, 2026</p>
+  </div>
+  <section class="terms" style="max-height:none">
+    <p>Northstate Callback ("we") is a sole proprietorship in Redding, California. This policy explains what information we collect, how we use it, and who we share it with. Questions: (530) 377-3109 or northstatecallback@gmail.com.</p>
+
+    <h3>1. Visitors to this website</h3>
+    <p>This website has no forms, no ads, and no tracking or analytics cookies. Our web host (Netlify) keeps standard server logs, such as IP address and browser type, to run and protect the site. Fonts are loaded from Google Fonts, which receives your IP address when the page loads. If you call, text or email us, we receive your phone number or email address and whatever you choose to tell us.</p>
+
+    <h3>2. Our clients (the businesses we serve)</h3>
+    <p>When a business signs up, we collect the owner's name, business name, address, phone, email and the information phone carriers require to register business texting. Payments are handled by Stripe. We never see or store full card numbers.</p>
+
+    <h3>3. Our clients' customers</h3>
+    <p>To run missed-call text-back, the shared inbox and review requests, we process the names, phone numbers, email addresses and messages of people who contact our clients or are their customers. We do this only on our clients' behalf and only to provide the service. Our clients own this information.</p>
+
+    <h3>4. How we use information</h3>
+    <ul>
+      <li>To provide, set up and support the service</li>
+      <li>To send the text messages our clients have set up, including missed-call replies and review requests</li>
+      <li>To bill clients and keep business records</li>
+      <li>To meet legal and phone-carrier requirements</li>
+    </ul>
+
+    <h3>5. Text messaging</h3>
+    <p>Texts are sent only to people who contacted a client's business or are its customers. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time, or HELP for help. <b>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</b> Text messaging opt-in data and consent will not be shared with any third parties, except the service providers listed below that are needed to deliver the messages.</p>
+
+    <h3>6. Who we share information with</h3>
+    <p>We do not sell personal information. We share it only with service providers that help us run the service, and only as needed:</p>
+    <ul>
+      <li>Our messaging and customer-management software provider, and the phone carriers that deliver calls and texts</li>
+      <li>Stripe, for payments</li>
+      <li>Netlify, for website hosting</li>
+      <li>Google, for email and business phone</li>
+    </ul>
+    <p>We may also disclose information if the law requires it.</p>
+
+    <h3>7. How long we keep it</h3>
+    <p>We keep client information while the client uses our service and for as long as needed for taxes and records afterward. When a client cancels, we give them a copy of their contact list on request and then delete their customers' data from our systems within 90 days, except where the law requires us to keep it.</p>
+
+    <h3>8. Security</h3>
+    <p>We use reputable providers with encryption and access controls, use strong passwords and two-factor sign-in on our accounts, and limit access to the people who need it. No system is perfectly secure, and we will tell affected clients promptly if we learn of a breach involving their data.</p>
+
+    <h3>9. Your choices</h3>
+    <p>You can ask us what information we have about you, ask us to correct or delete it, or opt out of texts by replying STOP. If you are a customer of one of our clients, we may pass your request to that business, since they control your information. Contact us at (530) 377-3109 or northstatecallback@gmail.com.</p>
+
+    <h3>10. Children</h3>
+    <p>Our service is for businesses and is not directed to children under 13.</p>
+
+    <h3>11. Changes</h3>
+    <p>If we change this policy, we will update the date at the top of this page.</p>
+  </section>
+  <p><a href="index.html">← Back to Northstate Callback</a></p>
+</main>
+</body>
+</html>
