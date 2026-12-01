@@ -16,13 +16,13 @@
     email set to northstatecallback@gmail.com (Chris, 2026-12-01)
 -->
 <style>
-/* Layout: clean white SaaS layout. Sticky top nav, hero with app preview, alternating white / light-gray bands, one blue accent, sticky call bar on phones. */
+/* Layout: light gray page with white cards. Sticky top nav, hero with app preview, alternating light-gray / slightly darker gray bands, one blue accent, sticky call bar on phones. */
 :root{
-  --bg:#ffffff;
-  --band:#f6f8fb;
+  --bg:#f1f4f8;
+  --band:#e7ecf2;
   --ink:#0f172a;
   --body:#334155;
-  --muted:#64748b;
+  --muted:#526075;
   --line:#e2e8f0;
   --brand:#1d4ed8;
   --brand-hover:#1e40af;
@@ -164,7 +164,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .price-terms{margin-top:24px;text-align:center;color:var(--muted);font-size:.95rem}
 
 /* guarantee */
-.guarantee{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;max-width:760px;margin:0 auto;padding:40px 24px;border-radius:20px;background:var(--brand-soft);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent)}
+.guarantee{display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center;max-width:760px;margin:0 auto;padding:40px 24px;border-radius:20px;background:var(--card);border:1px solid color-mix(in srgb,var(--brand) 25%,transparent)}
 .guarantee .f-ic{margin:0}
 .guarantee p.big{font-size:clamp(1.25rem,3.4vw,1.55rem);font-weight:700;color:var(--ink);line-height:1.35;letter-spacing:-.01em;text-wrap:balance}
 .guarantee p.small{color:var(--muted);font-size:.95rem;max-width:52ch}
