@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome · Northstate Callback</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231d4ed8'/%3E%3Cpath d='M13 11 h22 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-11 l-7.5 6.5 v-6.5 h-3.5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5 z' fill='%23fff'/%3E%3Cpath d='M24 14.5 L26.2 20.3 L32 22.5 L26.2 24.7 L24 30.5 L21.8 24.7 L16 22.5 L21.8 20.3 Z' fill='%231d4ed8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<!--
+  Where Stripe sends people after they pay.
+  Each Stripe Payment Link: After payment > Don't show confirmation page > redirect to
+  https://northstatecallback.com/welcome.html?plan=starter   (or growth / pro)
+  BOOKING_URL below: paste Chris's free booking page link (Google Calendar appointment schedule).
+  Left empty, the page says Chris will text to book instead.
+  The form posts to Netlify Forms (form detection must be enabled in Netlify > Forms).
+-->
+<style>
+:root{
+  --bg:#f1f4f8;--band:#e7ecf2;--ink:#0f172a;--body:#334155;--muted:#526075;--line:#e2e8f0;
+  --brand:#1d4ed8;--brand-hover:#1e40af;--brand-soft:#eff4ff;--on-brand:#ffffff;--good:#16a34a;--card:#ffffff;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1120;--band:#111a2e;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--line:#1e293b;
+  --brand:#3b82f6;--brand-hover:#60a5fa;--brand-soft:#132244;--on-brand:#ffffff;--good:#22c55e;--card:#0f172a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1120;--band:#111a2e;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--line:#1e293b;
+  --brand:#3b82f6;--brand-hover:#60a5fa;--brand-soft:#132244;--on-brand:#ffffff;--good:#22c55e;--card:#0f172a;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.2;letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:1.3rem;font-weight:700}
+p{margin:0}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:1rem}
+.nav-phone{font-weight:600;color:var(--ink);text-decoration:none;font-size:.95rem;white-space:nowrap}
+main{display:flex;flex-direction:column;gap:20px;padding-block:36px 80px}
+.hero{display:flex;flex-direction:column;gap:12px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--ink)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.sub{font-size:1.08rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.step{display:flex;gap:12px;align-items:center}
+.num{width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-weight:700;font-size:.95rem;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;font:600 1rem var(--font);text-decoration:none;border:0;cursor:pointer;background:var(--brand);color:var(--on-brand);width:100%}
+.btn:hover{background:var(--brand-hover)}
+.note{font-size:.92rem;color:var(--muted)}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:flex;flex-direction:column;gap:6px;font-size:.95rem;font-weight:600;color:var(--ink)}
+label span{font-weight:400;color:var(--muted);font-size:.88rem}
+input,textarea{font:400 1rem var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;gap:14px}
+@media (min-width:620px){.two{grid-template-columns:1fr 1fr}}
+.hidden{display:none}
+.thanks{background:var(--brand-soft);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);font-weight:500}
+ol.timeline{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+ol.timeline li{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--brand)}
+ol.timeline b{color:var(--ink)}
+footer{padding-block:28px 40px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1d4ed8"/><path d="M13 11 h22 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-11 l-7.5 6.5 v-6.5 h-3.5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5 z" fill="#fff"/><path d="M24 14.5 L26.2 20.3 L32 22.5 L26.2 24.7 L24 30.5 L21.8 24.7 L16 22.5 L21.8 20.3 Z" fill="#1d4ed8"/></svg><span><b style="font-weight:800">Northstate</b> <span style="color:var(--brand);font-weight:600">Callback</span></span></a>
+    <a class="nav-phone" href="tel:+15303773109">(530) 377-3109</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="pill"><span class="dot"></span><span id="plan-pill">Payment received</span></span>
+    <h1>You're in. Thanks for signing up!</h1>
+    <p class="sub">Two quick steps and we'll get your business set up. Stripe is emailing you a receipt.</p>
+  </div>
+
+  <section class="card" aria-labelledby="s1">
+    <div class="step"><span class="num">1</span><h2 id="s1">Book your setup call</h2></div>
+    <p>30 to 45 minutes by phone. We'll go over your phones, your hours, and how you want calls handled.</p>
+    <a class="btn hidden" id="book-btn" href="#" target="_blank" rel="noopener">Pick a time</a>
+    <p class="note" id="book-fallback">Chris will text you within one business day to set up a time. Prefer to pick now? Call or text <a href="tel:+15303773109">(530) 377-3109</a>.</p>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <div class="step"><span class="num">2</span><h2 id="s2">Tell us about your business</h2></div>
+    <p class="note">About 5 minutes. Skip anything you're not sure about and we'll cover it on the call. Please don't enter a Social Security number.</p>
+    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! Chris has your answers. You can text your logo and a few job photos to (530) 377-3109.</div>
+    <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="setup-info">
+      <input type="hidden" name="plan" id="plan-field" value="">
+      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+      <div class="two">
+        <label>Your name<input name="owner-name" autocomplete="name" required></label>
+        <label>Cell phone<input name="cell" type="tel" autocomplete="tel" required></label>
+      </div>
+      <div class="two">
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>Legal business name <span>As on your tax records</span><input name="legal-name" autocomplete="organization"></label>
+      </div>
+      <label>Business address<input name="address" autocomplete="street-address"></label>
+      <div class="two">
+        <label>Website <span>Or "none"</span><input name="website"></label>
+        <label>Business hours<input name="hours" placeholder="e.g. Mon to Fri 7 to 5"></label>
+      </div>
+      <label>Main services you offer<textarea name="services"></textarea></label>
+      <label>Towns you serve<input name="towns" placeholder="e.g. Redding, Anderson, Shasta Lake"></label>
+      <label>Your business phone numbers <span>Which one customers call most, and the carrier or system for each (Verizon, AT&amp;T, landline, RingCentral...)</span><textarea name="phones"></textarea></label>
+      <label>Who answers calls, and which cell numbers should ring?<textarea name="who-answers"></textarea></label>
+      <label>What counts as an emergency, and who should get those calls?<textarea name="emergencies"></textarea></label>
+      <label>How do you track jobs now? <span>Paper, an app, memory...</span><input name="job-tracking"></label>
+      <label>Facebook page <span>Optional</span><input name="facebook"></label>
+      <p class="note">One more thing: please add <b>northstatecallback@gmail.com</b> as a manager on your Google Business Profile. Not sure how? Chris will walk you through it on the call.</p>
+      <button class="btn" type="submit">Send to Chris</button>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="s3">
+    <h2 id="s3">What happens next</h2>
+    <ol class="timeline">
+      <li><b>Setup call</b><span>We connect your phone and set everything up together.</span></li>
+      <li><b>Carrier approval, usually 1 to 3 weeks</b><span>Phone carriers require every business that sends texts to register first. Chris submits it the same day as your call. The timing is up to the carriers, and you'll get updates along the way.</span></li>
+      <li><b>Go-live</b><span>Chris tests it with a real missed call before telling you it's on.</span></li>
+      <li><b>Day 7 check-in</b><span>A quick check that it's working the way you want.</span></li>
+    </ol>
+    <p class="note">Your plan is month to month. Questions any time: call or text Chris at <a href="tel:+15303773109">(530) 377-3109</a> or email <a href="mailto:northstatecallback@gmail.com">northstatecallback@gmail.com</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Northstate Callback · Redding, CA · <a href="privacy.html">Privacy</a> · <a href="agreement.html">Client agreement</a></div>
+</footer>
+
+<script>
+var BOOKING_URL = ""; // paste the Google Calendar booking page link here
+(function(){
+  var q = new URLSearchParams(location.search);
+  var names = {starter:"Starter plan", growth:"Growth plan", pro:"Pro plan"};
+  var plan = (q.get("plan") || "").toLowerCase();
+  if (names[plan]) {
+    document.getElementById("plan-pill").textContent = "Payment received · " + names[plan];
+    document.getElementById("plan-field").value = plan;
+  }
+  if (/^https:\/\//.test(BOOKING_URL)) {
+    var b = document.getElementById("book-btn");
+    b.href = BOOKING_URL; b.classList.remove("hidden");
+    document.getElementById("book-fallback").innerHTML = 'Can\'t find a time that works? Call or text <a href="tel:+15303773109">(530) 377-3109</a>.';
+  }
+  if (q.get("sent") === "1") {
+    document.getElementById("setup-form").classList.add("hidden");
+    document.getElementById("thanks").classList.remove("hidden");
+  }
+})();
+</script>
+</body>
+</html>
