@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Northstate Callback</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Missed-call text-back, one inbox and Google review requests for trade shops in Redding and Shasta County, CA. Plans from $197/mo, month to month.">
+<meta name="description" content="Missed-call text-back, one inbox and Google review requests for local service businesses in Redding and Shasta County, CA. Plans from $197/mo, month to month.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%231d4ed8'/%3E%3Cpath d='M13 11 h22 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-11 l-7.5 6.5 v-6.5 h-3.5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5 z' fill='%23fff'/%3E%3Cpath d='M24 14.5 L26.2 20.3 L32 22.5 L26.2 24.7 L24 30.5 L21.8 24.7 L16 22.5 L21.8 20.3 Z' fill='%231d4ed8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -171,7 +171,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 /* about */
 .about{display:grid;gap:28px;align-items:center}
-.avatar{width:88px;height:88px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:2rem;font-weight:700}
+.promises{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.promises li{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.promises .f-ic{margin:0;flex:none}
+.promises b{display:block;color:var(--ink);font-weight:600}
+.promises span:not(.f-ic){color:var(--muted);font-size:.95rem}
 .about-copy{display:flex;flex-direction:column;gap:14px;max-width:62ch}
 
 /* faq */
@@ -216,11 +220,45 @@ footer a:hover{color:var(--ink)}
 .mobile-menu a{padding:12px 0;text-decoration:none;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line)}
 .mobile-menu a:last-child{border-bottom:0}
 
-/* trades strip */
-.trades{padding-block:28px;border-bottom:1px solid var(--line)}
-.trades p{text-align:center;font-size:.88rem;color:var(--muted);margin-bottom:14px}
-.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.chips li{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:.9rem;font-weight:500;color:var(--ink)}
+/* what we do flow */
+.what{padding-block:64px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:f}
+.flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 22px 76px;display:flex;flex-direction:column;gap:4px;counter-increment:f}
+.flow li::after{content:counter(f);position:absolute;top:12px;right:14px;font-size:.75rem;font-weight:700;color:var(--muted)}
+.flow b{color:var(--ink);font-size:1.03rem;font-weight:650;letter-spacing:-.01em}
+.flow p{color:var(--muted);font-size:.94rem;line-height:1.5}
+.flow-ic{position:absolute;left:20px;top:22px;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--brand) 70%,transparent)}
+.flow-ic svg{width:21px;height:21px}
+.flow-ic.miss{background:var(--miss);box-shadow:0 6px 16px -6px color-mix(in srgb,var(--miss) 70%,transparent)}
+.flow-ic.good{background:#f59e0b;box-shadow:0 6px 16px -6px rgba(245,158,11,.7)}
+.flow-foot{text-align:center;margin-top:24px;color:var(--muted);font-size:.95rem}
+@media (min-width:900px){
+  .flow{grid-template-columns:repeat(4,1fr);gap:18px}
+  .flow li{padding:24px 22px;gap:8px}
+  .flow-ic{position:static;margin-bottom:10px}
+  .flow li:not(:last-child)::before{content:"";position:absolute;top:44px;right:-19px;width:20px;height:2px;background:var(--line)}
+}
+
+/* polish */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% 10%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%),radial-gradient(700px 380px at 0% 0%,var(--brand-soft),transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative}
+.hero h1 .hl{color:var(--brand)}
+.hero-app{position:relative;justify-self:center;width:100%;max-width:460px}
+.hero-app .app{max-width:none}
+.float{position:absolute;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:10px 14px;font-size:.8rem;color:var(--muted)}
+.float b{display:block;color:var(--ink);font-size:.85rem}
+.float .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
+.float .ic svg{width:16px;height:16px}
+.float-1{left:-36px;bottom:-58px}
+.float-2{right:-24px;top:-22px}
+@media (max-width:899px){.hero-app{display:none}}
+.plan.pop{background:linear-gradient(180deg,var(--brand-soft),var(--card) 38%)}
+.cta{background:linear-gradient(135deg,#1e3a8a,#1d4ed8 60%,#2563eb);color:#dbeafe}
+.cta .btn-primary{background:#fff;color:#1d4ed8}
+.cta .btn-primary:hover{background:#e0e7ff}
+.cta .contact-lines{color:#bfdbfe}
+.f-ic{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brand) 18%,transparent)}
 
 /* feature rows */
 .frows{display:flex;flex-direction:column;gap:56px}
@@ -263,7 +301,7 @@ footer a:hover{color:var(--ink)}
   .hero{padding-block:88px 104px}
   .hero .wrap{grid-template-columns:1.1fr 1fr}
   .split{grid-template-columns:1fr 1fr;gap:64px}
-  .about{grid-template-columns:auto 1fr;gap:40px}
+  .about{grid-template-columns:1fr 1fr;gap:64px}
   .nav-links{display:flex}
   .menu-btn,.mobile-menu{display:none!important}
   .frow{grid-template-columns:1fr 1fr;gap:64px}
@@ -275,6 +313,74 @@ footer a:hover{color:var(--ink)}
   .cta{padding:72px 40px}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* feature tour carousel */
+.tour-groups{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-12px 0 24px}
+.tour-groups button{font:600 .88rem var(--font);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;min-height:40px}
+.tour-groups button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.tour-groups button:focus-visible,.tour-nav button:focus-visible,.tour-track:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.tour{position:relative}
+.tour-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 2px 8px;margin:0 -2px;border-radius:var(--radius);overscroll-behavior-x:contain}
+.tour-track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 86%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.slide-art{background:var(--band);border-bottom:1px solid var(--line);height:380px;padding:18px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.slide-art .ex{position:absolute;top:10px;right:10px;font-size:.68rem;font-weight:600;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:2px 7px;border-radius:6px;z-index:1}
+.slide-copy{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px}
+.slide-copy h3{font-size:1.15rem}
+.slide-copy p{color:var(--muted);font-size:.96rem;line-height:1.5}
+.ptag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:3px 9px;border-radius:999px}
+.ptag.all{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+.ptag.grow{background:var(--brand-soft);color:var(--brand)}
+.ptag.pro{background:var(--ink);color:var(--bg)}
+.tour-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.tour-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.tour-nav button:disabled{opacity:.35;cursor:default}
+.tour-nav button svg{width:20px;height:20px}
+.tour-mid{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.dots span{width:8px;height:8px;border-radius:50%;background:var(--line);cursor:pointer;transition:background .2s,width .2s}
+.dots span.on{background:var(--brand);width:20px;border-radius:4px}
+.tour-count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tour-foot{text-align:center;margin-top:22px;color:var(--muted);font-size:.95rem}
+/* mini app pieces */
+.m{width:100%;max-width:330px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;font-size:.8rem}
+.m-bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:600;color:var(--ink);font-size:.78rem}
+.m-body{padding:12px;display:flex;flex-direction:column;gap:8px}
+.m .bubble{font-size:.8rem;padding:8px 11px;max-width:88%}
+.m .bubble small{font-size:.66rem}
+.m .event{font-size:.76rem}
+.m .event .ic{width:24px;height:24px}
+.m-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line)}
+.m-row:last-child{border-bottom:0}
+.m-row div{flex:1;min-width:0}
+.m-row b{display:block;color:var(--ink);font-weight:600;font-size:.8rem}
+.m-row span.t{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .av{width:28px;height:28px;font-size:.7rem}
+.m .av svg{width:14px;height:14px}
+.sk{display:block;height:8px;border-radius:4px;background:var(--line)}
+.m-url{flex:1;background:var(--band);border-radius:6px;padding:3px 8px;font-weight:500;color:var(--muted);font-size:.72rem}
+.m-dots{display:flex;gap:4px}.m-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.m-hero{padding:16px 14px;background:linear-gradient(180deg,var(--brand-soft),var(--card));display:flex;flex-direction:column;gap:6px}
+.m-hero b{font-size:1rem;color:var(--ink)}
+.m-btns{display:flex;gap:6px;margin-top:4px}
+.m-btn{font-size:.7rem;font-weight:600;padding:5px 10px;border-radius:6px;background:var(--brand);color:var(--on-brand)}
+.m-btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.m-chip{display:inline-block;font-size:.7rem;font-weight:600;padding:4px 8px;border-radius:6px;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.m-chip.on{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.m-paid{align-self:center;font-size:.72rem;font-weight:700;color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent);padding:4px 10px;border-radius:999px}
+.m-note{text-align:center;font-size:.68rem;color:var(--muted)}
+.m-bars{display:flex;flex-direction:column;gap:9px}
+.m-bars div{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:10px;color:var(--body);font-size:.74rem}
+.m-bars i{display:block;height:10px;border-radius:5px;background:var(--brand)}
+.m-chat{position:absolute;right:12px;bottom:12px;width:190px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);font-size:.74rem;overflow:hidden}
+.m-chat .h{background:var(--brand);color:var(--on-brand);padding:7px 10px;font-weight:600}
+.m-chat .f{padding:8px;display:flex;flex-direction:column;gap:5px}
+.m-chat .f span{border:1px solid var(--line);border-radius:6px;padding:4px 7px;color:var(--muted)}
+.m-step{display:flex;gap:8px;align-items:flex-start;color:var(--body);font-size:.76rem}
+.m-step em{font-style:normal;flex:none;font-size:.66rem;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:2px 6px;border-radius:5px;margin-top:1px}
+@media (min-width:720px){.slide{flex-basis:calc((100% - 16px)/2)}.slide-art{height:330px}}
+@media (min-width:1040px){.slide{flex-basis:calc((100% - 32px)/3)}}
+@media (prefers-reduced-motion:reduce){.tour-track{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -301,8 +407,9 @@ footer a:hover{color:var(--ink)}
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#pricing">Pricing</a>
-      <a href="#features">What you get</a>
-      <a href="#how">How it works</a>
+      <a href="#what">What we do</a>
+      <a href="#features">Features</a>
+      <a href="#how">Getting started</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="nav-phone" href="tel:+15303773109">(530) 377-3109</a>
@@ -312,8 +419,9 @@ footer a:hover{color:var(--ink)}
   <div class="mobile-menu" id="mobile-menu" hidden>
     <nav class="wrap" aria-label="Mobile">
       <a href="#pricing">Pricing</a>
-      <a href="#features">What you get</a>
-      <a href="#how">How it works</a>
+      <a href="#what">What we do</a>
+      <a href="#features">Features</a>
+      <a href="#how">Getting started</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -325,7 +433,7 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="hero-copy">
       <span class="pill"><span class="dot"></span>Local to Redding and Shasta County</span>
-      <h1>Stop losing jobs to missed calls.</h1>
+      <h1>Stop losing jobs to <span class="hl">missed calls.</span></h1>
       <p class="sub">When you can't get to the phone, we text the caller back right away. They wait for you instead of calling the next shop on Google.</p>
       <p class="from">Plans from <b>$197/month</b>. Month to month.</p>
       <div class="btn-row">
@@ -339,6 +447,7 @@ footer a:hover{color:var(--ink)}
       </ul>
     </div>
 
+    <div class="hero-app">
     <div class="app" role="img" aria-label="Example inbox: a missed call, an automatic text back, and the customer's reply">
       <div class="app-bar"><span>Inbox</span><span>Example</span></div>
       <div class="app-body">
@@ -349,17 +458,28 @@ footer a:hover{color:var(--ink)}
       </div>
       <div class="app-foot">Sample messages. You choose the wording.</div>
     </div>
+    <div class="float float-2" aria-hidden="true"><span class="ic ic-ok"><svg><use href="#i-check"/></svg></span><span><b>Lead saved</b>Added to your inbox</span></div>
+    <div class="float float-1" aria-hidden="true"><span class="ic" style="background:#fef3c7;color:#b45309"><svg><use href="#i-star"/></svg></span><span><b>Review request sent</b>After the job, automatically</span></div>
+    </div>
   </div>
 </div>
 
-<div class="trades">
+<section class="what band" id="what">
   <div class="wrap">
-    <p>Built for Shasta County trade shops</p>
-    <ul class="chips">
-      <li>Septic</li><li>Well &amp; pump</li><li>Tree service</li><li>Propane</li><li>Towing</li><li>HVAC</li><li>Plumbing</li><li>Roofing</li><li>Electrical</li>
-    </ul>
+    <div class="head center">
+      <span class="kicker">What we do</span>
+      <h2>We catch the calls you miss and turn them into jobs.</h2>
+      <p class="sub">Here's exactly what happens once you're set up. You keep your number and run your jobs. It runs in the background.</p>
+    </div>
+    <ol class="flow">
+      <li><span class="flow-ic miss"><svg><use href="#i-missed"/></svg></span><b>You miss a call</b><p>You're on a roof, under a sink, or driving. The phone rings out.</p></li>
+      <li><span class="flow-ic"><svg><use href="#i-chat"/></svg></span><b>We text them back right away</b><p>The caller gets a friendly text from your shop asking what they need.</p></li>
+      <li><span class="flow-ic"><svg><use href="#i-inbox"/></svg></span><b>You reply from one inbox</b><p>Their answer lands in one app on your phone with every other message.</p></li>
+      <li><span class="flow-ic good"><svg><use href="#i-star"/></svg></span><b>You do the job, we ask for the review</b><p>When it's done, the customer gets a polite text asking for a Google review.</p></li>
+    </ol>
+    <p class="flow-foot">Growth and Pro add a website, online booking, estimate follow-ups and more. <a href="#features">See every feature</a></p>
   </div>
-</div>
+</section>
 
 <section id="pricing">
   <div class="wrap">
@@ -412,11 +532,226 @@ footer a:hover{color:var(--ink)}
         <a class="btn btn-secondary" href="tel:+15303773109">Ask about Pro</a>
       </article>
     </div>
-    <p class="price-terms">Any setup cost is quoted up front before you sign. Questions first? Call <a href="tel:+15303773109">(530) 377-3109</a>.</p>
+    <p class="price-terms"><a href="#features">See what each feature looks like</a>. Any setup cost is quoted up front before you sign. Questions first? Call <a href="tel:+15303773109">(530) 377-3109</a>.</p>
   </div>
 </section>
 
-<section class="band">
+<section class="band" id="features">
+  <div class="wrap">
+    <div class="head center">
+      <span class="kicker">What you get</span>
+      <h2>Tap through every feature.</h2>
+      <p class="sub">Swipe or use the arrows. Every plan starts with the first five. I set all of it up for you.</p>
+    </div>
+    <div class="tour-groups" role="group" aria-label="Jump to plan">
+      <button type="button" data-go="0" aria-pressed="true">Every plan</button>
+      <button type="button" data-go="5" aria-pressed="false">Growth adds</button>
+      <button type="button" data-go="10" aria-pressed="false">Pro adds</button>
+    </div>
+    <div class="tour" aria-roledescription="carousel" aria-label="Features by plan">
+      <div class="tour-track" id="tour-track" tabindex="0" aria-label="Feature slides. Use left and right arrow keys to move.">
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="1 of 14: Missed-call text-back">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: missed call, automatic text, customer reply">
+              <div class="m-bar">(530) 555-0142</div>
+              <div class="m-body">
+                <div class="event"><span class="ic ic-miss"><svg><use href="#i-missed"/></svg></span><span><b>Missed call</b> · 5:48 PM</span></div>
+                <div class="bubble b-out">Hi, this is Your Shop Name. Sorry we missed you. What can we help with?<small>5:48 PM · automatic</small></div>
+                <div class="bubble b-in">Need a tree off my fence line in Anderson. Can you quote it?<small>5:51 PM</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Missed-call text-back</h3><p>Every missed caller gets a text from your shop right away, so they wait for you instead of calling the next guy.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 14: Review requests">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: review request text after a job">
+              <div class="m-bar">After the job</div>
+              <div class="m-body">
+                <div class="bubble b-out">Thanks for choosing Your Shop Name today. If you have a minute, a Google review helps a small local business a lot: [link]<small>3:15 PM · automatic</small></div>
+                <div class="bubble b-in">Done. Thanks again!<small>3:40 PM</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Review request to every customer</h3><p>After each job, every customer gets the same polite ask for a Google review. You never forget to ask again.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 14: One inbox">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example inbox with messages from text, Google, website and Facebook">
+              <div class="m-bar">Inbox</div>
+              <div class="m-row"><span class="av"><svg><use href="#i-chat"/></svg></span><div><b>New caller</b><span class="t">Can you pump the tank Friday?</span></div><span class="src">Text</span></div>
+              <div class="m-row"><span class="av"><svg><use href="#i-chat"/></svg></span><div><b>Google message</b><span class="t">Do you service Shasta Lake?</span></div><span class="src">Google</span></div>
+              <div class="m-row"><span class="av"><svg><use href="#i-chat"/></svg></span><div><b>Website visitor</b><span class="t">How much for a pump check?</span></div><span class="src">Web</span></div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag all">Every plan</span><h3>One inbox on your phone</h3><p>Texts, Google, Facebook and website messages land in one app. Reply from the truck.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 14: Reviews on your website">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: a box on your website showing your Google reviews">
+              <div class="m-bar"><span class="m-dots"><i></i><i></i><i></i></span><span class="m-url">yourshop.com</span></div>
+              <div class="m-body">
+                <b style="color:var(--ink);font-size:.85rem">What customers say</b>
+                <div style="border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px"><span class="stars" aria-hidden="true">★★★★★</span><span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span></div>
+                <div style="border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px"><span class="stars" aria-hidden="true">★★★★★</span><span class="sk" style="width:84%"></span><span class="sk" style="width:55%"></span></div>
+                <div class="m-note">Pulled from your Google reviews</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Your reviews on your website</h3><p>Your real Google reviews show on your site and update on their own, so new customers see them.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 14: Monthly text summary">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: a monthly summary text sent to the shop owner">
+              <div class="m-bar">Northstate Callback</div>
+              <div class="m-body">
+                <div class="bubble b-in">Your monthly summary is ready: missed calls we texted back, replies you got, review requests sent and jobs booked. Reply CALL and I'll walk you through it.<small>1st of the month</small></div>
+                <div class="bubble b-out">Call me after 4<small>you</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Monthly text summary</h3><p>Once a month you get a short text showing what it caught for you. No logins needed.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="6 of 14: A new website">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: a simple website for your shop with call and book buttons">
+              <div class="m-bar"><span class="m-dots"><i></i><i></i><i></i></span><span class="m-url">yourshop.com</span></div>
+              <div class="m-hero"><b>Your Shop Name</b><span style="color:var(--muted)">Septic pumping and repair in Redding</span><div class="m-btns"><span class="m-btn">Call now</span><span class="m-btn alt">Book online</span></div></div>
+              <div class="m-body"><span class="sk" style="width:90%"></span><span class="sk" style="width:75%"></span><span class="sk" style="width:82%"></span></div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag grow">Growth and Pro</span><h3>A new website for your shop</h3><p>A clean, fast site that works on phones, with your number and a book button right up top.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="7 of 14: Website chat">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: website chat box that sends the message to your phone as a text" style="height:226px;position:relative">
+              <div class="m-bar"><span class="m-dots"><i></i><i></i><i></i></span><span class="m-url">yourshop.com</span></div>
+              <div class="m-body"><span class="sk" style="width:60%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:40%"></span></div>
+              <div class="m-chat"><div class="h">Text us</div><div class="f"><span>Your name</span><span>Mobile number</span><span>Water heater is leaking</span><b style="text-align:center;color:var(--brand)">Sent to your phone as a text</b></div></div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag grow">Growth and Pro</span><h3>Website chat that texts you</h3><p>Visitors type a question on your site and it lands on your phone as a text you can answer.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="8 of 14: Online booking">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: pick a time online, then an automatic reminder text">
+              <div class="m-bar">Book a visit · Thursday</div>
+              <div class="m-body">
+                <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="m-chip">8:00 AM</span><span class="m-chip on">9:00 AM</span><span class="m-chip">11:00 AM</span><span class="m-chip">1:30 PM</span></div>
+                <div class="bubble b-out">Reminder: Your Shop Name is coming Thursday at 9 AM. Reply C to confirm or R to reschedule.<small>Wed 5:00 PM · automatic</small></div>
+                <div class="bubble b-in">C<small>Wed 5:12 PM</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag grow">Growth and Pro</span><h3>Online booking with reminders</h3><p>Customers pick a time that works for you, and get a reminder text the day before so fewer people forget.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="9 of 14: Estimate follow-ups">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: automatic follow-up texts after you send an estimate">
+              <div class="m-bar">Estimate follow-up</div>
+              <div class="m-body">
+                <div class="m-step"><em>Mon</em><span>You send the estimate</span></div>
+                <div class="m-step"><em>Wed</em><span>Automatic text goes out:</span></div>
+                <div class="bubble b-out">Hi, it's Your Shop Name. Any questions on the estimate? Happy to get you on the schedule.<small>Wed 10:00 AM · automatic</small></div>
+                <div class="bubble b-in">Let's do it. Next week OK?<small>Wed 10:22 AM</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag grow">Growth and Pro</span><h3>Follow-ups on estimates</h3><p>Quotes don't go quiet. A friendly follow-up text goes out for you if they haven't answered.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="10 of 14: Monthly results report">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: a monthly report with bars for missed calls caught, review requests, bookings and estimate follow-ups">
+              <div class="m-bar">Monthly results</div>
+              <div class="m-body m-bars">
+                <div>Missed calls caught<i style="width:80%"></i></div>
+                <div>Review requests<i style="width:62%"></i></div>
+                <div>Online bookings<i style="width:45%"></i></div>
+                <div>Estimates followed up<i style="width:55%"></i></div>
+                <div class="m-note" style="display:block">Your real numbers, every month</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag grow">Growth and Pro</span><h3>Monthly results report</h3><p>A simple report each month showing what came in and what it turned into, so you can tell if it's paying off.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="11 of 14: AI receptionist">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: after-hours call answered by an AI receptionist and a summary texted to you">
+              <div class="m-bar">After-hours call · 9:42 PM</div>
+              <div class="m-body">
+                <div class="bubble b-out">Thanks for calling Your Shop Name. This call may be recorded. I can take your details and get you a call back. What's going on?<small>AI receptionist</small></div>
+                <div class="bubble b-in">Our well pump stopped. No water at all.<small>Caller</small></div>
+                <div class="m-note">Summary and callback number texted to you</div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag pro">Pro · being tested</span><h3>AI receptionist after hours</h3><p>When you're off the clock, calls still get answered, details get taken, and you get a text summary.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="12 of 14: Win-back texts">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: a text to a past customer offering a yearly service">
+              <div class="m-bar">Past customers</div>
+              <div class="m-body">
+                <div class="bubble b-out">Hi, it's Your Shop Name. It's been about a year since we serviced your well pump. Want us to check it before summer? Reply STOP to opt out.<small>automatic</small></div>
+                <div class="bubble b-in">Yes, put us down for May.<small>reply</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag pro">Pro</span><h3>Win-back texts to past customers</h3><p>Repeat work from people who already know you, like yearly pump-outs and service checks.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="13 of 14: Invoice reminders and text-to-pay">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: invoice text with a pay link, marked paid">
+              <div class="m-bar">Invoice</div>
+              <div class="m-body">
+                <div class="bubble b-out">Your invoice from Your Shop Name is ready. Pay by card here: [link]<small>automatic</small></div>
+                <div class="bubble b-out">Friendly reminder: your invoice is still open. Pay here: [link]<small>3 days later · automatic</small></div>
+                <span class="m-paid">Paid by card</span>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag pro">Pro</span><h3>Invoice reminders and text-to-pay</h3><p>Customers pay from a text link, and reminders go out for you so you're not chasing money.</p></div>
+        </article>
+
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="14 of 14: Google Business posts and review replies">
+          <div class="slide-art"><span class="ex">Example</span>
+            <div class="m" role="img" aria-label="Example: a post on your Google Business Profile and a reply to a review">
+              <div class="m-bar">Your Google Business Profile</div>
+              <div class="m-body">
+                <div style="border:1px solid var(--line);border-radius:10px;padding:10px"><b style="color:var(--ink)">New post</b><br>Now booking spring pump-outs in Redding and Anderson.</div>
+                <div style="border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px"><span class="stars" aria-hidden="true">★★★★★</span><span class="sk" style="width:80%"></span><span style="color:var(--body)"><b style="color:var(--ink)">Your reply:</b> Thanks for having us out. Glad we could help.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-copy"><span class="ptag pro">Pro</span><h3>Google posts and review replies</h3><p>Your Google profile stays active with regular posts, and every review gets a reply.</p></div>
+        </article>
+
+      </div>
+      <div class="tour-nav">
+        <button type="button" id="tour-prev" aria-label="Previous feature"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="tour-mid"><div class="dots" id="tour-dots" aria-hidden="true"></div><span class="tour-count" id="tour-count" aria-live="polite">1 of 14</span></div>
+        <button type="button" id="tour-next" aria-label="Next feature"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <p class="tour-foot">All pictures are examples. You choose the wording. <a href="#pricing">Compare plans</a></p>
+  </div>
+</section>
+
+
+<section>
   <div class="wrap split">
     <div class="head" style="margin-bottom:0">
       <span class="kicker">The problem</span>
@@ -430,86 +765,10 @@ footer a:hover{color:var(--ink)}
   </div>
 </section>
 
-<section id="features">
-  <div class="wrap">
-    <div class="head center">
-      <span class="kicker">What you get</span>
-      <h2>Three tools. Set up for you.</h2>
-      <p class="sub">Nothing to learn on your own. I set it up, test it with you, and show you the app.</p>
-    </div>
-    <div class="frows">
-      <div class="frow">
-        <div class="frow-copy">
-          <span class="f-ic"><svg><use href="#i-chat"/></svg></span>
-          <h3 style="font-size:1.5rem">Missed-call text-back</h3>
-          <p>Every missed call gets a friendly text from your business right away. The customer replies with what they need, and you answer when you're off the job.</p>
-          <ul>
-            <li><svg><use href="#i-check"/></svg>Works on the number you already have</li>
-            <li><svg><use href="#i-check"/></svg>Your wording, your shop name</li>
-            <li><svg><use href="#i-check"/></svg>Different message after hours if you want</li>
-          </ul>
-        </div>
-        <div class="mock">
-          <div class="app" role="img" aria-label="Example of an automatic text after a missed call">
-            <div class="app-bar"><span>(530) 555-0142</span><span>Example</span></div>
-            <div class="app-body">
-              <div class="event"><span class="ic ic-miss"><svg><use href="#i-missed"/></svg></span><span><b>Missed call</b> · 5:48 PM</span></div>
-              <div class="bubble b-out">Hi, this is Your Shop Name. Sorry we missed you. What can we help with? We'll text back shortly.<small>5:48 PM · automatic</small></div>
-              <div class="bubble b-in">Need a tree off my fence line in Anderson. Can you quote it?<small>5:51 PM</small></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="frow flip">
-        <div class="frow-copy">
-          <span class="f-ic"><svg><use href="#i-inbox"/></svg></span>
-          <h3 style="font-size:1.5rem">One inbox on your phone</h3>
-          <p>Texts, website messages, and Facebook and Google messages all land in one app. No more digging through five apps to find who asked for a quote.</p>
-          <ul>
-            <li><svg><use href="#i-check"/></svg>Reply from your phone in the truck</li>
-            <li><svg><use href="#i-check"/></svg>See every customer's history in one place</li>
-          </ul>
-        </div>
-        <div class="mock">
-          <div class="app" role="img" aria-label="Example inbox with messages from text, Google and Facebook">
-            <div class="app-bar"><span>Inbox</span><span>Example</span></div>
-            <div class="thread-row"><span class="av">JM</span><div><b>J. Martinez</b><span>Can you pump the tank Friday?</span></div><span class="src">Text</span></div>
-            <div class="thread-row"><span class="av">RL</span><div><b>R. Lee</b><span>Do you service Shasta Lake?</span></div><span class="src">Google</span></div>
-            <div class="thread-row"><span class="av">KD</span><div><b>K. Davis</b><span>How much for a well pump check?</span></div><span class="src">Website</span></div>
-            <div class="thread-row"><span class="av">TB</span><div><b>T. Brooks</b><span>Saw your page, are you open Sat?</span></div><span class="src">Facebook</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="frow">
-        <div class="frow-copy">
-          <span class="f-ic"><svg><use href="#i-star"/></svg></span>
-          <h3 style="font-size:1.5rem">Google review requests</h3>
-          <p>After each job, every customer gets the same polite text with a link to leave a Google review. Most shops mean to ask and forget. This asks every time.</p>
-          <ul>
-            <li><svg><use href="#i-check"/></svg>Same request to every customer, as Google requires</li>
-            <li><svg><use href="#i-check"/></svg>No fake, paid or filtered reviews</li>
-          </ul>
-        </div>
-        <div class="mock">
-          <div class="app" role="img" aria-label="Example review request text">
-            <div class="app-bar"><span>After the job</span><span>Example</span></div>
-            <div class="app-body">
-              <div class="bubble b-out">Thanks for choosing Your Shop Name today. If you have a minute, a Google review helps a small local business a lot: [link]<small>3:15 PM · automatic</small></div>
-              <div class="bubble b-in">Done! Great crew, thanks again.<small>3:40 PM</small></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="band" id="how">
   <div class="wrap">
     <div class="head">
-      <span class="kicker">How it works</span>
+      <span class="kicker">Getting started</span>
       <h2>Up and running in three steps.</h2>
     </div>
     <ol class="steps">
@@ -533,12 +792,18 @@ footer a:hover{color:var(--ink)}
 </section>
 
 <section class="band">
-  <div class="wrap about">
-    <div class="avatar" aria-hidden="true">C</div>
-    <div class="about-copy">
-      <span class="kicker">Who you're working with</span>
-      <h2>I'm Chris, and I answer my own phone.</h2>
-      <p>Northstate Callback is a one-person local business here in the North State, not a call center or an out-of-state agency. When you call, you get me. If something isn't working, text me and I'll fix it.</p>
+  <div class="wrap">
+    <div class="about">
+      <div class="about-copy">
+        <span class="kicker">Who you're working with</span>
+        <h2>A local business, not a call center.</h2>
+        <p>Northstate Callback is run by Chris, right here in Redding. You work with one person who sets everything up, knows your account, and picks up when you call. If something isn't working, you text Chris and it gets fixed.</p>
+      </div>
+      <ul class="promises">
+        <li><span class="f-ic"><svg><use href="#i-phone"/></svg></span><div><b>One point of contact</b><span>Same person from setup to support. No ticket queue.</span></div></li>
+        <li><span class="f-ic"><svg><use href="#i-check"/></svg></span><div><b>Set up for you</b><span>Wording, settings and testing done with you, start to finish.</span></div></li>
+        <li><span class="f-ic"><svg><use href="#i-shield"/></svg></span><div><b>Month to month</b><span>No long contract. Cancel with 30 days notice.</span></div></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -556,7 +821,7 @@ footer a:hover{color:var(--ink)}
       <details><summary>Do you buy or filter reviews?<svg><use href="#i-plus"/></svg></summary><p>No. Every customer gets the same request. Buying reviews or only asking happy customers breaks Google's rules and can hurt your listing.</p></details>
       <details><summary>Is there a contract?<svg><use href="#i-plus"/></svg></summary><p>No long contract. It's month to month with 30 days notice to cancel.</p></details>
       <details><summary>What areas do you serve?<svg><use href="#i-plus"/></svg></summary><p>Redding, Anderson, Shasta Lake, Palo Cedro, Cottonwood, Red Bluff, and the rest of Shasta and Tehama County.</p></details>
-      <details><summary>What kinds of shops is this for?<svg><use href="#i-plus"/></svg></summary><p>Septic, well and pump, tree service, propane, towing, HVAC, plumbing, roofing and electrical. Anyone whose phone rings while their hands are busy.</p></details>
+      <details><summary>What kinds of businesses is this for?<svg><use href="#i-plus"/></svg></summary><p>Any local business that runs on phone calls. If your phone rings while your hands are busy, it fits, whether you pump septic tanks, fix roofs, cut trees, or run a shop.</p></details>
     </div>
   </div>
 </section>
@@ -564,8 +829,8 @@ footer a:hover{color:var(--ink)}
 <section id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="cta">
-      <h2>See what your customers see.</h2>
-      <p>Call or text me. I'll call your shop at a busy time and show you what happens when nobody picks up. No pressure.</p>
+      <h2>Get a free missed-call check.</h2>
+      <p>Chris will call your business at a busy time of day. If it goes to voicemail, you'll see exactly what that caller would have gotten with Northstate Callback instead. It's free and there's no obligation.</p>
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn-primary" href="tel:+15303773109"><svg><use href="#i-phone"/></svg>Call (530) 377-3109</a>
         <a class="btn btn-secondary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Send a text</a>
@@ -584,13 +849,13 @@ footer a:hover{color:var(--ink)}
     <div class="foot-grid">
       <div class="foot-brand">
         <a class="logo" href="#top"><svg class="logo-svg" viewBox="0 0 48 48" width="32" height="32" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#1d4ed8"/><path d="M13 11 h22 a5 5 0 0 1 5 5 v13 a5 5 0 0 1 -5 5 h-11 l-7.5 6.5 v-6.5 h-3.5 a5 5 0 0 1 -5 -5 v-13 a5 5 0 0 1 5 -5 z" fill="#fff"/><path d="M24 14.5 L26.2 20.3 L32 22.5 L26.2 24.7 L24 30.5 L21.8 24.7 L16 22.5 L21.8 20.3 Z" fill="#1d4ed8"/></svg>Northstate Callback</a>
-        <p>Missed-call text-back, one inbox and review requests for trade shops in Shasta County.</p>
+        <p>Missed-call text-back, one inbox and review requests for local service businesses in Shasta County.</p>
       </div>
-      <div><h4>Product</h4><ul><li><a href="#features">What you get</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#how">How it works</a></li></ul></div>
+      <div><h4>Product</h4><ul><li><a href="#features">What you get</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#how">Getting started</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+15303773109">(530) 377-3109</a></li><li><a href="mailto:northstatecallback@gmail.com">Email us</a></li><li>Redding, CA</li></ul></div>
     </div>
-    <div class="foot-bottom"><span>© 2026 Northstate Callback · <a href="privacy.html">Privacy policy</a></span><span>Local service for North State trades</span></div>
+    <div class="foot-bottom"><span>© 2026 Northstate Callback · <a href="privacy.html">Privacy policy</a></span><span>Local service for North State businesses</span></div>
   </div>
 </footer>
 
@@ -604,6 +869,49 @@ footer a:hover{color:var(--ink)}
   var btn=document.getElementById('menu-btn'),menu=document.getElementById('mobile-menu');
   btn.addEventListener('click',function(){var open=menu.hidden;menu.hidden=!open;btn.setAttribute('aria-expanded',String(open));});
   menu.addEventListener('click',function(e){if(e.target.tagName==='A'){menu.hidden=true;btn.setAttribute('aria-expanded','false');}});
+})();
+</script>
+<script>
+(function(){
+  var track=document.getElementById('tour-track');if(!track)return;
+  var slides=[].slice.call(track.querySelectorAll('.slide')),n=slides.length;
+  var prev=document.getElementById('tour-prev'),next=document.getElementById('tour-next');
+  var dotsEl=document.getElementById('tour-dots'),count=document.getElementById('tour-count');
+  var groups=[].slice.call(document.querySelectorAll('.tour-groups button'));
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  slides.forEach(function(_,i){var d=document.createElement('span');d.addEventListener('click',function(){go(i)});dotsEl.appendChild(d);});
+  var dots=[].slice.call(dotsEl.children),cur=-1;
+  function perView(){return Math.max(1,Math.round(track.clientWidth/slides[0].getBoundingClientRect().width));}
+  var lock=0;function go(i){var pv=perView();i=Math.max(0,Math.min(n-pv,i));var left=slides[i].offsetLeft-slides[0].offsetLeft;lock=Date.now()+700;render(i);track.scrollTo({left:left,behavior:reduce?'auto':'smooth'});}
+  function update(){
+    if(Date.now()<lock)return;
+    var x=track.scrollLeft,best=0,bd=1e9;
+    slides.forEach(function(s,i){var d=Math.abs(s.offsetLeft-slides[0].offsetLeft-x);if(d<bd){bd=d;best=i}});
+    var max=Math.max(0,track.scrollWidth-track.clientWidth);
+    if(x>=max-4)best=Math.max(best,n-perView());
+    if(best!==cur)render(best);
+  }
+  function render(best){
+    var pv=perView();cur=best;
+    var last=Math.min(n,best+pv);
+    dots.forEach(function(d,i){d.className=(i>=best&&i<last)?'on':''});
+    count.textContent=pv>1?(best+1)+'–'+last+' of '+n:(best+1)+' of '+n;
+    prev.disabled=best<=0;next.disabled=last>=n;
+    var g=best>=10?2:best>=5?1:0;
+    groups.forEach(function(b,i){b.setAttribute('aria-pressed',String(i===g))});
+  }
+  var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(update,80)},{passive:true});
+  window.addEventListener('resize',function(){lock=0;cur=-1;update()});
+  prev.addEventListener('click',function(){go(cur-1)});
+  next.addEventListener('click',function(){go(cur+1)});
+  groups.forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.go)})});
+  track.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}
+    else if(e.key==='End'){e.preventDefault();go(n-1)}
+  });
+  update();
 })();
 </script>
 </body>
