@@ -12,7 +12,7 @@
   BEFORE THIS PAGE GOES LIVE:
   1. Chris decided 2026-12-01 not to get attorney review.
   Live since 2026-12-01. Pro intentionally not purchasable online (needs AI receptionist test).
-  2. Stripe links are pasted (Starter, Growth, Pro). After this page is live, edit each Payment Link in Stripe and turn on
+  2. Stripe links are pasted (Starter, Growth, Pro monthly; Starter/Growth 3-month prepay links go in STRIPE_LINKS_3MO). After this page is live, edit each Payment Link in Stripe and turn on
      "Require customers to accept your terms of service".
 -->
 <style>
@@ -320,14 +320,19 @@ footer a:hover{color:var(--ink)}
       <a href="?plan=starter" data-plan="starter">Starter</a>
       <a href="?plan=growth" data-plan="growth">Growth</a>
     </div>
+    <div class="planpick" role="group" aria-label="Choose billing" style="margin-top:10px">
+      <a href="#" data-term="monthly">Monthly</a>
+      <a href="#" data-term="3mo">Prepay 3 months · save 10%</a>
+    </div>
     <div class="row2"><h2 id="plan-name">Growth plan</h2><span class="amt" id="plan-price">$297/month</span></div>
     <p id="plan-desc">Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report.</p>
-    <p>Month to month. Cancel with 30 days written notice. Any setup cost was quoted to you before signing.</p>
+    <p id="term-line">Month to month. Cancel with 30 days written notice.</p>
+    <p>No setup fee for our first 5 clients. Otherwise, any setup cost was quoted to you in writing before signing.</p>
   </section>
 
   <section class="terms" tabindex="0" aria-label="Agreement terms">
     <h2>Northstate Callback Client Service Agreement</h2>
-    <p class="fine">Version 1.0 · December 1, 2026</p>
+    <p class="fine">Version 1.1 · December 1, 2026</p>
 
     <h3>1. Who this agreement is between</h3>
     <p>This agreement is between Northstate Callback, a sole proprietorship based in Redding, California ("we" or "us"), and the business that accepts it ("you" or "Client"). The person accepting confirms they are authorized to sign for the Client's business.</p>
@@ -337,17 +342,25 @@ footer a:hover{color:var(--ink)}
 
     <h3>3. Price, billing and setup</h3>
     <ol>
-      <li>The monthly price is the price shown for your plan above. It is charged to your card through Stripe on the same day each month, starting on the day you pay.</li>
-      <li>Any one-time setup fee is quoted to you in writing before you sign and is charged with your first payment.</li>
-      <li>The monthly price includes normal texting and phone usage. If your usage is far above a typical small shop, we will tell you before charging anything extra, and you can choose to reduce usage or cancel.</li>
+      <li>The price is the one shown for your plan and billing option above, charged to your card through Stripe starting on the day you pay.</li>
+      <li><b>Monthly billing:</b> charged on the same day each month.</li>
+      <li><b>3-month prepaid billing:</b> the full 3-month price (10% less than three monthly payments) is charged up front, then again every 3 months on the same date.</li>
+      <li>Our first 5 clients pay no setup fee. For anyone else, any one-time setup fee is quoted to you in writing before you sign and is charged with your first payment.</li>
+      <li>Your price includes normal texting and phone usage. If your usage is far above a typical small shop, we will tell you before charging anything extra, and you can choose to reduce usage or cancel.</li>
       <li>If a payment fails, we will contact you. If it is not resolved within 14 days, we may pause the service.</li>
     </ol>
 
     <h3>4. Term and cancellation</h3>
-    <p>This agreement is month to month. Either side can cancel with 30 days written notice (email or text is fine). There are no cancellation fees. We do not give partial-month refunds, except under the guarantee in section 5. When the service ends, we will give you a copy of your contact list on request.</p>
+    <ol>
+      <li><b>Monthly billing</b> is month to month. You can cancel with 30 days written notice (email or text is fine). We do not give partial-month refunds, except under the guarantee in section 5.</li>
+      <li><b>3-month prepaid billing</b> runs in 3-month terms. Each term renews automatically for another 3 months at the same price unless you give us written notice at least 30 days before the renewal date. If you cancel, your service continues to the end of the term you already paid for and you will not be charged again.</li>
+      <li><b>Prepaid terms are non-refundable.</b> Once a 3-month term starts, we do not refund it if you cancel early, except under the guarantee in section 5 or if we end the service as described below.</li>
+      <li>We can end the service with 30 days written notice. If we do, and you prepaid, we refund every full month left in your paid term.</li>
+      <li>There are no cancellation fees. When the service ends, we will give you a copy of your contact list on request.</li>
+    </ol>
 
     <h3>5. Our guarantee</h3>
-    <p>If we don't recover at least one job you'd have lost in the first 60 days, your second month is free. "Recovered job" means a caller who reached your voicemail or missed your call, got our automatic text, and then booked work with you. We do not guarantee any number of reviews, search rankings, calls or revenue.</p>
+    <p>If we don't recover at least one job you'd have lost in the first 60 days, your second month is free. If you prepaid 3 months, we refund one third of what you paid for your first term instead. "Recovered job" means a caller who reached your voicemail or missed your call, got our automatic text, and then booked work with you. We do not guarantee any number of reviews, search rankings, calls or revenue.</p>
 
     <h3>6. Getting started and carrier approval</h3>
     <p>Business texting in the U.S. must be registered with the phone carriers (called A2P 10DLC registration). We handle the registration with information you provide. Approval usually takes one to three weeks, and texting features may be limited until it is approved. We are not responsible for delays or rejections by the carriers, but we will work with you to fix any issue they raise.</p>
@@ -392,6 +405,12 @@ var STRIPE_LINKS = {
   growth:  "https://buy.stripe.com/6oU5kx8YKcLu8Q5242eAg01",
   pro:     "https://buy.stripe.com/8x23cpej48ve3vLfUSeAg03"
 };
+// 3-month prepay Payment Links (Starter, Growth). Pro stays by request.
+var STRIPE_LINKS_3MO = {
+  starter: "",
+  growth:  ""
+};
+var PRICES_3MO = { starter: "$532 every 3 months", growth: "$802 every 3 months", pro: "$1,342 every 3 months" };
 var PLANS = {
   starter: ["Starter plan","$197/month","Missed-call text-back, one inbox for all messages, review requests to every customer, reviews shown on your website, and a monthly text summary."],
   growth:  ["Growth plan","$297/month","Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report."],
@@ -400,12 +419,19 @@ var PLANS = {
 (function(){
   var plan = (new URLSearchParams(location.search).get("plan") || "growth").toLowerCase();
   if (!PLANS[plan]) plan = "growth";
+  var term = (new URLSearchParams(location.search).get("term") || "").toLowerCase() === "3mo" ? "3mo" : "monthly";
   document.getElementById("plan-name").textContent = PLANS[plan][0];
-  document.getElementById("plan-price").textContent = PLANS[plan][1];
+  document.getElementById("plan-price").textContent = term === "3mo" ? PRICES_3MO[plan] : PLANS[plan][1];
+  if (term === "3mo") document.getElementById("term-line").textContent = "Prepaid 3 months at 10% off. Renews every 3 months unless you cancel with 30 days written notice before renewal. Prepaid months are non-refundable.";
+  document.querySelectorAll(".planpick a[data-plan]").forEach(function(a){ a.href = "?plan=" + a.dataset.plan + (term === "3mo" ? "&term=3mo" : ""); });
+  document.querySelectorAll(".planpick a[data-term]").forEach(function(a){
+    a.href = "?plan=" + plan + (a.dataset.term === "3mo" ? "&term=3mo" : "");
+    if (a.dataset.term === term) a.setAttribute("aria-current","true");
+  });
   document.getElementById("plan-desc").textContent = PLANS[plan][2];
-  document.querySelectorAll(".planpick a").forEach(function(a){ if (a.dataset.plan === plan) a.setAttribute("aria-current","true"); });
+  document.querySelectorAll(".planpick a[data-plan]").forEach(function(a){ if (a.dataset.plan === plan) a.setAttribute("aria-current","true"); });
   var box = document.getElementById("agree-box"), btn = document.getElementById("pay-btn"), note = document.getElementById("pay-note");
-  var link = STRIPE_LINKS[plan], ready = plan !== "pro" && /^https:\/\//.test(link);
+  var link = term === "3mo" ? (STRIPE_LINKS_3MO[plan] || "") : STRIPE_LINKS[plan], ready = plan !== "pro" && /^https:\/\//.test(link);
   function update(){
     if (box.checked && ready) { btn.href = link; btn.removeAttribute("aria-disabled"); }
     else { btn.href = "#"; btn.setAttribute("aria-disabled","true"); }
