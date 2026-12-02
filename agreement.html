@@ -283,6 +283,7 @@ footer a:hover{color:var(--ink)}
 .summary .amt{font-size:1.6rem;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
 .summary p{color:var(--muted);font-size:.95rem}
 .planpick{display:flex;flex-wrap:wrap;gap:8px}
+.planpick + .planpick{margin-top:-4px}
 .planpick a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.9rem;color:var(--ink);background:var(--card)}
 .planpick a[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .terms{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;max-height:60vh;overflow:auto}
@@ -320,14 +321,18 @@ footer a:hover{color:var(--ink)}
       <a href="?plan=starter" data-plan="starter">Starter</a>
       <a href="?plan=growth" data-plan="growth">Growth</a>
     </div>
+    <div class="planpick" role="group" aria-label="Choose how to pay">
+      <a href="?billing=monthly" data-billing="monthly">Monthly</a>
+      <a href="?billing=yearly" data-billing="yearly">Yearly (save 18%)</a>
+    </div>
     <div class="row2"><h2 id="plan-name">Growth plan</h2><span class="amt" id="plan-price">$297/month</span></div>
     <p id="plan-desc">Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report.</p>
-    <p>Month to month. Cancel with 30 days written notice. No setup fee.</p>
+    <p id="plan-term">Month to month. Cancel with 30 days written notice. No setup fee.</p>
   </section>
 
   <section class="terms" tabindex="0" aria-label="Agreement terms">
     <h2>Northstate Callback Client Service Agreement</h2>
-    <p class="fine">Version 1.3 · December 2, 2026</p>
+    <p class="fine">Version 1.4 · December 2, 2026</p>
 
     <h3>1. Who this agreement is between</h3>
     <p>This agreement is between Northstate Callback, a sole proprietorship based in Redding, California ("we" or "us"), and the business that accepts it ("you" or "Client"). The person accepting confirms they are authorized to sign for the Client's business.</p>
@@ -337,7 +342,8 @@ footer a:hover{color:var(--ink)}
 
     <h3>3. Price, billing and setup</h3>
     <ol>
-      <li>The monthly price is the price shown for your plan above. It is charged to your card through Stripe on the same day each month, starting on the day you pay.</li>
+      <li><b>Monthly billing.</b> The monthly price is the price shown for your plan above. It is charged to your card through Stripe on the same day each month, starting on the day you pay.</li>
+      <li><b>Yearly billing.</b> If you choose yearly, you pay the yearly price shown above once, up front, for 12 months of service. It costs 18% less than 12 monthly payments.</li>
       <li>There is no setup fee.</li>
       <li>The monthly price includes normal texting and phone usage. If your usage is far above a typical small shop, we will tell you before charging anything extra, and you can choose to reduce usage or cancel.</li>
       <li>If a payment fails, we will contact you. If it is not resolved within 14 days, we may pause the service. If it is still unpaid 30 days after it was due, we may end the service under section 4a.</li>
@@ -345,7 +351,8 @@ footer a:hover{color:var(--ink)}
     </ol>
 
     <h3>4. Term and cancellation</h3>
-    <p>This agreement is month to month. Either side can cancel with 30 days written notice (email or text is fine). Your service continues during those 30 days. If a billing date falls within the 30 days, that month is charged as usual and your service runs to the end of that paid month. There are no cancellation fees. We can also pause or end the service right away, without 30 days notice, if you break the texting or review rules in section 7, use the service for spam or anything illegal, or a carrier or our software provider requires it. We will tell you why. We do not give partial-month refunds, except under the guarantee in section 5.</p>
+    <p><b>Monthly plans.</b> A monthly plan is month to month. Either side can cancel with 30 days written notice (email or text is fine). Your service continues during those 30 days. If a billing date falls within the 30 days, that month is charged as usual and your service runs to the end of that paid month. There are no cancellation fees. We can also pause or end the service right away, without 30 days notice, if you break the texting or review rules in section 7, use the service for spam or anything illegal, or a carrier or our software provider requires it. We will tell you why. We do not give partial-month refunds, except under the guarantee in section 5.</p>
+    <p><b>Yearly plans.</b> A yearly plan is a 12-month commitment, paid up front. You can stop using the service at any time, but we do not refund any part of the year if you do, except under the guarantee in section 5. Your service runs to the end of the paid year. If we end the service early for our own reasons, we will refund the unused full months. If we end it because you broke the rules in section 7 or used the service for spam or anything illegal, there is no refund. About 30 days before your year ends, we will remind you by text or email. Your plan then renews for another year at the yearly price unless you tell us before the renewal date that you want to switch to monthly or stop.</p>
 
     <h3>4a. When service ends</h3>
     <ul>
@@ -358,7 +365,7 @@ footer a:hover{color:var(--ink)}
     </ul>
 
     <h3>5. Our guarantee</h3>
-    <p>If we don't recover at least one job you'd have lost in the first 60 days after your missed-call texts go live, we will credit you one free month on your next bill (or refund one month if you cancel). "Recovered job" means a caller who reached your voicemail or missed your call, got our automatic text, and then booked work with you, as shown in the message history in your account. The 60 days start when carrier approval is done and missed-call texts are working. The guarantee applies if your call forwarding stays on and you or your staff reply to the leads that come in. One credit per business. We do not guarantee any number of reviews, search rankings, calls or revenue.</p>
+    <p>If we don't recover at least one job you'd have lost in the first 60 days after your missed-call texts go live, we will credit you one free month on your next bill (or refund one month if you cancel). On a yearly plan, we add one free month to the end of your paid year instead. "Recovered job" means a caller who reached your voicemail or missed your call, got our automatic text, and then booked work with you, as shown in the message history in your account. The 60 days start when carrier approval is done and missed-call texts are working. The guarantee applies if your call forwarding stays on and you or your staff reply to the leads that come in. One credit per business. We do not guarantee any number of reviews, search rankings, calls or revenue.</p>
 
     <h3>6. Getting started and carrier approval</h3>
     <p>Business texting in the U.S. must be registered with the phone carriers (called A2P 10DLC registration). We handle the registration with information you provide. Approval usually takes one to three weeks, and texting features may be limited until it is approved. We are not responsible for delays or rejections by the carriers, but we will work with you to fix any issue they raise.</p>
@@ -408,6 +415,8 @@ footer a:hover{color:var(--ink)}
 
 <script>
 var STRIPE_LINKS = {
+  "starter-yearly": "",
+  "growth-yearly":  "",
   starter: "https://buy.stripe.com/7sY6oBa2O6n61nDaAyeAg02",
   growth:  "https://buy.stripe.com/6oU5kx8YKcLu8Q5242eAg01",
   pro:     "https://buy.stripe.com/8x23cpej48ve3vLfUSeAg03"
@@ -415,23 +424,31 @@ var STRIPE_LINKS = {
 var PLANS = {
   starter: ["Starter plan","$197/month","Missed-call text-back, one inbox for all messages, review requests to every customer, and a monthly text summary."],
   growth:  ["Growth plan","$297/month","Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report."],
+  "starter-yearly": ["Starter plan, yearly","$1,938/year","Missed-call text-back, one inbox for all messages, review requests to every customer, and a monthly text summary. Paid once for 12 months (18% off, saves $426)."],
+  "growth-yearly":  ["Growth plan, yearly","$2,922/year","Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report. Paid once for 12 months (18% off, saves $642)."],
   pro:     ["Pro plan","$497/month","Everything in Growth, plus an after-hours AI receptionist, win-back texts, invoice reminders with text-to-pay, and Google Business posts and review replies. Pro is still being tested; Chris will confirm availability."]
 };
 (function(){
-  var plan = (new URLSearchParams(location.search).get("plan") || "growth").toLowerCase();
-  if (!PLANS[plan]) plan = "growth";
+  var q = new URLSearchParams(location.search);
+  var base = (q.get("plan") || "growth").toLowerCase().replace(/-yearly$/,"");
+  var billing = (q.get("billing") || (/-yearly$/i.test(q.get("plan")||"") ? "yearly" : "monthly")).toLowerCase();
+  if (!PLANS[base]) base = "growth";
+  if (billing !== "yearly" || base === "pro") billing = "monthly";
+  var plan = billing === "yearly" ? base + "-yearly" : base;
+  document.querySelectorAll(".planpick a[data-plan]").forEach(function(a){ a.href = "?plan=" + a.dataset.plan + "&billing=" + billing; if (a.dataset.plan === base) a.setAttribute("aria-current","true"); });
+  document.querySelectorAll(".planpick a[data-billing]").forEach(function(a){ a.href = "?plan=" + base + "&billing=" + a.dataset.billing; if (a.dataset.billing === billing) a.setAttribute("aria-current","true"); });
+  if (billing === "yearly") document.getElementById("plan-term").textContent = "12-month commitment, paid once up front. No refund for leaving early. No setup fee.";
   document.getElementById("plan-name").textContent = PLANS[plan][0];
   document.getElementById("plan-price").textContent = PLANS[plan][1];
   document.getElementById("plan-desc").textContent = PLANS[plan][2];
-  document.querySelectorAll(".planpick a").forEach(function(a){ if (a.dataset.plan === plan) a.setAttribute("aria-current","true"); });
   var box = document.getElementById("agree-box"), btn = document.getElementById("pay-btn"), note = document.getElementById("pay-note");
-  var link = STRIPE_LINKS[plan], ready = plan !== "pro" && /^https:\/\//.test(link);
+  var link = STRIPE_LINKS[plan], ready = base !== "pro" && /^https:\/\//.test(link);
   function update(){
     if (box.checked && ready) { btn.href = link; btn.removeAttribute("aria-disabled"); }
     else { btn.href = "#"; btn.setAttribute("aria-disabled","true"); }
   }
   if (!ready) {
-    btn.textContent = plan === "pro" ? "Pro is by request" : "Online payment coming soon";
+    btn.textContent = base === "pro" ? "Pro is by request" : "Online payment coming soon";
     note.innerHTML = 'Call or text Chris at <a href="tel:+15303773109">(530) 377-3109</a> to get started.';
   }
   box.addEventListener("change", update); update();

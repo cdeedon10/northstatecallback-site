@@ -156,6 +156,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .price{display:flex;align-items:baseline;gap:4px;color:var(--ink)}
 .price b{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
 .price span{color:var(--muted);font-size:.95rem}
+.yearly{margin-top:-6px;color:var(--muted);font-size:.92rem}
+.yearly b{color:var(--brand);font-weight:700}
 .plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:.96rem;flex:1}
 .plan li{display:flex;gap:10px;align-items:flex-start}
 .plan li svg{width:18px;height:18px;color:var(--brand);flex:none;margin-top:3px}
@@ -468,13 +470,14 @@ footer a:hover{color:var(--ink)}
   <div class="wrap">
     <div class="head center">
       <span class="kicker">Pricing</span>
-      <h2>Simple monthly plans.</h2>
-      <p class="sub">Month to month. Cancel with 30 days notice.</p>
+      <h2>Simple plans. Monthly or yearly.</h2>
+      <p class="sub">Monthly: cancel any time with 30 days notice. Yearly: pay once for 12 months and save 18%.</p>
     </div>
     <div class="plans">
       <article class="plan">
         <div><h3>Starter</h3><p class="plan-for">Catch missed calls and get more reviews.</p></div>
         <p class="price"><b>$197</b><span>/month</span></p>
+        <p class="yearly">or <b>$1,938/year</b>, paid once. Save $426.</p>
         <ul>
           <li><svg><use href="#i-check"/></svg>Missed-call text-back</li>
           <li><svg><use href="#i-check"/></svg>One inbox for all messages</li>
@@ -487,6 +490,7 @@ footer a:hover{color:var(--ink)}
         <span class="tag">Most popular</span>
         <div><h3>Growth</h3><p class="plan-for">Everything a busy shop needs online.</p></div>
         <p class="price"><b>$297</b><span>/month</span></p>
+        <p class="yearly">or <b>$2,922/year</b>, paid once. Save $642.</p>
         <ul>
           <li><svg><use href="#i-check"/></svg>Everything in Starter, including:</li>
           <li><svg><use href="#i-check"/></svg>Missed-call text-back</li>
