@@ -62,7 +62,7 @@ textarea{min-height:84px;resize:vertical}
 @media (min-width:620px){.two{grid-template-columns:1fr 1fr}}
 .hidden{display:none}
 label.check{flex-direction:row;align-items:flex-start;gap:12px;padding:14px;border:2px solid var(--brand);border-radius:12px;background:var(--brand-soft);font-weight:500}
-label.check input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--brand)}
+label.check input{width:22px;padding:0;height:22px;flex:none;margin:2px 0 0;accent-color:var(--brand)}
 label.check span{color:var(--ink);font-size:.95rem}
 .booking{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .booking iframe{display:block;width:100%;min-height:720px;border:0}
@@ -120,7 +120,7 @@ footer a{color:var(--muted)}
       <label>Main services you offer<textarea name="services"></textarea></label>
       <label>Towns you serve<input name="towns" placeholder="e.g. Redding, Anderson, Shasta Lake"></label>
       <label>Your business phone numbers <span>Which one customers call most, and the carrier or system for each (Verizon, AT&amp;T, landline, RingCentral...)</span><textarea name="phones"></textarea></label>
-      <label>Cell number for missed-call alerts <span>We text this number when a customer's call gets missed</span><input name="alert-cell" type="tel" autocomplete="tel"></label>
+      <label>Cell number for missed-call alerts <span>Where we send an alert when a customer call gets missed</span><input name="alert-cell" type="tel" autocomplete="tel"></label>
       <label>How do you track jobs now? <span>Paper, an app, memory...</span><input name="job-tracking"></label>
       <label>Facebook page <span>Optional</span><input name="facebook"></label>
       <label class="check"><input type="checkbox" name="google-profile" value="will-add"><span><b>Important:</b> I'll add <b>northstatecallback@gmail.com</b> as a manager on my Google Business Profile. (Not sure how? Chris will help on the call.)</span></label>
