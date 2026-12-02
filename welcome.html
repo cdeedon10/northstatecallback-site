@@ -61,9 +61,6 @@ textarea{min-height:84px;resize:vertical}
 .two{display:grid;gap:14px}
 @media (min-width:620px){.two{grid-template-columns:1fr 1fr}}
 .hidden{display:none}
-label.check{flex-direction:row;align-items:flex-start;gap:12px;padding:14px;border:2px solid var(--brand);border-radius:12px;background:var(--brand-soft);font-weight:500}
-label.check input{width:22px;padding:0;height:22px;flex:none;margin:2px 0 0;accent-color:var(--brand)}
-label.check span{color:var(--ink);font-size:.95rem}
 .booking{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .booking iframe{display:block;width:100%;min-height:720px;border:0}
 .thanks{background:var(--brand-soft);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);font-weight:500}
@@ -123,7 +120,6 @@ footer a{color:var(--muted)}
       <label>Cell number for missed-call alerts <span>Where we send an alert when a customer call gets missed</span><input name="alert-cell" type="tel" autocomplete="tel"></label>
       <label>How do you track jobs now? <span>Paper, an app, memory...</span><input name="job-tracking"></label>
       <label>Facebook page <span>Optional</span><input name="facebook"></label>
-      <label class="check"><input type="checkbox" name="google-profile" value="will-add"><span><b>Important:</b> I'll add <b>northstatecallback@gmail.com</b> as a manager on my Google Business Profile. (Not sure how? Chris will help on the call.)</span></label>
       <button class="btn" type="submit">Send to Chris</button>
     </form>
   </section>
