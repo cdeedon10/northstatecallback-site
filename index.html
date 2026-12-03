@@ -454,6 +454,23 @@ h2{font-weight:800;letter-spacing:-.03em}
 .btn-primary{box-shadow:0 1px 2px rgba(29,78,216,.25),0 6px 16px -6px rgba(29,78,216,.5)}
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding-inline:18px;margin-bottom:10px}
 .faq{border-top:0}
+/* hero photo */
+.hero{background:linear-gradient(180deg,rgba(8,15,35,.74),rgba(8,15,35,.6) 55%,rgba(8,15,35,.85)),url(media/sundial-900.jpg) 38% 40%/cover no-repeat;color:#e2e8f0}
+@media (min-width:901px){.hero{background-image:linear-gradient(90deg,rgba(8,15,35,.88),rgba(8,15,35,.62)),url(media/sundial-1600.jpg)}}
+.hero::before{display:none}
+.hero h1{color:#fff}
+.hero h1 .hl{color:#93c5fd}
+.hero .sub,.hero .from{color:#e2e8f0}
+.hero .from b{color:#fff}
+.hero .checks{color:#e2e8f0}
+.hero .checks svg{color:#4ade80}
+.hero .pill{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.hero .btn-secondary{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+.hero .btn-secondary:hover{background:rgba(255,255,255,.18)}
+.hero .demo-label{color:#fff}
+.hero .demo-note{color:#cbd5e1}
+.hero .demo video{border-color:rgba(255,255,255,.2)}
+.photo-credit{font-size:.75rem;color:#94a3b8;text-align:right;margin-top:14px}
 </style>
 </head>
 <body>
@@ -533,6 +550,7 @@ h2{font-weight:800;letter-spacing:-.03em}
       <p class="demo-note">2-minute demo. Example shop and numbers shown.</p>
     </div>
   </div>
+  <div class="wrap"><p class="photo-credit">Sundial Bridge, Redding. Photo: Kelly on Pexels</p></div>
 </div>
 
 <section id="pricing">
