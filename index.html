@@ -94,7 +94,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero .sub{font-size:1.15rem;max-width:34em}
 .from{font-size:1rem;color:var(--body)}
 .from b{color:var(--ink)}
-@media (max-width:899px){.hero .app{display:none}.hero{padding-block:40px 48px}}
+@media (max-width:899px){.hero .app{display:none}.hero{padding-block:40px 20px}}
 .checks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.95rem;color:var(--muted)}
 .checks li{display:flex;align-items:center;gap:6px}
 .checks svg{width:16px;height:16px;color:var(--good);flex:none}
@@ -224,6 +224,9 @@ footer a:hover{color:var(--ink)}
 .what{padding-block:64px}
 .flow{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:f}
 .demo{width:100%;max-width:640px;justify-self:center;text-align:center}
+.demo-label{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:12px}
+.demo-label span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--on-brand);font-size:.8rem;padding-left:2px}
+#pricing{padding-top:36px}
 .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);background:#0f172a}
 .demo-note{font-size:.85rem;color:var(--muted);margin-top:10px}
 .flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 22px 76px;display:flex;flex-direction:column;gap:4px;counter-increment:f}
@@ -301,7 +304,7 @@ footer a:hover{color:var(--ink)}
 }
 @media (min-width:900px){
   section{padding-block:104px}
-  .hero{padding-block:88px 104px}
+  .hero{padding-block:64px 36px}
   .hero .wrap{grid-template-columns:1fr 1.15fr}
   .split{grid-template-columns:1fr 1fr;gap:64px}
   .about{grid-template-columns:1fr 1fr;gap:64px}
@@ -451,12 +454,13 @@ footer a:hover{color:var(--ink)}
     </div>
 
     <div class="demo" id="demo">
+      <p class="demo-label"><span aria-hidden="true">&#9654;</span>Watch this to see how it works</p>
       <video controls playsinline preload="none" poster="media/demo-poster.jpg" width="1920" height="1080">
         <source src="media/demo.mp4" type="video/mp4">
         <track kind="captions" src="media/demo-captions.vtt" srclang="en" label="English">
         Your browser can't play this video. <a href="media/demo.mp4">Download the demo</a>.
       </video>
-      <p class="demo-note">Watch the 2-minute demo. Example shop and numbers shown.</p>
+      <p class="demo-note">2-minute demo. Example shop and numbers shown.</p>
     </div>
   </div>
 </div>
