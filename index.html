@@ -163,6 +163,18 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .plan li svg{width:18px;height:18px;color:var(--brand);flex:none;margin-top:3px}
 .plan .btn{width:100%}
 .plan .note{font-size:.85rem;color:var(--muted)}
+/* step-up: Starter good, Growth better, Pro best */
+.btn-outline{background:var(--card);color:var(--brand);border:2px solid var(--brand)}
+.btn-outline:hover{background:var(--brand-soft)}
+.plan.pop{box-shadow:0 2px 4px rgba(29,78,216,.12),0 18px 40px -14px rgba(29,78,216,.45)}
+.plan-pro{background:linear-gradient(160deg,#1e3a8a,#0f172a 70%);border:2px solid #f59e0b;color:#cbd5e1;box-shadow:0 2px 4px rgba(15,23,42,.2),0 22px 48px -14px rgba(15,23,42,.6)}
+.plan-pro h3,.plan-pro .price b,.plan-pro li{color:#fff}
+.plan-pro .plan-for,.plan-pro .price span,.plan-pro .note{color:#cbd5e1}
+.plan-pro li svg{color:#fbbf24}
+.plan-pro .tag{background:#f59e0b;color:#111827}
+.plan-pro .btn-secondary{background:#fbbf24;color:#111827;border:0}
+.plan-pro .btn-secondary:hover{background:#f59e0b}
+@media (min-width:900px){.plan.pop{transform:translateY(-6px)}.plan-pro{transform:translateY(-12px)}}
 .price-terms{margin-top:24px;text-align:center;color:var(--muted);font-size:.95rem}
 
 /* guarantee */
@@ -485,7 +497,7 @@ footer a:hover{color:var(--ink)}
           <li><svg><use href="#i-check"/></svg>Review request to every customer</li>
           <li><svg><use href="#i-check"/></svg>Monthly text summary</li>
         </ul>
-        <a class="btn btn-secondary" href="agreement.html?plan=starter">Get started</a>
+        <a class="btn btn-outline" href="agreement.html?plan=starter">Get started</a>
       </article>
       <article class="plan pop">
         <span class="tag">Most popular</span>
@@ -505,7 +517,8 @@ footer a:hover{color:var(--ink)}
         </ul>
         <a class="btn btn-primary" href="agreement.html?plan=growth">Get started</a>
       </article>
-      <article class="plan">
+      <article class="plan plan-pro">
+        <span class="tag">Everything included</span>
         <div><h3>Pro</h3><p class="plan-for">For shops that miss a lot of after-hours calls.</p></div>
         <p class="price"><b>$497</b><span>/month</span></p>
         <ul>
