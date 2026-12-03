@@ -223,6 +223,10 @@ footer a:hover{color:var(--ink)}
 /* what we do flow */
 .what{padding-block:64px}
 .flow{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:f}
+.demo{max-width:880px;margin:40px auto 0;text-align:center}
+.demo h3{font-size:1.3rem;font-weight:700;margin-bottom:14px}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);background:#0f172a}
+.demo-note{font-size:.85rem;color:var(--muted);margin-top:10px}
 .flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 22px 76px;display:flex;flex-direction:column;gap:4px;counter-increment:f}
 .flow li::after{content:counter(f);position:absolute;top:12px;right:14px;font-size:.75rem;font-weight:700;color:var(--muted)}
 .flow b{color:var(--ink);font-size:1.03rem;font-weight:650;letter-spacing:-.01em}
@@ -439,6 +443,7 @@ footer a:hover{color:var(--ink)}
       <div class="btn-row">
         <a class="btn btn-primary" href="tel:+15303773109"><svg><use href="#i-phone"/></svg>Call (530) 377-3109</a>
         <a class="btn btn-secondary" href="#pricing">See pricing</a>
+        <a class="btn btn-secondary" href="#demo">Watch the demo</a>
       </div>
       <ul class="checks">
         <li><svg><use href="#i-check"/></svg>Keep your phone number</li>
@@ -531,6 +536,15 @@ footer a:hover{color:var(--ink)}
       <li><span class="flow-ic"><svg><use href="#i-inbox"/></svg></span><b>You reply from one inbox</b><p>Their answer lands in one app on your phone with every other message.</p></li>
       <li><span class="flow-ic good"><svg><use href="#i-star"/></svg></span><b>You do the job, we ask for the review</b><p>When it's done, the customer gets a polite text asking for a Google review.</p></li>
     </ol>
+    <div class="demo" id="demo">
+      <h3>Watch the 2-minute demo</h3>
+      <video controls playsinline preload="none" poster="media/demo-poster.jpg" width="1920" height="1080">
+        <source src="media/demo.mp4" type="video/mp4">
+        <track kind="captions" src="media/demo-captions.vtt" srclang="en" label="English">
+        Your browser can't play this video. <a href="media/demo.mp4">Download the demo</a>.
+      </video>
+      <p class="demo-note">Example shop, messages and numbers shown.</p>
+    </div>
     <p class="flow-foot">Growth and Pro add a website, online booking, estimate follow-ups and more. <a href="#features">See every feature</a></p>
   </div>
 </section>
