@@ -223,8 +223,7 @@ footer a:hover{color:var(--ink)}
 /* what we do flow */
 .what{padding-block:64px}
 .flow{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:f}
-.demo{max-width:880px;margin:40px auto 0;text-align:center}
-.demo h3{font-size:1.3rem;font-weight:700;margin-bottom:14px}
+.demo{width:100%;max-width:640px;justify-self:center;text-align:center}
 .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow);background:#0f172a}
 .demo-note{font-size:.85rem;color:var(--muted);margin-top:10px}
 .flow li{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 22px 76px;display:flex;flex-direction:column;gap:4px;counter-increment:f}
@@ -303,7 +302,7 @@ footer a:hover{color:var(--ink)}
 @media (min-width:900px){
   section{padding-block:104px}
   .hero{padding-block:88px 104px}
-  .hero .wrap{grid-template-columns:1.1fr 1fr}
+  .hero .wrap{grid-template-columns:1fr 1.15fr}
   .split{grid-template-columns:1fr 1fr;gap:64px}
   .about{grid-template-columns:1fr 1fr;gap:64px}
   .nav-links{display:flex}
@@ -443,7 +442,6 @@ footer a:hover{color:var(--ink)}
       <div class="btn-row">
         <a class="btn btn-primary" href="tel:+15303773109"><svg><use href="#i-phone"/></svg>Call (530) 377-3109</a>
         <a class="btn btn-secondary" href="#pricing">See pricing</a>
-        <a class="btn btn-secondary" href="#demo">Watch the demo</a>
       </div>
       <ul class="checks">
         <li><svg><use href="#i-check"/></svg>Keep your phone number</li>
@@ -452,19 +450,13 @@ footer a:hover{color:var(--ink)}
       </ul>
     </div>
 
-    <div class="hero-app">
-    <div class="app" role="img" aria-label="Example inbox: a missed call, an automatic text back, and the customer's reply">
-      <div class="app-bar"><span>Inbox</span><span>Example</span></div>
-      <div class="app-body">
-        <div class="event"><span class="ic ic-miss"><svg><use href="#i-missed"/></svg></span><span><b>Missed call</b> · 12:07 PM</span></div>
-        <div class="bubble b-out">Hi, this is Your Shop Name. Sorry we missed your call, we're out on a job. What can we help with?<small>12:07 PM · sent automatically</small></div>
-        <div class="bubble b-in">Septic tank is backing up in Palo Cedro. Can someone come out this week?<small>12:09 PM</small></div>
-        <div class="bubble b-out">Yes, we can be there Thursday morning. Does 9 AM work?<small>12:31 PM · you, from the job</small></div>
-      </div>
-      <div class="app-foot">Sample messages. You choose the wording.</div>
-    </div>
-    <div class="float float-2" aria-hidden="true"><span class="ic ic-ok"><svg><use href="#i-check"/></svg></span><span><b>Lead saved</b>Added to your inbox</span></div>
-    <div class="float float-1" aria-hidden="true"><span class="ic" style="background:#fef3c7;color:#b45309"><svg><use href="#i-star"/></svg></span><span><b>Review request sent</b>After the job, automatically</span></div>
+    <div class="demo" id="demo">
+      <video controls playsinline preload="none" poster="media/demo-poster.jpg" width="1920" height="1080">
+        <source src="media/demo.mp4" type="video/mp4">
+        <track kind="captions" src="media/demo-captions.vtt" srclang="en" label="English">
+        Your browser can't play this video. <a href="media/demo.mp4">Download the demo</a>.
+      </video>
+      <p class="demo-note">Watch the 2-minute demo. Example shop and numbers shown.</p>
     </div>
   </div>
 </div>
@@ -536,15 +528,6 @@ footer a:hover{color:var(--ink)}
       <li><span class="flow-ic"><svg><use href="#i-inbox"/></svg></span><b>You reply from one inbox</b><p>Their answer lands in one app on your phone with every other message.</p></li>
       <li><span class="flow-ic good"><svg><use href="#i-star"/></svg></span><b>You do the job, we ask for the review</b><p>When it's done, the customer gets a polite text asking for a Google review.</p></li>
     </ol>
-    <div class="demo" id="demo">
-      <h3>Watch the 2-minute demo</h3>
-      <video controls playsinline preload="none" poster="media/demo-poster.jpg" width="1920" height="1080">
-        <source src="media/demo.mp4" type="video/mp4">
-        <track kind="captions" src="media/demo-captions.vtt" srclang="en" label="English">
-        Your browser can't play this video. <a href="media/demo.mp4">Download the demo</a>.
-      </video>
-      <p class="demo-note">Example shop, messages and numbers shown.</p>
-    </div>
     <p class="flow-foot">Growth and Pro add a website, online booking, estimate follow-ups and more. <a href="#features">See every feature</a></p>
   </div>
 </section>
