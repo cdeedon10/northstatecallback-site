@@ -11,7 +11,8 @@
   Where Stripe sends people after they pay.
   Each Stripe Payment Link: After payment > Don't show confirmation page > redirect to
   https://northstatecallback.com/welcome.html?plan=starter   (or growth / pro / starter-yearly / growth-yearly)
-  Step 1 embeds the GoHighLevel "Setup Call" calendar (Northstate Callback sub-account,
+  Step 1 is the setup form. The booking calendar (step 2) stays locked until the form is sent.
+  Step 2 embeds the GoHighLevel "Setup Call" calendar (Northstate Callback sub-account,
   calendar id UlN0jTSGOfQhAuJX2lzt). Hours, reminders and Google Calendar busy-time
   blocking are set in GoHighLevel, not here.
   The form posts to Netlify Forms (form detection must be enabled in Netlify > Forms).
@@ -54,8 +55,10 @@ main{display:flex;flex-direction:column;gap:20px;padding-block:36px 80px}
 .btn:hover{background:var(--brand-hover)}
 .note{font-size:.92rem;color:var(--muted)}
 form{display:flex;flex-direction:column;gap:14px}
-label{display:flex;flex-direction:column;gap:6px;font-size:.95rem;font-weight:600;color:var(--ink)}
-label span{font-weight:400;color:var(--muted);font-size:.88rem}
+label{display:block;font-size:.95rem;font-weight:600;color:var(--ink)}
+label span{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:2px}
+label span.req{display:inline;color:#dc2626;font-size:inherit}
+label input,label select,label textarea{margin-top:6px}
 input,textarea{font:400 1rem var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}
 textarea{min-height:84px;resize:vertical}
 .two{display:grid;gap:14px}
@@ -67,6 +70,21 @@ textarea{min-height:84px;resize:vertical}
 ol.timeline{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
 ol.timeline li{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--brand)}
 ol.timeline b{color:var(--ink)}
+select{font:400 1rem var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-height:48px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+legend{font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:6px;padding:0}
+legend span{font-weight:400;color:var(--muted);font-size:.88rem}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:500;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.choice input{width:auto;margin:0!important;accent-color:var(--brand)}
+.check{display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:500}
+.check input{width:auto;margin:0!important;accent-color:var(--brand)}
+.group{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.group h3{font-size:1.02rem;color:var(--brand);text-transform:none}
+.req{color:#dc2626;font-weight:700}
+.err{color:#dc2626;font-size:.9rem;font-weight:500}
+.locked{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-weight:500}
+input:disabled{opacity:.5}
 footer{padding-block:28px 40px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 footer a{color:var(--muted)}
 </style>
@@ -83,45 +101,105 @@ footer a{color:var(--muted)}
   <div class="hero">
     <span class="pill"><span class="dot"></span><span id="plan-pill">Payment received</span></span>
     <h1>You're in. Thanks for signing up!</h1>
-    <p class="sub">Two quick steps and we'll get your business set up. Stripe is emailing you a receipt.</p>
+    <p class="sub">Two quick steps. First answer a few questions. Then pick a time for your setup call. Stripe is emailing you a receipt.</p>
   </div>
 
   <section class="card" aria-labelledby="s1">
-    <div class="step"><span class="num">1</span><h2 id="s1">Book your setup call</h2></div>
-    <p>About 30 minutes by phone. Pick a time below. Chris will call you. We'll go over your phones, your hours, and how you want calls handled.</p>
-    <div class="booking"><iframe src="https://api.leadconnectorhq.com/widget/booking/UlN0jTSGOfQhAuJX2lzt" title="Pick a time for your setup call" id="UlN0jTSGOfQhAuJX2lzt_booking" scrolling="no"></iframe></div>
-    <p class="note">No time that works? Call or text <a href="tel:+15303773109">(530) 377-3109</a> and we'll find one.</p>
-  </section>
-
-  <section class="card" aria-labelledby="s2">
-    <div class="step"><span class="num">2</span><h2 id="s2">Tell us about your business</h2></div>
-    <p class="note">About 5 minutes. Skip anything you're not sure about and we'll cover it on the call. Please don't enter a Social Security number.</p>
-    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! Chris has your answers. You can text your logo and a few job photos to (530) 377-3109.</div>
-    <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field">
+    <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
+    <p class="note">About 5 minutes. Questions with a <span class="req">*</span> are needed before your call. Not sure about one? Type "not sure." Please never enter a Social Security number.</p>
+    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! Chris has your answers. Now pick a time for your call in step 2.</div>
+    <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="setup-info">
       <input type="hidden" name="plan" id="plan-field" value="">
       <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
-      <div class="two">
-        <label>Your name<input name="owner-name" autocomplete="name" required></label>
-        <label>Cell phone<input name="cell" type="tel" autocomplete="tel" required></label>
+
+      <div class="group">
+        <h3>About you</h3>
+        <div class="two">
+          <label>Your name <span class="req">*</span><input name="owner-name" autocomplete="name" required></label>
+          <label>Your cell phone <span class="req">*</span><input name="cell" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label>Email you'll use to log in <span class="req">*</span> <span>We send your login to this email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label>Best number to call you for the setup call <span class="req">*</span> <span>Best if it's NOT the shop's main line. During the call you'll dial a short code on the shop phone, so we need you on a different phone.</span><input name="call-number" type="tel" required></label>
       </div>
-      <div class="two">
-        <label>Email<input name="email" type="email" autocomplete="email" required></label>
-        <label>Legal business name <span>As on your tax records</span><input name="legal-name" autocomplete="organization"></label>
+
+      <div class="group">
+        <h3>Your business</h3>
+        <label>Business name customers know <span class="req">*</span><input name="business-name" autocomplete="organization" required></label>
+        <label>Legal business name <span class="req">*</span> <span>Exactly as on your IRS letter or tax return. Include "LLC" or "Inc." if you have it. No company? Put your own full name.</span><input name="legal-name" required></label>
+        <label>EIN (business tax number) <span class="req" id="ein-star">*</span> <span>9 digits, from your IRS letter. Phone companies need it to approve your texts. Never a Social Security number.</span><input name="ein" id="ein" inputmode="numeric" autocomplete="off" placeholder="12-3456789" required></label>
+        <label class="check"><input type="checkbox" name="no-ein" id="no-ein" value="yes"> I don't have an EIN</label>
+        <label>Business address <span class="req">*</span> <span>The one on your IRS papers. No P.O. box.</span><input name="address" autocomplete="street-address" required></label>
+        <div class="two">
+          <label>Website <span class="req">*</span> <span>Or type "none"</span><input name="website" required></label>
+          <label>Business hours <span class="req">*</span><input name="hours" placeholder="e.g. Mon to Fri 7 to 5" required></label>
+        </div>
+        <label>Towns you serve <span class="req">*</span><input name="towns" placeholder="e.g. Redding, Anderson, Shasta Lake" required></label>
+        <label>Main services you offer <span class="req">*</span><textarea name="services" required></textarea></label>
+        <label>How do you track jobs now? <span>Paper, an app, memory...</span><input name="job-tracking"></label>
+        <label>Facebook page <span>Optional</span><input name="facebook"></label>
       </div>
-      <label>Business address<input name="address" autocomplete="street-address"></label>
-      <div class="two">
-        <label>Website <span>Or "none"</span><input name="website"></label>
-        <label>Business hours<input name="hours" placeholder="e.g. Mon to Fri 7 to 5"></label>
+
+      <div class="group">
+        <h3>Your phones</h3>
+        <label>Shop number customers call most <span class="req">*</span><input name="main-number" type="tel" required></label>
+        <label>Phone company for that number <span class="req">*</span>
+          <select name="phone-company" id="phone-company" required>
+            <option value="">Pick one</option>
+            <option>Verizon</option><option>AT&amp;T</option><option>T-Mobile</option>
+            <option>Cricket</option><option>Metro</option><option>Visible</option>
+            <option>Mint</option><option>Straight Talk</option><option>Boost</option>
+            <option>Google Voice</option><option>Grasshopper</option>
+            <option>Landline company (Frontier, Charter/Spectrum, Comcast...)</option>
+            <option>Phone system on a computer (RingCentral, Vonage, Ooma...)</option>
+            <option>Other</option><option>Not sure</option>
+          </select>
+        </label>
+        <label class="hidden" id="company-other-wrap">Which company or system? <input name="phone-company-other" id="company-other"></label>
+        <fieldset>
+          <legend>What kind of phone is it? <span class="req">*</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="phone-type" value="Cell phone" required> Cell phone</label>
+            <label class="choice"><input type="radio" name="phone-type" value="Desk phone (landline)"> Desk phone</label>
+            <label class="choice"><input type="radio" name="phone-type" value="Phone system on a computer"> Computer phone system</label>
+            <label class="choice"><input type="radio" name="phone-type" value="Not sure"> Not sure</label>
+          </div>
+        </fieldset>
+        <fieldset id="iphone-set">
+          <legend>If it's a cell, is it an iPhone?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="iphone" value="iPhone"> iPhone</label>
+            <label class="choice"><input type="radio" name="iphone" value="Android"> Android</label>
+            <label class="choice"><input type="radio" name="iphone" value="Not a cell"> Not a cell</label>
+          </div>
+        </fieldset>
+        <label>Other business phone lines? <span>Optional. Number and phone company for each.</span><textarea name="phones"></textarea></label>
+        <label>Cell number for missed-call alerts <span class="req">*</span> <span>Where we alert you when a customer call gets missed</span><input name="alert-cell" type="tel" required></label>
       </div>
-      <label>Main services you offer<textarea name="services"></textarea></label>
-      <label>Towns you serve<input name="towns" placeholder="e.g. Redding, Anderson, Shasta Lake"></label>
-      <label>Your business phone numbers <span>Which one customers call most, and the carrier or system for each (Verizon, AT&amp;T, landline, RingCentral...)</span><textarea name="phones"></textarea></label>
-      <label>Cell number for missed-call alerts <span>Where we send an alert when a customer call gets missed</span><input name="alert-cell" type="tel" autocomplete="tel"></label>
-      <label>How do you track jobs now? <span>Paper, an app, memory...</span><input name="job-tracking"></label>
-      <label>Facebook page <span>Optional</span><input name="facebook"></label>
-      <button class="btn" type="submit">Send to Chris</button>
+
+      <div class="group" id="growth-group">
+        <h3>Your new website <span id="growth-note" style="font-weight:400;color:var(--muted);font-size:.88rem">(Growth plan only. On Starter? Skip this part.)</span></h3>
+        <label>What makes you different? <span>A sentence or two. Family owned? Fast? Fair prices? Years in business?</span><textarea name="different" id="different"></textarea></label>
+        <label>Do you own a web address (like smithplumbing.com)? <span>If yes, which one, and where you bought it (GoDaddy, Google, Wix...). If no, type "no" and Chris buys one for you.</span><input name="domain" id="domain"></label>
+        <label>Favorite Google reviews <span>Optional. Paste 3, or leave blank and Chris picks 3 from your Google page.</span><textarea name="reviews"></textarea></label>
+        <p class="note">Photos: text or email your logo and 5 to 10 job photos to Chris at <a href="tel:+15303773109">(530) 377-3109</a> or <a href="mailto:northstatecallback@gmail.com">northstatecallback@gmail.com</a>.</p>
+      </div>
+
+      <div class="group">
+        <label>Anything else Chris should know? <span>Optional</span><textarea name="other-notes"></textarea></label>
+      </div>
+
+      <p class="err hidden" id="form-err" role="alert"></p>
+      <button class="btn" type="submit" id="send-btn">Send and pick a call time</button>
     </form>
+  </section>
+
+  <section class="card" aria-labelledby="s2" id="step2">
+    <div class="step"><span class="num">2</span><h2 id="s2">Book your setup call</h2></div>
+    <p>About 30 minutes by phone. Chris will call you. We'll set up your phone together, so have the shop phone near you.</p>
+    <div class="locked" id="locked">Finish step 1 first. Then you can pick a time here.</div>
+    <div class="booking hidden" id="booking"></div>
+    <p class="note">No time that works? Call or text <a href="tel:+15303773109">(530) 377-3109</a> and we'll find one.</p>
   </section>
 
   <section class="card" aria-labelledby="s3">
@@ -142,18 +220,98 @@ footer a{color:var(--muted)}
 
 <script>
 (function(){
+  var BOOKING = "https://api.leadconnectorhq.com/widget/booking/UlN0jTSGOfQhAuJX2lzt";
+  var DONE_KEY = "nc-setup-sent";
+  var $ = function(id){ return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
   var names = {starter:"Starter plan", growth:"Growth plan", pro:"Pro plan", "starter-yearly":"Starter plan (yearly)", "growth-yearly":"Growth plan (yearly)"};
   var plan = (q.get("plan") || "").toLowerCase();
+  var form = $("setup-form");
   if (names[plan]) {
-    document.getElementById("plan-pill").textContent = "Payment received · " + names[plan];
-    document.getElementById("plan-field").value = plan;
-    if (/-yearly$/.test(plan)) document.getElementById("term-note").textContent = "Your plan is paid for 12 months.";
+    $("plan-pill").textContent = "Payment received · " + names[plan];
+    $("plan-field").value = plan;
+    if (/-yearly$/.test(plan)) $("term-note").textContent = "Your plan is paid for 12 months.";
   }
-  if (q.get("sent") === "1") {
-    document.getElementById("setup-form").classList.add("hidden");
-    document.getElementById("thanks").classList.remove("hidden");
+  form.action = "/welcome.html?sent=1" + (plan ? "&plan=" + encodeURIComponent(plan) : "");
+
+  // Website questions: Growth only. Unknown plan: show them, marked optional.
+  var isGrowth = /^growth/.test(plan);
+  if (plan && !isGrowth) $("growth-group").classList.add("hidden");
+  if (isGrowth) {
+    $("growth-note").textContent = "";
+    $("different").required = true; $("domain").required = true;
+    ["different","domain"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
   }
+
+  $("no-ein").addEventListener("change", function(){
+    var e = $("ein"); e.disabled = this.checked; e.required = !this.checked;
+    if (this.checked) e.value = "";
+    $("ein-star").style.visibility = this.checked ? "hidden" : "visible";
+  });
+  $("phone-company").addEventListener("change", function(){
+    $("company-other-wrap").classList.toggle("hidden", !/^(Other|Landline|Phone system)/.test(this.value));
+  });
+
+  function showBooking(data){
+    var b = $("booking");
+    if (!b.firstChild) {
+      var url = BOOKING;
+      if (data) {
+        var p = new URLSearchParams(), n = (data.get("owner-name") || "").trim().split(/\s+/);
+        if (n[0]) p.set("first_name", n[0]);
+        if (n.length > 1) p.set("last_name", n.slice(1).join(" "));
+        if (data.get("email")) p.set("email", data.get("email"));
+        if (data.get("call-number")) p.set("phone", data.get("call-number"));
+        if (String(p)) url += "?" + p;
+      }
+      var f = document.createElement("iframe");
+      f.src = url; f.title = "Pick a time for your setup call";
+      f.id = "UlN0jTSGOfQhAuJX2lzt_booking"; f.setAttribute("scrolling", "no");
+      b.appendChild(f);
+    }
+    b.classList.remove("hidden"); $("locked").classList.add("hidden");
+  }
+  function markDone(){
+    form.classList.add("hidden"); $("thanks").classList.remove("hidden");
+    try { localStorage.setItem(DONE_KEY, "1"); } catch(e) {}
+  }
+
+  var sentBefore = false;
+  try { sentBefore = localStorage.getItem(DONE_KEY) === "1"; } catch(e) {}
+  if (q.get("sent") === "1" || sentBefore) { markDone(); showBooking(null); }
+
+  function fail(msg, el){
+    var err = $("form-err"); err.textContent = msg; err.classList.remove("hidden");
+    var box = el && el.closest("label, fieldset");
+    if (box) box.parentNode.insertBefore(err, box); else $("send-btn").parentNode.insertBefore(err, $("send-btn"));
+    if (el) el.focus({preventScroll:true});
+    (box || err).scrollIntoView({block:"center"});
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    $("form-err").classList.add("hidden");
+    var bad = Array.prototype.find.call(form.elements, function(el){ return el.willValidate && !el.checkValidity(); });
+    if (bad) {
+      var name = bad.closest("label, fieldset");
+      var label = name ? (name.querySelector("legend") || name).firstChild.textContent.trim() : "a question";
+      return fail('Please answer this one: "' + label + '"', bad);
+    }
+    var ein = $("ein");
+    if (!ein.disabled) {
+      var v = ein.value.trim();
+      if (/^\d{3}-\d{2}-\d{4}$/.test(v)) return fail("That looks like a Social Security number. We only need the EIN (written like 12-3456789). No EIN? Tick \"I don't have an EIN.\"", ein);
+      if (v.replace(/\D/g, "").length !== 9) return fail("The EIN should be 9 digits, like 12-3456789. No EIN? Tick \"I don't have an EIN.\"", ein);
+    }
+    var btn = $("send-btn"); btn.disabled = true; btn.textContent = "Sending...";
+    var data = new FormData(form);
+    fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(data).toString()})
+      .then(function(r){ if (!r.ok) throw new Error(r.status); markDone(); showBooking(data); $("step2").scrollIntoView({behavior:"smooth"}); })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = "Send and pick a call time";
+        fail("Something went wrong sending your answers. Please try again. Still stuck? Call or text Chris at (530) 377-3109.");
+      });
+  });
 })();
 </script>
 <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
