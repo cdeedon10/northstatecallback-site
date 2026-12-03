@@ -290,6 +290,21 @@ footer a:hover{color:var(--ink)}
 .getting ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .getting li{display:flex;gap:12px;align-items:flex-start;color:var(--body);font-size:.96rem}
 .getting li span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+/* calculator */
+.calc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 22px;box-shadow:var(--shadow);max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.calc-in{display:flex;flex-direction:column;gap:20px}
+.calc-in label{display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-weight:600;color:var(--ink);font-size:.98rem}
+.calc-in output{font-weight:800;color:var(--brand);font-variant-numeric:tabular-nums}
+.calc-in input{grid-column:1/-1;width:100%;accent-color:var(--brand);height:28px}
+.calc-out{background:var(--brand-soft);border-radius:14px;padding:20px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.calc-out span{color:var(--muted);font-weight:600;font-size:.9rem}
+.calc-out b{font-size:clamp(1.8rem,7vw,2.4rem);font-weight:800;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.calc-out p{color:var(--body);font-size:.95rem}
+/* local */
+.local{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.local svg{display:block;width:100%;height:auto;max-height:180px}
+.towns{padding:12px 16px;font-size:.95rem;color:var(--body)}
+.towns b{color:var(--ink)}
 /* polish */
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% 10%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%),radial-gradient(700px 380px at 0% 0%,var(--brand-soft),transparent 70%),var(--bg)}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
@@ -835,6 +850,28 @@ h2{font-weight:800;letter-spacing:-.03em}
 
 
 
+<section id="calc">
+  <div class="wrap">
+    <div class="calc">
+      <div class="head center" style="margin-bottom:8px">
+        <span class="kicker">Quick math</span>
+        <h2>What are missed calls costing you?</h2>
+        <p class="sub">Move the sliders to match your shop. This is only an estimate.</p>
+      </div>
+      <div class="calc-in">
+        <label>Missed calls a week <output id="c-calls">5</output><input type="range" id="r-calls" min="1" max="30" value="5"></label>
+        <label>Your average job <output id="c-job">$400</output><input type="range" id="r-job" min="100" max="5000" step="50" value="400"></label>
+        <label>Missed callers who would have hired you <output id="c-rate">25%</output><input type="range" id="r-rate" min="5" max="75" step="5" value="25"></label>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <span>Work you may be losing</span>
+        <b id="c-month">$2,167 a month</b>
+        <p id="c-note">Starter is $197 a month. Getting back just 1 job a month covers it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band">
   <div class="wrap">
     <div class="about">
@@ -842,6 +879,18 @@ h2{font-weight:800;letter-spacing:-.03em}
         <span class="kicker">Who you're working with</span>
         <h2>A local business, not a call center.</h2>
         <p>Northstate Callback is run by Chris, right here in Redding. You work with one person who sets everything up, knows your account, and picks up when you call. If something isn't working, you text Chris and it gets fixed.</p>
+        <div class="local">
+        <svg viewBox="0 0 600 200" role="img" aria-label="Drawing of Mount Shasta over the hills near Redding" preserveAspectRatio="xMidYMax slice">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
+          <rect width="600" height="200" fill="url(#sky)"/>
+          <circle cx="480" cy="52" r="22" fill="#fde68a"/>
+          <path d="M120 200 L262 52 Q276 40 290 50 L330 86 L352 74 L470 200 Z" fill="#64748b"/>
+          <path d="M240 75 L262 52 Q276 40 290 50 L330 86 L352 74 L372 96 L346 92 L326 104 L300 84 L280 98 L262 84 Z" fill="#f8fafc"/>
+          <path d="M0 200 L0 150 Q90 118 180 142 T360 140 T600 128 L600 200 Z" fill="#3f6212"/>
+          <path d="M0 200 L0 172 Q120 150 240 168 T480 160 T600 166 L600 200 Z" fill="#365314"/>
+        </svg>
+        <p class="towns"><b>Serving the North State:</b> Redding, Anderson, Shasta Lake, Palo Cedro, Cottonwood and nearby towns.</p>
+      </div>
       </div>
       <ul class="promises">
         <li><span class="f-ic"><svg><use href="#i-phone"/></svg></span><div><b>One point of contact</b><span>Same person from setup to support. No ticket queue.</span></div></li>
@@ -960,6 +1009,23 @@ h2{font-weight:800;letter-spacing:-.03em}
     else if(e.key==='End'){e.preventDefault();go(n-1)}
   });
   update();
+})();
+</script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var calls=$("r-calls"),job=$("r-job"),rate=$("r-rate");
+  if(!calls)return;
+  function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
+  function upd(){
+    var c=+calls.value,j=+job.value,r=+rate.value;
+    $("c-calls").textContent=c; $("c-job").textContent=money(j); $("c-rate").textContent=r+"%";
+    var m=c*(52/12)*j*(r/100);
+    $("c-month").textContent=money(m)+" a month";
+    var need=Math.ceil(197/j);
+    $("c-note").textContent="Starter is $197 a month. Getting back just "+need+" job"+(need>1?"s":"")+" a month covers it.";
+  }
+  [calls,job,rate].forEach(function(e){e.addEventListener("input",upd)}); upd();
 })();
 </script>
 </body>
