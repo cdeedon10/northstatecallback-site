@@ -18,15 +18,15 @@
 <style>
 /* Layout: light gray page with white cards. Sticky top nav, hero with app preview, alternating light-gray / slightly darker gray bands, one blue accent, sticky call bar on phones. */
 :root{
-  --bg:#f1f4f8;
-  --band:#e7ecf2;
+  --bg:#e3e8ef;
+  --band:#d8dfe9;
   --ink:#0f172a;
   --body:#334155;
-  --muted:#526075;
-  --line:#e2e8f0;
+  --muted:#475569;
+  --line:#d3dbe6;
   --brand:#1d4ed8;
   --brand-hover:#1e40af;
-  --brand-soft:#eff4ff;
+  --brand-soft:#e8efff;
   --on-brand:#ffffff;
   --good:#16a34a;
   --miss:#dc2626;
@@ -401,6 +401,13 @@ footer a:hover{color:var(--ink)}
 @media (min-width:720px){.slide{flex-basis:calc((100% - 16px)/2)}.slide-art{height:330px}}
 @media (min-width:1040px){.slide{flex-basis:calc((100% - 32px)/3)}}
 @media (prefers-reduced-motion:reduce){.tour-track{scroll-behavior:auto}}
+/* polish */
+.kicker{text-transform:uppercase;letter-spacing:.08em;font-size:.78rem;font-weight:700}
+h2{font-weight:800;letter-spacing:-.03em}
+.plan{box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -14px rgba(15,23,42,.18)}
+.btn-primary{box-shadow:0 1px 2px rgba(29,78,216,.25),0 6px 16px -6px rgba(29,78,216,.5)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding-inline:18px;margin-bottom:10px}
+.faq{border-top:0}
 </style>
 </head>
 <body>
