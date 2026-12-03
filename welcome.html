@@ -282,7 +282,10 @@ footer a{color:var(--muted)}
 
   function fail(msg, el){
     var err = $("form-err"); err.textContent = msg; err.classList.remove("hidden");
-    if (el) { el.focus(); el.scrollIntoView({block:"center"}); }
+    var box = el && el.closest("label, fieldset");
+    if (box) box.parentNode.insertBefore(err, box); else $("send-btn").parentNode.insertBefore(err, $("send-btn"));
+    if (el) el.focus({preventScroll:true});
+    (box || err).scrollIntoView({block:"center"});
   }
 
   form.addEventListener("submit", function(ev){
@@ -292,7 +295,7 @@ footer a{color:var(--muted)}
     if (bad) {
       var name = bad.closest("label, fieldset");
       var label = name ? (name.querySelector("legend") || name).firstChild.textContent.trim() : "a question";
-      return fail('Please answer: "' + label + '"', bad.type === "radio" ? null : bad);
+      return fail('Please answer this one: "' + label + '"', bad);
     }
     var ein = $("ein");
     if (!ein.disabled) {
