@@ -259,6 +259,32 @@ footer a:hover{color:var(--ink)}
   .flow li:not(:last-child)::before{content:"";position:absolute;top:44px;right:-19px;width:20px;height:2px;background:var(--line)}
 }
 
+/* website promo */
+.web{display:grid;gap:36px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 24px;box-shadow:var(--shadow)}
+.web-copy{display:flex;flex-direction:column;gap:16px}
+.web-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.web-list li{display:flex;gap:10px;align-items:flex-start}
+.web-list svg{width:20px;height:20px;color:var(--brand);flex:none;margin-top:3px}
+.web-list b{color:var(--ink)}
+.web-btns{display:flex;flex-wrap:wrap;gap:12px}
+.web-btns .btn{flex:1 1 220px}
+.web .note{font-size:.9rem;color:var(--muted)}
+.web-mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);font-size:.85rem;max-width:420px;width:100%;justify-self:center;box-shadow:var(--shadow)}
+.web-mock .bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.web-mock .bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.web-mock .bar span{margin-left:8px;color:var(--muted);font-size:.78rem}
+.mock-hero{display:flex;flex-direction:column;gap:4px;padding:22px 16px;background:linear-gradient(135deg,#1d4ed8,#1e3a8a);color:#dbeafe}
+.mock-hero b{color:#fff;font-size:1.15rem}
+.mock-hero em{font-style:normal;margin-top:8px;align-self:flex-start;background:#fff;color:#1d4ed8;font-weight:700;padding:6px 10px;border-radius:8px}
+.mock-row{display:flex;gap:8px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line);color:var(--body)}
+.mock-row span:first-child{color:#f59e0b}
+.mock-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:14px 16px}
+.mock-grid i{font-style:normal;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--ink);font-weight:600}
+.mock-btn{margin:0 16px 16px;text-align:center;background:var(--brand);color:#fff;font-weight:700;border-radius:8px;padding:10px}
+@media (min-width:900px){.web{grid-template-columns:1.15fr 1fr;padding:48px}}
+.nav-links{gap:22px}.nav-links a,.nav-phone,.nav .logo{white-space:nowrap}
+@media (max-width:1239px){.nav-phone{display:none!important}}
+@media (max-width:1099px){.nav-wide{display:none}}
 /* polish */
 .hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 85% 10%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%),radial-gradient(700px 380px at 0% 0%,var(--brand-soft),transparent 70%),var(--bg)}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
@@ -435,8 +461,9 @@ h2{font-weight:800;letter-spacing:-.03em}
     <nav class="nav-links" aria-label="Main">
       <a href="#pricing">Pricing</a>
       <a href="#what">What we do</a>
+      <a href="#website">Websites</a>
       <a href="#features">Features</a>
-      <a href="#how">Getting started</a>
+      <a class="nav-wide" href="#how">Getting started</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="nav-phone" href="tel:+15303773109">(530) 377-3109</a>
@@ -447,6 +474,7 @@ h2{font-weight:800;letter-spacing:-.03em}
     <nav class="wrap" aria-label="Mobile">
       <a href="#pricing">Pricing</a>
       <a href="#what">What we do</a>
+      <a href="#website">Websites</a>
       <a href="#features">Features</a>
       <a href="#how">Getting started</a>
       <a href="#faq">FAQ</a>
@@ -471,6 +499,7 @@ h2{font-weight:800;letter-spacing:-.03em}
         <li><svg><use href="#i-check"/></svg>Keep your phone number</li>
         <li><svg><use href="#i-check"/></svg>Month to month</li>
         <li><svg><use href="#i-check"/></svg>We set it all up</li>
+        <li><svg><use href="#i-check"/></svg>No website? We build one</li>
       </ul>
     </div>
 
@@ -557,6 +586,37 @@ h2{font-weight:800;letter-spacing:-.03em}
       <li><span class="flow-ic good"><svg><use href="#i-star"/></svg></span><b>You do the job, we ask for the review</b><p>When it's done, the customer gets a polite text asking for a Google review.</p></li>
     </ol>
     <p class="flow-foot">Growth and Pro add a website, online booking, estimate follow-ups and more. <a href="#features">See every feature</a></p>
+  </div>
+</section>
+
+<section id="website">
+  <div class="wrap">
+    <div class="web">
+      <div class="web-copy">
+        <span class="kicker">Growth plan</span>
+        <h2>No website? We'll build you one.</h2>
+        <p class="sub">Most people look you up before they call. If they can't find a real website, they call the next shop. The Growth plan includes a website made for your business, and we keep it running.</p>
+        <ul class="web-list">
+          <li><svg><use href="#i-check"/></svg><span><b>Built for you.</b> Send us your photos and a few details. We write it and set it up.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Looks great on phones.</b> That's where your customers look.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Shows your services, towns and real Google reviews.</b></span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Customers can text you or book online</b> right from the site.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Your own web address.</b> Already have one? We use it. If not, we get one for you.</span></li>
+        </ul>
+        <div class="web-btns">
+          <a class="btn btn-primary" href="agreement.html?plan=growth">Get Growth, $297/month</a>
+          <a class="btn btn-outline" href="https://api.northstatecallback.com/preview/FAVfJpc0pMaH7HiXDJRr" target="_blank" rel="noopener">See a sample site</a>
+        </div>
+        <p class="note">No setup fee. Your website is included in the monthly price.</p>
+      </div>
+      <div class="web-mock" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span>yourshop.com</span></div>
+        <div class="mock-hero"><b>Your Shop Name</b><span>Plumbing · Redding &amp; Anderson</span><em>Call or text (530) 555-0123</em></div>
+        <div class="mock-row"><span>★★★★★</span><span>"Showed up same day. Fair price."</span></div>
+        <div class="mock-grid"><i>Repairs</i><i>Water heaters</i><i>Drains</i><i>Remodels</i></div>
+        <div class="mock-btn">Book online</div>
+      </div>
+    </div>
   </div>
 </section>
 
