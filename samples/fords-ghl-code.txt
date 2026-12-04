@@ -113,6 +113,11 @@
 
 .fd{font-family:"Source Sans 3",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:17px;line-height:1.6}
 .fd .sample{background:#000;color:#ddd;font-size:14px;padding:8px max(5vw,16px);text-align:center}
+/* GHL wrappers: let this block run edge to edge */
+.c-section:has(.fd){padding:0!important}
+.c-row:has(.fd),.c-column:has(.fd){padding:0!important;margin:0!important}
+.c-row:has(.fd)>.inner,.c-section:has(.fd)>.inner{max-width:none!important;width:100%!important}
+.custom-code-container:has(.fd){padding:0!important;margin:0!important}
 </style>
 <div class="fd">
 
