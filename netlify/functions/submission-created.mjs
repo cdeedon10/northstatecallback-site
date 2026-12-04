@@ -35,6 +35,9 @@ const FIELDS = [
   ["different", "What makes them different"],
   ["domain", "Web address they own"],
   ["reviews", "Favorite reviews"],
+  ["booking-mode", "Booking: book a time or send a request"],
+  ["booking-hours", "Booking: days and hours"],
+  ["job-length", "Booking: typical job length"],
   ["other-notes", "Other notes"],
 ];
 
