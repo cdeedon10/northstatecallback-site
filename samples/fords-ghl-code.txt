@@ -118,6 +118,7 @@
 .c-row:has(.fd),.c-column:has(.fd){padding:0!important;margin:0!important}
 .c-row:has(.fd)>.inner,.c-section:has(.fd)>.inner{max-width:none!important;width:100%!important}
 .custom-code-container:has(.fd){padding:0!important;margin:0!important}
+@media(max-width:700px){.fd footer.band{padding-bottom:110px!important}}
 </style>
 <div class="fd">
 
