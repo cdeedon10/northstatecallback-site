@@ -666,6 +666,19 @@ h1,h2{text-shadow:none!important}
 .plan:not(.plan-pro):not(.pop){background:rgba(14,16,34,.88)!important}
 .plan.pop{background:linear-gradient(180deg,rgba(45,212,191,.10),rgba(14,16,34,.92) 40%)!important}
 .band,.appsec{background:rgba(10,12,28,.55)!important}
+</style><style id="about-chris">
+.me{display:grid;gap:32px;align-items:center;max-width:980px;margin:0 auto}
+@media (min-width:760px){.me{grid-template-columns:260px minmax(0,1fr);gap:48px}}
+.me-photo{width:min(260px,46vw);aspect-ratio:1;border-radius:28px;margin:0 auto;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,rgba(45,212,191,.45),rgba(45,212,191,.08) 55%,transparent 75%),#12142a;border:1px solid var(--line);box-shadow:0 30px 70px -30px rgba(45,212,191,.45);overflow:hidden}
+.me-photo span{font:600 5.5rem/1 "Saira",var(--font);font-stretch:118%;color:#fff;opacity:.9}
+.me-photo img{width:100%;height:100%;object-fit:cover}
+.me-copy{display:flex;flex-direction:column;gap:14px}
+.me-copy p{max-width:60ch}
+.me-list{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.me-list li{display:flex;gap:10px;align-items:center}
+.me-list svg{width:18px;height:18px;color:var(--brand);flex:none}
+.me-contact{color:var(--muted);font-size:.95rem}
+.me-contact a{color:var(--brand)}
 </style></head>
 <body><div class="space" aria-hidden="true"><i class="neb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i></div>
 
@@ -694,6 +707,7 @@ h1,h2{text-shadow:none!important}
       <a href="#app">The app</a>
             <a href="#website">Websites</a>
       <a href="#features">Features</a>
+      <a class="nav-wide" href="#about">About</a>
       <a class="nav-wide" href="#how">Getting started</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -707,6 +721,7 @@ h1,h2{text-shadow:none!important}
       <a href="#app">The app</a>
             <a href="#website">Websites</a>
       <a href="#features">Features</a>
+      <a href="#about">About</a>
       <a href="#how">Getting started</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
@@ -845,6 +860,25 @@ h1,h2{text-shadow:none!important}
   </div>
 </section>
 
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="me">
+      <div class="me-photo" role="img" aria-label="Chris"><span>C</span></div>
+      <div class="me-copy">
+        <span class="kicker">Who you're working with</span>
+        <h2>Hi, I'm Chris.</h2>
+        <p>I set up every account myself: your app, your texts and your website. You never have to touch a setting. When you need something, you text me directly, and I fix it.</p>
+        <ul class="me-list">
+          <li><svg><use href="#i-check"/></svg>One person from setup to support</li>
+          <li><svg><use href="#i-check"/></svg>No call center, no ticket queue</li>
+          <li><svg><use href="#i-check"/></svg>Monthly plans, cancel any time</li>
+        </ul>
+        <p class="me-contact">Text <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="what band" id="how">
   <div class="wrap">
     <div class="head center">
@@ -898,29 +932,16 @@ h1,h2{text-shadow:none!important}
   <div class="wrap">
     <div class="head center">
       <span class="kicker">What you get</span>
-      <h2>Tap through every feature.</h2>
-      <p class="sub">Swipe or use the arrows. Every plan gets the first four. We set all of it up for you.</p>
+      <h2>See what it does for you.</h2>
+      <p class="sub">The five things that bring in work. Every plan gets the first two. We set all of it up for you.</p>
     </div>
     <div class="tour-groups" role="group" aria-label="Jump to plan">
       <button type="button" data-go="0" aria-pressed="true">Every plan</button>
-      <button type="button" data-go="4" aria-pressed="false">Growth adds</button>
-      <button type="button" data-go="9" aria-pressed="false">Radiant adds</button>
+      <button type="button" data-go="2" aria-pressed="false">Growth adds</button>
     </div>
     <div class="tour" aria-roledescription="carousel" aria-label="Features by plan">
       <div class="tour-track" id="tour-track" tabindex="0" aria-label="Feature slides. Use left and right arrow keys to move.">
-
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="1 of 13: One inbox">
-          <div class="slide-art"><span class="ex">Example</span>
-            <div class="m" role="img" aria-label="Example inbox with messages from a text, a missed call and a website chat">
-              <div class="m-bar">Inbox</div>
-              <div class="m-row"><span class="av"><svg><use href="#i-chat"/></svg></span><div><b>New caller</b><span class="t">Can you pump the tank Friday?</span></div><span class="src">Text</span></div>
-              <div class="m-row"><span class="av"><svg><use href="#i-chat"/></svg></span><div><b>(530) 555-0188</b><span class="t">Do you work weekends?</span></div><span class="src">Missed call</span></div>
-              <div class="m-row"><span class="av"><svg><use href="#i-chat"/></svg></span><div><b>Website visitor</b><span class="t">How much for a pump check?</span></div><span class="src">Website</span></div>
-            </div>
-          </div>
-          <div class="slide-copy"><span class="ptag all">Every plan</span><h3>All your customers in one app</h3><p>Every customer, number and message in one app on your phone: calls, texts, and website chats on Growth. Text anyone from your business number, right from the truck.</p></div>
-        </article>
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 13: Missed-call text-back">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Missed-call text-back">
           <div class="slide-art"><span class="ex">Example</span>
             <div class="m" role="img" aria-label="Example: missed call, automatic text, customer reply">
               <div class="m-bar">(530) 555-0142</div>
@@ -934,7 +955,7 @@ h1,h2{text-shadow:none!important}
           <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Missed-call text-back</h3><p>Every missed caller gets a text from your shop right away, so they wait for you instead of calling the next guy.</p></div>
         </article>
 
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 13: Review requests">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Review requests">
           <div class="slide-art"><span class="ex">Example</span>
             <div class="m" role="img" aria-label="Example: review request text after a job">
               <div class="m-bar">After the job</div>
@@ -947,33 +968,7 @@ h1,h2{text-shadow:none!important}
           <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Review request after every job</h3><p>Mark a job done and that customer gets a polite text asking for a Google review. Every customer gets the same ask, so you never forget.</p></div>
         </article>
 
-
-
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 13: Monthly text summary">
-          <div class="slide-art"><span class="ex">Example</span>
-            <div class="m" role="img" aria-label="Example: a monthly summary text sent to the shop owner">
-              <div class="m-bar">Ardeon Systems</div>
-              <div class="m-body">
-                <div class="bubble b-in">Your monthly summary: 9 missed calls texted back, 6 replies, 4 review requests sent. Reply CALL and we'll walk you through it.<small>1st of the month</small></div>
-                <div class="bubble b-out">Call me after 4<small>you</small></div>
-              </div>
-            </div>
-          </div>
-          <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Monthly text summary</h3><p>Once a month we text you a short summary of what it caught for you. No logins needed.</p></div>
-        </article>
-
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 13: A new website">
-          <div class="slide-art"><span class="ex">Example</span>
-            <div class="m" role="img" aria-label="Example: a simple website for your shop with call and book buttons">
-              <div class="m-bar"><span class="m-dots"><i></i><i></i><i></i></span><span class="m-url">yourshop.com</span></div>
-              <div class="m-hero"><b>Your Shop Name</b><span style="color:var(--muted)">Septic pumping and repair</span><div class="m-btns"><span class="m-btn">Call now</span><span class="m-btn alt">Book online</span></div></div>
-              <div class="m-body"><span class="sk" style="width:90%"></span><span class="sk" style="width:75%"></span><span class="sk" style="width:82%"></span></div>
-            </div>
-          </div>
-          <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>A new website for your shop</h3><p>A clean, fast site that works on phones, with your number and a book button right up top.</p></div>
-        </article>
-
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="6 of 13: Website chat">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Website chat">
           <div class="slide-art"><span class="ex">Example</span>
             <div class="m" role="img" aria-label="Example: website chat box that sends the message to your phone as a text" style="height:226px;position:relative">
               <div class="m-bar"><span class="m-dots"><i></i><i></i><i></i></span><span class="m-url">yourshop.com</span></div>
@@ -984,7 +979,7 @@ h1,h2{text-shadow:none!important}
           <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>Website chat that lands in your app</h3><p>Visitors type a question on your site. It shows up in your app, and you answer them by text.</p></div>
         </article>
 
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="7 of 13: Online booking">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Online booking">
           <div class="slide-art"><span class="ex">Example</span>
             <div class="m" role="img" aria-label="Example: pick a time online, then an automatic reminder text">
               <div class="m-bar">Book a visit · Thursday</div>
@@ -998,7 +993,7 @@ h1,h2{text-shadow:none!important}
           <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>Online booking with reminders</h3><p>Customers pick a time that works for you, and get a reminder text the day before so fewer people forget.</p></div>
         </article>
 
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="8 of 13: Estimate follow-ups">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Estimate follow-ups">
           <div class="slide-art"><span class="ex">Example</span>
             <div class="m" role="img" aria-label="Example: automatic follow-up texts after you send an estimate">
               <div class="m-bar">Estimate follow-up</div>
@@ -1013,80 +1008,10 @@ h1,h2{text-shadow:none!important}
           <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>Follow-ups on estimates</h3><p>Quotes don't go quiet. A friendly follow-up text goes out for you if they haven't answered.</p></div>
         </article>
 
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="9 of 13: Monthly results report">
-          <div class="slide-art"><span class="ex">Example</span>
-            <div class="m" role="img" aria-label="Example: a monthly report with bars for missed calls caught, review requests, bookings and estimate follow-ups">
-              <div class="m-bar">Monthly results</div>
-              <div class="m-body m-bars">
-                <div>Missed calls caught<i style="width:80%"></i></div>
-                <div>Review requests<i style="width:62%"></i></div>
-                <div>Online bookings<i style="width:45%"></i></div>
-                <div>Estimates followed up<i style="width:55%"></i></div>
-                <div class="m-note" style="display:block">Your real numbers, every month</div>
-              </div>
-            </div>
-          </div>
-          <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>Monthly results report</h3><p>Each month we send you a simple report of what came in and what it turned into, so you can tell if it's paying off.</p></div>
-        </article>
-
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="10 of 13: AI receptionist">
-          <div class="slide-art"><span class="ex">Example</span>
-            <div class="m" role="img" aria-label="Example: after-hours call answered by an AI receptionist and a summary texted to you">
-              <div class="m-bar">After-hours call · 9:42 PM</div>
-              <div class="m-body">
-                <div class="bubble b-out">Thanks for calling Your Shop Name. This call may be recorded. I can take your details and get you a call back. What's going on?<small>AI receptionist</small></div>
-                <div class="bubble b-in">Our well pump stopped. No water at all.<small>Caller</small></div>
-                <div class="m-note">Summary and callback number texted to you</div>
-              </div>
-            </div>
-          </div>
-          <div class="slide-copy"><span class="ptag pro">Radiant · being tested</span><h3>AI receptionist after hours</h3><p>When you're off the clock, calls still get answered, details get taken, and you get a text summary.</p></div>
-        </article>
-
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="11 of 13: Win-back texts">
-          <div class="slide-art"><span class="ex">Example</span>
-            <div class="m" role="img" aria-label="Example: a text to a past customer offering a yearly service">
-              <div class="m-bar">Past customers</div>
-              <div class="m-body">
-                <div class="bubble b-out">Hi, it's Your Shop Name. It's been about a year since we serviced your well pump. Want us to check it before summer? Reply STOP to opt out.<small>automatic</small></div>
-                <div class="bubble b-in">Yes, put us down for May.<small>reply</small></div>
-              </div>
-            </div>
-          </div>
-          <div class="slide-copy"><span class="ptag pro">Radiant</span><h3>Win-back texts to past customers</h3><p>Repeat work from people who already know you, like yearly pump-outs and service checks.</p></div>
-        </article>
-
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="12 of 13: Invoice reminders and text-to-pay">
-          <div class="slide-art"><span class="ex">Example</span>
-            <div class="m" role="img" aria-label="Example: invoice text with a pay link, marked paid">
-              <div class="m-bar">Invoice</div>
-              <div class="m-body">
-                <div class="bubble b-out">Your invoice from Your Shop Name is ready. Pay by card here: [link]<small>automatic</small></div>
-                <div class="bubble b-out">Friendly reminder: your invoice is still open. Pay here: [link]<small>3 days later · automatic</small></div>
-                <span class="m-paid">Paid by card</span>
-              </div>
-            </div>
-          </div>
-          <div class="slide-copy"><span class="ptag pro">Radiant</span><h3>Invoice reminders and text-to-pay</h3><p>Customers pay from a text link, and reminders go out for you so you're not chasing money.</p></div>
-        </article>
-
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="13 of 13: Google Business posts and review replies">
-          <div class="slide-art"><span class="ex">Example</span>
-            <div class="m" role="img" aria-label="Example: a post on your Google Business Profile and a reply to a review">
-              <div class="m-bar">Your Google Business Profile</div>
-              <div class="m-body">
-                <div style="border:1px solid var(--line);border-radius:10px;padding:10px"><b style="color:var(--ink)">New post</b><br>Now booking spring pump-outs.</div>
-                <div style="border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:6px"><span class="stars" aria-hidden="true">★★★★★</span><span class="sk" style="width:80%"></span><span style="color:var(--body)"><b style="color:var(--ink)">Your reply:</b> Thanks for having us out. Glad we could help.</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="slide-copy"><span class="ptag pro">Radiant</span><h3>Google posts and review replies</h3><p>Your Google profile stays active with regular posts, and every review gets a reply.</p></div>
-        </article>
-
       </div>
       <div class="tour-nav">
         <button type="button" id="tour-prev" aria-label="Previous feature"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="tour-mid"><div class="dots" id="tour-dots" aria-hidden="true"></div><span class="tour-count" id="tour-count" aria-live="polite">1 of 13</span></div>
+        <div class="tour-mid"><div class="dots" id="tour-dots" aria-hidden="true"></div><span class="tour-count" id="tour-count" aria-live="polite">1 of 5</span></div>
         <button type="button" id="tour-next" aria-label="Next feature"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
@@ -1117,22 +1042,6 @@ h1,h2{text-shadow:none!important}
         <b id="c-month">$2,167 a month</b>
         <p id="c-note">Starter is $197 a month. Getting back just 1 job a month covers it.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <div class="about">
-      <div class="about-copy">
-        <span class="kicker">Who you're working with</span>
-        <h2>Done for you, start to finish.</h2>
-        <p>We set everything up for you: the text-back, the review texts, your website, and the app on your phone with all your customers in it. You never have to touch a setting. If something isn't working, you text us and it gets fixed.</p>
-      </div>
-      <ul class="promises">
-        <li><span class="f-ic"><svg><use href="#i-phone"/></svg></span><div><b>One point of contact</b><span>You deal with Chris, from setup to support. No ticket queue.</span></div></li>
-        <li><span class="f-ic"><svg><use href="#i-check"/></svg></span><div><b>Set up for you</b><span>Wording, settings and testing done with you, start to finish.</span></div></li>
-      </ul>
     </div>
   </div>
 </section>
@@ -1232,7 +1141,7 @@ h1,h2{text-shadow:none!important}
     dots.forEach(function(d,i){d.className=(i>=best&&i<last)?'on':''});
     count.textContent=pv>1?(best+1)+'–'+last+' of '+n:(best+1)+' of '+n;
     prev.disabled=best<=0;next.disabled=last>=n;
-    var g=best>=10?2:best>=5?1:0;
+    var g=best>=2?1:0;
     groups.forEach(function(b,i){b.setAttribute('aria-pressed',String(i===g))});
   }
   var t;track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(update,80)},{passive:true});
