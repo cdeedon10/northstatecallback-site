@@ -462,7 +462,7 @@ var PLANS = {
   growth:  ["Growth plan","$297/month","Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report."],
   "starter-yearly": ["Starter plan, yearly","$1,938/year","Missed-call text-back, a phone app with all your customers that you can text them from, review requests to every customer, and a monthly text summary. Paid once up front for 12 months. That works out to $161.50 a month (18% off, saves $426)."],
   "growth-yearly":  ["Growth plan, yearly","$2,922/year","Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report. Paid once up front for 12 months. That works out to $243.50 a month (18% off, saves $642)."],
-  pro:     ["Pro plan","$497/month","Everything in Growth, plus an after-hours AI receptionist, win-back texts, invoice reminders with text-to-pay, and Google Business posts and review replies. Pro is still being tested; Chris will confirm availability."]
+  pro:     ["Radiant plan","$497/month","Everything in Growth, plus an after-hours AI receptionist, win-back texts, invoice reminders with text-to-pay, and Google Business posts and review replies. Pro is still being tested; Chris will confirm availability."]
 };
 (function(){
   var q = new URLSearchParams(location.search);
@@ -484,7 +484,7 @@ var PLANS = {
     else { btn.href = "#"; btn.setAttribute("aria-disabled","true"); }
   }
   if (!ready) {
-    btn.textContent = base === "pro" ? "Pro is by request" : "Online payment coming soon";
+    btn.textContent = base === "pro" ? "Radiant is by request" : "Online payment coming soon";
     note.innerHTML = 'Call or text Chris at <a href="tel:+15303773109">(530) 377-3109</a> to get started.';
   }
   box.addEventListener("change", update); update();

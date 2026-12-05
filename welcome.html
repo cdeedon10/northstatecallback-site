@@ -271,7 +271,7 @@ h1{font-weight:600}
   var DONE_KEY = "nc-setup-sent";
   var $ = function(id){ return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
-  var names = {starter:"Starter plan", growth:"Growth plan", pro:"Pro plan", "starter-yearly":"Starter plan (yearly)", "growth-yearly":"Growth plan (yearly)"};
+  var names = {starter:"Starter plan", growth:"Growth plan", pro:"Radiant plan", "starter-yearly":"Starter plan (yearly)", "growth-yearly":"Growth plan (yearly)"};
   var plan = (q.get("plan") || "").toLowerCase();
   var form = $("setup-form");
   if (names[plan]) {
