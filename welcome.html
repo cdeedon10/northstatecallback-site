@@ -185,7 +185,7 @@ h1,h2{text-shadow:none!important}
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="index.html"><svg class="logo-svg" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0c1a"/><g transform="translate(50 50) scale(.86) translate(-50 -50)"><ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="#2dd4bf" stroke-width="3.2" transform="rotate(-22 50 57)"/><path d="M18,90 L50,16 L82,90" fill="none" stroke="#0b0c1a" stroke-width="17" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klg)"/><clipPath id="klg"><rect x="0" y="0" width="100" height="82"/></clipPath><path d="M18,90 L50,16 L82,90" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klg)"/><clipPath id="flg"><rect x="56" y="0" width="44" height="100"/></clipPath><ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="#2dd4bf" stroke-width="3.2" transform="rotate(-22 50 57)" clip-path="url(#flg)"/><circle cx="88.11" cy="47.30" r="4.96" fill="#2dd4bf"/></g></svg><span class="wm">ARDEON<i>SYSTEMS</i></span></a>
-    <a class="nav-phone" href="tel:+15303773109">(530) 377-3109</a>
+    <a class="nav-phone" href="sms:+15303773109">Text (530) 377-3109</a>
   </div>
 </header>
 
@@ -285,7 +285,7 @@ h1,h2{text-shadow:none!important}
         </fieldset>
         <label>What days and hours can jobs be booked? <span>Example: Mon to Fri, 8 AM to 4 PM</span><input name="booking-hours" id="booking-hours"></label>
         <label>About how long does a typical job take? <span>Example: about 2 hours, or half a day</span><input name="job-length" id="job-length"></label>
-        <p class="note">Photos: text or email your logo and 5 to 10 job photos to Chris at <a href="tel:+15303773109">(530) 377-3109</a> or <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
+        <p class="note">Photos: text or email your logo and 5 to 10 job photos to Chris at <a href="sms:+15303773109">(530) 377-3109</a> or <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
       </div>
 
       <div class="group">
@@ -302,7 +302,7 @@ h1,h2{text-shadow:none!important}
     <p>About 30 minutes by phone. Chris will call you. We'll set up your phone together, so have the shop phone near you.</p>
     <div class="locked" id="locked">Finish step 1 first. Then you can pick a time here.</div>
     <div class="booking hidden" id="booking"></div>
-    <p class="note">No time that works? Call or text <a href="tel:+15303773109">(530) 377-3109</a> and we'll find one.</p>
+    <p class="note">No time that works? Text <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> and we'll find one.</p>
   </section>
 
   <section class="card" aria-labelledby="s3">
@@ -313,7 +313,7 @@ h1,h2{text-shadow:none!important}
       <li><b>Go-live</b><span>Chris tests it with a real missed call before telling you it's on.</span></li>
       <li><b>Day 7 check-in</b><span>A quick check that it's working the way you want.</span></li>
     </ol>
-    <p class="note"><span id="term-note">Your plan is month to month.</span> Questions any time: call or text Chris at <a href="tel:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
+    <p class="note"><span id="term-note">Your plan is month to month.</span> Questions any time: text Chris at <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
   </section>
 </main>
 
@@ -415,7 +415,7 @@ h1,h2{text-shadow:none!important}
       .then(function(r){ if (!r.ok) throw new Error(r.status); markDone(); showBooking(data); $("step2").scrollIntoView({behavior:"smooth"}); })
       .catch(function(){
         btn.disabled = false; btn.textContent = "Send and pick a call time";
-        fail("Something went wrong sending your answers. Please try again. Still stuck? Call or text Chris at (530) 377-3109.");
+        fail("Something went wrong sending your answers. Please try again. Still stuck? Text Chris at (530) 377-3109 or email chris@ardeonsystems.com.");
       });
   });
 })();
