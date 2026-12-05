@@ -669,6 +669,49 @@ h1,h2{text-shadow:none!important}
 </style><style id="chat-room">
 /* leave room for the chat box button on phones */
 @media (max-width:899px){.callbar{padding-right:calc(88px + env(safe-area-inset-right,0px))!important}}
+</style><style id="pop">
+/* Pop pass (Dec 5): brighter text, teal highlight words, stronger cards, bigger numbers. */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--body:#e4e6f0;--muted:#b8bccf}
+h2{font-size:clamp(2rem,4.6vw,2.9rem)!important;line-height:1.1}
+h2 .hl{color:var(--brand)}
+.head .sub,section .sub{color:#c9cde0}
+.kicker{display:inline-block;width:fit-content;padding:5px 12px;border-radius:999px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.35);letter-spacing:.18em}
+/* hero */
+.hero h1{font-size:clamp(2.8rem,7.4vw,4.6rem)!important;line-height:1.02}
+.hero h1 .hl{text-shadow:0 0 40px rgba(45,212,191,.45)!important}
+.hero .sub{font-size:1.22rem;line-height:1.6;color:#e4e6f0}
+.hero .sub b{color:#fff}
+.hero .from{font-size:1.05rem}
+.hero .from b{color:var(--brand)}
+.hero .checks{gap:10px}
+.hero .checks li{background:rgba(45,212,191,.10);border:1px solid rgba(45,212,191,.35);color:#eafffb;border-radius:999px;padding:7px 14px;font-weight:600;font-size:.92rem}
+.hero .checks svg{color:var(--brand)}
+.btn-primary{box-shadow:0 10px 30px -8px rgba(45,212,191,.7)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 14px 36px -8px rgba(45,212,191,.9)}
+.demo video{border:1px solid rgba(45,212,191,.35)!important;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 30px 80px -20px rgba(45,212,191,.35)}
+/* pricing */
+.price b{font-size:3.1rem}
+.plan{border-color:rgba(255,255,255,.14)!important}
+.plan.pop{border:2px solid var(--brand)!important;box-shadow:0 0 0 1px rgba(45,212,191,.25),0 24px 70px -18px rgba(45,212,191,.55)!important}
+.plan.pop .price b{color:#fff;text-shadow:0 0 26px rgba(45,212,191,.6)}
+.plan li{color:#e4e6f0}
+/* cards and tiles */
+.app-tiles li,.slide,.faq details,.getting,.web,.calc{border-color:rgba(255,255,255,.14)!important}
+.app-tiles li{transition:border-color .2s,transform .2s}
+.app-tiles li:hover{border-color:rgba(45,212,191,.55)!important;transform:translateY(-2px)}
+.f-ic{background:var(--brand)!important;color:#042f2e!important;box-shadow:0 8px 22px -8px rgba(45,212,191,.8)}
+.f-ic svg{color:#042f2e!important}
+/* steps: three big cards */
+.getting{background:none!important;border:0!important;padding:0!important}
+.getting ol{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px!important}
+.getting li{flex-direction:column;gap:14px!important;background:rgba(14,16,34,.88);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:24px;font-size:1rem!important;line-height:1.5}
+.getting li b{display:block;color:#fff;font-size:1.15rem;margin-bottom:2px}
+.getting li span{width:46px!important;height:46px!important;font-size:1.25rem!important;background:var(--brand)!important;color:#042f2e!important;box-shadow:0 8px 24px -6px rgba(45,212,191,.8)}
+/* calculator */
+.calc-out{background:linear-gradient(160deg,rgba(45,212,191,.18),rgba(14,16,34,.9))!important;border:1px solid rgba(45,212,191,.4)}
+.calc-out b{color:var(--brand)!important;font-size:clamp(2.4rem,8vw,3.4rem)!important;text-shadow:0 0 30px rgba(45,212,191,.45)}
+/* final call to action */
+.cta h2{font-size:clamp(2.2rem,5vw,3.2rem)!important}
 </style></head>
 <body><div class="space" aria-hidden="true"><i class="neb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i></div>
 
@@ -723,7 +766,7 @@ h1,h2{text-shadow:none!important}
     <div class="hero-copy">
       <span class="pill"><span class="dot"></span>Websites + a customer app, set up for you</span>
       <h1>Your whole business in <span class="hl">one app.</span></h1>
-      <p class="sub">All your customers and texts in one app on your phone. Missed calls get a text back right away, review requests go out after each job, and we can build you a website that sends its leads straight to the app. You just run your jobs.</p>
+      <p class="sub">Every customer and every text, in <b>one app on your phone</b>. Missed callers get a <b>text back in seconds</b>. Happy customers get asked for a <b>Google review</b>. You just run your jobs.</p>
       <p class="from">Plans from <b>$197/month</b>. Pay monthly or save 18% yearly.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text (530) 377-3109</a>
@@ -753,7 +796,7 @@ h1,h2{text-shadow:none!important}
   <div class="wrap">
     <div class="head center">
       <span class="kicker">Pricing</span>
-      <h2>Pick your plan. The app comes with all of them.</h2>
+      <h2>Pick your plan. <span class="hl">The app comes with all of them.</span></h2>
       <p class="sub">Monthly: cancel any time with 30 days' notice. Yearly: pay once for 12 months and save 18%.</p>
     </div>
     <div class="plans">
@@ -812,7 +855,7 @@ h1,h2{text-shadow:none!important}
     <div class="app-grid">
       <div class="app-copy">
         <span class="kicker">The app</span>
-        <h2>One app. Every customer. Every message.</h2>
+        <h2>One app. Every customer. <span class="hl">Every message.</span></h2>
         <p class="sub">Every plan comes with a phone app (iPhone or Android) with all your customers and messages in it. Text any customer from your business number and see every conversation in one place. We set it up and show you how it works.</p>
         <ul class="app-tiles">
           <li><span class="f-ic"><svg><use href="#i-inbox"/></svg></span><b>All your customers</b><span>Every name, number and message in one list.</span></li>
@@ -852,14 +895,14 @@ h1,h2{text-shadow:none!important}
   <div class="wrap">
     <div class="head center">
       <span class="kicker">Getting started</span>
-      <h2>Three easy steps.</h2>
+      <h2>Three <span class="hl">easy</span> steps.</h2>
       <p class="sub">You keep your phone number. We do the setup.</p>
     </div>
     <div class="getting">
       <ol>
-        <li><span>1</span>A short call about your business and how your calls come in.</li>
-        <li><span>2</span>We set it all up and show you the app. The phone carriers approve your texting, usually in 1 to 3 weeks.</li>
-        <li><span>3</span>You run your jobs. We check in after week one.</li>
+        <li><span>1</span><b>Quick call.</b> We learn about your business and how your calls come in.</li>
+        <li><span>2</span><b>We set it all up.</b> Then we show you the app. Phone carriers approve your texting, usually in 1 to 3 weeks.</li>
+        <li><span>3</span><b>You run your jobs.</b> The app does the follow-up. We check in after week one.</li>
       </ol>
     </div>
   </div>
@@ -870,7 +913,7 @@ h1,h2{text-shadow:none!important}
     <div class="web">
       <div class="web-copy">
         <span class="kicker">Growth plan</span>
-        <h2>A website that feeds your app.</h2>
+        <h2>A website that <span class="hl">feeds your app.</span></h2>
         <p class="sub">Most people look you up before they call. Growth includes a website made for your business, and every chat and booking from it lands right in your app. We keep it running.</p>
         <ul class="web-list">
           <li><svg><use href="#i-check"/></svg><span><b>Built for you.</b> Send us your photos and a few details. We write it and set it up.</span></li>
@@ -900,7 +943,7 @@ h1,h2{text-shadow:none!important}
   <div class="wrap">
     <div class="head center">
       <span class="kicker">What you get</span>
-      <h2>See what it does for you.</h2>
+      <h2>See what it <span class="hl">does for you.</span></h2>
       <p class="sub">The five things that bring in work. Every plan gets the first two. We set all of it up for you.</p>
     </div>
     <div class="tour-groups" role="group" aria-label="Jump to plan">
@@ -920,7 +963,7 @@ h1,h2{text-shadow:none!important}
               </div>
             </div>
           </div>
-          <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Missed-call text-back</h3><p>Every missed caller gets a text from your shop right away, so they wait for you instead of calling the next guy.</p></div>
+          <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Missed-call text-back</h3><p>Every missed caller gets a text from your business number right away, so they wait for you instead of calling the next guy.</p></div>
         </article>
 
         <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Review requests">
@@ -997,7 +1040,7 @@ h1,h2{text-shadow:none!important}
     <div class="calc">
       <div class="head center" style="margin-bottom:8px">
         <span class="kicker">Quick math</span>
-        <h2>What are missed calls costing you?</h2>
+        <h2>What are missed calls <span class="hl">costing you?</span></h2>
         <p class="sub">Move the sliders to match your shop. This is only an estimate.</p>
       </div>
       <div class="calc-in">
@@ -1042,7 +1085,7 @@ h1,h2{text-shadow:none!important}
 <section id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="cta">
-      <h2>Get a free missed-call check.</h2>
+      <h2>Get a free <span class="hl">missed-call check.</span></h2>
       <p>Text or email Chris to ask for one. He'll call your business at a busy time of day. If it goes to voicemail, you'll see exactly what that caller would have gotten with Ardeon Systems instead. It's free and there's no obligation.</p>
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text (530) 377-3109</a>
