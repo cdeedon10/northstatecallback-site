@@ -679,6 +679,8 @@ h1,h2{text-shadow:none!important}
 .me-list svg{width:18px;height:18px;color:var(--brand);flex:none}
 .me-contact{color:var(--muted);font-size:.95rem}
 .me-contact a{color:var(--brand)}
+/* leave room for the chat box button on phones */
+@media (max-width:899px){.callbar{padding-right:calc(88px + env(safe-area-inset-right,0px))!important}}
 </style></head>
 <body><div class="space" aria-hidden="true"><i class="neb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i></div>
 
@@ -1175,5 +1177,7 @@ h1,h2{text-shadow:none!important}
   [calls,job,rate].forEach(function(e){e.addEventListener("input",upd)}); upd();
 })();
 </script>
+<!-- Chat box: GHL "Ardeon Site Chat" widget (Northstate Callback sub-account) -->
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b14704c0c9878b7d031b906"></script>
 </body>
 </html>
