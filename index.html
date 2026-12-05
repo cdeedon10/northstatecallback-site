@@ -712,6 +712,16 @@ h2 .hl{color:var(--brand)}
 .calc-out b{color:var(--brand)!important;font-size:clamp(2.4rem,8vw,3.4rem)!important;text-shadow:0 0 30px rgba(45,212,191,.45)}
 /* final call to action */
 .cta h2{font-size:clamp(2.2rem,5vw,3.2rem)!important}
+</style><style id="vplay">
+/* Big play button in the middle of the demo video (Dec 5) */
+.vwrap{position:relative}
+.vplay{position:absolute;inset:0 0 56px 0;display:grid;place-items:center;background:transparent;border:0;cursor:pointer;border-radius:var(--radius) var(--radius) 0 0;padding:0}
+.vplay span{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#042f2e;box-shadow:0 0 0 10px rgba(45,212,191,.22),0 16px 40px -8px rgba(45,212,191,.8);transition:transform .2s}
+.vplay svg{width:40px;height:40px;margin-left:5px}
+.vplay:hover span,.vplay:focus-visible span{transform:scale(1.08)}
+.vplay:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.vwrap.playing .vplay{display:none}
+@media (max-width:600px){.vplay span{width:68px;height:68px}.vplay svg{width:30px;height:30px}.vplay{bottom:44px}}
 </style></head>
 <body><div class="space" aria-hidden="true"><i class="neb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i></div>
 
@@ -744,7 +754,7 @@ h2 .hl{color:var(--brand)}
       <a href="#faq">FAQ</a>
     </nav>
     <a class="nav-phone" href="sms:+15303773109">Text (530) 377-3109</a>
-    <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text Chris</a>
+    <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text us</a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -782,11 +792,14 @@ h2 .hl{color:var(--brand)}
 
     <div class="demo" id="demo">
       <p class="demo-label"><span aria-hidden="true">&#9654;</span>Watch this to see how it works</p>
+      <div class="vwrap">
       <video controls playsinline preload="none" poster="media/demo-poster.jpg" width="1920" height="1080">
         <source src="media/demo.mp4" type="video/mp4">
         <track kind="captions" src="media/demo-captions.vtt" srclang="en" label="English">
         Your browser can't play this video. <a href="media/demo.mp4">Download the demo</a>.
       </video>
+      <button class="vplay" type="button" aria-label="Play the demo video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>
+      </div>
       <p class="demo-note">Quick demo. Example shop and numbers shown.</p>
     </div>
   </div>
@@ -842,8 +855,8 @@ h2 .hl{color:var(--brand)}
           <li><svg><use href="#i-check"/></svg>Invoice reminders and text-to-pay</li>
           <li><svg><use href="#i-check"/></svg>Google Business posts and review replies</li>
         </ul>
-        <p class="note">Radiant is by request. Its extra features are still being built and tested, so text or email Chris first.</p>
-        <a class="btn btn-secondary" href="sms:+15303773109">Text Chris about Radiant</a>
+        <p class="note">Radiant is by request. Its extra features are still being built and tested, so text or email us first.</p>
+        <a class="btn btn-secondary" href="sms:+15303773109">Text us about Radiant</a>
       </article>
     </div>
     <p class="price-terms"><a href="#features">See what each feature looks like</a>. Questions first? Text <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
@@ -1086,10 +1099,10 @@ h2 .hl{color:var(--brand)}
   <div class="wrap">
     <div class="cta">
       <h2>Get a free <span class="hl">missed-call check.</span></h2>
-      <p>Text or email Chris to ask for one. He'll call your business at a busy time of day. If it goes to voicemail, you'll see exactly what that caller would have gotten with Ardeon Systems instead. It's free and there's no obligation.</p>
+      <p>Text or email us to ask for one. We'll call your business at a busy time of day. If it goes to voicemail, you'll see exactly what that caller would have gotten with Ardeon Systems instead. It's free and there's no obligation.</p>
       <div class="btn-row" style="justify-content:center">
         <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text (530) 377-3109</a>
-        <a class="btn btn-secondary" href="mailto:chris@ardeonsystems.com"><svg><use href="#i-mail"/></svg>Email Chris</a>
+        <a class="btn btn-secondary" href="mailto:chris@ardeonsystems.com"><svg><use href="#i-mail"/></svg>Email us</a>
       </div>
       <div class="contact-lines">
         <span>Email: <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a></span>
@@ -1188,5 +1201,12 @@ h2 .hl{color:var(--brand)}
 </script>
 <!-- Chat box: GHL "Ardeon Site Chat" widget -->
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b14704c0c9878b7d031b906"></script>
+<script>
+/* Big center play button: starts the demo, hides while playing, comes back when it ends */
+(function(){var w=document.querySelector('.vwrap');if(!w)return;var v=w.querySelector('video'),b=w.querySelector('.vplay');
+b.addEventListener('click',function(){var p=v.play();if(p&&p.catch)p.catch(function(){});});
+v.addEventListener('play',function(){w.classList.add('playing')});
+v.addEventListener('ended',function(){w.classList.remove('playing')});})();
+</script>
 </body>
 </html>
