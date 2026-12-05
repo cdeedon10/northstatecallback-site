@@ -301,11 +301,45 @@ footer a:hover{color:var(--ink)}
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .fine{font-size:.85rem;color:var(--muted)}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..700&display=swap">
+<style id="ardeon-theme">
+/* Ardeon Systems theme: dark graphite, safety orange, wide Saira headings. Overrides the older blue theme above. */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{
+  --bg:#0f1114;--band:#14171b;--card:#1a1d22;--ink:#f2f3f5;--body:#c9ced6;--muted:#9aa1ab;--line:rgba(255,255,255,.11);
+  --brand:#ff5f1f;--brand-hover:#ff7a3d;--brand-soft:rgba(255,95,31,.12);--on-brand:#111214;--good:#22c55e;--miss:#f87171;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1114;--band:#14171b;--card:#1a1d22;--ink:#f2f3f5;--body:#c9ced6;--muted:#9aa1ab;--line:rgba(255,255,255,.11);--brand:#ff5f1f;--brand-hover:#ff7a3d;--brand-soft:rgba(255,95,31,.12);--on-brand:#111214}}
+body{background:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px}
+h1,h2,.plan h3,.price b{font-family:"Saira",var(--font);font-stretch:118%;font-weight:600;letter-spacing:-.01em}
+h1{font-weight:600}
+.kicker{font-family:"Saira",var(--font);font-stretch:125%;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem}
+.logo{gap:12px}
+.logo .wm{display:flex;flex-direction:column;font-family:"Saira",var(--font);font-stretch:125%;font-weight:500;letter-spacing:.2em;font-size:1.02rem;line-height:1;color:var(--ink)}
+.logo .wm i{font-style:normal;font-weight:400;font-size:.52rem;letter-spacing:.78em;color:var(--brand);margin-top:5px}
+.logo-svg{border-radius:9px}
+.btn-primary{background:var(--brand);color:var(--on-brand)}
+.btn-primary:hover{background:var(--brand-hover)}
+.hero{background:radial-gradient(900px 600px at 88% -10%,rgba(255,95,31,.22),transparent 60%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/56px 56px,var(--bg)!important;color:var(--body)}
+@media (min-width:901px){.hero{background-image:radial-gradient(900px 600px at 88% -10%,rgba(255,95,31,.22),transparent 60%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px)!important}}
+.hero h1 .hl{color:var(--brand)}
+.hero .checks svg{color:var(--brand)}
+.photo-credit{display:none}
+.plan-pro{background:linear-gradient(160deg,#1f2328,#121417 70%);border:1px solid rgba(255,95,31,.5)}
+.plan-pro .tag,.plan-pro .btn-secondary:hover{background:var(--brand);color:#111}
+.plan.pop{box-shadow:0 0 0 2px var(--brand),0 0 60px rgba(255,95,31,.15)}
+.flow-ic.good{background:var(--brand);box-shadow:0 6px 16px -6px rgba(255,95,31,.7)}
+.mock-hero{background:linear-gradient(135deg,#23272d,#15181b);color:#c9ced6}
+.mock-hero em{color:#111;background:var(--brand)}
+.mock-row span:first-child,.stars{color:var(--brand)}
+.cta{background:radial-gradient(800px 400px at 50% 0%,rgba(255,95,31,.25),transparent 70%),#121417;color:#c9ced6}
+.cta .btn-primary{background:var(--brand);color:#111}
+.tag{color:#111}
+</style>
 </head>
 <body>
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="index.html"><svg class="logo-svg" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1d4ed8"/><circle cx="36" cy="21" r="5.2" fill="#f59e0b"/><path d="M11 52 V15 H21 L43 35 V15 H53 V52 H43 L21 32 V52 Z" fill="#ffffff"/><path d="M11 16 L9.5 6 L21 16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="1" stroke-linejoin="round"/></svg><span><b style="font-weight:800">Northstate</b> <span style="color:var(--brand);font-weight:600">Callback</span></span></a>
+    <a class="logo" href="index.html"><svg class="logo-svg" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#1c1f23"/><g transform="translate(50 50) scale(.86) translate(-50 -50)"><ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="#ff5f1f" stroke-width="3.2" transform="rotate(-22 50 57)"/><path d="M18,90 L50,16 L82,90" fill="none" stroke="#1c1f23" stroke-width="17" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klg)"/><clipPath id="klg"><rect x="0" y="0" width="100" height="82"/></clipPath><path d="M18,90 L50,16 L82,90" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klg)"/><clipPath id="flg"><rect x="56" y="0" width="44" height="100"/></clipPath><ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="#ff5f1f" stroke-width="3.2" transform="rotate(-22 50 57)" clip-path="url(#flg)"/><circle cx="88.11" cy="47.30" r="4.96" fill="#ff5f1f"/></g></svg><span class="wm">ARDEON<i>SYSTEMS</i></span></a>
     <a class="nav-phone" href="tel:+15303773109">(530) 377-3109</a>
   </div>
 </header>
