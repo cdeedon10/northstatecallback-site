@@ -418,8 +418,8 @@ h1,h2{text-shadow:none!important}
       <a href="?billing=yearly" data-billing="yearly">Yearly (save 18%)</a>
     </div>
     <div class="row2"><h2 id="plan-name">Growth plan</h2><span class="amt" id="plan-price">$297/month</span></div>
-    <p id="plan-desc">Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report.</p>
-    <p id="plan-term">Month to month. Cancel with 30 days written notice. No setup fee.</p>
+    <p id="plan-desc">Everything in Starter, plus a website built for you, website chat, online booking with reminders, a calendar in the app, estimate follow-ups and a monthly results report.</p>
+    <p id="plan-term">Month to month. Cancel with 30 days' written notice. No setup fee.</p>
   </section>
 
   <section class="terms" tabindex="0" aria-label="Agreement terms">
@@ -430,7 +430,7 @@ h1,h2{text-shadow:none!important}
     <p>This agreement is between Ardeon Systems, a sole proprietorship based in Redding, California ("we" or "us"), and the business that accepts it ("you" or "Client"). The person accepting confirms they are authorized to sign for the Client's business.</p>
 
     <h3>2. Services</h3>
-    <p>We provide the features listed for the plan you choose on this page, set up and managed by us using third-party software. Features can include missed-call text-back, a shared message inbox, review request messages, and, on higher plans, a website, web chat, online booking, estimate follow-ups and reports. We may change the underlying software or vendors as long as the plan's core features stay substantially the same.</p>
+    <p>We provide the features listed for the plan you choose on this page, set up and managed by us using third-party software. Features can include missed-call text-back, a phone app with your customers and messages (a shared inbox), review request messages, and, on higher plans, a website, web chat, online booking and a calendar, estimate follow-ups and reports. We may change the underlying software or vendors as long as the plan's core features stay substantially the same.</p>
 
     <h3>3. Price, billing and setup</h3>
     <ol>
@@ -443,7 +443,7 @@ h1,h2{text-shadow:none!important}
     </ol>
 
     <h3>4. Term and cancellation</h3>
-    <p><b>Monthly plans.</b> A monthly plan is month to month. Either side can cancel with 30 days written notice (email or text is fine). Your service continues during those 30 days. If a billing date falls within the 30 days, that month is charged as usual and your service runs to the end of that paid month. There are no cancellation fees. We can also pause or end the service right away, without 30 days notice, if you break the texting or review rules in section 7, use the service for spam or anything illegal, or a carrier or our software provider requires it. We will tell you why. We do not give partial-month refunds.</p>
+    <p><b>Monthly plans.</b> A monthly plan is month to month. Either side can cancel with 30 days' written notice (email or text is fine). Your service continues during those 30 days. If a billing date falls within the 30 days, that month is charged as usual and your service runs to the end of that paid month. There are no cancellation fees. We can also pause or end the service right away, without 30 days' notice, if you break the texting or review rules in section 7, use the service for spam or anything illegal, or a carrier or our software provider requires it. We will tell you why. We do not give partial-month refunds.</p>
     <p><b>Yearly plans.</b> A yearly plan is a 12-month commitment, paid up front. You can stop using the service at any time, but we do not refund any part of the year if you do. Your service runs to the end of the paid year. If we end the service early for our own reasons, we will refund the unused full months. If we end it because you broke the rules in section 7 or used the service for spam or anything illegal, there is no refund. About 30 days before your year ends, we will remind you by text or email. Your plan then renews for another year at the yearly price unless you tell us before the renewal date that you want to switch to monthly or stop.</p>
 
     <h3>4a. When service ends</h3>
@@ -492,7 +492,7 @@ h1,h2{text-shadow:none!important}
     <p>To the extent the law allows, our total liability under this agreement is limited to the fees you paid us in the three months before the claim. Neither side is liable for lost profits or indirect damages. These limits do not reduce what you owe us for the service or under section 7a.</p>
 
     <h3>11. General</h3>
-    <p>California law governs this agreement, and any dispute will be handled in Shasta County, California. If part of this agreement is found unenforceable, the rest still applies. This page and your plan selection are the whole agreement. We may update these terms with 30 days notice; if you don't agree to a change, you can cancel before it takes effect. If a problem comes up, we both agree to talk it through first and give each other 30 days to try to fix it before going to court. We may transfer this agreement to a company we own (for example, if we form an LLC) and will tell you if we do. Sections 4a, 7a, 9, 9a, 10 and 11 still apply after the agreement ends.</p>
+    <p>California law governs this agreement, and any dispute will be handled in Shasta County, California. If part of this agreement is found unenforceable, the rest still applies. This page and your plan selection are the whole agreement. We may update these terms with 30 days' notice; if you don't agree to a change, you can cancel before it takes effect. If a problem comes up, we both agree to talk it through first and give each other 30 days to try to fix it before going to court. We may transfer this agreement to a company we own (for example, if we form an LLC) and will tell you if we do. Sections 4a, 7a, 9, 9a, 10 and 11 still apply after the agreement ends.</p>
 
     <h3>12. Contact</h3>
     <p>Ardeon Systems · Redding, California · (530) 377-3109 · chris@ardeonsystems.com</p>
@@ -514,11 +514,11 @@ var STRIPE_LINKS = {
   pro:     "https://buy.stripe.com/8x23cpej48ve3vLfUSeAg03"
 };
 var PLANS = {
-  starter: ["Starter plan","$197/month","Missed-call text-back, a phone app with all your customers that you can text them from, review requests to every customer, and a monthly text summary."],
-  growth:  ["Growth plan","$297/month","Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report."],
-  "starter-yearly": ["Starter plan, yearly","$1,938/year","Missed-call text-back, a phone app with all your customers that you can text them from, review requests to every customer, and a monthly text summary. Paid once up front for 12 months. That works out to $161.50 a month (18% off, saves $426)."],
-  "growth-yearly":  ["Growth plan, yearly","$2,922/year","Everything in Starter, plus a new website, website chat, online booking with reminders, estimate follow-ups and a monthly results report. Paid once up front for 12 months. That works out to $243.50 a month (18% off, saves $642)."],
-  pro:     ["Radiant plan","$497/month","Everything in Growth, plus an after-hours AI receptionist, win-back texts, invoice reminders with text-to-pay, and Google Business posts and review replies. Pro is still being tested; Chris will confirm availability."]
+  starter: ["Starter plan","$197/month","Missed-call text-back, a phone app with all your customers where you can text them, a review request after each job you mark done, and a monthly text summary."],
+  growth:  ["Growth plan","$297/month","Everything in Starter, plus a website built for you, website chat, online booking with reminders, a calendar in the app, estimate follow-ups and a monthly results report."],
+  "starter-yearly": ["Starter plan, yearly","$1,938/year","Missed-call text-back, a phone app with all your customers where you can text them, a review request after each job you mark done, and a monthly text summary. Paid once up front for 12 months. That works out to $161.50 a month (18% off, saves $426)."],
+  "growth-yearly":  ["Growth plan, yearly","$2,922/year","Everything in Starter, plus a website built for you, website chat, online booking with reminders, a calendar in the app, estimate follow-ups and a monthly results report. Paid once up front for 12 months. That works out to $243.50 a month (18% off, saves $642)."],
+  pro:     ["Radiant plan","$497/month","Everything in Growth, plus an after-hours AI receptionist, win-back texts, invoice reminders with text-to-pay, and Google Business posts and review replies. Radiant is by request; Chris will confirm what is ready."]
 };
 (function(){
   var q = new URLSearchParams(location.search);
