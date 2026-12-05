@@ -199,7 +199,7 @@ h1,h2{text-shadow:none!important}
   <section class="card" aria-labelledby="s1">
     <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
     <p class="note">About 5 minutes. Questions with a <span class="req">*</span> are needed before your call. Not sure about one? Type "not sure." Please never enter a Social Security number.</p>
-    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! Chris has your answers. Now pick a time for your call in step 2.</div>
+    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers. Now pick a time for your call in step 2.</div>
     <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="setup-info">
       <input type="hidden" name="plan" id="plan-field" value="">
@@ -272,8 +272,8 @@ h1,h2{text-shadow:none!important}
       <div class="group" id="growth-group">
         <h3>Your new website <span id="growth-note" style="font-weight:400;color:var(--muted);font-size:.88rem">(Growth plan only. On Starter? Skip this part.)</span></h3>
         <label>What makes you different? <span>A sentence or two. Family owned? Fast? Fair prices? Years in business?</span><textarea name="different" id="different"></textarea></label>
-        <label>Do you own a web address (like smithplumbing.com)? <span>If yes, which one, and where you bought it (GoDaddy, Google, Wix...). If no, type "no" and Chris buys one for you.</span><input name="domain" id="domain"></label>
-        <label>Favorite Google reviews <span>Optional. Paste 3, or leave blank and Chris picks 3 from your Google page.</span><textarea name="reviews"></textarea></label>
+        <label>Do you own a web address (like smithplumbing.com)? <span>If yes, which one, and where you bought it (GoDaddy, Google, Wix...). If no, type "no" and we'll buy one for you.</span><input name="domain" id="domain"></label>
+        <label>Favorite Google reviews <span>Optional. Paste 3, or leave blank and we'll pick 3 from your Google page.</span><textarea name="reviews"></textarea></label>
         <h3 style="margin-top:8px">Booking jobs</h3>
         <fieldset id="booking-set">
           <legend>Do you want customers to book a time themselves, or just send a request you call back?</legend>
@@ -285,11 +285,11 @@ h1,h2{text-shadow:none!important}
         </fieldset>
         <label>What days and hours can jobs be booked? <span>Example: Mon to Fri, 8 AM to 4 PM</span><input name="booking-hours" id="booking-hours"></label>
         <label>About how long does a typical job take? <span>Example: about 2 hours, or half a day</span><input name="job-length" id="job-length"></label>
-        <p class="note">Photos: text or email your logo and 5 to 10 job photos to Chris at <a href="sms:+15303773109">(530) 377-3109</a> or <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
+        <p class="note">Photos: text or email your logo and 5 to 10 job photos to us at <a href="sms:+15303773109">(530) 377-3109</a> or <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
       </div>
 
       <div class="group">
-        <label>Anything else Chris should know? <span>Optional</span><textarea name="other-notes"></textarea></label>
+        <label>Anything else we should know? <span>Optional</span><textarea name="other-notes"></textarea></label>
       </div>
 
       <p class="err hidden" id="form-err" role="alert"></p>
@@ -299,7 +299,7 @@ h1,h2{text-shadow:none!important}
 
   <section class="card" aria-labelledby="s2" id="step2">
     <div class="step"><span class="num">2</span><h2 id="s2">Book your setup call</h2></div>
-    <p>About 30 minutes by phone. Chris will call you. We'll set up your phone together, so have the shop phone near you.</p>
+    <p>About 30 minutes by phone. We'll call you. We'll set up your phone together, so have the shop phone near you.</p>
     <div class="locked" id="locked">Finish step 1 first. Then you can pick a time here.</div>
     <div class="booking hidden" id="booking"></div>
     <p class="note">No time that works? Text <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> and we'll find one.</p>
@@ -309,11 +309,11 @@ h1,h2{text-shadow:none!important}
     <h2 id="s3">What happens next</h2>
     <ol class="timeline">
       <li><b>Setup call</b><span>We connect your phone, put the app on your cell, and set everything up together.</span></li>
-      <li><b>Carrier approval, usually 1 to 3 weeks</b><span>Phone carriers require every business that sends texts to register first. Chris submits it the same day as your call. The timing is up to the carriers, and you'll get updates along the way.</span></li>
-      <li><b>Go-live</b><span>Chris tests it with a real missed call before telling you it's on.</span></li>
+      <li><b>Carrier approval, usually 1 to 3 weeks</b><span>Phone carriers require every business that sends texts to register first. We submit it the same day as your call. The timing is up to the carriers, and you'll get updates along the way.</span></li>
+      <li><b>Go-live</b><span>We test it with a real missed call before telling you it's on.</span></li>
       <li><b>Day 7 check-in</b><span>A quick check that it's working the way you want.</span></li>
     </ol>
-    <p class="note"><span id="term-note">Your plan is month to month.</span> Questions any time: text Chris at <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
+    <p class="note"><span id="term-note">Your plan is month to month.</span> Questions any time: text us at <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
   </section>
 </main>
 
@@ -415,7 +415,7 @@ h1,h2{text-shadow:none!important}
       .then(function(r){ if (!r.ok) throw new Error(r.status); markDone(); showBooking(data); $("step2").scrollIntoView({behavior:"smooth"}); })
       .catch(function(){
         btn.disabled = false; btn.textContent = "Send and pick a call time";
-        fail("Something went wrong sending your answers. Please try again. Still stuck? Text Chris at (530) 377-3109 or email chris@ardeonsystems.com.");
+        fail("Something went wrong sending your answers. Please try again. Still stuck? Text us at (530) 377-3109 or email chris@ardeonsystems.com.");
       });
   });
 })();
