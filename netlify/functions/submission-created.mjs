@@ -4,7 +4,7 @@
 // The GHL token lives ONLY in Netlify's environment variables (GHL_TOKEN). Never put it in this repo.
 
 const API = "https://services.leadconnectorhq.com";
-// Solveon Systems sub-account. Can be changed with the GHL_LOCATION_ID env var.
+// Ardeon Systems sub-account. Can be changed with the GHL_LOCATION_ID env var.
 const DEFAULT_LOCATION = "jj9haAB2A5ORnpbfcrlv";
 
 // [form field, label in the note]
