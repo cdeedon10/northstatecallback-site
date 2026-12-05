@@ -184,6 +184,17 @@ footer a{color:var(--muted)}
         <label>What makes you different? <span>A sentence or two. Family owned? Fast? Fair prices? Years in business?</span><textarea name="different" id="different"></textarea></label>
         <label>Do you own a web address (like smithplumbing.com)? <span>If yes, which one, and where you bought it (GoDaddy, Google, Wix...). If no, type "no" and Chris buys one for you.</span><input name="domain" id="domain"></label>
         <label>Favorite Google reviews <span>Optional. Paste 3, or leave blank and Chris picks 3 from your Google page.</span><textarea name="reviews"></textarea></label>
+        <h3 style="margin-top:8px">Booking jobs</h3>
+        <fieldset id="booking-set">
+          <legend>Do you want customers to book a time themselves, or just send a request you call back?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="booking-mode" id="booking-mode" value="Book a time themselves"> They book a time</label>
+            <label class="choice"><input type="radio" name="booking-mode" value="Send a request, I call back"> They send a request, I call back</label>
+            <label class="choice"><input type="radio" name="booking-mode" value="Not sure"> Not sure</label>
+          </div>
+        </fieldset>
+        <label>What days and hours can jobs be booked? <span>Example: Mon to Fri, 8 AM to 4 PM</span><input name="booking-hours" id="booking-hours"></label>
+        <label>About how long does a typical job take? <span>Example: about 2 hours, or half a day</span><input name="job-length" id="job-length"></label>
         <p class="note">Photos: text or email your logo and 5 to 10 job photos to Chris at <a href="tel:+15303773109">(530) 377-3109</a> or <a href="mailto:northstatecallback@gmail.com">northstatecallback@gmail.com</a>.</p>
       </div>
 
@@ -243,6 +254,9 @@ footer a{color:var(--muted)}
     $("growth-note").textContent = "";
     $("different").required = true; $("domain").required = true;
     ["different","domain"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
+    $("booking-mode").required = true; $("booking-hours").required = true; $("job-length").required = true;
+    ["booking-hours","job-length"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
+    $("booking-set").querySelector("legend").append(" ", Object.assign(document.createElement("span"),{className:"req",textContent:"*"}));
   }
 
   $("no-ein").addEventListener("change", function(){
@@ -295,7 +309,7 @@ footer a{color:var(--muted)}
     $("form-err").classList.add("hidden");
     var bad = Array.prototype.find.call(form.elements, function(el){ return el.willValidate && !el.checkValidity(); });
     if (bad) {
-      var name = bad.closest("label, fieldset");
+      var name = bad.type === "radio" ? bad.closest("fieldset") : bad.closest("label, fieldset");
       var label = name ? (name.querySelector("legend") || name).firstChild.textContent.trim() : "a question";
       return fail('Please answer this one: "' + label + '"', bad);
     }
