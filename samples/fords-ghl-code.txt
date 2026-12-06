@@ -185,6 +185,7 @@
 .fd .ct .slab{font-size:26px}
 .fd .ct .rnote{margin:0;font-size:15px;color:var(--muted)}
 .fd .ct .big{width:100%;min-height:56px;font-size:19px}
+.fd .hero .facts{display:none}
 .fd .ct dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;margin:4px 0 0}.fd .ct dt{font-weight:700;color:var(--muted)}
 .fd .hero{padding-top:18px!important;padding-bottom:22px!important}
 .fd .req{gap:6px;padding:14px 18px}
@@ -198,7 +199,6 @@
 @media(max-width:700px){
 .fd .sample{font-size:12px;padding:5px 12px;line-height:1.35}
 .fd .bar{padding:8px 12px}.fd .bar .nm{font-size:21px}
-.fd .bar .in .btn{display:inline-flex!important;margin-left:auto;min-height:38px;font-size:15px;padding:0 10px}
 .fd .hero{padding-top:16px!important}
 .fd .hero h1{font-size:29px}
 .fd .hero .sub{font-size:16px;margin-top:8px;line-height:1.45}
@@ -271,7 +271,7 @@
 
 <div class="bar"><div class="in">
   <div class="nm">Ford's<small>Backhoe &amp; Septic Service</small></div>
-  <nav aria-label="Sections"><a href="#services">Services</a><a href="#pump">Is my tank due?</a><a href="#area">Where I work</a><a href="#faq">Questions</a><a href="#contact">Get a quote</a></nav>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#pump">Is my tank due?</a><a href="#area">Where I work</a><a href="#faq">Questions</a></nav>
   <a class="btn y" href="tel:+15305550123">(530) 555-0123</a>
 </div></div>
 
@@ -280,8 +280,7 @@
     <h1>Septic and backhoe work, done by the guy <span>who answers the phone.</span></h1>
     <p class="sub">I pump tanks, put in new systems, fix the ones that quit, and run the backhoe for trenches and dirt work. Over 20 years at it, all around Burney and the Fall River Valley.</p>
     <div class="row">
-      <a class="btn y" href="tel:+15305550123"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call (530) 555-0123</a>
-      <a class="btn w qt" href="#contact">Get a quote</a>
+      <a class="btn y qt" href="#contact">Get a quote</a>
     </div>
     <div class="trust"><span><b>CA licensed</b> septic contractor, C-42</span><span><b>Bonded</b></span><span><b>Veteran</b> discount</span></div>
     <p class="facts"><b>License</b> CA C-42 #887685 &nbsp;·&nbsp; <b>Hours</b> 9 AM to 5 PM &nbsp;·&nbsp; <b>Area</b> Burney, Fall River Valley and the hill towns</p>
@@ -291,7 +290,7 @@
     <p class="rnote">You get me, not a call center. If I'm out on a job and miss you, you'll get a text right back.</p>
     <a class="btn y big" href="tel:+15305550123">Call (530) 555-0123</a>
     <a class="btn g big" href="sms:+15305550123">Text (530) 555-0123</a>
-    <dl><dt>Hours</dt><dd>9 AM to 5 PM</dd><dt>Area</dt><dd>Burney, Fall River Valley and the hill towns</dd></dl>
+    <dl><dt>Hours</dt><dd>9 AM to 5 PM</dd><dt>Area</dt><dd>Burney, Fall River Valley and the hill towns</dd><dt>License</dt><dd>CA C-42 #887685</dd></dl>
   </aside>
 </div>
 </header>
@@ -491,7 +490,7 @@
     <div class="ok" id="pok" hidden>Sample only, nothing was sent. On the real site this shows up in Troy's phone app, and he texts back from there.</div>
   </form>
 </div>
-<div class="callbar"><a class="btn y" href="tel:+15305550123">Call</a><button class="btn w" type="button" id="bub2">Text</button><a class="btn w" href="#contact">Quote</a></div>
+<div class="callbar"><a class="btn y" style="flex:2" href="tel:+15305550123">Call (530) 555-0123</a><button class="btn w" type="button" id="bub2">Text</button></div>
 
 </div>
 
