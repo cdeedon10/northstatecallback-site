@@ -270,39 +270,16 @@ p,li{color:var(--body)}
 
       <div class="group">
         <h3>Your phones</h3>
-        <label>Shop number customers call most <span class="req">*</span><input name="main-number" type="tel" required></label>
-        <label>Phone company for that number <span class="req">*</span>
-          <select name="phone-company" id="phone-company" required>
-            <option value="">Pick one</option>
-            <option>Verizon</option><option>AT&amp;T</option><option>T-Mobile</option>
-            <option>Cricket</option><option>Metro</option><option>Visible</option>
-            <option>Mint</option><option>Straight Talk</option><option>Boost</option>
-            <option>Google Voice</option><option>Grasshopper</option>
-            <option>Landline company (Frontier, Charter/Spectrum, Comcast...)</option>
-            <option>Phone system on a computer (RingCentral, Vonage, Ooma...)</option>
-            <option>Other</option><option>Not sure</option>
-          </select>
-        </label>
-        <label class="hidden" id="company-other-wrap">Which company or system? <input name="phone-company-other" id="company-other"></label>
+        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">We give you a new business number. It goes on your website, Google and Facebook. Calls to it ring your cell. If you miss one, the caller gets a text right away. Your old number keeps working like before.</p>
+        <label>Cell phone for business calls and the app <span class="req">*</span> <span>Calls to your new business number ring this phone. The app goes on it too.</span><input name="alert-cell" type="tel" required></label>
         <fieldset>
-          <legend>What kind of phone is it? <span class="req">*</span></legend>
+          <legend>Is that cell an iPhone? <span class="req">*</span></legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="phone-type" value="Cell phone" required> Cell phone</label>
-            <label class="choice"><input type="radio" name="phone-type" value="Desk phone (landline)"> Desk phone</label>
-            <label class="choice"><input type="radio" name="phone-type" value="Phone system on a computer"> Computer phone system</label>
-            <label class="choice"><input type="radio" name="phone-type" value="Not sure"> Not sure</label>
-          </div>
-        </fieldset>
-        <fieldset id="iphone-set">
-          <legend>If it's a cell, is it an iPhone?</legend>
-          <div class="choices">
-            <label class="choice"><input type="radio" name="iphone" value="iPhone"> iPhone</label>
+            <label class="choice"><input type="radio" name="iphone" value="iPhone" required> iPhone</label>
             <label class="choice"><input type="radio" name="iphone" value="Android"> Android</label>
-            <label class="choice"><input type="radio" name="iphone" value="Not a cell"> Not a cell</label>
           </div>
         </fieldset>
-        <label>Other business phone lines? <span>Optional. Number and phone company for each.</span><textarea name="phones"></textarea></label>
-        <label>Cell phone for the app <span class="req">*</span> <span>The phone you'll put the app on. New messages and missed calls show up there.</span><input name="alert-cell" type="tel" required></label>
+        <label>Number customers call you on now <span class="req">*</span> <span>So we can swap it for the new one on your website, Google and Facebook.</span><input name="main-number" type="tel" required></label>
       </div>
 
       <div class="group" id="growth-group">
@@ -389,9 +366,6 @@ p,li{color:var(--body)}
     var e = $("ein"); e.disabled = this.checked; e.required = !this.checked;
     if (this.checked) e.value = "";
     $("ein-star").style.visibility = this.checked ? "hidden" : "visible";
-  });
-  $("phone-company").addEventListener("change", function(){
-    $("company-other-wrap").classList.toggle("hidden", !/^(Other|Landline|Phone system)/.test(this.value));
   });
 
   function showBooking(data){
