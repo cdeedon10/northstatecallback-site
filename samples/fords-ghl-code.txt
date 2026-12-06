@@ -232,6 +232,7 @@
 .fd .fgrid{display:grid;gap:clamp(24px,5vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}
 .fd form{display:grid;gap:14px}
 .fd label.f{font-weight:700;font-size:16px;display:grid;gap:6px}
+.fd fieldset.addr{border:0;margin:0;padding:0;display:grid;gap:6px;min-width:0}.fd fieldset.addr legend{font-weight:700;font-size:16px;padding:0;margin-bottom:6px}
 .fd input:not([type=range]):not([type=checkbox]),.fd textarea,.fd select{font:inherit;font-size:16px;border:2px solid #bdbab0;border-radius:4px;padding:12px;width:100%;background:#fff;color:var(--ink)}
 .fd input:focus,.fd textarea:focus,.fd select:focus,.fd button:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
 .fd .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}
@@ -464,7 +465,7 @@
     <form id="f" novalidate>
       <label class="f" for="nm">Name<input id="nm" autocomplete="name"></label>
       <label class="f" for="ph">Phone<input id="ph" type="tel" autocomplete="tel"></label>
-      <label class="f" for="tw">Service address<input id="tw" autocomplete="street-address" placeholder="Street and town where the job is"></label>
+      <fieldset class="f addr"><legend>Service address (where the job is)</legend><input id="tw" autocomplete="address-line1" placeholder="Street address" aria-label="Street address"><input id="twc" autocomplete="address-level2" placeholder="City" aria-label="City"></fieldset>
       <label class="f" for="need">What do you need?<textarea id="need" rows="3" placeholder="Pump my tank, new leach field, dig a trench..."></textarea></label>
       <label class="chk" for="c1"><input type="checkbox" id="c1">I agree to get texts from Ford's Backhoe &amp; Septic about my request. Msg &amp; data rates may apply. Reply STOP to stop.</label>
       <button class="btn g" type="submit" style="justify-self:start">Send</button>
