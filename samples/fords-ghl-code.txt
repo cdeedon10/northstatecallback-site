@@ -1,0 +1,523 @@
+<!-- Ford's Backhoe & Septic SAMPLE v3 for Troy. Paste into a Custom Code element. Generated from index.html (notes removed). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE one-man outfit, plain talk, first person, sturdy
+   IDEA truck-door lettering + the counter price board + a tank you can see inside
+   PICTURE linocut backhoe under Burney Mountain; a cut-away tank that fills in the pumping calculator
+   COLOUR white, basalt #23241f, pine #24412f, backhoe yellow #f0b40e, paper #f6f4ee
+   TYPE Zilla Slab 700 + Source Sans 3
+   LAYOUT laptop: sticky door bar, hero text left + quick card right over the scene; phone: stacked, call bar fixed, text bubble above it */
+.fd{color-scheme:light;--bg:#fff;--ink:#23241f;--muted:#55574f;--pine:#24412f;--pine2:#335a42;--yel:#f0b40e;--yel2:#b88700;--rule:#d9d6cc;--paper:#f6f4ee;--note:#fff1b8;--noteink:#5e4500;--soil:#7a5a3a}
+.fd,.fd *{box-sizing:border-box;min-width:0;margin:0;padding:0}
+.fd{background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.fd a{color:inherit}
+.fd h1,.fd h2,.fd h3,.fd .slab{font-family:"Zilla Slab",Georgia,serif;font-weight:700;letter-spacing:-.01em;line-height:1.08}
+.fd h2{font-size:clamp(30px,4.4vw,44px)}
+.fd .band{padding-block:clamp(44px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.fd .in{max-width:1120px;margin:0 auto}
+.fd .lede{color:var(--muted);font-size:18px;margin-top:10px;max-width:60ch}
+.fd .note{display:inline-block;background:var(--note);color:var(--noteink);border:1px dashed #b88a00;border-radius:4px;font:700 13px/1.4 "Source Sans 3",sans-serif;padding:2px 8px;margin-top:10px;letter-spacing:0}
+.fd.clean .note{display:none}
+.fd .sample{background:#000;color:#ddd;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:8px max(5vw,16px)}
+.fd .sample button{font:inherit;font-weight:700;background:var(--yel);color:#1c1500;border:0;border-radius:4px;padding:6px 12px;cursor:pointer}
+.fd .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:4px;font:700 18px "Source Sans 3",sans-serif;text-decoration:none;white-space:nowrap;border:2px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+.fd .btn.y{background:var(--yel);border-color:var(--yel);color:#1c1500}
+.fd .btn.y:hover{background:#d9a20a;border-color:#d9a20a}
+.fd .btn.w{border-color:#fff;color:#fff}
+.fd .btn.w:hover{background:rgba(255,255,255,.1)}
+.fd .btn.g{background:var(--pine);border-color:var(--pine);color:#fff}
+.fd .btn svg{width:20px;height:20px;flex:none}
+
+/* sticky door bar */
+.fd .bar{position:sticky;top:0;z-index:40;background:var(--pine);color:#fff;border-bottom:5px solid var(--yel);padding:10px max(5vw,16px)}
+.fd .bar .in{display:flex;align-items:center;gap:20px}
+.fd .bar .nm{font-family:"Zilla Slab",serif;font-weight:700;font-size:24px;line-height:1;white-space:nowrap}
+.fd .bar .nm small{display:block;font:600 12px "Source Sans 3",sans-serif;color:var(--yel);letter-spacing:.02em;margin-top:3px}
+.fd .bar nav{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:15px}
+.fd .bar nav a{text-decoration:none;color:#dfe8e1;white-space:nowrap}
+.fd .bar nav a:hover{color:#fff;text-decoration:underline}
+.fd .bar .btn{min-height:42px;font-size:16px;padding:0 14px}
+
+/* hero */
+.fd .hero{background:var(--pine);color:#fff;padding-bottom:0}
+.fd .hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.fd .hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02}
+.fd .hero h1 span{color:var(--yel)}
+.fd .hero .sub{font-size:20px;color:#d7e3da;margin-top:16px;max-width:54ch}
+.fd .hero .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.fd .trust{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:24px;font-size:15px;color:#d7e3da}
+.fd .trust b{color:#fff}
+.fd .door{background:#fff;color:var(--ink);border-radius:6px;padding:22px;border-top:8px solid var(--yel);box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.fd .door .slab{font-size:34px}
+.fd .door .what{font-family:"Zilla Slab",serif;font-weight:500;font-size:20px;color:var(--pine2)}
+.fd .door dl{margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;font-size:16px}
+.fd .door dt{font-weight:700;color:var(--muted)}
+.fd .door dd a{font-weight:700;text-decoration:none}
+.fd .cut{display:block;width:100%;height:clamp(170px,24vw,290px);background:var(--pine)}
+
+/* veteran ribbon */
+.fd .vet{background:var(--yel);color:#1c1500;padding:14px max(5vw,16px)}
+.fd .vet .in{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:18px}
+.fd .vet svg{width:30px;height:30px;flex:none}
+
+/* services board */
+.fd .board{background:var(--ink);color:#f1efe8}
+.fd .board h2{color:#fff}
+.fd .board .lede{color:#bdbdb3}
+.fd .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;margin-top:28px}
+.fd .svc details{border-top:1px solid #46473f}
+.fd .svc summary{list-style:none;cursor:pointer;padding:16px 0 14px;display:block}
+.fd .svc summary::-webkit-details-marker{display:none}
+.fd .svc .r{display:flex;align-items:baseline;gap:10px}
+.fd .svc h3{font-size:23px;color:#fff}
+.fd .svc .dots{flex:1;border-bottom:2px dotted #6c6d63;transform:translateY(-5px)}
+.fd .svc .tag{color:var(--yel);font-weight:700;font-size:15px;white-space:nowrap}
+.fd .svc .p{color:#bdbdb3;font-size:16px;margin-top:2px}
+.fd .svc .more{font-size:14px;color:var(--yel);font-weight:700;margin-top:6px}
+.fd .svc details[open] .more{display:none}
+.fd .svc .body{padding:0 0 18px;color:#dedcd2;font-size:16px}
+.fd .svc .body ul{margin:6px 0 0 18px}
+
+/* calculator */
+.fd .calc{background:var(--paper)}
+.fd .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.fd .ctl{display:grid;gap:22px}
+.fd .ctl label{font-weight:700;display:grid;gap:8px}
+.fd .ctl output{font-family:"Zilla Slab",serif;font-size:22px;color:var(--pine)}
+.fd input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--pine) var(--p,40%),#d6d2c6 var(--p,40%));outline-offset:6px}
+.fd input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--yel);border:4px solid var(--ink);cursor:pointer}
+.fd input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--yel);border:4px solid var(--ink);cursor:pointer}
+.fd .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:2px solid var(--ink);border-radius:4px;overflow:hidden}
+.fd .seg button{font:700 15px "Source Sans 3",sans-serif;border:0;border-left:2px solid var(--ink);background:#fff;color:var(--ink);padding:10px 4px;cursor:pointer;min-height:46px}
+.fd .seg button:first-child{border-left:0}
+.fd .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.fd .tank{background:#fff;border:1px solid var(--rule);padding:18px;display:grid;gap:12px}
+.fd .tank svg{width:100%;height:auto;display:block}
+.fd .ans{font-family:"Zilla Slab",serif;font-weight:700;font-size:clamp(30px,4vw,42px);line-height:1.05}
+.fd .ans small{display:block;font:400 16px "Source Sans 3",sans-serif;color:var(--muted);margin-top:6px}
+.fd .src{font-size:13px;color:var(--muted)}
+
+/* steps + care */
+.fd .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px;counter-reset:s}
+.fd .step{border-top:4px solid var(--ink);padding-top:14px;counter-increment:s}
+.fd .step::before{content:counter(s);font-family:"Zilla Slab",serif;font-weight:700;font-size:40px;color:var(--yel2);line-height:1;display:block}
+.fd .step h3{font-size:21px;margin-top:6px}
+.fd .step p{color:var(--muted);font-size:16px;margin-top:4px}
+.fd .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:clamp(40px,5vw,64px)}
+.fd .two h3{font-size:26px}
+.fd .two ol,.fd .two ul{list-style:none;margin-top:10px}
+.fd .two li{padding:11px 0;border-top:1px solid var(--rule)}
+.fd .two li b{display:block}
+.fd .two li span{color:var(--muted);font-size:16px}
+.fd .dos li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px}
+.fd .dos li::before{content:"✗";font-weight:700;color:#a3361f}
+.fd .dos li.ok::before{content:"✓";color:var(--pine2)}
+
+/* photos + review */
+.fd .ph-grid{display:grid;gap:12px;margin-top:24px;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+.fd .ph-grid figure:first-child{grid-row:span 2;display:flex;flex-direction:column}
+.fd figure{margin:0}
+.fd .ph{background:repeating-linear-gradient(135deg,#e6e3da 0 10px,#efece4 10px 20px);border:1px solid var(--rule);display:grid;place-items:center;color:#6a6a60;font-weight:700;text-align:center;padding:10px;aspect-ratio:4/3;width:100%}
+.fd figure:first-child .ph{aspect-ratio:auto;flex:1;min-height:260px}
+.fd figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.fd .quote{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;margin-top:clamp(40px,5vw,64px);border-top:6px solid var(--yel);padding-top:24px}
+.fd .quote .big{font-family:"Zilla Slab",serif;font-weight:700;font-size:clamp(64px,9vw,104px);line-height:.85;color:var(--pine)}
+.fd .quote .big small{display:block;font:700 15px "Source Sans 3",sans-serif;color:var(--muted);margin-top:8px}
+.fd .stars{color:var(--yel2);font-size:22px;letter-spacing:4px}
+.fd blockquote{font-family:"Zilla Slab",serif;font-weight:500;font-size:clamp(26px,3.6vw,36px);line-height:1.2;margin-top:4px}
+.fd cite{display:block;font-style:normal;margin-top:10px;color:var(--muted);font-weight:700}
+
+/* area */
+.fd .area{background:var(--paper)}
+.fd .agrid{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:center}
+.fd .area p{margin-top:12px}
+.fd .mapbox{background:#fff;border:1px solid var(--rule);padding:10px}
+.fd .mapbox svg{display:block;width:100%;height:auto}
+.fd .mapbox text{font-family:"Source Sans 3",sans-serif;font-size:19px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px}
+.fd .mapbox .hw{font-weight:700;font-size:16px;fill:#fff;stroke:none}
+.fd .townlist{display:none;font-size:15px;color:var(--muted);margin:10px 4px 2px}
+
+/* booking */
+.fd .bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.fd .book{border:2px solid var(--ink);border-radius:6px;padding:clamp(16px,3vw,26px);display:grid;gap:18px;background:#fff}
+.fd .book h3{font-size:20px}
+.fd .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fd .chips button{font:600 15px "Source Sans 3",sans-serif;border:2px solid #bdbab0;background:#fff;color:var(--ink);border-radius:4px;padding:8px 12px;cursor:pointer;min-height:44px}
+.fd .chips button[aria-pressed=true]{border-color:var(--pine);background:var(--pine);color:#fff}
+.fd .days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+.fd .days button{font:600 14px/1.2 "Source Sans 3",sans-serif;border:2px solid #bdbab0;background:#fff;color:var(--ink);border-radius:4px;padding:8px 2px;cursor:pointer;min-height:56px}
+.fd .days button b{display:block;font:700 20px "Zilla Slab",serif}
+.fd .days button[aria-pressed=true]{border-color:var(--pine);background:var(--pine);color:#fff}
+.fd .booked{background:#e8efe9;border-left:6px solid var(--pine);padding:14px 16px}
+
+/* faq */
+.fd .faq{margin-top:22px;max-width:860px}
+.fd .faq details{border-top:1px solid var(--rule)}
+.fd .faq details:last-child{border-bottom:1px solid var(--rule)}
+.fd .faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:700;font-size:19px;position:relative}
+.fd .faq summary::-webkit-details-marker{display:none}
+.fd .faq summary::after{content:"+";position:absolute;right:4px;top:10px;font:700 28px "Zilla Slab",serif;color:var(--yel2)}
+.fd .faq details[open] summary::after{content:"–"}
+.fd .faq p{padding:0 0 18px;color:var(--muted);max-width:70ch}
+
+/* form */
+.fd .strip{background:var(--yel);color:#1c1500;padding-block:30px}
+.fd .strip .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.fd .strip .btn{border-color:#1c1500;background:#1c1500;color:#fff}
+.fd .fgrid{display:grid;gap:clamp(24px,5vw,64px);grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}
+.fd form{display:grid;gap:14px}
+.fd label.f{font-weight:700;font-size:16px;display:grid;gap:6px}
+.fd input:not([type=range]):not([type=checkbox]),.fd textarea,.fd select{font:inherit;font-size:16px;border:2px solid #bdbab0;border-radius:4px;padding:12px;width:100%;background:#fff;color:var(--ink)}
+.fd input:focus,.fd textarea:focus,.fd select:focus,.fd button:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.fd .chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}
+.fd .chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.fd .ok{background:#e8efe9;border-left:6px solid var(--pine);padding:14px 16px;font-weight:700}
+.fd footer{background:var(--pine);color:#c4d2c8;font-size:15px;padding-block:34px}
+.fd footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+.fd footer b{color:#fff;font-family:"Zilla Slab",serif;font-size:22px;display:block}
+.fd footer a{color:var(--yel);text-decoration:none}
+
+/* text bubble */
+.fd .bub{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:3px solid var(--yel);border-radius:30px;padding:10px 18px 10px 14px;font:700 16px "Source Sans 3",sans-serif;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.fd .bub svg{width:22px;height:22px}
+.fd .panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:61;width:min(360px,calc(100vw - 32px));background:#fff;border:2px solid var(--ink);border-radius:8px;box-shadow:0 6px 0 rgba(0,0,0,.18);overflow:hidden}
+.fd .panel header{background:var(--pine);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+.fd .panel header b{font-family:"Zilla Slab",serif;font-size:20px}
+.fd .panel header button{background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1;width:36px;height:36px}
+.fd .panel form{padding:14px 16px 16px;gap:10px}
+.fd .panel .hi{background:var(--paper);border-radius:4px 14px 14px 14px;padding:10px 12px;font-size:15px}
+.fd .callbar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);display:none;gap:10px}
+.fd .callbar .btn{flex:1;min-height:50px;font-size:17px;padding:0 10px}
+
+@media(max-width:940px){.fd .bar nav{display:none}.fd .steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.fd .hgrid,.fd .cgrid,.fd .agrid,.fd .bgrid,.fd .fgrid,.fd .two{grid-template-columns:minmax(0,1fr)}.fd .svc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.fd .callbar{display:flex}.fd .bub{display:none}.fd .panel{bottom:calc(84px + env(safe-area-inset-bottom,0px))}.fd footer{padding-bottom:110px}.fd .bar .btn{display:none}.fd .ph-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fd .ph-grid figure:first-child{grid-column:span 2;grid-row:auto}.fd figure:first-child .ph{min-height:0;flex:none;aspect-ratio:4/3}.fd .townlist{display:block}.fd .days{grid-template-columns:repeat(3,minmax(0,1fr))}.fd .quote{grid-template-columns:minmax(0,1fr)}.fd .svc h3{font-size:21px}}
+@media(max-width:420px){.fd .steps{grid-template-columns:minmax(0,1fr)}.fd .seg button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.fd *{transition:none!important}}
+/* GHL wrappers: let this block run edge to edge */
+.c-section:has(.fd){padding:0!important}
+.c-row:has(.fd),.c-column:has(.fd){padding:0!important;margin:0!important}
+.c-row:has(.fd)>.inner,.c-section:has(.fd)>.inner{max-width:none!important;width:100%!important}
+.custom-code-container:has(.fd){padding:0!important;margin:0!important}
+</style>
+
+<div class="fd" id="fd">
+
+<div class="sample" style="text-align:center"><b>Sample website for Ford's.</b> Photos, wording and services get filled in with Troy. The phone number is a stand-in: your new business number goes here. It rings your cell, and if you miss it, the caller gets a text.</div>
+
+<div class="bar"><div class="in">
+  <div class="nm">Ford's<small>Backhoe &amp; Septic Service</small></div>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#pump">Is my tank due?</a><a href="#area">Where I work</a><a href="#faq">Questions</a><a href="#book">Request a time</a></nav>
+  <a class="btn y" href="tel:+15305550123">(530) 555-0123</a>
+</div></div>
+
+<header class="hero band" style="padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(28px,4vw,48px)"><div class="in hgrid">
+  <div>
+    <h1>Septic and backhoe work, done by the guy <span>who answers the phone.</span></h1>
+    <p class="sub">I pump tanks, put in new systems, fix the ones that quit, and run the backhoe for trenches and dirt work. Over 20 years at it, all around Burney and the Fall River Valley.</p>
+    <div class="row">
+      <a class="btn y" href="tel:+15305550123"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call (530) 555-0123</a>
+      <a class="btn w" href="#book">Request a time</a>
+    </div>
+    <div class="trust"><span><b>CA licensed</b> septic contractor, C-42</span><span><b>Bonded</b></span><span><b>Veteran</b> discount</span></div>
+  </div>
+  <aside class="door" aria-label="Quick facts">
+    <div class="slab">Ford's</div>
+    <div class="what">Backhoe &amp; Septic Service</div>
+    <dl>
+      <dt>Call</dt><dd><a href="tel:+15305550123">(530) 555-0123</a></dd>
+      <dt>Hours</dt><dd>9 AM to 5 PM</dd>
+      <dt>Area</dt><dd>Burney, Fall River Valley, Hat Creek and the hill towns</dd>
+      <dt>License</dt><dd>CA C-42 #887685</dd>
+    </dl>
+  </aside>
+</div>
+</header>
+<svg class="cut" viewBox="0 0 1200 290" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Woodcut-style picture of a backhoe digging below Burney Mountain">
+  <defs>
+    <pattern id="fdh" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="7" height="7" fill="#f6f4ee"/><rect width="2.2" height="7" fill="#24412f"/></pattern>
+    <pattern id="fdh2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="5" height="5" fill="#f0b40e"/><rect width="1.6" height="5" fill="#c99300"/></pattern>
+    <path id="fdt" d="M0-62 L6-44 L3-44 L11-26 L6-26 L15-6 L3-6 L3 0 L-3 0 L-3-6 L-15-6 L-6-26 L-11-26 L-3-44 L-6-44Z"/>
+  </defs>
+  <rect width="1200" height="290" fill="#24412f"/>
+  <path d="M0 0 H1200 V290 H0Z" fill="#f6f4ee" opacity=".06"/>
+  <circle cx="850" cy="62" r="28" fill="#f0b40e"/>
+  <path d="M180 222 L420 86 Q470 60 505 56 L540 54 Q580 58 620 80 L860 222Z" fill="url(#fdh)"/>
+  <path d="M420 86 Q470 60 505 56 L540 54 Q580 58 620 80 L600 90 L572 78 L548 90 L520 76 L492 90 L462 80 L440 94Z" fill="#f6f4ee" stroke="#24412f" stroke-width="2"/>
+  <g id="fdfar" fill="#1a3022"></g>
+  <path d="M0 230 C200 218 420 236 640 228 S1000 218 1200 226 V290 H0Z" fill="#1a3022"/>
+  <g id="fdnear" fill="#13241a"></g>
+  <path d="M0 258 C300 250 700 264 1200 254 V290 H0Z" fill="#23241f"/>
+  <path d="M770 258 Q815 218 860 226 Q895 234 912 258Z" fill="#23241f"/>
+  <path d="M790 252 l8-6 M820 240 l10-4 M850 242 l8 2 M872 248 l8 4" stroke="#f6f4ee" stroke-width="2"/>
+  <g transform="translate(560 180)" stroke="#23241f" stroke-width="3" stroke-linejoin="round">
+    <rect x="10" y="36" width="140" height="32" fill="url(#fdh2)"/>
+    <rect x="54" y="-4" width="52" height="42" fill="#f0b40e"/>
+    <rect x="62" y="4" width="36" height="24" fill="#f6f4ee"/>
+    <path d="M48-8 H112" stroke-width="6"/>
+    <circle cx="40" cy="72" r="19" fill="#23241f"/><circle cx="40" cy="72" r="6" fill="#f6f4ee"/>
+    <circle cx="128" cy="76" r="14" fill="#23241f"/><circle cx="128" cy="76" r="5" fill="#f6f4ee"/>
+    <path d="M10 48 L-28 54" stroke-width="7"/>
+    <path d="M-28 42 L-56 44 L-60 74 L-24 74Z" fill="#f0b40e"/>
+    <path d="M150 44 L196 -2 L204 6 L160 54Z" fill="#f0b40e"/>
+    <path d="M198 -2 L250 32 L244 40 L200 10Z" fill="#f0b40e"/>
+    <path d="M244 30 L268 60 L252 72 L236 46Z" fill="#23241f"/>
+    <path d="M154 56 V90 M144 90 H166" stroke-width="6"/>
+  </g>
+</svg>
+
+<div class="vet"><div class="in">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1c1500" d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg>
+  <span>Served our country? Ask about the veteran discount. Thank you for your service.</span>
+</div></div>
+
+<section class="board band" id="services"><div class="in">
+  <h2>What I do</h2>
+  <p class="lede">Tap any job to see what's included. Every job is different, so call and I'll give you a straight price.</p>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="calc band" id="pump"><div class="in">
+  <h2>When is my tank due?</h2>
+  <p class="lede">Every tank is different. It depends on the size, how many people live there and how it's been used. Fill this in and send it to me. I'll tell you when yours is due.</p>
+  <div class="cgrid">
+    <div class="ctl">
+      <label for="ppl">People living in the house <output id="pplo">4 people</output>
+        <input type="range" id="ppl" min="1" max="8" step="1" value="4">
+      </label>
+      <div><b>Tank size</b>
+        <div class="seg" role="group" aria-label="Tank size" id="seg">
+          <button type="button" data-t="0">900 gal</button><button type="button" data-t="1" aria-pressed="true">1,000 gal</button><button type="button" data-t="2">1,250 gal</button><button type="button" data-t="3">1,500 gal</button>
+        </div>
+      </div>
+      <label for="last">Last time it was pumped
+        <select id="last"><option value="0">Not sure / never</option><option value="1">About 1 year ago</option><option value="2">About 2 years ago</option><option value="3">About 3 years ago</option><option value="4">About 4 years ago</option><option value="5">5 or more years ago</option></select>
+      </label>
+    </div>
+    <div class="tank" aria-live="polite">
+      <svg id="tanksvg" viewBox="0 0 520 220" role="img" aria-label="Cut-away septic tank showing how full it gets"></svg>
+      <div class="ans" id="ans"></div>
+      <a class="btn g" href="#contact" id="tsend" style="justify-self:start">Send this to Troy</a>
+      <p class="src">Not sure of your tank size? That's fine. Troy can tell when he's out.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>What happens when I come out to pump</h2>
+  <div class="steps">
+    <div class="step"><h3>You call or send a request</h3><p>Tell me your town and what's going on. I'll give you a day.</p></div>
+    <div class="step"><h3>I find the lid</h3><p>If it's buried, I dig it up. Know where it is? Mark it and save a little time.</p></div>
+    <div class="step"><h3>Pump it out</h3><p>The truck pulls everything out of the tank.</p></div>
+    <div class="step"><h3>Take a look</h3><p>I check the baffles and tell you how it looks, in plain words.</p></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Signs your tank needs help</h3>
+      <ol>
+        <li><b>Drains are slow or gurgle</b><span>Sinks, tub or toilet take their time going down.</span></li>
+        <li><b>A wet, green patch in the yard</b><span>Soggy ground or extra-green grass over the leach field.</span></li>
+        <li><b>Sewer smell outside</b><span>Near the tank, the field or the vent.</span></li>
+        <li><b>Water backing up in the house</b><span>Stop using water and call me.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Keep your system happy</h3>
+      <ul class="dos">
+        <li class="ok"><div><b>Spread out the laundry</b><span>A few loads a day, not ten on Saturday.</span></div></li>
+        <li class="ok"><div><b>Pump before the ground freezes</b><span>Digging out a frozen lid in January is no fun.</span></div></li>
+        <li><div><b>No wipes, grease or paper towels</b><span>Even "flushable" wipes clog it up.</span></div></li>
+        <li><div><b>No trucks or trailers on the leach field</b><span>The weight crushes the lines.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="in">
+  <h2>On the job</h2>
+  <div class="ph-grid">
+    <figure><div class="ph">Troy's backhoe<br>(big photo)</div><figcaption>The backhoe, ready to go.</figcaption></figure>
+    <figure><div class="ph">Pump truck</div><figcaption>Pumping out a tank.</figcaption></figure>
+    <figure><div class="ph">New system going in</div><figcaption>New tank in the ground.</figcaption></figure>
+    <figure><div class="ph">Trench or dirt work</div><figcaption>Trench for a water line.</figcaption></figure>
+    <figure><div class="ph">Troy on site</div><figcaption>Troy on a job.</figcaption></figure>
+  </div>
+  <div class="quote">
+    <div class="big">5.0<small>on Google</small></div>
+    <div>
+      <div class="stars" aria-label="5 stars">★★★★★</div>
+      <blockquote>"Troy is top shelf and one hell of a guy."</blockquote>
+      <cite>Miguel R. · Google review</cite>
+    </div>
+  </div>
+</div></section>
+
+<section class="area band" id="area"><div class="in agrid">
+  <div>
+    <h2>Where I work</h2>
+    <p>Up and down Highway 299 and Highway 89. From Montgomery Creek out to McArthur, and down to Old Station.</p>
+    <p>Not on the map? Call anyway. If I can get the backhoe there, I'll come.</p>
+  </div>
+  <div class="mapbox">
+    <svg viewBox="0 0 640 380" role="img" aria-label="Map of towns along Highway 299 and Highway 89">
+      <path d="M20 150 H620" stroke="#24412f" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M300 40 V350" stroke="#b88700" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M465 150 V70" stroke="#24412f" stroke-width="5" stroke-dasharray="2 8" stroke-linecap="round" fill="none"/>
+      <rect x="566" y="134" width="52" height="32" rx="4" fill="#24412f"/><text class="hw" x="592" y="156" text-anchor="middle">299</text>
+      <rect x="276" y="18" width="48" height="32" rx="4" fill="#b88700"/><text class="hw" x="300" y="40" text-anchor="middle">89</text>
+      <g id="stops"></g>
+    </svg>
+    <p class="townlist">Montgomery Creek · Round Mountain · Burney · Johnson Park · Fall River Mills · McArthur · Glenburn · Pittville · Cassel · Hat Creek · Old Station</p>
+  </div>
+</div></section>
+
+<section class="band" id="book"><div class="in bgrid">
+  <div>
+    <h2>Request a time</h2>
+    <p class="lede">Pick the job and a day that works for you. It's not booked yet: I'll call or text you back to set the time.</p>
+    <p class="lede">Backed up right now? Don't wait on this. Call <a href="tel:+15305550123"><b>(530) 555-0123</b></a>.</p>
+  </div>
+  <div class="book" id="bookbox">
+    <div><h3>1. What do you need?</h3><div class="chips" id="bjob"></div></div>
+    <div><h3>2. Pick a day</h3><div class="days" id="bday"></div></div>
+    <div><h3>3. Morning or afternoon?</h3><div class="chips" id="btime"><button type="button" aria-pressed="true">Morning</button><button type="button" aria-pressed="false">Afternoon</button><button type="button" aria-pressed="false">Either</button></div></div>
+    <div class="chips" style="margin-top:0"><label class="f" for="bname" style="flex:1 1 180px">Name<input id="bname" autocomplete="name"></label><label class="f" for="bphone" style="flex:1 1 180px">Phone<input id="bphone" type="tel" autocomplete="tel"></label></div>
+    <button class="btn g" type="button" id="bgo" style="justify-self:start">Send my request</button>
+    <div class="booked" id="booked" hidden></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="faq" style="background:var(--paper)"><div class="in">
+  <h2>Questions folks ask</h2>
+  <div class="faq">
+    <details><summary>How much does pumping cost?</summary><p>It depends on the tank size, how far out you are, and if the lid is buried. Call and I'll give you a straight price before I come.</p></details>
+    <details><summary>Do I need to be home?</summary><p>Not always. If I can get to the tank and you've told me where it is, I can do the work and call you after.</p></details>
+    <details><summary>I don't know where my tank is.</summary><p>That's common. Look for a green patch or a round lid near the house, on the side the sewer pipe leaves. If you can't find it, I'll find it.</p></details>
+    <details><summary>Do you do emergencies?</summary><p>Call me. If I miss you because I'm on a job, you'll get a text right back so you're not left waiting.</p></details>
+    <details><summary>How does the veteran discount work?</summary><p>Just tell me you served when you call. Thank you for your service.</p></details>
+    <details><summary>Do you put in new septic systems?</summary><p>Yes. I'm a California licensed septic contractor (C-42). New homes and cabins need county approval first, and I can walk you through it.</p></details>
+  </div>
+</div></section>
+
+<div class="strip band"><div class="in">
+  <h2>Backed up right now? Call me.</h2>
+  <a class="btn" href="tel:+15305550123">(530) 555-0123</a>
+</div></div>
+
+<section class="band" id="contact"><div class="in fgrid">
+  <div>
+    <h2>Ask for a quote</h2>
+    <p class="lede">Tell me what you need and where. I'll call or text you back.</p>
+    <p class="lede">If I'm out on a job and miss your call, you'll get a text back right away.</p>
+  </div>
+  <div>
+    <form id="f" novalidate>
+      <label class="f" for="nm">Name<input id="nm" autocomplete="name"></label>
+      <label class="f" for="ph">Phone<input id="ph" type="tel" autocomplete="tel"></label>
+      <label class="f" for="tw">Town<input id="tw" placeholder="Burney, Fall River Mills, Hat Creek..."></label>
+      <label class="f" for="need">What do you need?<textarea id="need" rows="3" placeholder="Pump my tank, new leach field, dig a trench..."></textarea></label>
+      <label class="chk" for="c1"><input type="checkbox" id="c1">I agree to get texts from Ford's Backhoe &amp; Septic about my request. Msg &amp; data rates may apply. Reply STOP to stop.</label>
+      <button class="btn g" type="submit" style="justify-self:start">Send</button>
+    </form>
+    <div class="ok" id="ok" hidden>This is a sample, so nothing was sent. On Troy's real site, this goes straight to his phone app.</div>
+  </div>
+</div></section>
+
+<footer><div class="in" style="padding-inline:max(5vw,16px)">
+  <div><b>Ford's Backhoe &amp; Septic</b>Burney &amp; the Intermountain area · (530) 555-0123<br>CA Lic. C-42 #887685</div>
+  <div><a href="#contact">Privacy Policy</a> &nbsp;|&nbsp; <a href="#contact">Text Message Terms</a></div>
+</div></footer>
+
+<button class="bub" type="button" id="bub" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f0b40e" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>Text Troy</button>
+<div class="panel" id="panel" hidden>
+  <header><b>Text Troy</b><button type="button" id="pclose" aria-label="Close">×</button></header>
+  <form id="pf" novalidate>
+    <div class="hi">Hi! Leave your name and number. Troy will text you back.</div>
+    <input id="pn" placeholder="Name" autocomplete="name" aria-label="Name">
+    <input id="pp" type="tel" placeholder="Phone" autocomplete="tel" aria-label="Phone">
+    <textarea id="pm" rows="2" placeholder="What do you need?" aria-label="Message"></textarea>
+    <label class="chk" for="pc"><input type="checkbox" id="pc">OK to text me about my request. Reply STOP to stop.</label>
+    <button class="btn y" type="submit">Send</button>
+    <div class="ok" id="pok" hidden>Sample only, nothing was sent. On the real site this shows up in Troy's phone app, and he texts back from there.</div>
+  </form>
+</div>
+<div class="callbar"><a class="btn y" href="tel:+15305550123">Call Troy</a><button class="btn w" type="button" id="bub2">Text Troy</button></div>
+
+</div>
+
+<script>
+{
+  const root=document.getElementById('fd');
+  const svc=[
+    ['Septic pumping','Homes and cabins','Pump out the tank and tell you how it looks.',['Find and open the lid (dig it up if it\'s buried)','Pump the tank out','Look at the baffles and the tank','Tell you when to pump next']],
+    ['New septic systems','Tanks & leach fields','New homes, cabins and full replacements.',['Tank and leach field put in','Backhoe work done by me, not a sub','Help with the county steps']],
+    ['Septic repair','Backups & failures','Bad lines, broken lids and baffles, backups.',['Find what failed','Dig it up and fix it','Put the ground back']],
+    ['Sewer lines','House to tank','New lines put in, old ones dug up and fixed.',['New line from house to tank','Broken or root-filled lines dug up and replaced']],
+    ['Backhoe work','By the job or hour','Trenches, footings, ditches, culverts, dirt work.',['Water and power line trenches','Footings and pads','Ditches and culverts','General dirt work']],
+    ['Porta-potties','Rentals','Job sites, ranch events, weddings.',['Ask about sizes and how long you need it']]
+  ];
+  document.getElementById('svc').innerHTML=svc.map(s=>'<details><summary><div class="r"><h3>'+s[0]+'</h3><span class="dots"></span><span class="tag">'+s[1]+'</span></div><div class="p">'+s[2]+'</div><div class="more">What\'s included +</div></summary><div class="body"><ul>'+s[3].map(x=>'<li>'+x+'</li>').join('')+'</ul></div></details>').join('');
+
+  /* tank check: no set interval, Troy gives the answer */
+  const ppl=document.getElementById('ppl'),last=document.getElementById('last'),seg=document.getElementById('seg');
+  let tank=1;const sizes=['900 gal','1,000 gal','1,250 gal','1,500 gal'];
+  const summary=()=>{const n=+ppl.value;return n+(n===1?' person':' people')+(n===8?' or more':'')+', '+sizes[tank]+' tank, last pumped: '+last.options[last.selectedIndex].text.toLowerCase();};
+  const draw=()=>{
+    const n=+ppl.value,ago=+last.value;
+    document.getElementById('pplo').textContent=n+(n===1?' person':' people')+(n===8?' or more':'');
+    ppl.style.setProperty('--p',((n-1)/7*100)+'%');
+    const msg=ago===0?'Not sure? Have Troy take a look.':'Troy will tell you if it\'s due.';
+    document.getElementById('ans').innerHTML=msg+'<small>Your home: '+summary()+'.</small>';
+    const x0=60,x1=460,y0=70,y1=190,h=y1-y0;
+    document.getElementById('tanksvg').innerHTML=
+      '<path d="M0 60 H520" stroke="#3b6b4c" stroke-width="6"/><rect x="0" y="63" width="520" height="157" fill="#efe9dc"/>'+
+      '<rect x="'+x0+'" y="'+y0+'" width="'+(x1-x0)+'" height="'+h+'" rx="18" fill="#fff" stroke="#23241f" stroke-width="5"/>'+
+      '<clipPath id="tc"><rect x="'+(x0+3)+'" y="'+(y0+3)+'" width="'+(x1-x0-6)+'" height="'+(h-6)+'" rx="15"/></clipPath>'+
+      '<g clip-path="url(#tc)"><rect x="'+x0+'" y="'+(y0+22)+'" width="'+(x1-x0)+'" height="14" fill="#b9a27a"/><rect x="'+x0+'" y="'+(y0+36)+'" width="'+(x1-x0)+'" height="'+(h-74)+'" fill="#d9cfb8"/><rect x="'+x0+'" y="'+(y1-38)+'" width="'+(x1-x0)+'" height="38" fill="#7a5a3a"/></g>'+
+      '<path d="M120 '+y0+' V'+(y0+70)+' M400 '+y0+' V'+(y0+70)+'" stroke="#23241f" stroke-width="5"/>'+
+      '<rect x="230" y="34" width="60" height="36" fill="#23241f"/><rect x="222" y="28" width="76" height="10" rx="3" fill="#f0b40e" stroke="#23241f" stroke-width="3"/>'+
+      '<path d="M0 100 H'+x0+'" stroke="#23241f" stroke-width="8"/><path d="M'+x1+' 112 H520" stroke="#23241f" stroke-width="8"/>'+
+      '<text x="4" y="90" font-size="15" font-family="Source Sans 3,sans-serif" fill="#55574f">house</text><text x="516" y="136" font-size="15" font-family="Source Sans 3,sans-serif" fill="#55574f" text-anchor="end">field</text>'+
+      '<g font-family="Source Sans 3,sans-serif" font-size="14" font-weight="700" fill="#23241f" style="paint-order:stroke;stroke:#fff;stroke-width:4px"><text x="140" y="'+(y0+20)+'">scum</text><text x="140" y="'+(y0+70)+'">water</text><text x="140" y="'+(y1-14)+'" fill="#fff" style="stroke:none">sludge</text></g>';
+  };
+  document.getElementById('tsend').addEventListener('click',()=>{const n=document.getElementById('need');if(n)n.value='Tank check: '+summary()+'.';});
+  ppl.addEventListener('input',draw);last.addEventListener('change',draw);
+  seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tank=+b.dataset.t;seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+  draw();
+
+  /* map */
+  const stops=[[60,150,'Montgomery Creek','bs'],[150,150,'Round Mountain','t'],[245,150,'Burney','b'],[385,150,'Johnson Park','t'],[465,150,'Fall River Mills','b'],[540,150,'McArthur','t'],[465,70,'Glenburn · Pittville','r'],[300,225,'Cassel','r'],[300,280,'Hat Creek','r'],[300,340,'Old Station','r']];
+  document.getElementById('stops').innerHTML=stops.map(([x,y,n,p])=>{const tx=p==='r'?x+20:p==='bs'?x-30:x,ty=(p==='b'||p==='bs')?y+38:p==='t'?y-22:y+6,a=(p==='r'||p==='bs')?'start':'middle';return '<circle cx="'+x+'" cy="'+y+'" r="10" fill="#fff" stroke="#23241f" stroke-width="4"/><text x="'+tx+'" y="'+ty+'" text-anchor="'+a+'">'+n+'</text>';}).join('');
+
+  /* scene trees */
+  let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+  const trees=(id,n,y0,k)=>{let h='';for(let i=0;i<n;i++){const x=i*(1200/n)+rnd()*30;if(id==='fdnear'&&x>500&&x<940)continue;const sc=k*(.7+rnd()*.5);h+='<use href="#fdt" transform="translate('+x.toFixed(0)+' '+(y0+rnd()*8).toFixed(0)+') scale('+sc.toFixed(2)+')"/>';}document.getElementById(id).innerHTML=h;};
+  trees('fdfar',40,232,.7);trees('fdnear',26,260,1.2);
+
+  /* booking */
+  const pick=(box)=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
+  document.getElementById('bjob').innerHTML=['Pumping','Repair','New system','Backhoe work','Other'].map((j,i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+j+'</button>').join('');
+  const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const days=[];const d=new Date();d.setHours(12,0,0,0);
+  while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)days.push(new Date(d));}
+  document.getElementById('bday').innerHTML=days.map((x,i)=>'<button type="button" aria-pressed="'+(i===1)+'" data-l="'+dn[x.getDay()]+', '+mn[x.getMonth()]+' '+x.getDate()+'">'+dn[x.getDay()]+'<b>'+x.getDate()+'</b>'+mn[x.getMonth()]+'</button>').join('');
+  ['bjob','bday','btime'].forEach(id=>pick(document.getElementById(id)));
+  document.getElementById('bgo').addEventListener('click',()=>{
+    const q=id=>document.querySelector('#'+id+' [aria-pressed=true]');
+    const out=document.getElementById('booked');
+    out.textContent='Sample only, nothing was sent. On the real site: '+q('bjob').textContent+' on '+q('bday').dataset.l+', '+q('btime').textContent.toLowerCase()+'. Troy gets it in his app, then calls or texts you to set the time.';
+    out.hidden=false;
+  });
+
+  /* forms + bubble */
+  document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;});
+  const panel=document.getElementById('panel'),bub=document.getElementById('bub');
+  const toggleP=()=>{panel.hidden=!panel.hidden;bub.setAttribute('aria-expanded',!panel.hidden);if(!panel.hidden)document.getElementById('pn').focus();};
+  bub.addEventListener('click',toggleP);document.getElementById('bub2').addEventListener('click',toggleP);
+  document.getElementById('pclose').addEventListener('click',()=>{panel.hidden=true;bub.setAttribute('aria-expanded','false');});
+  document.getElementById('pf').addEventListener('submit',e=>{e.preventDefault();document.getElementById('pok').hidden=false;});
+  const t=document.getElementById('toggle');
+  if(t)t.addEventListener('click',()=>{const c=root.classList.toggle('clean');t.textContent=c?'Show yellow tags':'Hide yellow tags';});
+}
+</script>
