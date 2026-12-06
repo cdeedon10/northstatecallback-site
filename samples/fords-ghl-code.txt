@@ -181,6 +181,11 @@
 .fd .req .days button{min-height:44px;padding:4px 2px}
 .fd .req .days button b{font-size:16px}
 .fd .req input{min-height:38px}
+.fd .ct{display:grid;gap:12px;align-self:start;max-width:440px;width:100%;justify-self:end;padding:20px 22px}
+.fd .ct .slab{font-size:26px}
+.fd .ct .rnote{margin:0;font-size:15px;color:var(--muted)}
+.fd .ct .big{width:100%;min-height:56px;font-size:19px}
+.fd .ct dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;margin:4px 0 0}.fd .ct dt{font-weight:700;color:var(--muted)}
 .fd .hero{padding-top:18px!important;padding-bottom:22px!important}
 .fd .req{gap:6px;padding:14px 18px}
 .fd .req .days button{min-height:40px}
@@ -204,6 +209,7 @@
 .fd .facts{margin-top:10px;font-size:14px}
 .fd .hgrid{gap:14px}
 .fd .req{gap:10px;padding:16px}
+.fd .ct{display:none}
 .fd .req .slab{font-size:23px}
 .fd .callbar .btn{font-size:16px}
 }
@@ -265,7 +271,7 @@
 
 <div class="bar"><div class="in">
   <div class="nm">Ford's<small>Backhoe &amp; Septic Service</small></div>
-  <nav aria-label="Sections"><a href="#services">Services</a><a href="#pump">Is my tank due?</a><a href="#area">Where I work</a><a href="#faq">Questions</a><a href="#book">Request a time</a></nav>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#pump">Is my tank due?</a><a href="#area">Where I work</a><a href="#faq">Questions</a><a href="#contact">Get a quote</a></nav>
   <a class="btn y" href="tel:+15305550123">(530) 555-0123</a>
 </div></div>
 
@@ -276,21 +282,16 @@
     <div class="row">
       <a class="btn y" href="tel:+15305550123"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call (530) 555-0123</a>
       <a class="btn w qt" href="#contact">Get a quote</a>
-      <a class="btn w rq" href="#book">Request a time</a>
     </div>
     <div class="trust"><span><b>CA licensed</b> septic contractor, C-42</span><span><b>Bonded</b></span><span><b>Veteran</b> discount</span></div>
-    <p class="facts"><b>Hours</b> 9 AM to 5 PM &nbsp;·&nbsp; <b>Area</b> Burney, Fall River Valley and the hill towns &nbsp;·&nbsp; <b>License</b> CA C-42 #887685</p>
+    <p class="facts"><b>License</b> CA C-42 #887685 &nbsp;·&nbsp; <b>Hours</b> 9 AM to 5 PM &nbsp;·&nbsp; <b>Area</b> Burney, Fall River Valley and the hill towns</p>
   </div>
-  <aside class="door req" id="book" aria-label="Request a time">
-    <div class="slab">Request a time</div>
-    <p class="rnote">Not booked yet. I'll call or text you back to set the time.</p>
-    <div><h3>What do you need?</h3><div class="chips" id="bjob"></div></div>
-    <div><h3>Pick a day</h3><div class="days" id="bday"></div></div>
-    <div><h3>Morning or afternoon?</h3><div class="chips" id="btime"><button type="button" aria-pressed="true">Morning</button><button type="button" aria-pressed="false">Afternoon</button><button type="button" aria-pressed="false">Either</button></div></div>
-    <div class="rrow"><label class="f" for="bname">Name<input id="bname" autocomplete="name"></label><label class="f" for="bphone">Phone<input id="bphone" type="tel" autocomplete="tel"></label></div>
-    <label class="f" for="baddr">Service address<input id="baddr" autocomplete="street-address" placeholder="Street and town where the job is"></label>
-    <button class="btn g" type="button" id="bgo">Send my request</button>
-    <div class="booked" id="booked" hidden></div>
+  <aside class="door ct" id="book" aria-label="Call or text Troy">
+    <div class="slab">Call or text Troy</div>
+    <p class="rnote">You get me, not a call center. If I'm out on a job and miss you, you'll get a text right back.</p>
+    <a class="btn y big" href="tel:+15305550123">Call (530) 555-0123</a>
+    <a class="btn g big" href="sms:+15305550123">Text (530) 555-0123</a>
+    <dl><dt>Hours</dt><dd>9 AM to 5 PM</dd><dt>Area</dt><dd>Burney, Fall River Valley and the hill towns</dd></dl>
   </aside>
 </div>
 </header>
@@ -390,7 +391,7 @@
 <section class="band"><div class="in">
   <h2>What happens when I come out to pump</h2>
   <div class="steps">
-    <div class="step"><h3>You call or send a request</h3><p>Tell me your town and what's going on. I'll give you a day.</p></div>
+    <div class="step"><h3>You call or text</h3><p>Tell me your town and what's going on. I'll give you a day.</p></div>
     <div class="step"><h3>I find the lid</h3><p>If it's buried, I dig it up. Know where it is? Mark it and save a little time.</p></div>
     <div class="step"><h3>Pump it out</h3><p>The truck pulls everything out of the tank.</p></div>
     <div class="step"><h3>Take a look</h3><p>I check the baffles and tell you how it looks, in plain words.</p></div>
@@ -490,7 +491,7 @@
     <div class="ok" id="pok" hidden>Sample only, nothing was sent. On the real site this shows up in Troy's phone app, and he texts back from there.</div>
   </form>
 </div>
-<div class="callbar"><a class="btn y" href="tel:+15305550123">Call</a><button class="btn w" type="button" id="bub2">Text</button><a class="btn w" href="#book">Request</a></div>
+<div class="callbar"><a class="btn y" href="tel:+15305550123">Call</a><button class="btn w" type="button" id="bub2">Text</button><a class="btn w" href="#contact">Quote</a></div>
 
 </div>
 
@@ -542,21 +543,6 @@
   let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;
   const trees=(id,n,y0,k)=>{let h='';for(let i=0;i<n;i++){const x=i*(1200/n)+rnd()*30;if(id==='fdnear'&&x>500&&x<940)continue;const sc=k*(.7+rnd()*.5);h+='<use href="#fdt" transform="translate('+x.toFixed(0)+' '+(y0+rnd()*8).toFixed(0)+') scale('+sc.toFixed(2)+')"/>';}document.getElementById(id).innerHTML=h;};
   trees('fdfar',40,232,.7);trees('fdnear',26,260,1.2);
-
-  /* booking */
-  const pick=(box)=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
-  document.getElementById('bjob').innerHTML=['Pumping','Repair','New system','Backhoe work','Other'].map((j,i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+j+'</button>').join('');
-  const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const days=[];const d=new Date();d.setHours(12,0,0,0);
-  while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)days.push(new Date(d));}
-  document.getElementById('bday').innerHTML=days.map((x,i)=>'<button type="button" aria-pressed="'+(i===1)+'" data-l="'+dn[x.getDay()]+', '+mn[x.getMonth()]+' '+x.getDate()+'">'+dn[x.getDay()]+'<b>'+x.getDate()+'</b>'+mn[x.getMonth()]+'</button>').join('');
-  ['bjob','bday','btime'].forEach(id=>pick(document.getElementById(id)));
-  document.getElementById('bgo').addEventListener('click',()=>{
-    const q=id=>document.querySelector('#'+id+' [aria-pressed=true]');
-    const out=document.getElementById('booked');
-    out.textContent='Sample only, nothing was sent. On the real site: '+q('bjob').textContent+' on '+q('bday').dataset.l+', '+q('btime').textContent.toLowerCase()+'. Troy gets it in his app, then calls or texts you to set the time.';
-    out.hidden=false;
-  });
 
   /* forms + bubble */
   document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;});
