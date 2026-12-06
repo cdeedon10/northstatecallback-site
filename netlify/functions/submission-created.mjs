@@ -31,7 +31,7 @@ const FIELDS = [
   ["phone-type", "Phone type"],
   ["iphone", "iPhone or Android"],
   ["phones", "Other phone lines"],
-  ["alert-cell", "Missed-call alert cell"],
+  ["alert-cell", "Cell for the app"],
   ["different", "What makes them different"],
   ["domain", "Web address they own"],
   ["reviews", "Favorite reviews"],
@@ -76,7 +76,11 @@ export function buildContact(data, locationId) {
 export function buildTags(data) {
   const plan = clean(data.plan).toLowerCase();
   const tags = ["client", "welcome-form"];
-  if (plan === "starter" || plan === "growth") tags.push("plan-" + plan);
+  // Yearly links send "starter-yearly" / "growth-yearly". Radiant's code key is "pro".
+  const base = plan.replace(/-yearly$/, "");
+  const names = { starter: "plan-starter", growth: "plan-growth", pro: "plan-radiant", radiant: "plan-radiant" };
+  if (names[base]) tags.push(names[base]);
+  if (/-yearly$/.test(plan)) tags.push("billing-yearly");
   return tags;
 }
 
