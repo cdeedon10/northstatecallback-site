@@ -180,7 +180,14 @@
 .fd .req .days{grid-template-columns:repeat(6,minmax(0,1fr))}
 .fd .req .days button{min-height:44px;padding:4px 2px}
 .fd .req .days button b{font-size:16px}
-.fd .req input{min-height:40px}
+.fd .req input{min-height:38px}
+.fd .hero{padding-top:18px!important;padding-bottom:22px!important}
+.fd .req{gap:6px;padding:14px 18px}
+.fd .req .days button{min-height:40px}
+.fd .req .chips{margin-top:4px}
+.fd .req label.f{gap:3px}
+.fd .req .rnote{font-size:14px}
+.fd .req .slab{font-size:22px}
 .fd .req #bgo{min-height:44px}
 }
 @media(max-width:700px){
@@ -281,6 +288,7 @@
     <div><h3>Pick a day</h3><div class="days" id="bday"></div></div>
     <div><h3>Morning or afternoon?</h3><div class="chips" id="btime"><button type="button" aria-pressed="true">Morning</button><button type="button" aria-pressed="false">Afternoon</button><button type="button" aria-pressed="false">Either</button></div></div>
     <div class="rrow"><label class="f" for="bname">Name<input id="bname" autocomplete="name"></label><label class="f" for="bphone">Phone<input id="bphone" type="tel" autocomplete="tel"></label></div>
+    <label class="f" for="baddr">Service address<input id="baddr" autocomplete="street-address" placeholder="Street and town where the job is"></label>
     <button class="btn g" type="button" id="bgo">Send my request</button>
     <div class="booked" id="booked" hidden></div>
   </aside>
@@ -455,7 +463,7 @@
     <form id="f" novalidate>
       <label class="f" for="nm">Name<input id="nm" autocomplete="name"></label>
       <label class="f" for="ph">Phone<input id="ph" type="tel" autocomplete="tel"></label>
-      <label class="f" for="tw">Town<input id="tw" placeholder="Burney, Fall River Mills, Hat Creek..."></label>
+      <label class="f" for="tw">Service address<input id="tw" autocomplete="street-address" placeholder="Street and town where the job is"></label>
       <label class="f" for="need">What do you need?<textarea id="need" rows="3" placeholder="Pump my tank, new leach field, dig a trench..."></textarea></label>
       <label class="chk" for="c1"><input type="checkbox" id="c1">I agree to get texts from Ford's Backhoe &amp; Septic about my request. Msg &amp; data rates may apply. Reply STOP to stop.</label>
       <button class="btn g" type="submit" style="justify-self:start">Send</button>
