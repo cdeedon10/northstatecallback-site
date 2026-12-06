@@ -847,8 +847,8 @@ p,li{color:var(--body)}
   <div class="wrap">
     <div class="head center">
       <span class="kicker">Pricing</span>
-      <h2>Growth: <span class="hl">everything you need to get more jobs.</span></h2>
-      <p class="sub">$297 a month with your website built in. Just need the app and missed-call texts? Starter is $197. Monthly: cancel any time with 30 days' notice. Yearly: pay once for 12 months and save 18%.</p>
+      <h2>Pick your <span class="hl">plan.</span></h2>
+      <p class="sub">Pay monthly and cancel any time with 30 days' notice, or pay yearly and save 18%.</p>
     </div>
     <div class="plans two">
       <article class="plan pop">
@@ -924,7 +924,7 @@ p,li{color:var(--body)}
       <div class="c-arrow" aria-hidden="true"></div>
       <div class="c-box"><b>You text them back</b><span>From your business number, right in the app</span></div>
     </div>
-    <p class="app-note">Example screen with made-up customers. The real app is called LeadConnector. Calendar, time requests and website chats come with Growth and Radiant. Texting starts once the phone carriers approve your business, usually 1 to 3 weeks.</p>
+    <p class="app-note">Example screen with made-up customers. The real app is called LeadConnector. Calendar, time requests and website chats come with Growth and Radiant.</p>
   </div>
 </section>
 
@@ -1024,7 +1024,7 @@ p,li{color:var(--body)}
               <div class="m-chat"><div class="h">Text us</div><div class="f"><span>Your name</span><span>Mobile number</span><span>Water heater is leaking</span><b style="text-align:center;color:var(--brand)">Lands in your app</b></div></div>
             </div>
           </div>
-          <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>Website chat that lands in your app</h3><p>Visitors type a question on your site. It shows up in your app, and you answer them by text.</p></div>
+          <div class="slide-copy"><span class="ptag grow">Growth</span><h3>Website chat that lands in your app</h3><p>Visitors type a question on your site. It shows up in your app, and you answer them by text.</p></div>
         </article>
 
         <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Time requests and reminders">
@@ -1039,7 +1039,7 @@ p,li{color:var(--body)}
               </div>
             </div>
           </div>
-          <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>Time requests with reminders</h3><p>Customers ask for a day and time on your website. You confirm by text or call and add it to your calendar, so nobody books into your day without you. They get a reminder text the day before so fewer people forget.</p></div>
+          <div class="slide-copy"><span class="ptag grow">Growth</span><h3>Time requests with reminders</h3><p>Customers ask for a day and time on your website. You confirm by text or call and add it to your calendar, so nobody books into your day without you. They get a reminder text the day before so fewer people forget.</p></div>
         </article>
 
         <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Estimate follow-ups">
@@ -1054,7 +1054,7 @@ p,li{color:var(--body)}
               </div>
             </div>
           </div>
-          <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>Follow-ups on estimates</h3><p>Quotes don't go quiet. A friendly follow-up text goes out for you if they haven't answered.</p></div>
+          <div class="slide-copy"><span class="ptag grow">Growth</span><h3>Follow-ups on estimates</h3><p>Quotes don't go quiet. A friendly follow-up text goes out for you if they haven't answered.</p></div>
         </article>
 
       </div>
@@ -1089,7 +1089,7 @@ p,li{color:var(--body)}
       <div class="calc-out" aria-live="polite">
         <span>Work you may be losing</span>
         <b id="c-month">$2,167 a month</b>
-        <p id="c-note">Starter is $197 a month. Getting back just 1 job a month covers it.</p>
+        <p id="c-note">Growth is $297 a month. Getting back just 1 job a month covers it.</p>
       </div>
     </div>
   </div>
@@ -1218,8 +1218,8 @@ p,li{color:var(--body)}
     $("c-calls").textContent=c; $("c-job").textContent=money(j); $("c-rate").textContent=r+"%";
     var m=c*(52/12)*j*(r/100);
     $("c-month").textContent=money(m)+" a month";
-    var need=Math.ceil(197/j);
-    $("c-note").textContent="Starter is $197 a month. Getting back just "+need+" job"+(need>1?"s":"")+" a month covers it.";
+    var need=Math.ceil(297/j);
+    $("c-note").textContent="Growth is $297 a month. Getting back just "+need+" job"+(need>1?"s":"")+" a month covers it.";
   }
   [calls,job,rate].forEach(function(e){e.addEventListener("input",upd)}); upd();
 })();
