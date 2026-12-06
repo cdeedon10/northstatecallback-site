@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ardeon Systems</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="All your customers and texts in one app on your phone. Missed calls get a text back, review requests go out after each job, and Growth adds a website that sends leads straight to the app. Set up for you. Plans from $197/mo.">
+<meta name="description" content="All your customers and texts in one app on your phone. Missed calls get a text back, review requests go out after each job, and Growth adds a website that sends leads straight to the app. Set up for you. $297/mo, no setup fee.">
 <link rel="canonical" href="https://ardeonsystems.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ardeon Systems">
-<meta property="og:title" content="Ardeon Systems: your whole business in one app">
+<meta property="og:title" content="Ardeon Systems: get more jobs">
 <meta property="og:description" content="All your customers and texts in one app on your phone. Websites that send leads straight to it. Set up for you.">
 <meta property="og:url" content="https://ardeonsystems.com/">
 <meta property="og:image" content="https://ardeonsystems.com/media/og-image.jpg">
@@ -758,6 +758,10 @@ html{background:#0d1126!important}
 .nav{background:rgba(13,17,38,.88)!important}
 p,li{color:var(--body)}
 .muted,.fine,.sub{color:var(--muted)!important}
+.plans.two{max-width:880px;margin-left:auto;margin-right:auto}
+@media (min-width:720px){.plans.two{grid-template-columns:repeat(2,minmax(0,1fr))}.plans.two .plan:not(.pop){order:-1}}
+.radiant-line{margin-top:18px}
+.hero h1.one-line{white-space:nowrap;font-size:clamp(2.5rem,9vw,3.9rem)!important}
 </style></head>
 <body><div class="space" aria-hidden="true"><i class="neb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i></div>
 
@@ -811,18 +815,16 @@ p,li{color:var(--body)}
   <div class="wrap">
     <div class="hero-copy">
       <span class="pill"><span class="dot"></span>Websites + a customer app, set up for you</span>
-      <h1>Your whole business in <span class="hl">one app.</span></h1>
-      <p class="sub">Every customer and every text, in <b>one app on your phone</b>. Missed callers get a <b>text back in seconds</b>. Happy customers get asked for a <b>Google review</b>. You just run your jobs.</p>
-      <p class="from">Plans from <b>$197/month</b>. Pay monthly or save 18% yearly.</p>
+      <h1 class="one-line">Get more <span class="hl">jobs.</span></h1>
+      <p class="sub">Your <b>website</b>, <b>missed-call texts</b> and <b>Google reviews</b>, all in <b>one app on your phone</b>. We set it all up for you.</p>
+      <p class="from"><b>$297 a month.</b> No setup fee. Save 18% if you pay yearly.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text (530) 377-3109</a>
-        <a class="btn btn-secondary" href="#pricing">See pricing</a>
+        <a class="btn btn-secondary" href="#pricing">See what you get</a>
       </div>
       <ul class="checks">
-        <li><svg><use href="#i-check"/></svg>Your old number keeps working</li>
-        <li><svg><use href="#i-check"/></svg>No setup fee</li>
-        <li><svg><use href="#i-check"/></svg>We set it all up</li>
-        <li><svg><use href="#i-check"/></svg>Websites that send leads to your app</li>
+        <li><svg><use href="#i-check"/></svg>Ready in about 7 days</li>
+        <li><svg><use href="#i-check"/></svg>Leads land in your app</li>
       </ul>
     </div>
 
@@ -845,10 +847,27 @@ p,li{color:var(--body)}
   <div class="wrap">
     <div class="head center">
       <span class="kicker">Pricing</span>
-      <h2>Pick your plan. <span class="hl">The app comes with all of them.</span></h2>
-      <p class="sub">Monthly: cancel any time with 30 days' notice. Yearly: pay once for 12 months and save 18%.</p>
+      <h2>Pick your <span class="hl">plan.</span></h2>
+      <p class="sub">Pay monthly and cancel any time with 30 days' notice, or pay yearly and save 18%.</p>
     </div>
-    <div class="plans">
+    <div class="plans two">
+      <article class="plan pop">
+        <span class="tag">Best value</span>
+        <div><h3>Growth</h3><p class="plan-for">For shops that want more calls, not just fewer missed ones.</p></div>
+        <p class="price"><b>$297</b><span>/month</span></p>
+        <p class="yearly">or <b>$2,922/year</b>. That's $243.50 a month, paid once up front. Save $642.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><b>Everything in Starter (including the app), plus:</b></li>
+          <li><svg><use href="#i-check"/></svg><b>A website built for you, connected to your app</b></li>
+          <li><svg><use href="#i-check"/></svg>"Text us" website chat that lands in your app</li>
+          <li><svg><use href="#i-check"/></svg>"Request a time" form (or online booking, if you want it)</li>
+          <li><svg><use href="#i-check"/></svg>Calendar in the app with reminder texts</li>
+          <li><svg><use href="#i-check"/></svg>Follow-ups on estimates</li>
+          <li><svg><use href="#i-check"/></svg>Monthly results report</li>
+        </ul>
+        <p class="pop-plus">Website included. No setup fee.</p>
+        <a class="btn btn-primary btn-pop" href="agreement.html?plan=growth">Get Growth <span aria-hidden="true">&rarr;</span></a>
+      </article>
       <article class="plan">
         <div><h3>Starter</h3><p class="plan-for">The app, plus a text back for every call you miss.</p></div>
         <p class="price"><b>$197</b><span>/month</span></p>
@@ -862,39 +881,8 @@ p,li{color:var(--body)}
         </ul>
         <a class="btn btn-outline" href="agreement.html?plan=starter">Get started</a>
       </article>
-      <article class="plan pop">
-        <span class="tag">Best value</span>
-        <div><h3>Growth</h3><p class="plan-for">For shops that want more calls, not just fewer missed ones.</p></div>
-        <p class="price"><b>$297</b><span>/month</span></p>
-        <p class="yearly">or <b>$2,922/year</b>. That's $243.50 a month, paid once up front. Save $642.</p>
-        <ul>
-          <li><svg><use href="#i-check"/></svg><b>Everything in Starter (including the app), plus:</b></li>
-          <li><svg><use href="#i-check"/></svg><b>A website built for you, connected to your app</b></li>
-          <li><svg><use href="#i-check"/></svg>"Text us" website chat that lands in your app</li>
-          <li><svg><use href="#i-check"/></svg>Online booking with reminders</li>
-          <li><svg><use href="#i-check"/></svg>Calendar in the app: book jobs from your phone</li>
-          <li><svg><use href="#i-check"/></svg>Follow-ups on estimates</li>
-          <li><svg><use href="#i-check"/></svg>Monthly results report</li>
-        </ul>
-        <p class="pop-plus">Website included. No setup fee.</p>
-        <a class="btn btn-primary btn-pop" href="agreement.html?plan=growth">Get Growth <span aria-hidden="true">&rarr;</span></a>
-      </article>
-      <article class="plan plan-pro">
-        <span class="tag">The full package</span>
-        <svg class="cosmos" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rd-pl" cx="36%" cy="30%" r="70%"><stop offset="0" stop-color="#f0fdfa"/><stop offset=".38" stop-color="#5eead4"/><stop offset=".72" stop-color="#0f766e"/><stop offset="1" stop-color="#042f2e"/></radialGradient><radialGradient id="rd-gl"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".55"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#rd-gl)"/><g transform="rotate(-22 100 100)"><ellipse cx="100" cy="100" rx="90" ry="26" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><ellipse cx="100" cy="100" rx="70" ry="19" fill="none" stroke="rgba(94,234,212,.35)" stroke-width="1" stroke-dasharray="2 5"/></g><circle cx="100" cy="100" r="36" fill="url(#rd-pl)"/><g transform="rotate(-22 100 100)"><path d="M10 100 A90 26 0 0 0 190 100" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><circle class="sat" r="4" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" path="M10,100 a90,26 0 1,0 180,0 a90,26 0 1,0 -180,0"/></circle></g></svg>
-        <div><h3 class="radiant">Radiant</h3><p class="plan-for"><b>The tool every successful business needs.</b> Everything we offer, plus help that brings in work while you're off the clock.</p></div>
-        <p class="price"><b>$497</b><span>/month</span></p>
-        <ul>
-          <li><svg><use href="#i-check"/></svg>Everything in Growth, including the app</li>
-          <li><svg><use href="#i-check"/></svg>AI receptionist for after-hours calls (being tested)</li>
-          <li><svg><use href="#i-check"/></svg>Win-back emails to past customers</li>
-          <li><svg><use href="#i-check"/></svg>Invoice reminders and text-to-pay</li>
-          <li><svg><use href="#i-check"/></svg>Google Business posts and review replies</li>
-        </ul>
-        <p class="note">Radiant is by request. Its extra features are still being built and tested, so text or email us first.</p>
-        <a class="btn btn-secondary" href="sms:+15303773109">Text us about Radiant</a>
-      </article>
     </div>
+    <p class="price-terms radiant-line">Need even more? <b>Radiant</b> ($497/month) is by request while its extras are being built. <a href="sms:+15303773109">Text us about it</a>.</p>
     <p class="price-terms"><a href="#features">See what each feature looks like</a>. Questions first? Text <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
   </div>
 </section>
@@ -911,17 +899,17 @@ p,li{color:var(--body)}
           <li><span class="f-ic"><svg><use href="#i-chat"/></svg></span><b>Text from the app</b><span>Two-way texts from your business number.</span></li>
           <li><span class="f-ic"><svg><use href="#i-missed"/></svg></span><b>Missed calls covered</b><span>Callers get a text back right away.</span></li>
           <li><span class="f-ic"><svg><use href="#i-star"/></svg></span><b>Google review asks</b><span>Mark a job done and the customer gets a polite review text.</span></li>
-          <li><span class="f-ic"><svg><use href="#i-check"/></svg></span><b>Bookings</b><span>See and add appointments in the app. <em>Growth</em></span></li>
+          <li><span class="f-ic"><svg><use href="#i-check"/></svg></span><b>Calendar</b><span>Add jobs from your phone. Customers get a reminder text. <em>Growth</em></span></li>
           <li><span class="f-ic"><svg><use href="#i-phone"/></svg></span><b>Website leads</b><span>Chats from your site land here. <em>Growth</em></span></li>
         </ul>
       </div>
-      <div class="app-phone" role="img" aria-label="Example of the app inbox: messages from a missed call, website chat, a booking and a review, all in one list">
+      <div class="app-phone" role="img" aria-label="Example of the app inbox: messages from a missed call, website chat, a time request and a review, all in one list">
         <div class="ap-notch"></div>
         <div class="ap-top"><b>Conversations</b><span>5 new</span></div>
         <ul class="ap-list">
           <li><i class="av">SM</i><div><b>Sarah M.</b><span>Can you come Thursday morning?</span></div><em class="src s-web">Website chat</em></li>
           <li><i class="av">55</i><div><b>(530) 555-0142</b><span>Need a quote on a fence line</span></div><em class="src s-miss">Missed call</em></li>
-          <li><i class="av">MR</i><div><b>Mike R.</b><span>Booked Tue, 9:00 AM</span></div><em class="src s-book">Booking</em></li>
+          <li><i class="av">MR</i><div><b>Mike R.</b><span>Asked for a time: Tue morning</span></div><em class="src s-book">Time request</em></li>
           <li><i class="av">DK</i><div><b>Dana K.</b><span>Here's the review link, thanks again!</span></div><em class="src s-rev">Review ask</em></li>
           <li><i class="av">TP</i><div><b>Tom P.</b><span>Thanks, got the estimate</span></div><em class="src">Text</em></li>
         </ul>
@@ -930,13 +918,13 @@ p,li{color:var(--body)}
       </div>
     </div>
     <div class="connect" aria-label="How your website connects to the app">
-      <div class="c-box"><b>Your website</b><span>"Text us" chat, call button, online booking</span></div>
+      <div class="c-box"><b>Your website</b><span>"Text us" chat, call button, "Request a time" form</span></div>
       <div class="c-arrow" aria-hidden="true"></div>
       <div class="c-box c-main"><b>Your app</b><span>Every lead lands here, on your phone</span></div>
       <div class="c-arrow" aria-hidden="true"></div>
       <div class="c-box"><b>You text them back</b><span>From your business number, right in the app</span></div>
     </div>
-    <p class="app-note">Example screen with made-up customers. The real app is called LeadConnector. Calendar, booking and website chats come with Growth and Radiant. Texting starts once the phone carriers approve your business, usually 1 to 3 weeks.</p>
+    <p class="app-note">Example screen with made-up customers. The real app is called LeadConnector. Calendar, time requests and website chats come with Growth and Radiant.</p>
   </div>
 </section>
 
@@ -949,9 +937,9 @@ p,li{color:var(--body)}
     </div>
     <div class="getting">
       <ol>
-        <li><span>1</span><b>Quick call.</b> We learn about your business and how your calls come in.</li>
-        <li><span>2</span><b>We set it all up.</b> Then we show you the app. Phone carriers approve your texting, usually in 1 to 3 weeks.</li>
-        <li><span>3</span><b>You run your jobs.</b> The app does the follow-up. We check in after week one.</li>
+        <li><span>1</span><b>A 15-minute call.</b> We learn about your business and answer your questions.</li>
+        <li><span>2</span><b>We build it in about 7 days.</b> Your website, your app and a business number that rings your cell.</li>
+        <li><span>3</span><b>Setup call.</b> We show you the app and turn it all on. Texting starts once the phone carriers approve you, usually 1 to 3 weeks.</li>
       </ol>
     </div>
   </div>
@@ -963,12 +951,12 @@ p,li{color:var(--body)}
       <div class="web-copy">
         <span class="kicker">Growth plan</span>
         <h2>A website that <span class="hl">feeds your app.</span></h2>
-        <p class="sub">Most people look you up before they call. Growth includes a website made for your business, and every chat and booking from it lands right in your app. We keep it running.</p>
+        <p class="sub">Most people look you up before they call. Growth includes a website made for your business, and every chat and time request from it lands right in your app. We keep it running.</p>
         <ul class="web-list">
           <li><svg><use href="#i-check"/></svg><span><b>Built for you.</b> Send us your photos and a few details. We write it and set it up.</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>Looks great on phones.</b> That's where your customers look.</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>Shows your services, towns and real Google reviews.</b></span></li>
-          <li><svg><use href="#i-check"/></svg><span><b>Connected to your app.</b> Website chats and bookings show up on your phone.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Connected to your app.</b> Website chats and time requests show up on your phone.</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>Your own web address.</b> Already have one? We use it. If not, we get one for you.</span></li>
         </ul>
         <div class="web-btns">
@@ -981,7 +969,7 @@ p,li{color:var(--body)}
         <div class="mock-hero"><b>Your Shop Name</b><span>Plumbing · Serving your area</span><em>Call or text (530) 555-0123</em></div>
         <div class="mock-row"><span>★★★★★</span><span>"Showed up same day. Fair price."</span></div>
         <div class="mock-grid"><i>Repairs</i><i>Water heaters</i><i>Drains</i><i>Remodels</i></div>
-        <div class="mock-btn">Book online</div>
+        <div class="mock-btn">Request a time</div>
         <div class="mock-ping"><i></i><div><b>New lead in your app</b><span>Website chat &middot; just now</span></div></div>
       </div>
     </div>
@@ -1036,21 +1024,22 @@ p,li{color:var(--body)}
               <div class="m-chat"><div class="h">Text us</div><div class="f"><span>Your name</span><span>Mobile number</span><span>Water heater is leaking</span><b style="text-align:center;color:var(--brand)">Lands in your app</b></div></div>
             </div>
           </div>
-          <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>Website chat that lands in your app</h3><p>Visitors type a question on your site. It shows up in your app, and you answer them by text.</p></div>
+          <div class="slide-copy"><span class="ptag grow">Growth</span><h3>Website chat that lands in your app</h3><p>Visitors type a question on your site. It shows up in your app, and you answer them by text.</p></div>
         </article>
 
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Online booking">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Time requests and reminders">
           <div class="slide-art"><span class="ex">Example</span>
-            <div class="m" role="img" aria-label="Example: pick a time online, then an automatic reminder text">
-              <div class="m-bar">Book a visit · Thursday</div>
+            <div class="m" role="img" aria-label="Example: a customer requests a time, you confirm, then an automatic reminder text">
+              <div class="m-bar">Request a time</div>
               <div class="m-body">
-                <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="m-chip">8:00 AM</span><span class="m-chip on">9:00 AM</span><span class="m-chip">11:00 AM</span><span class="m-chip">1:30 PM</span></div>
+                <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="m-chip">Wednesday</span><span class="m-chip on">Thursday</span><span class="m-chip on">Morning</span><span class="m-chip">Afternoon</span></div>
+                <div class="bubble b-out">Thanks! We can do Thursday at 9 AM. Does that work?<small>Tue 2:10 PM · you</small></div>
                 <div class="bubble b-out">Reminder: Your Shop Name is coming Thursday at 9 AM. Need a different time? Just reply here.<small>Wed 5:00 PM · automatic</small></div>
                 <div class="bubble b-in">C<small>Wed 5:12 PM</small></div>
               </div>
             </div>
           </div>
-          <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>Online booking with reminders</h3><p>Customers pick a time that works for you, and get a reminder text the day before so fewer people forget.</p></div>
+          <div class="slide-copy"><span class="ptag grow">Growth</span><h3>Time requests with reminders</h3><p>Customers ask for a day and time on your website. You confirm by text or call and add it to your calendar, so nobody books into your day without you. They get a reminder text the day before so fewer people forget.</p></div>
         </article>
 
         <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Estimate follow-ups">
@@ -1065,7 +1054,7 @@ p,li{color:var(--body)}
               </div>
             </div>
           </div>
-          <div class="slide-copy"><span class="ptag grow">Growth and Radiant</span><h3>Follow-ups on estimates</h3><p>Quotes don't go quiet. A friendly follow-up text goes out for you if they haven't answered.</p></div>
+          <div class="slide-copy"><span class="ptag grow">Growth</span><h3>Follow-ups on estimates</h3><p>Quotes don't go quiet. A friendly follow-up text goes out for you if they haven't answered.</p></div>
         </article>
 
       </div>
@@ -1100,7 +1089,7 @@ p,li{color:var(--body)}
       <div class="calc-out" aria-live="polite">
         <span>Work you may be losing</span>
         <b id="c-month">$2,167 a month</b>
-        <p id="c-note">Starter is $197 a month. Getting back just 1 job a month covers it.</p>
+        <p id="c-note">Growth is $297 a month. Getting back just 1 job a month covers it.</p>
       </div>
     </div>
   </div>
@@ -1114,7 +1103,7 @@ p,li{color:var(--body)}
     </div>
     <div class="faq">
       <details><summary>Is this an app I use?<svg><use href="#i-plus"/></svg></summary><p>Yes. You get a phone app for iPhone or Android with every customer and message in it. You can text any customer from your business number and keep notes on each one. On Growth and Radiant you can also see and add appointments. We set it up and show you how it works on your setup call.</p></details>
-      <details><summary>Does the website connect to the app?<svg><use href="#i-plus"/></svg></summary><p>Yes. On Growth and Radiant, the website we build has a "Text us" chat and online booking. Those land right in your app, next to your other messages.</p></details>
+      <details><summary>Does the website connect to the app?<svg><use href="#i-plus"/></svg></summary><p>Yes. On Growth and Radiant, the website we build has a "Text us" chat and a "Request a time" form. Those land right in your app, next to your other messages. Want customers to book online instead? Tell us and we turn it on.</p></details>
       <details><summary>Do I have to change my phone number?<svg><use href="#i-plus"/></svg></summary><p>No. Your old number keeps working like before. We add a new business number that rings your cell, and we put it on your website, Google and Facebook. Only calls to the new number get the missed-call text, so friends and family calling your cell never get one. If you ever leave, you can move the new number to your own phone company.</p></details>
       <details><summary>Is the texting legal?<svg><use href="#i-plus"/></svg></summary><p>Yes, when it's done right. Your texting gets registered with the phone carriers, texts only go to people who called you or are your customers, the first text names your business, and anyone can reply STOP to opt out.</p></details>
       <details><summary>Will customers know it's automatic?<svg><use href="#i-plus"/></svg></summary><p>The first text is a short, plain message in your words. After that it's you, texting them from the app on your phone.</p></details>
@@ -1229,8 +1218,8 @@ p,li{color:var(--body)}
     $("c-calls").textContent=c; $("c-job").textContent=money(j); $("c-rate").textContent=r+"%";
     var m=c*(52/12)*j*(r/100);
     $("c-month").textContent=money(m)+" a month";
-    var need=Math.ceil(197/j);
-    $("c-note").textContent="Starter is $197 a month. Getting back just "+need+" job"+(need>1?"s":"")+" a month covers it.";
+    var need=Math.ceil(297/j);
+    $("c-note").textContent="Growth is $297 a month. Getting back just "+need+" job"+(need>1?"s":"")+" a month covers it.";
   }
   [calls,job,rate].forEach(function(e){e.addEventListener("input",upd)}); upd();
 })();
