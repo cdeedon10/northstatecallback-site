@@ -186,6 +186,7 @@
 .fd .ct .rnote{margin:0;font-size:15px;color:var(--muted)}
 .fd .ct .big{width:100%;min-height:56px;font-size:19px}
 .fd .hero .facts{display:none}
+.fd .bar .in>.btn{transition:opacity .2s}.fd.atop .bar .in>.btn{opacity:0;pointer-events:none}
 .fd .ct dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px;margin:4px 0 0}.fd .ct dt{font-weight:700;color:var(--muted)}
 .fd .hero{padding-top:18px!important;padding-bottom:22px!important}
 .fd .req{gap:6px;padding:14px 18px}
@@ -542,6 +543,10 @@
   let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;
   const trees=(id,n,y0,k)=>{let h='';for(let i=0;i<n;i++){const x=i*(1200/n)+rnd()*30;if(id==='fdnear'&&x>500&&x<940)continue;const sc=k*(.7+rnd()*.5);h+='<use href="#fdt" transform="translate('+x.toFixed(0)+' '+(y0+rnd()*8).toFixed(0)+') scale('+sc.toFixed(2)+')"/>';}document.getElementById(id).innerHTML=h;};
   trees('fdfar',40,232,.7);trees('fdnear',26,260,1.2);
+
+  /* top bar number shows only after the Call/Text box scrolls away (no double call buttons) */
+  const ctb=document.querySelector('.ct');
+  if(ctb&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>root.classList.toggle('atop',es[0].isIntersecting));io.observe(ctb);}
 
   /* forms + bubble */
   document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();document.getElementById('ok').hidden=false;});
