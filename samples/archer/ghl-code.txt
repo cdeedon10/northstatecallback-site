@@ -246,7 +246,7 @@ html:has(.am){scroll-behavior:smooth}
       <figure><img loading="lazy" src="https://files.leadconnectorhq.com/file/6b18b2c2227d05b3b645e28e/archer-3.jpg" alt="Mini-split outdoor unit on a stand next to a gray house" width="900" height="674"><figcaption>Mini-split on a stand</figcaption></figure>
       <figure class="hide-m"><img loading="lazy" src="https://files.leadconnectorhq.com/file/6b18b2c223d7e7372b5b3242/archer-4.jpg" alt="New insulated ducts in a basement ceiling" width="900" height="668"><figcaption>New ductwork</figcaption></figure>
       <figure class="hide-m"><img loading="lazy" src="https://files.leadconnectorhq.com/file/6b18b2c279edb307ddb8db58/archer-5.jpg" alt="Refrigerant gauges hooked up to an outdoor unit" width="679" height="900"><figcaption>Checking the system with gauges</figcaption></figure>
-      <figure class="hide-m"><img loading="lazy" src="https://files.leadconnectorhq.com/file/6b18b2c2869c241de92d0597/archer-6.jpg" alt="Mini-split outdoor unit on a stand by a house" width="900" height="667"><figcaption>Up on a stand, clear of the ground</figcaption></figure>
+      <figure class="hide-m"><img loading="lazy" src="https://files.leadconnectorhq.com/file/6b18b2c4869c241de92d0597/archer-6.jpg" alt="Mini-split outdoor unit on a stand by a house" width="900" height="667"><figcaption>Up on a stand, clear of the ground</figcaption></figure>
     </div>
   </div>
 </section>
