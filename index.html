@@ -762,7 +762,15 @@ p,li{color:var(--body)}
 @media (min-width:720px){.plans.two{grid-template-columns:repeat(2,minmax(0,1fr))}.plans.two .plan:not(.pop){order:-1}}
 .radiant-line{margin-top:18px}
 .hero h1.one-line{white-space:nowrap;font-size:clamp(2.5rem,9vw,3.9rem)!important}
-</style></head>
+</style><style id="face">
+.founder{display:flex;align-items:center;gap:14px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.10);max-width:520px}
+.founder img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px #0d1126,0 0 0 3px rgba(45,212,191,.7)}
+.founder p{margin:0;text-wrap:pretty;line-height:1.45;color:#cfd3e4;font-size:.95rem}
+.founder b{display:block;color:#eef0f7;font-size:1rem;font-weight:600}
+.founder b span{color:#9aa1b9;font-weight:400}
+@media(max-width:600px){.founder{margin-top:20px;padding-top:18px}.founder img{width:52px;height:52px}}
+</style>
+</head>
 <body><div class="space" aria-hidden="true"><i class="neb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -816,16 +824,16 @@ p,li{color:var(--body)}
     <div class="hero-copy">
       <span class="pill"><span class="dot"></span>Websites + a customer app, set up for you</span>
       <h1 class="one-line">Get more <span class="hl">jobs.</span></h1>
-      <p class="sub">Your <b>website</b>, <b>missed-call texts</b> and <b>Google reviews</b>, all in <b>one app on your phone</b>. We set it all up for you.</p>
-      <p class="from"><b>$297 a month.</b> No setup fee. Save 18% if you pay yearly.</p>
+      <p class="sub">Your <b>website</b>, <b>missed-call texts</b> and <b>Google reviews</b>, all in <b>one app on your phone</b>.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text (530) 377-3109</a>
-        <a class="btn btn-secondary" href="#pricing">See what you get</a>
+        <a class="btn btn-secondary" href="#demo">Watch the demo</a>
       </div>
       <ul class="checks">
         <li><svg><use href="#i-check"/></svg>Ready in about 7 days</li>
         <li><svg><use href="#i-check"/></svg>Leads land in your app</li>
       </ul>
+      <div class="founder"><img src="media/face.jpg" alt="Chris, founder of Ardeon Systems" width="56" height="56"><p><b>Chris <span>· Founder</span></b>I set up every account myself. Text me and you get me.</p></div>
     </div>
 
     <div class="demo" id="demo">
@@ -848,7 +856,7 @@ p,li{color:var(--body)}
     <div class="head center">
       <span class="kicker">Pricing</span>
       <h2>Pick your <span class="hl">plan.</span></h2>
-      <p class="sub">Pay monthly and cancel any time with 30 days' notice, or pay yearly and save 18%.</p>
+      <p class="sub">No setup fee. Pay monthly and cancel any time with 30 days' notice, or pay yearly and save 18%.</p>
     </div>
     <div class="plans two">
       <article class="plan pop">
@@ -865,8 +873,7 @@ p,li{color:var(--body)}
           <li><svg><use href="#i-check"/></svg>Follow-ups on estimates</li>
           <li><svg><use href="#i-check"/></svg>Monthly results report</li>
         </ul>
-        <p class="pop-plus">Website included. No setup fee.</p>
-        <a class="btn btn-primary btn-pop" href="agreement.html?plan=growth">Get Growth <span aria-hidden="true">&rarr;</span></a>
+                <a class="btn btn-primary btn-pop" href="agreement.html?plan=growth">Get Growth <span aria-hidden="true">&rarr;</span></a>
       </article>
       <article class="plan">
         <div><h3>Starter</h3><p class="plan-for">The app, plus a text back for every call you miss.</p></div>
@@ -883,7 +890,6 @@ p,li{color:var(--body)}
       </article>
     </div>
     <p class="price-terms radiant-line">Need even more? <b>Radiant</b> ($497/month) is by request while its extras are being built. <a href="sms:+15303773109">Text us about it</a>.</p>
-    <p class="price-terms"><a href="#features">See what each feature looks like</a>. Questions first? Text <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
   </div>
 </section>
 
@@ -893,15 +899,7 @@ p,li{color:var(--body)}
       <div class="app-copy">
         <span class="kicker">The app</span>
         <h2>One app. Every customer. <span class="hl">Every message.</span></h2>
-        <p class="sub">Every plan comes with a phone app (iPhone or Android) with all your customers and messages in it. Text any customer from your business number and see every conversation in one place. We set it up and show you how it works.</p>
-        <ul class="app-tiles">
-          <li><span class="f-ic"><svg><use href="#i-inbox"/></svg></span><b>All your customers</b><span>Every name, number and message in one list.</span></li>
-          <li><span class="f-ic"><svg><use href="#i-chat"/></svg></span><b>Text from the app</b><span>Two-way texts from your business number.</span></li>
-          <li><span class="f-ic"><svg><use href="#i-missed"/></svg></span><b>Missed calls covered</b><span>Callers get a text back right away.</span></li>
-          <li><span class="f-ic"><svg><use href="#i-star"/></svg></span><b>Google review asks</b><span>Mark a job done and the customer gets a polite review text.</span></li>
-          <li><span class="f-ic"><svg><use href="#i-check"/></svg></span><b>Calendar</b><span>Add jobs from your phone. Customers get a reminder text. <em>Growth</em></span></li>
-          <li><span class="f-ic"><svg><use href="#i-phone"/></svg></span><b>Website leads</b><span>Chats from your site land here. <em>Growth</em></span></li>
-        </ul>
+        <p class="sub">Every plan comes with a phone app (iPhone or Android) with all your customers and messages in it. Text any customer from your business number and see every conversation in one place.</p>
       </div>
       <div class="app-phone" role="img" aria-label="Example of the app inbox: messages from a missed call, website chat, a time request and a review, all in one list">
         <div class="ap-notch"></div>
@@ -917,14 +915,7 @@ p,li{color:var(--body)}
         <div class="ap-tabs"><span>Home</span><span class="on">Conversations</span><span>Search</span><span>Calendar</span><span>Apps</span></div>
       </div>
     </div>
-    <div class="connect" aria-label="How your website connects to the app">
-      <div class="c-box"><b>Your website</b><span>"Text us" chat, call button, "Request a time" form</span></div>
-      <div class="c-arrow" aria-hidden="true"></div>
-      <div class="c-box c-main"><b>Your app</b><span>Every lead lands here, on your phone</span></div>
-      <div class="c-arrow" aria-hidden="true"></div>
-      <div class="c-box"><b>You text them back</b><span>From your business number, right in the app</span></div>
-    </div>
-    <p class="app-note">Example screen with made-up customers. The real app is called LeadConnector. Calendar, time requests and website chats come with Growth and Radiant.</p>
+    <p class="app-note">Example screen with made-up customers. The real app is called LeadConnector.</p>
   </div>
 </section>
 
@@ -933,7 +924,7 @@ p,li{color:var(--body)}
     <div class="head center">
       <span class="kicker">Getting started</span>
       <h2>Three <span class="hl">easy</span> steps.</h2>
-      <p class="sub">Your old number keeps working. We add a business number that rings your cell, and we do the setup.</p>
+      <p class="sub">We do the setup. You just answer a few questions.</p>
     </div>
     <div class="getting">
       <ol>
@@ -956,7 +947,7 @@ p,li{color:var(--body)}
           <li><svg><use href="#i-check"/></svg><span><b>Built for you.</b> Send us your photos and a few details. We write it and set it up.</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>Looks great on phones.</b> That's where your customers look.</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>Shows your services, towns and real Google reviews.</b></span></li>
-          <li><svg><use href="#i-check"/></svg><span><b>Connected to your app.</b> Website chats and time requests show up on your phone.</span></li>
+          <li><svg><use href="#i-check"/></svg><span><b>Request form or online booking.</b> Your choice. Customers ask for a time, or book online if you want that.</span></li>
           <li><svg><use href="#i-check"/></svg><span><b>Your own web address.</b> Already have one? We use it. If not, we get one for you.</span></li>
         </ul>
         <div class="web-btns">
@@ -981,7 +972,7 @@ p,li{color:var(--body)}
     <div class="head center">
       <span class="kicker">What you get</span>
       <h2>See what it <span class="hl">does for you.</span></h2>
-      <p class="sub">The five things that bring in work. Every plan gets the first two. We set all of it up for you.</p>
+      <p class="sub">What your customers see. Every plan gets the first two.</p>
     </div>
     <div class="tour-groups" role="group" aria-label="Jump to plan">
       <button type="button" data-go="0" aria-pressed="true">Every plan</button>
@@ -989,7 +980,7 @@ p,li{color:var(--body)}
     </div>
     <div class="tour" aria-roledescription="carousel" aria-label="Features by plan">
       <div class="tour-track" id="tour-track" tabindex="0" aria-label="Feature slides. Use left and right arrow keys to move.">
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="1 of 5: Missed-call text-back">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4: Missed-call text-back">
           <div class="slide-art"><span class="ex">Example</span>
             <div class="m" role="img" aria-label="Example: missed call, automatic text, customer reply">
               <div class="m-bar">(530) 555-0142</div>
@@ -1003,7 +994,7 @@ p,li{color:var(--body)}
           <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Missed-call text-back</h3><p>Every missed caller gets a text from your business number right away, so they wait for you instead of calling the next guy.</p></div>
         </article>
 
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 5: Review requests">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4: Review requests">
           <div class="slide-art"><span class="ex">Example</span>
             <div class="m" role="img" aria-label="Example: review request text after a job">
               <div class="m-bar">After the job</div>
@@ -1016,18 +1007,7 @@ p,li{color:var(--body)}
           <div class="slide-copy"><span class="ptag all">Every plan</span><h3>Review request after every job</h3><p>Mark a job done and that customer gets a polite text asking for a Google review. Every customer gets the same ask, so you never forget.</p></div>
         </article>
 
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 5: Website chat">
-          <div class="slide-art"><span class="ex">Example</span>
-            <div class="m" role="img" aria-label="Example: website chat box that sends the message to your phone as a text" style="height:226px;position:relative">
-              <div class="m-bar"><span class="m-dots"><i></i><i></i><i></i></span><span class="m-url">yourshop.com</span></div>
-              <div class="m-body"><span class="sk" style="width:60%"></span><span class="sk" style="width:85%"></span><span class="sk" style="width:40%"></span></div>
-              <div class="m-chat"><div class="h">Text us</div><div class="f"><span>Your name</span><span>Mobile number</span><span>Water heater is leaking</span><b style="text-align:center;color:var(--brand)">Lands in your app</b></div></div>
-            </div>
-          </div>
-          <div class="slide-copy"><span class="ptag grow">Growth</span><h3>Website chat that lands in your app</h3><p>Visitors type a question on your site. It shows up in your app, and you answer them by text.</p></div>
-        </article>
-
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 5: Time requests and reminders">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4: Time requests and reminders">
           <div class="slide-art"><span class="ex">Example</span>
             <div class="m" role="img" aria-label="Example: a customer requests a time, you confirm, then an automatic reminder text">
               <div class="m-bar">Request a time</div>
@@ -1039,10 +1019,10 @@ p,li{color:var(--body)}
               </div>
             </div>
           </div>
-          <div class="slide-copy"><span class="ptag grow">Growth</span><h3>Time requests with reminders</h3><p>Customers ask for a day and time on your website. You confirm by text or call and add it to your calendar, so nobody books into your day without you. They get a reminder text the day before so fewer people forget.</p></div>
+          <div class="slide-copy"><span class="ptag grow">Growth</span><h3>Time requests with reminders</h3><p>Customers ask for a day and time on your website. You confirm by text or call and add it to your calendar. They get a reminder text the day before so fewer people forget.</p></div>
         </article>
 
-        <article class="slide" role="group" aria-roledescription="slide" aria-label="5 of 5: Estimate follow-ups">
+        <article class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4: Estimate follow-ups">
           <div class="slide-art"><span class="ex">Example</span>
             <div class="m" role="img" aria-label="Example: automatic follow-up texts after you send an estimate">
               <div class="m-bar">Estimate follow-up</div>
@@ -1060,11 +1040,11 @@ p,li{color:var(--body)}
       </div>
       <div class="tour-nav">
         <button type="button" id="tour-prev" aria-label="Previous feature"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="tour-mid"><div class="dots" id="tour-dots" aria-hidden="true"></div><span class="tour-count" id="tour-count" aria-live="polite">1 of 5</span></div>
+        <div class="tour-mid"><div class="dots" id="tour-dots" aria-hidden="true"></div><span class="tour-count" id="tour-count" aria-live="polite">1 of 4</span></div>
         <button type="button" id="tour-next" aria-label="Next feature"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
-    <p class="tour-foot">All pictures are examples. You choose the wording. <a href="#pricing">Compare plans</a></p>
+    <p class="tour-foot">All pictures are examples. You choose the wording.</p>
   </div>
 </section>
 
@@ -1102,17 +1082,11 @@ p,li{color:var(--body)}
       <h2>Common questions</h2>
     </div>
     <div class="faq">
-      <details><summary>Is this an app I use?<svg><use href="#i-plus"/></svg></summary><p>Yes. You get a phone app for iPhone or Android with every customer and message in it. You can text any customer from your business number and keep notes on each one. On Growth and Radiant you can also see and add appointments. We set it up and show you how it works on your setup call.</p></details>
-      <details><summary>Does the website connect to the app?<svg><use href="#i-plus"/></svg></summary><p>Yes. On Growth and Radiant, the website we build has a "Text us" chat and a "Request a time" form. Those land right in your app, next to your other messages. Want customers to book online instead? Tell us and we turn it on.</p></details>
       <details><summary>Do I have to change my phone number?<svg><use href="#i-plus"/></svg></summary><p>No. Your old number keeps working like before. We add a new business number that rings your cell, and we put it on your website, Google and Facebook. Only calls to the new number get the missed-call text, so friends and family calling your cell never get one. If you ever leave, you can move the new number to your own phone company.</p></details>
       <details><summary>Is the texting legal?<svg><use href="#i-plus"/></svg></summary><p>Yes, when it's done right. Your texting gets registered with the phone carriers, texts only go to people who called you or are your customers, the first text names your business, and anyone can reply STOP to opt out.</p></details>
       <details><summary>Will customers know it's automatic?<svg><use href="#i-plus"/></svg></summary><p>The first text is a short, plain message in your words. After that it's you, texting them from the app on your phone.</p></details>
       <details><summary>Do you buy or filter reviews?<svg><use href="#i-plus"/></svg></summary><p>No. Every customer you finish a job for gets the same request. Buying reviews or only asking happy customers breaks Google's rules and can hurt your listing.</p></details>
-      <details><summary>Is there a contract?<svg><use href="#i-plus"/></svg></summary><p>Not on monthly. Monthly plans are month to month. Cancel any time with 30 days' notice. No cancel fee.</p></details>
-      <details><summary>Is there a yearly plan?<svg><use href="#i-plus"/></svg></summary><p>Yes, for Starter and Growth. You pay once for 12 months and save 18%. Starter is $1,938 a year, which works out to $161.50 a month (saves $426). Growth is $2,922 a year, which works out to $243.50 a month (saves $642).</p></details>
       <details><summary>Can I cancel a yearly plan early?<svg><use href="#i-plus"/></svg></summary><p>You can stop any time, but the year is already paid and is not refunded. Your service keeps running until the year is up. About 30 days before it ends, we'll remind you. It renews for another year unless you tell us to switch to monthly or stop.</p></details>
-      <details><summary>Is there a setup fee?<svg><use href="#i-plus"/></svg></summary><p>No. You only pay the plan price.</p></details>
-      <details><summary>How soon does it start working?<svg><use href="#i-plus"/></svg></summary><p>Right after you sign up, we set up your account and have a short setup call with you. The phone carriers have to approve your business texting first. That usually takes 1 to 3 weeks. The automatic texts start as soon as it's approved.</p></details>
       <details><summary>Do you guarantee results?<svg><use href="#i-plus"/></svg></summary><p>No. We don't promise a set number of jobs, reviews or a spot on Google. Nobody honest can. If something isn't working, text us and we'll fix it.</p></details>
       <details><summary>Where do you work?<svg><use href="#i-plus"/></svg></summary><p>Anywhere in the U.S. Setup is done by phone and online, so it works wherever your shop is.</p></details>
       <details><summary>What kinds of businesses is this for?<svg><use href="#i-plus"/></svg></summary><p>Any business that runs on phone calls. If your phone rings while your hands are busy, it fits, whether you pump septic tanks, fix roofs, cut trees, or run a shop.</p></details>
@@ -1129,9 +1103,6 @@ p,li{color:var(--body)}
         <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text (530) 377-3109</a>
         <a class="btn btn-secondary" href="mailto:chris@ardeonsystems.com"><svg><use href="#i-mail"/></svg>Email us</a>
       </div>
-      <div class="contact-lines">
-        <span>Email: <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a></span>
-              </div>
     </div>
   </div>
 </section>
