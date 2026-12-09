@@ -1,0 +1,277 @@
+<!-- monitor-heaters.html : GHL sample copy, no check-list bar. Paste into one Custom Code element. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>/* make GHL's section full width */
+.c-section:has(.am){padding:0!important}
+.c-row:has(.am),.c-column:has(.am){padding:0!important;margin:0!important}
+.c-row:has(.am)>.inner,.c-section:has(.am)>.inner{max-width:none!important;width:100%!important}
+.custom-code-container:has(.am){padding:0!important;margin:0!important}
+html:has(.am){scroll-behavior:smooth}
+
+/* ===== Archer Mechanical page (scoped to .am) ===== */
+.am{--white:#fff;--soft:#f6f4f0;--ink:#16181b;--text:#33373d;--muted:#6b7179;--line:#e6e2da;--blue:#1f6fd0;--blue-d:#175bb0;
+  color:var(--text);background:var(--white);font:400 18px/1.7 "Public Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.am *{box-sizing:border-box}
+.am img{max-width:100%;display:block}
+.am a{color:var(--blue-d)}
+.am h1,.am h2,.am h3{font-family:"Archivo",system-ui,sans-serif;font-stretch:105%;color:var(--ink);line-height:1.12;margin:0;letter-spacing:-.01em}
+.am h2{font-size:clamp(28px,3vw,36px);font-weight:750;margin-bottom:14px}
+.am h3{font-size:20px;font-weight:700}
+.am .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.am section{padding:88px 0}
+.am .soft{background:var(--soft)}
+.am .intro{max-width:620px;margin:0 0 40px}
+.am .intro p,.am .sub{margin:0;color:var(--muted)}
+.am .btn{display:inline-flex;align-items:center;justify-content:center;font:700 17px/1 "Archivo",sans-serif;text-decoration:none;border-radius:10px;padding:16px 24px;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.am .btn-blue{background:var(--blue);color:#fff}
+.am .btn-blue:hover{background:var(--blue-d)}
+.am .btn-line{border-color:var(--ink);color:var(--ink);background:#fff}
+.am .btn-line:hover{background:var(--ink);color:#fff}
+
+/* top bar */
+.am .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.am .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.am .top img{height:38px;width:auto}
+.am .tphone{font:700 18px "Archivo",sans-serif;color:var(--ink);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s}
+.am .top.show-phone .tphone{opacity:1;pointer-events:auto}
+
+/* first screen: owner's best photo behind, soft dark tint so white text reads */
+.am .hero{position:relative;padding:56px 0 64px;color:#fff;background:#1d2126 url(https://files.leadconnectorhq.com/file/6b18b2c2869c241de92d0557/archer-hero.jpg) center 78%/cover no-repeat}
+.am .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,17,21,.84) 0%,rgba(14,17,21,.7) 50%,rgba(14,17,21,.45) 100%)}
+.am .hero .wrap{position:relative;display:grid;grid-template-columns:1fr 380px;gap:64px;align-items:center}
+.am .hero h1{color:#fff;font-size:clamp(36px,4vw,50px);font-weight:800;margin:0 0 18px;text-wrap:balance}
+.am .hero h1 span{color:#8fc0ff}
+.am .hero .lede{font-size:19px;margin:0 0 20px;max-width:30em;color:#e9ecef}
+.am .rating{display:flex;align-items:center;gap:10px;margin:0 0 26px;font-weight:600;color:#fff}
+.am .rating .s{color:#f5b912;letter-spacing:1px}
+.am .rating small{font-size:16px;color:#c9ced4;font-weight:400}
+.am .acts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.am .hero .btn-line{border-color:#fff;color:#fff;background:transparent}
+.am .hero .btn-line:hover{background:#fff;color:var(--ink)}
+.am .info{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 40px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22);list-style:none;font-size:16px;line-height:1.5}
+.am .info b{display:block;font:700 12px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b9c0c8;margin-bottom:2px}
+.am .info span,.am .info a{color:#fff;font-weight:600;text-decoration:none}
+.am .photo-credit{position:absolute;right:16px;bottom:10px;font-size:12px;color:rgba(255,255,255,.6)}
+
+/* request box */
+.am .req{background:var(--white);color:var(--text);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.am .req h2{font-size:24px;margin:0 0 4px}
+.am .req p{margin:0 0 18px;font-size:16px;color:var(--muted)}
+.am label{display:block;font-weight:600;font-size:15px;color:var(--ink);margin:0 0 6px}
+.am input,.am select,.am textarea{width:100%;font:17px "Public Sans",sans-serif;padding:11px 14px;border:1px solid #cfcac0;border-radius:10px;background:#fff;color:var(--ink);margin-bottom:14px}
+.am input:focus,.am select:focus,.am textarea:focus{outline:3px solid rgba(31,111,208,.25);border-color:var(--blue)}
+.am .req .btn,.am .qform .btn{width:100%;margin-top:4px}
+.am .sent{display:none;background:#eef5fe;border-radius:10px;padding:12px;font-size:15px;margin-top:12px}
+
+/* reviews */
+.am .rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.am .rv{background:var(--white);border-radius:16px;padding:30px;display:flex;flex-direction:column}
+.am .rv .s{color:#e2a500;letter-spacing:1px;font-size:16px}
+.am .rv p{margin:12px 0 20px;flex:1;color:var(--ink)}
+.am .rv .who{font-weight:700;color:var(--ink);font-size:16px}
+.am .rv .who small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.am .more{margin:32px 0 0;font-weight:600}
+
+/* photos */
+.am .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.am .gal figure{margin:0}
+.am .gal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--soft)}
+.am .gal figcaption{font-size:15px;color:var(--muted);margin-top:10px}
+
+/* services */
+.am .svc{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin:0;padding:0;list-style:none}
+.am .svc li{padding:24px 0;border-top:1px solid var(--line)}
+.am .svc p{margin:6px 0 0;color:var(--muted);font-size:17px}
+.am .svc h3 a{color:var(--ink);text-decoration:none;border-bottom:2px solid rgba(31,111,208,.35)}
+.am .svc h3 a:hover{color:var(--blue-d);border-color:var(--blue)}
+.am .svc h3 a::after{content:" →";color:var(--blue)}
+
+/* area */
+.am .area .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.am .towns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.am .towns li{background:var(--white);border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:600;color:var(--ink);font-size:16px}
+.am .area img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+
+/* quote */
+.am .quote .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.am .contact{list-style:none;padding:0;margin:28px 0 0}
+.am .contact li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:20px}
+.am .contact b{min-width:70px;color:var(--ink)}
+.am .qform{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 12px 40px rgba(22,24,27,.06)}
+.am .qform .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.am .chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:var(--muted);font-weight:400;margin:0 0 16px}
+.am .chk input{width:auto;margin:3px 0 0}
+
+/* footer */
+.am footer{border-top:1px solid var(--line);padding:40px 0;font-size:15px;color:var(--muted)}
+.am footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.am footer b{color:var(--ink)}
+
+
+/* top menu (job pages) */
+.am .nav{display:flex;gap:24px;align-items:center;margin-left:auto;margin-right:28px}
+.am .nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:6px 0}
+.am .nav a:hover{color:var(--blue-d)}
+.am .nav a[aria-current=page]{color:var(--blue-d);box-shadow:inset 0 -2px var(--blue)}
+.am .mbtn{display:none;font:700 15px "Archivo",sans-serif;background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
+@media (max-width:1000px){
+  .am .top .wrap{position:relative}
+  .am .mbtn{display:inline-flex;margin-left:auto}
+  .am .tphone{display:none}
+  .am .nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);padding:4px 28px 12px}
+  .am .top.open .nav{display:flex}
+  .am .nav a{padding:13px 0;border-top:1px solid var(--line);font-size:17px}
+  .am .nav a[aria-current=page]{box-shadow:none}
+}
+
+.am .other textarea{min-height:64px}
+.am .pbar{display:none}
+html{scroll-behavior:smooth}
+.am #req,.am #quote,.am #reviews,.am #work,.am #services{scroll-margin-top:80px}
+.am select:invalid{color:var(--muted)}
+.am a:focus-visible,.am button:focus-visible{outline:3px solid #8fc0ff;outline-offset:2px}
+
+@media (max-width:980px){
+  .am .hero .wrap{grid-template-columns:1fr 340px;gap:36px}
+  .am .info{grid-template-columns:1fr 1fr}
+  .am .rv-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .am{font-size:17px}
+  .am .wrap{padding:0 20px}
+  .am section{padding:56px 0}
+  .am .top .wrap{height:56px}
+  .am .top img{height:28px}
+  .am .tphone{display:none}
+  .am .hero{padding:24px 0 32px;background-position:62% 70%}
+  .am .hero::before{background:rgba(14,17,21,.72)}
+  .am .hero .wrap{grid-template-columns:1fr;gap:32px}
+  .am .hero h1{font-size:31px;margin-bottom:10px}
+  .am .hero .lede{font-size:17px;line-height:1.55;margin-bottom:12px}
+  .am .rating{margin-bottom:16px;font-size:16px}
+  .am .acts{margin-bottom:18px}
+  .am .acts .call-d{display:none}
+  .am .acts .btn{width:100%}
+  .am .info{grid-template-columns:1fr 1fr;gap:12px 20px;font-size:15px}
+  .am .info .full{grid-column:span 2}
+  .am .rv-grid,.am .gal,.am .svc,.am .area .wrap,.am .quote .wrap{grid-template-columns:1fr;gap:20px}
+  .am .svc{gap:0}
+  .am .gal .hide-m{display:none}
+  .am .qform{padding:22px}
+  .am .qform .row{grid-template-columns:1fr}
+  .am footer{padding-bottom:100px}
+  .am .pbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  .am .pbar a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:10px;font:700 16px "Archivo",sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+  .am .pbar a.go{background:var(--blue);border-color:var(--blue);color:#fff}
+}
+
+/* service pages */
+.am .top a.home{display:block}
+.am .crumb{font-size:15px;color:#c9ced4;margin:0 0 14px}
+.am .crumb a{color:#fff}
+.am .prose{max-width:680px}
+.am .prose p{margin:0 0 18px}
+.am .rv-grid.two{grid-template-columns:repeat(2,1fr)}
+.am .gal.few{grid-template-columns:repeat(3,1fr)}
+.am .others{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.am .others a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;font:700 18px "Archivo",sans-serif;color:var(--ink);text-decoration:none}
+.am .others a:hover{border-color:var(--blue)}
+.am .others small{display:block;font:400 15px "Public Sans",sans-serif;color:var(--muted);margin-top:4px}
+@media (max-width:760px){.am .acts{display:none}.am .rv-grid.two,.am .gal.few,.am .others{grid-template-columns:1fr}}
+
+.am .hero{background-image:url(https://files.leadconnectorhq.com/file/6b18b2c2869c241de92d0557/archer-hero.jpg);background-position:center 78%}
+</style>
+<div class="am" id="am">
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="home" href="https://api.ardeonsystems.com/preview/ExbL8h5r8jzhPNLYrg0a"><img src="https://files.leadconnectorhq.com/file/6b18b2c467610dae7f61bf8f/archer-logo.png" alt="Archer Mechanical home" width="776" height="132"></a>
+    <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="https://api.ardeonsystems.com/preview/a3eEFx9IhOH3DoMT7Dre">Mini-splits</a><a href="https://api.ardeonsystems.com/preview/oXOAcI40oPJ5vDePUosk">Whole-house systems</a><a href="https://api.ardeonsystems.com/preview/YqMv0MTgYUR7GeB0evii" aria-current="page">Monitor heaters</a><a href="https://api.ardeonsystems.com/preview/ExbL8h5r8jzhPNLYrg0a#reviews">Reviews</a><a href="https://api.ardeonsystems.com/preview/ExbL8h5r8jzhPNLYrg0a#quote">Get a quote</a></nav>
+    <a class="tphone" href="tel:+15309255748">(530) 925-5748</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="crumb"><a href="https://api.ardeonsystems.com/preview/ExbL8h5r8jzhPNLYrg0a">Home</a> / Monitor &amp; Toyotomi heaters</p>
+      <h1>Monitor and Toyotomi heater repair</h1>
+      <p class="lede">Repairs and new fuel tanks for the kerosene and oil heaters common around the mountain. When you call, Mark answers.</p>
+      <div class="rating"><span class="s" aria-hidden="true">★★★★★</span> 5.0 <small>· 35 Google reviews</small></div>
+      <div class="acts" id="heroActs">
+        <a class="btn btn-blue call-d" href="tel:+15309255748">Call (530) 925-5748</a>
+        <a class="btn btn-line call-d" href="sms:+15309255748">Text us</a>
+      </div>
+      <ul class="info">
+        <li><b>Hours</b><span>Mon–Fri, 8–5</span></li>
+        <li><b>Area</b><span>Mt. Shasta, Dunsmuir &amp; nearby</span></li>
+      </ul>
+    </div>
+    <form class="req" id="req" onsubmit="return demoSend(this)">
+      <h2>Request a time</h2>
+      <p>Mark will call you back to set it up.</p>
+      <label for="rq-name">Name</label>
+      <input id="rq-name" autocomplete="name" required>
+      <label for="rq-phone">Phone</label>
+      <input id="rq-phone" type="tel" autocomplete="tel" required>
+      <label for="rq-what">What do you need?</label>
+      <select id="rq-what" required>
+        <option value="" disabled>Choose one</option>
+        <option>Heat isn't working</option><option>AC isn't working</option><option selected>Monitor or Toyotomi heater</option><option>New mini-split</option><option>New whole-house system</option><option>Something else</option>
+      </select>
+      <div class="other" hidden><label for="rq-other">What do you need?</label><textarea id="rq-other" rows="2" placeholder="Tell us a little about it"></textarea></div>
+      <button class="btn btn-blue" type="submit">Send request</button>
+      <div class="sent">Sample only. On the real site this goes straight to Mark's phone.</div>
+    </form>
+  </div>
+  <span class="photo-credit">Photo: Archer Mechanical</span>
+</div>
+
+<section>
+  <div class="wrap prose">
+    <h2>When the heater quits in the cold</h2>
+    <p>If your home heats with a Monitor or Toyotomi and it stops working in winter, it needs to come back fast.</p><p>Archer repairs these heaters and puts in new fuel tanks for them, then cleans up after. Customers say Mark has picked up the phone on a Sunday.</p><p>Tired of filling the tank? A mini-split can take over the heating. See mini-split installs below.</p>
+  </div>
+</section>
+
+<section class="soft" id="reviews">
+  <div class="wrap">
+    <div class="intro"><h2>What customers say</h2><p>Word for word, from Google.</p></div>
+    <div class="rv-grid two"><article class="rv"><span class="s" aria-label="5 stars">★★★★★</span><p>“Got my monitor up and running in an hour or so, on a Sunday.”</p><div class="who">Veronica Shanti <small>Monitor heater repair</small></div></article><article class="rv"><span class="s" aria-label="5 stars">★★★★★</span><p>“They installed my new fuel tank for my monitor heater … and they cleaned up afterwards.”</p><div class="who">Susan Jones <small>New fuel tank</small></div></article></div>
+    <p class="more"><a href="https://www.google.com/maps?cid=10868395037345357060" target="_blank" rel="noopener">Read all 35 reviews on Google →</a></p>
+  </div>
+</section>
+
+<section class="">
+  <div class="wrap">
+    <div class="intro"><h2>Other work we do</h2></div>
+    <ul class="others"><li><a href="https://api.ardeonsystems.com/preview/a3eEFx9IhOH3DoMT7Dre">Mini-split installs<small>Heat and AC in one, no ducts</small></a></li><li><a href="https://api.ardeonsystems.com/preview/oXOAcI40oPJ5vDePUosk">Whole-house heating &amp; AC<small>New systems and ductwork</small></a></li><li><a href="https://api.ardeonsystems.com/preview/ExbL8h5r8jzhPNLYrg0a#services">AC repair<small>And everything else we do</small></a></li></ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Archer Mechanical</b> · Heating &amp; cooling · Mt. Shasta, CA<br><a href="tel:+15309255748">(530) 925-5748</a> · Mon–Fri, 8 AM–5 PM · © 2026</div>
+    <div><a href="https://api.ardeonsystems.com/preview/a3eEFx9IhOH3DoMT7Dre">Mini-splits</a> · <a href="https://api.ardeonsystems.com/preview/oXOAcI40oPJ5vDePUosk">Whole-house systems</a> · <a href="https://api.ardeonsystems.com/preview/YqMv0MTgYUR7GeB0evii">Monitor heaters</a><br>Privacy policy · Texting terms</div>
+  </div>
+</footer>
+
+<nav class="pbar" aria-label="Quick actions">
+  <a href="tel:+15309255748">Call</a>
+  <a href="sms:+15309255748">Text</a>
+  <a class="go" href="#req">Request a time</a>
+</nav>
+
+</div>
+
+<script>
+(function(){
+  var top=document.getElementById('top'),acts=document.getElementById('heroActs');
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){top.classList.toggle('show-phone',!e[0].isIntersecting);}).observe(acts);}
+  var mb=document.querySelector('.am .mbtn');if(mb){mb.addEventListener('click',function(){var o=top.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});document.querySelectorAll('.am .nav a').forEach(function(a){a.addEventListener('click',function(){top.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu';});});}
+document.querySelectorAll('.am .req select').forEach(function(s){var o=s.form.querySelector('.other'),t=o&&o.querySelector('textarea');if(!o)return;function u(){var on=s.value==='Something else';o.hidden=!on;t.required=on;if(on)t.focus();}s.addEventListener('change',u);u();});
+  window.demoSend=function(f){var s=f.querySelector('.sent');if(s)s.style.display='block';return false;};
+})();
+</script>
