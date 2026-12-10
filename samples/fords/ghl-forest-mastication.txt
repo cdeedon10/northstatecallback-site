@@ -1,0 +1,310 @@
+<!-- forest-mastication.html : GHL sample copy, no check-list bar. Paste into one Custom Code element. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>/* make GHL's section full width */
+.c-section:has(.fd){padding:0!important}
+.c-row:has(.fd),.c-column:has(.fd){padding:0!important;margin:0!important}
+.c-row:has(.fd)>.inner,.c-section:has(.fd)>.inner{max-width:none!important;width:100%!important}
+.custom-code-container:has(.fd){padding:0!important;margin:0!important}
+html:has(.fd){scroll-behavior:smooth}
+
+/* ===== Ford's Backhoe & Septic (scoped to .fd) ===== */
+.fd{--white:#fff;--soft:#f5f3ec;--ink:#1b201c;--text:#343a35;--muted:#676f68;--line:#e4e0d4;--pine:#1f3a2b;--pine-d:#162b1f;--yel:#f2b705;--yel-d:#d9a200;
+  color:var(--text);background:var(--white);font:400 18px/1.7 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.fd *{box-sizing:border-box}
+.fd img{max-width:100%;display:block}
+.fd a{color:var(--pine)}
+.fd h1,.fd h2,.fd h3{font-family:"Zilla Slab",Georgia,serif;color:var(--ink);line-height:1.12;margin:0}
+.fd h2{font-size:clamp(30px,3.2vw,38px);font-weight:700;margin-bottom:14px}
+.fd h3{font-size:22px;font-weight:700}
+.fd .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.fd section{padding:88px 0}
+.fd .soft{background:var(--soft)}
+.fd .intro{max-width:640px;margin:0 0 40px}
+.fd .intro p,.fd .sub{margin:0;color:var(--muted)}
+.fd .btn{display:inline-flex;align-items:center;justify-content:center;font:700 18px/1 "Source Sans 3",sans-serif;text-decoration:none;border-radius:10px;padding:16px 24px;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.fd .btn-y{background:var(--yel);color:var(--ink)}
+.fd .btn-y:hover{background:var(--yel-d)}
+.fd .btn-g{background:var(--pine);color:#fff}
+.fd .btn-g:hover{background:var(--pine-d)}
+.fd .btn-line{border-color:var(--ink);color:var(--ink);background:#fff}
+.fd .btn-line:hover{background:var(--ink);color:#fff}
+
+/* top bar */
+.fd .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.fd .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.fd .brand{font:700 23px/1 "Zilla Slab",Georgia,serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.fd .brand i{font-style:normal;color:#b98a00}
+.fd .tphone{font:700 18px "Source Sans 3",sans-serif;color:var(--ink);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s}
+.fd .top.show-phone .tphone{opacity:1;pointer-events:auto}
+.fd .nav{display:flex;gap:24px;align-items:center;margin-left:auto;margin-right:28px}
+.fd .nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;padding:6px 0}
+.fd .nav a:hover{color:var(--pine)}
+.fd .nav a[aria-current=page]{color:var(--pine);box-shadow:inset 0 -3px var(--yel)}
+.fd .mbtn{display:none;font:700 16px "Source Sans 3",sans-serif;background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:10px;padding:8px 14px;cursor:pointer}
+
+/* first screen */
+.fd .hero{position:relative;padding:60px 0 68px;color:#fff;background-color:var(--pine-d);background-repeat:no-repeat;background-size:cover}
+.fd .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,20,15,.86) 0%,rgba(12,20,15,.72) 50%,rgba(12,20,15,.42) 100%)}
+.fd .hero.plain::before{background:none}
+.fd .hero .wrap{position:relative;display:grid;grid-template-columns:1fr 360px;gap:64px;align-items:center}
+.fd .crumb{font-size:15px;margin:0 0 12px;color:#cfd8d1}
+.fd .crumb a{color:#fff}
+.fd .hero h1{color:#fff;font-size:clamp(38px,4.3vw,54px);font-weight:700;margin:0 0 18px;text-wrap:balance}
+.fd .hero h1 span{color:#f6c544}
+.fd .hero .lede{font-size:20px;margin:0 0 24px;max-width:31em;color:#eef1ee}
+.fd .acts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.fd .hero .btn-line{border-color:#fff;color:#fff;background:transparent}
+.fd .hero .btn-line:hover{background:#fff;color:var(--ink)}
+.fd .info{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 40px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.24);list-style:none;font-size:17px;line-height:1.5}
+.fd .info b{display:block;font:700 13px "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#bfcac2;margin-bottom:2px}
+.fd .info span,.fd .info a{color:#fff;font-weight:600;text-decoration:none}
+.fd .photo-credit{position:absolute;right:16px;bottom:10px;font-size:12px;color:rgba(255,255,255,.6)}
+
+/* call card (Troy: customers call or text him, no request box) */
+.fd .card{background:var(--white);color:var(--text);border-radius:16px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.fd .card h2{font-size:28px;margin:0 0 6px}
+.fd .card p{margin:0 0 20px;font-size:17px;color:var(--muted);line-height:1.55}
+.fd .card .btn{width:100%;margin-bottom:12px}
+.fd .card .btn-line{border-color:var(--ink);color:var(--ink);background:#fff}
+.fd .card .btn-line:hover{background:var(--ink);color:#fff}
+.fd .card ul{list-style:none;margin:8px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:16px}
+.fd .card li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.fd .card li b{color:var(--ink)}
+
+/* review */
+.fd .rv-one{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
+.fd .quote-big{margin:0;background:var(--white);border-radius:16px;padding:40px 44px;border-left:6px solid var(--yel)}
+.fd .quote-big .s{color:#d99a00;letter-spacing:2px}
+.fd .quote-big p{font:700 clamp(26px,2.6vw,32px)/1.3 "Zilla Slab",Georgia,serif;color:var(--ink);margin:12px 0 16px}
+.fd .quote-big cite{font-style:normal;color:var(--muted);font-size:16px}
+.fd .vet{background:var(--pine);color:#fff;border-radius:16px;padding:32px}
+.fd .vet h3{color:#fff;margin:0 0 8px;font-size:24px}
+.fd .vet p{margin:0;color:#dfe6e1}
+
+/* photos */
+.fd .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.fd .gal figure{margin:0}
+.fd .gal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--soft)}
+.fd .gal figcaption{font-size:16px;color:var(--muted);margin-top:10px}
+.fd .gal.two{grid-template-columns:repeat(2,1fr);max-width:760px}
+
+/* services */
+.fd .svc{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin:0;padding:0;list-style:none}
+.fd .svc li{padding:24px 0;border-top:1px solid var(--line)}
+.fd .svc p{margin:6px 0 0;color:var(--muted);font-size:17px}
+.fd .svc h3 a{color:var(--ink);text-decoration:none;box-shadow:inset 0 -3px rgba(242,183,5,.6)}
+.fd .svc h3 a:hover{color:var(--pine)}
+.fd .svc h3 a::after{content:" →";color:#b98a00}
+
+/* area */
+.fd .area .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.fd .towns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.fd .towns li{background:var(--white);border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-weight:600;color:var(--ink);font-size:16px}
+.fd .map{background:var(--soft);border-radius:16px;padding:18px}
+.fd .map svg{width:100%;height:auto;display:block}
+.fd .map text{font:600 15px "Source Sans 3",sans-serif;fill:var(--ink)}
+.fd .map text.hw{font:700 17px "Source Sans 3",sans-serif;fill:#fff}
+
+/* body copy on job pages */
+.fd .copy{max-width:720px}
+.fd .copy p{margin:0 0 18px}
+.fd .copy h2{margin-top:8px}
+.fd .ticks{list-style:none;margin:8px 0 0;padding:0}
+.fd .ticks li{padding:12px 0 12px 32px;border-top:1px solid var(--line);position:relative}
+.fd .ticks li::before{content:"";position:absolute;left:4px;top:22px;width:12px;height:12px;border-radius:3px;background:var(--yel)}
+.fd .others{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+/* quote */
+.fd .quote .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.fd .contact{list-style:none;padding:0;margin:28px 0 0}
+.fd .contact li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:20px}
+.fd .contact b{min-width:70px;color:var(--ink)}
+.fd .qform{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 12px 40px rgba(27,32,28,.06)}
+.fd .qform .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fd label{display:block;font-weight:600;font-size:16px;color:var(--ink);margin:0 0 6px}
+.fd input,.fd select,.fd textarea{width:100%;font:17px "Source Sans 3",sans-serif;padding:11px 14px;border:1px solid #cdc8b8;border-radius:10px;background:#fff;color:var(--ink);margin-bottom:14px}
+.fd input:focus,.fd select:focus,.fd textarea:focus{outline:3px solid rgba(242,183,5,.4);border-color:#b98a00}
+.fd select:invalid{color:var(--muted)}
+.fd .qform .btn{width:100%;margin-top:4px}
+.fd .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--muted);font-weight:400;margin:0 0 16px}
+.fd .chk input{width:auto;margin:3px 0 0}
+.fd .sent{display:none;background:#eef4ef;border-radius:10px;padding:12px;font-size:15px;margin-top:12px}
+.fd .other textarea{min-height:64px}
+
+/* footer */
+.fd footer{border-top:1px solid var(--line);padding:40px 0;font-size:16px;color:var(--muted)}
+.fd footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fd footer b{color:var(--ink)}
+
+.fd .pbar{display:none}
+html{scroll-behavior:smooth}
+.fd #quote,.fd #reviews,.fd #work,.fd #services,.fd #area{scroll-margin-top:80px}
+.fd a:focus-visible,.fd button:focus-visible{outline:3px solid #f6c544;outline-offset:2px}
+
+@media (max-width:1000px){
+  .fd .top .wrap{position:relative}
+  .fd .mbtn{display:inline-flex;margin-left:auto}
+  .fd .tphone{display:none}
+  .fd .nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);padding:4px 28px 12px}
+  .fd .top.open .nav{display:flex}
+  .fd .nav a{padding:13px 0;border-top:1px solid var(--line);font-size:18px}
+  .fd .nav a[aria-current=page]{box-shadow:none}
+  .fd .hero .wrap{grid-template-columns:1fr 320px;gap:36px}
+  .fd .info{grid-template-columns:1fr 1fr}
+  .fd .gal{grid-template-columns:1fr 1fr}
+  .fd .rv-one{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:760px){
+  .fd{font-size:17px}
+  .fd .wrap{padding:0 20px}
+  .fd section{padding:56px 0}
+  .fd .top .wrap{height:58px}
+  .fd .brand{font-size:20px}
+  .fd .hero{padding:26px 0 34px}
+  .fd .hero::before{background:rgba(12,20,15,.72)}
+  .fd .hero.plain::before{background:none}
+  .fd .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .fd .hero .card{display:none}
+  .fd .hero h1{font-size:33px;margin-bottom:10px}
+  .fd .hero .lede{font-size:18px;line-height:1.55;margin-bottom:16px}
+  .fd .acts{margin-bottom:20px}
+  .fd .acts .btn{width:100%}
+  .fd .info{grid-template-columns:1fr 1fr;gap:12px 20px;font-size:16px}
+  .fd .info .full{grid-column:span 2}
+  .fd .gal,.fd .gal.two{grid-template-columns:1fr 1fr;gap:14px}
+  .fd .gal figcaption{font-size:15px}
+  .fd .svc,.fd .area .wrap,.fd .quote .wrap{grid-template-columns:1fr;gap:20px}
+  .fd .svc{gap:0}
+  .fd .quote-big{padding:28px 26px}
+  .fd .qform{padding:22px}
+  .fd .qform .row{grid-template-columns:1fr}
+  .fd footer{padding-bottom:100px}
+  .fd .pbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  .fd .pbar a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:10px;font:700 17px "Source Sans 3",sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+  .fd .pbar a.go{background:var(--yel);border-color:var(--yel)}
+}
+</style>
+<div class="fd" id="fd">
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="https://api.ardeonsystems.com/preview/xtFnZ7L8aXLMUmYzIvSm">Ford's <i>Backhoe</i> &amp; Septic</a>
+    <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE">Septic systems</a><a href="https://api.ardeonsystems.com/preview/OY9VKuyuUVeWMdBU5rtn">Excavation</a><a href="https://api.ardeonsystems.com/preview/avdMmsh70CRWyXztHlkQ" aria-current="page">Forest mastication</a><a href="https://api.ardeonsystems.com/preview/xtFnZ7L8aXLMUmYzIvSm#reviews">Reviews</a><a href="https://api.ardeonsystems.com/preview/xtFnZ7L8aXLMUmYzIvSm#quote">Get a quote</a></nav>
+    <a class="tphone" href="tel:+15303352545">(530) 335-2545</a>
+  </div>
+</header>
+
+<!-- FIRST SCREEN: all key info + call/text card -->
+<div class="hero plain">
+  <div class="wrap">
+    <div>
+      <p class="crumb"><a href="https://api.ardeonsystems.com/preview/xtFnZ7L8aXLMUmYzIvSm">Home</a> / Forest mastication</p>
+      <h1>Forest mastication around <span>Burney</span></h1>
+      <p class="lede">Brush and small trees ground into mulch where they stand. No piles to burn or haul off.</p>
+      <div class="acts" id="heroActs">
+        <a class="btn btn-y" href="#quote">Get a quote</a>
+      </div>
+      <ul class="info">
+        <li><b>Hours</b><span>9 AM – 5 PM</span></li>
+        <li><b>Area</b><span>Burney &amp; the Intermountain area</span></li>
+        <li class="full"><b>Call or text</b><a href="tel:+15303352545">(530) 335-2545</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Talk to Troy</h2>
+      <p>You get the owner, not a call center. Tell him the job and the town.</p>
+      <a class="btn btn-y" href="tel:+15303352545">Call (530) 335-2545</a>
+      <a class="btn btn-line" href="sms:+15303352545">Text Troy</a>
+      <ul>
+        <li><b>Veterans</b><span>Ask about the discount</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap copy">
+    <h2>What mastication is</h2>
+    <p>A masticator is a machine with a heavy grinding head. It chews up brush and small trees and leaves them on the ground as mulch.</p>
+    <p>There are no burn piles to deal with and nothing to haul away. It's a common way to thin out brush and clear land around a home or cabin.</p>
+    <p>Tell Troy where the land is and what's growing on it. He'll tell you if it's a fit and give you a straight price.</p>
+    <ul class="ticks">
+      <li>Brush and small trees mulched in place</li>
+      <li>No burn piles or hauling</li>
+      <li>Land around homes, cabins and lots</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap copy">
+    <h2>Other work we do</h2>
+    <div class="others"><a class="btn btn-line" href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE">Septic systems</a><a class="btn btn-line" href="https://api.ardeonsystems.com/preview/OY9VKuyuUVeWMdBU5rtn">Excavation</a><a class="btn btn-line" href="https://api.ardeonsystems.com/preview/xtFnZ7L8aXLMUmYzIvSm#work">Photos</a></div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="soft quote" id="quote">
+  <div class="wrap">
+    <div>
+      <h2>Get a quote</h2>
+      <p class="sub">Tell Troy what you need and where. He'll call or text you back with a straight answer.</p>
+      <ul class="contact">
+        <li><b>Call</b><a href="tel:+15303352545">(530) 335-2545</a></li>
+        <li><b>Text</b><a href="sms:+15303352545">(530) 335-2545</a></li>
+        <li><b>Hours</b><span>9 AM – 5 PM</span></li>
+      </ul>
+    </div>
+    <form class="qform" onsubmit="return demoSend(this)">
+      <div class="row">
+        <div><label for="q-name">Name</label><input id="q-name" autocomplete="name" required></div>
+        <div><label for="q-phone">Phone</label><input id="q-phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <label for="q-addr">Service address</label>
+      <input id="q-addr" autocomplete="street-address" placeholder="Where's the job?">
+      <label for="q-what">What do you need?</label>
+      <select id="q-what" required>
+        <option value="" disabled>Choose one</option>
+        <option>Septic system (new, repair, or tank)</option>
+        <option>Excavation or dirt work</option>
+        <option selected>Forest mastication (brush clearing)</option>
+        <option>Water, sewer, gas or electric line</option>
+        <option>Something else</option>
+      </select>
+      <div class="other" hidden><label for="q-other">Tell us what you need</label><textarea id="q-other" rows="2"></textarea></div>
+      <label for="q-more">Anything else Troy should know? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <textarea id="q-more" rows="3"></textarea>
+      <label class="chk"><input type="checkbox"> It's OK for Ford's Backhoe &amp; Septic to text me about my request. Msg &amp; data rates may apply. Reply STOP to stop.</label>
+      <button class="btn btn-g" type="submit">Send for a quote</button>
+      <div class="sent">Sample only, nothing was sent. On the real site this goes straight to Troy's phone.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Ford's Backhoe &amp; Septic</b> · Septic, excavation &amp; forest mastication · Burney &amp; the Intermountain area<br><a href="tel:+15303352545">(530) 335-2545</a> · 9 AM – 5 PM · © 2026</div>
+    <div><a href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE">Septic systems</a> · <a href="https://api.ardeonsystems.com/preview/OY9VKuyuUVeWMdBU5rtn">Excavation</a> · <a href="https://api.ardeonsystems.com/preview/avdMmsh70CRWyXztHlkQ">Forest mastication</a><br>Privacy policy · Texting terms</div>
+  </div>
+</footer>
+
+<nav class="pbar" aria-label="Quick actions">
+  <a href="tel:+15303352545">Call</a>
+  <a href="sms:+15303352545">Text</a>
+  <a class="go" href="#quote">Get a quote</a>
+</nav>
+
+</div>
+
+<script>
+(function(){
+  var top=document.getElementById('top'),acts=document.getElementById('heroActs');
+  if(acts&&'IntersectionObserver' in window){new IntersectionObserver(function(e){top.classList.toggle('show-phone',!e[0].isIntersecting);}).observe(acts);}
+  var mb=document.querySelector('.fd .mbtn');if(mb){mb.addEventListener('click',function(){var o=top.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});document.querySelectorAll('.fd .nav a').forEach(function(a){a.addEventListener('click',function(){top.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu';});});}
+  document.querySelectorAll('.fd form select').forEach(function(s){var o=s.form.querySelector('.other'),t=o&&o.querySelector('textarea');if(!o)return;function u(){var on=s.value==='Something else';o.hidden=!on;t.required=on;if(on)t.focus();}s.addEventListener('change',u);u();});
+  window.demoSend=function(f){var s=f.querySelector('.sent');if(s)s.style.display='block';return false;};
+})();
+</script>
