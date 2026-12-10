@@ -1,4 +1,4 @@
-<!-- Ford's Backhoe & Septic SAMPLE v3 for Troy. Paste into a Custom Code element. Generated from index.html (notes removed). -->
+<!-- Ford's Backhoe & Septic SAMPLE v3.2 for Troy. Paste into a Custom Code element. Generated from index.html (notes removed). -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -214,8 +214,8 @@
 
 <header class="hero band" style="padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(28px,4vw,48px)"><div class="in hgrid">
   <div>
-    <h1>Septic and backhoe work, done by the guy <span>who answers the phone.</span></h1>
-    <p class="sub">I pump tanks, put in new systems, fix the ones that quit, and run the backhoe for trenches and dirt work. Over 20 years at it, all around Burney and the Fall River Valley.</p>
+    <h1>Septic, excavation and forestry work, done by the guy <span>who answers the phone.</span></h1>
+    <p class="sub">I pump tanks, put in new systems, fix the ones that quit, dig with the excavator and backhoe, and clear brush in the woods with a masticator. Over 20 years at it, all around Burney and the Fall River Valley.</p>
     <div class="row">
       <a class="btn y" href="tel:+15303352545"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call (530) 335-2545</a>
       <a class="btn w" href="#book">Book a visit</a>
@@ -396,6 +396,7 @@
     <details><summary>I don't know where my tank is.</summary><p>That's common. Look for a green patch or a round lid near the house, on the side the sewer pipe leaves. If you can't find it, I'll find it.</p></details>
     <details><summary>Do you do emergencies?</summary><p>Call me. If I miss you because I'm on a job, you'll get a text right back so you're not left waiting.</p></details>
     <details><summary>How does the veteran discount work?</summary><p>Just tell me you served when you call. Thank you for your service.</p></details>
+    <details><summary>What is forestry mastication?</summary><p>A machine with a big grinding head chews up brush and small trees and leaves them as mulch on the ground. No piles to burn or haul off. Good for clearing around your place before fire season.</p></details>
     <details><summary>Do you put in new septic systems?</summary><p>Yes. I'm a California licensed septic contractor (C-42). New homes and cabins need county approval first, and I can walk you through it.</p></details>
   </div>
 </div></section>
@@ -454,8 +455,8 @@
     ['New septic systems','Tanks & leach fields','New homes, cabins and full replacements.',['Tank and leach field put in','Backhoe work done by me, not a sub','Help with the county steps']],
     ['Septic repair','Backups & failures','Bad lines, broken lids and baffles, backups.',['Find what failed','Dig it up and fix it','Put the ground back']],
     ['Sewer lines','House to tank','New lines put in, old ones dug up and fixed.',['New line from house to tank','Broken or root-filled lines dug up and replaced']],
-    ['Backhoe work','By the job or hour','Trenches, footings, ditches, culverts, dirt work.',['Water and power line trenches','Footings and pads','Ditches and culverts','General dirt work']],
-    ['Porta-potties','Rentals','Job sites, ranch events, weddings.',['Ask about sizes and how long you need it']]
+    ['Excavation','Excavator & backhoe','Trenches, footings, pads, ditches, culverts, dirt work.',['Water and power line trenches','Footings and house pads','Ditches and culverts','General dirt work']],
+    ['Forestry mastication','Brush & small trees','I grind brush and small trees into mulch right where they stand.',['Clear brush around homes and cabins','Open up lots, roads and trails','Thin overgrown land','No burn piles to haul or light']]
   ];
   document.getElementById('svc').innerHTML=svc.map(s=>'<details><summary><div class="r"><h3>'+s[0]+'</h3><span class="dots"></span><span class="tag">'+s[1]+'</span></div><div class="p">'+s[2]+'</div><div class="more">What\'s included +</div></summary><div class="body"><ul>'+s[3].map(x=>'<li>'+x+'</li>').join('')+'</ul></div></details>').join('');
 
@@ -497,7 +498,7 @@
 
   /* booking */
   const pick=(box)=>box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
-  document.getElementById('bjob').innerHTML=['Pumping','Repair','New system','Backhoe work','Other'].map((j,i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+j+'</button>').join('');
+  document.getElementById('bjob').innerHTML=['Pumping','Repair','New system','Excavation','Forestry work','Other'].map((j,i)=>'<button type="button" aria-pressed="'+(i===0)+'">'+j+'</button>').join('');
   const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mn=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const days=[];const d=new Date();d.setHours(12,0,0,0);
   while(days.length<6){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)days.push(new Date(d));}
