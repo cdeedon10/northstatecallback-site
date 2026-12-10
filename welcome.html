@@ -282,6 +282,18 @@ p,li{color:var(--body)}
         <label>Number customers call you on now <span class="req">*</span> <span>So we can swap it for the new one on your website, Google and Facebook.</span><input name="main-number" type="tel" required></label>
       </div>
 
+      <div class="group hidden" id="radiant-group">
+        <h3>Your AI receptionist</h3>
+        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">An automated assistant can answer calls to your business number. It tells callers it's automated and the call is recorded, takes their name, number, town and what they need, and sends you a summary. You can change this later.</p>
+        <fieldset>
+          <legend>When should the AI answer? <span class="req">*</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="ai-answer" value="Ring my cell first (about 15 seconds), then AI" id="ai-answer-1"> Ring my cell first (about 15 seconds). If I don't pick up, the AI answers.</label>
+            <label class="choice"><input type="radio" name="ai-answer" value="AI answers every call right away"> The AI answers every call right away.</label>
+          </div>
+        </fieldset>
+      </div>
+
       <div class="group" id="growth-group">
         <h3>Your new website <span id="growth-note" style="font-weight:400;color:var(--muted);font-size:.88rem">(Growth and Radiant plans only. On Starter? Skip this part.)</span></h3>
         <label>What makes you different? <span>A sentence or two. Family owned? Fast? Fair prices? Years in business?</span><textarea name="different" id="different"></textarea></label>
@@ -353,6 +365,9 @@ p,li{color:var(--body)}
     $("booking-hours").required = true; $("job-length").required = true;
     ["booking-hours","job-length"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
   }
+
+  // AI receptionist question: Radiant only (key "pro").
+  if (/^pro/.test(plan)) { $("radiant-group").classList.remove("hidden"); $("ai-answer-1").required = true; }
 
   $("no-ein").addEventListener("change", function(){
     var e = $("ein"); e.disabled = this.checked; e.required = !this.checked;
