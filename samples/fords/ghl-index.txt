@@ -62,16 +62,13 @@ html:has(.fd){scroll-behavior:smooth}
 .fd .info span,.fd .info a{color:#fff;font-weight:600;text-decoration:none}
 .fd .photo-credit{position:absolute;right:16px;bottom:10px;font-size:12px;color:rgba(255,255,255,.6)}
 
-/* call card (Troy: customers call or text him, no request box) */
-.fd .card{background:var(--white);color:var(--text);border-radius:16px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.fd .card h2{font-size:28px;margin:0 0 6px}
-.fd .card p{margin:0 0 20px;font-size:17px;color:var(--muted);line-height:1.55}
-.fd .card .btn{width:100%;margin-bottom:12px}
-.fd .card .btn-line{border-color:var(--ink);color:var(--ink);background:#fff}
-.fd .card .btn-line:hover{background:var(--ink);color:#fff}
-.fd .card ul{list-style:none;margin:8px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font-size:16px}
-.fd .card li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
-.fd .card li b{color:var(--ink)}
+/* request box (Chris Dec 10: Troy wants a "request a job" box on the first screen) */
+.fd .req{background:var(--white);color:var(--text);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.fd .req h2{font-size:26px;margin:0 0 4px}
+.fd .req p{margin:0 0 18px;font-size:16px;color:var(--muted);line-height:1.5}
+.fd .req .btn{width:100%;margin-top:4px}
+.fd .req .opt{font-weight:400;color:var(--muted)}
+.fd .req .chk{margin-bottom:14px}
 
 /* review */
 .fd .rv-one{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center}
@@ -140,7 +137,7 @@ html:has(.fd){scroll-behavior:smooth}
 
 .fd .pbar{display:none}
 html{scroll-behavior:smooth}
-.fd #quote,.fd #reviews,.fd #work,.fd #services,.fd #area{scroll-margin-top:80px}
+.fd #req,.fd #quote,.fd #reviews,.fd #work,.fd #services,.fd #area{scroll-margin-top:80px}
 .fd a:focus-visible,.fd button:focus-visible{outline:3px solid #f6c544;outline-offset:2px}
 
 @media (max-width:1000px){
@@ -166,7 +163,6 @@ html{scroll-behavior:smooth}
   .fd .hero::before{background:rgba(12,20,15,.72)}
   .fd .hero.plain::before{background:none}
   .fd .hero .wrap{grid-template-columns:1fr;gap:28px}
-  .fd .hero .card{display:none}
   .fd .hero h1{font-size:33px;margin-bottom:10px}
   .fd .hero .lede{font-size:18px;line-height:1.55;margin-bottom:16px}
   .fd .acts{margin-bottom:20px}
@@ -197,7 +193,7 @@ html{scroll-behavior:smooth}
   </div>
 </header>
 
-<!-- FIRST SCREEN: all key info + call/text card -->
+<!-- FIRST SCREEN: all key info + request box -->
 <div class="hero" style="background-image:url(https://files.leadconnectorhq.com/file/6b19fa6b61801cc5f4c524af/fords-hero-dig.jpg);background-position:center 30%">
   <div class="wrap">
     <div>
@@ -212,15 +208,26 @@ html{scroll-behavior:smooth}
         <li class="full"><b>Call or text</b><a href="tel:+15303352545">(530) 335-2545</a></li>
       </ul>
     </div>
-    <div class="card">
-      <h2>Talk to Troy</h2>
-      <p>You get the owner, not a call center. Tell him the job and the town.</p>
-      <a class="btn btn-y" href="tel:+15303352545">Call (530) 335-2545</a>
-      <a class="btn btn-line" href="sms:+15303352545">Text Troy</a>
-      <ul>
-        <li><b>Veterans</b><span>Ask about the discount</span></li>
-      </ul>
-    </div>
+    <form class="req" id="req" onsubmit="return demoSend(this)">
+      <h2>Request a job</h2>
+      <p>Goes right to Troy. He'll call or text you back.</p>
+      <label for="rq-name">Name</label>
+      <input id="rq-name" autocomplete="name" required>
+      <label for="rq-phone">Phone</label>
+      <input id="rq-phone" type="tel" autocomplete="tel" required>
+      <label for="rq-what">What do you need?</label>
+      <select id="rq-what" required>
+        <option value="" disabled selected>Choose a service</option>
+        <option>Septic system</option>
+        <option>Excavation or dirt work</option>
+        <option>Forest mastication</option>
+        <option>Something else</option>
+      </select>
+      <div class="job" hidden><label for="rq-job">Tell Troy about the job <span class="opt">(optional)</span></label><textarea id="rq-job" rows="2" placeholder="What's going on, and where?"></textarea></div>
+      <label class="chk"><input type="checkbox"> OK to text me about my request. Reply STOP to stop.</label>
+      <button class="btn btn-y" type="submit">Send request</button>
+      <div class="sent">Sample only, nothing was sent. On the real site this goes to Troy's business number in his app, and he gets an email too.</div>
+    </form>
   </div>
   <span class="photo-credit">Photo: Ford's Backhoe &amp; Septic</span>
 </div>
@@ -358,7 +365,7 @@ html{scroll-behavior:smooth}
 <nav class="pbar" aria-label="Quick actions">
   <a href="tel:+15303352545">Call</a>
   <a href="sms:+15303352545">Text</a>
-  <a class="go" href="#quote">Get a quote</a>
+  <a class="go" href="#req">Request a job</a>
 </nav>
 
 </div>
@@ -369,6 +376,7 @@ html{scroll-behavior:smooth}
   if(acts&&'IntersectionObserver' in window){new IntersectionObserver(function(e){top.classList.toggle('show-phone',!e[0].isIntersecting);}).observe(acts);}
   var mb=document.querySelector('.fd .mbtn');if(mb){mb.addEventListener('click',function(){var o=top.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});document.querySelectorAll('.fd .nav a').forEach(function(a){a.addEventListener('click',function(){top.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu';});});}
   document.querySelectorAll('.fd form select').forEach(function(s){var o=s.form.querySelector('.other'),t=o&&o.querySelector('textarea');if(!o)return;function u(){var on=s.value==='Something else';o.hidden=!on;t.required=on;if(on)t.focus();}s.addEventListener('change',u);u();});
+  document.querySelectorAll('.fd .req select').forEach(function(s){var j=s.form.querySelector('.job'),t=j.querySelector('textarea'),l=j.querySelector('.opt');s.addEventListener('change',function(){j.hidden=false;var o=s.value==='Something else';t.required=o;l.textContent=o?'':'(optional)';});});
   window.demoSend=function(f){var s=f.querySelector('.sent');if(s)s.style.display='block';return false;};
 })();
 </script>
