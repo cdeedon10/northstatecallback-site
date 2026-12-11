@@ -12,7 +12,7 @@
 <!--
   Where Stripe sends people after they pay.
   Each Stripe Payment Link: After payment > Don't show confirmation page > redirect to
-  https://ardeonsystems.com/welcome.html?plan=starter   (or growth / pro / starter-yearly / growth-yearly)
+  https://ardeonsystems.com/welcome.html?plan=starter   (or growth / pro / starter-yearly / growth-yearly / pro-yearly)
   Step 1 is the setup form. The booking calendar (step 2) stays locked until the form is sent.
   Step 2 embeds the GoHighLevel "Setup Call" calendar (Ardeon Systems sub-account,
   calendar id UlN0jTSGOfQhAuJX2lzt). Hours, reminders and Google Calendar busy-time
@@ -345,7 +345,7 @@ p,li{color:var(--body)}
   var DONE_KEY = "nc-setup-sent";
   var $ = function(id){ return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
-  var names = {starter:"Starter plan", growth:"Growth plan", pro:"Radiant plan", "starter-yearly":"Starter plan (yearly)", "growth-yearly":"Growth plan (yearly)"};
+  var names = {starter:"Starter plan", growth:"Growth plan", pro:"Radiant plan", "starter-yearly":"Starter plan (yearly)", "growth-yearly":"Growth plan (yearly)", "pro-yearly":"Radiant plan (yearly)"};
   var plan = (q.get("plan") || "").toLowerCase();
   var form = $("setup-form");
   if (names[plan]) {
