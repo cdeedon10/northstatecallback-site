@@ -763,7 +763,6 @@ p,li{color:var(--body)}
 .plans.two{max-width:880px;margin-left:auto;margin-right:auto}
 @media (min-width:720px){.plans.two{grid-template-columns:repeat(2,minmax(0,1fr))}.plans.two .plan:not(.pop){order:-1}}
 .plans.three{max-width:1180px;margin-left:auto;margin-right:auto}
-@media (min-width:720px){.plans.three .plan.starter{order:-1}}
 .hero h1.one-line{white-space:nowrap;font-size:clamp(2.5rem,9vw,3.9rem)!important}
 </style><style id="face">
 .founder{display:flex;align-items:center;gap:20px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.10);max-width:520px}
@@ -862,6 +861,19 @@ p,li{color:var(--body)}
       <p class="sub">No setup fee. Pay monthly and cancel any time with 30 days' notice, or pay yearly and save 15%.</p>
     </div>
     <div class="plans three">
+      <article class="plan starter">
+        <div><h3>Starter</h3><p class="plan-for">The app, plus a text back for every call you miss.</p></div>
+        <p class="price"><b>$197</b><span>/month</span></p>
+        <p class="yearly">or <b>$2,009/year</b>. That's $167.42 a month, paid once up front. Save $355.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg>Missed-call text-back</li>
+          <li><svg><use href="#i-check"/></svg><b>Phone app with all your customers</b></li>
+          <li><svg><use href="#i-check"/></svg>Text any customer from your business number</li>
+          <li><svg><use href="#i-check"/></svg>Review request after each job you mark done</li>
+          <li><svg><use href="#i-check"/></svg>Monthly text summary</li>
+        </ul>
+        <a class="btn btn-outline" href="agreement.html?plan=starter">Get started</a>
+      </article>
       <article class="plan pop">
         <span class="tag">Best value</span>
         <div><h3>Growth</h3><p class="plan-for">For shops that want more calls, not just fewer missed ones.</p></div>
@@ -877,19 +889,6 @@ p,li{color:var(--body)}
           <li><svg><use href="#i-check"/></svg>Monthly results report</li>
         </ul>
                 <a class="btn btn-primary btn-pop" href="agreement.html?plan=growth">Get Growth <span aria-hidden="true">&rarr;</span></a>
-      </article>
-      <article class="plan starter">
-        <div><h3>Starter</h3><p class="plan-for">The app, plus a text back for every call you miss.</p></div>
-        <p class="price"><b>$197</b><span>/month</span></p>
-        <p class="yearly">or <b>$2,009/year</b>. That's $167.42 a month, paid once up front. Save $355.</p>
-        <ul>
-          <li><svg><use href="#i-check"/></svg>Missed-call text-back</li>
-          <li><svg><use href="#i-check"/></svg><b>Phone app with all your customers</b></li>
-          <li><svg><use href="#i-check"/></svg>Text any customer from your business number</li>
-          <li><svg><use href="#i-check"/></svg>Review request after each job you mark done</li>
-          <li><svg><use href="#i-check"/></svg>Monthly text summary</li>
-        </ul>
-        <a class="btn btn-outline" href="agreement.html?plan=starter">Get started</a>
       </article>
       <article class="plan plan-pro">
         <span class="tag">The full package</span>
