@@ -762,7 +762,8 @@ p,li{color:var(--body)}
 .muted,.fine,.sub{color:var(--muted)!important}
 .plans.two{max-width:880px;margin-left:auto;margin-right:auto}
 @media (min-width:720px){.plans.two{grid-template-columns:repeat(2,minmax(0,1fr))}.plans.two .plan:not(.pop){order:-1}}
-.radiant-line{margin-top:18px}
+.plans.three{max-width:1180px;margin-left:auto;margin-right:auto}
+@media (min-width:720px){.plans.three .plan.starter{order:-1}}
 .hero h1.one-line{white-space:nowrap;font-size:clamp(2.5rem,9vw,3.9rem)!important}
 </style><style id="face">
 .founder{display:flex;align-items:center;gap:20px;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.10);max-width:520px}
@@ -860,7 +861,7 @@ p,li{color:var(--body)}
       <h2>Pick your <span class="hl">plan.</span></h2>
       <p class="sub">No setup fee. Pay monthly and cancel any time with 30 days' notice, or pay yearly and save 15%.</p>
     </div>
-    <div class="plans two">
+    <div class="plans three">
       <article class="plan pop">
         <span class="tag">Best value</span>
         <div><h3>Growth</h3><p class="plan-for">For shops that want more calls, not just fewer missed ones.</p></div>
@@ -877,7 +878,7 @@ p,li{color:var(--body)}
         </ul>
                 <a class="btn btn-primary btn-pop" href="agreement.html?plan=growth">Get Growth <span aria-hidden="true">&rarr;</span></a>
       </article>
-      <article class="plan">
+      <article class="plan starter">
         <div><h3>Starter</h3><p class="plan-for">The app, plus a text back for every call you miss.</p></div>
         <p class="price"><b>$197</b><span>/month</span></p>
         <p class="yearly">or <b>$2,009/year</b>. That's $167.42 a month, paid once up front. Save $355.</p>
@@ -890,8 +891,22 @@ p,li{color:var(--body)}
         </ul>
         <a class="btn btn-outline" href="agreement.html?plan=starter">Get started</a>
       </article>
+      <article class="plan plan-pro">
+        <span class="tag">The full package</span>
+        <svg class="cosmos" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="rd-pl" cx="36%" cy="30%" r="70%"><stop offset="0" stop-color="#f0fdfa"/><stop offset=".38" stop-color="#5eead4"/><stop offset=".72" stop-color="#0f766e"/><stop offset="1" stop-color="#042f2e"/></radialGradient><radialGradient id="rd-gl"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".55"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#rd-gl)"/><g transform="rotate(-22 100 100)"><ellipse cx="100" cy="100" rx="90" ry="26" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><ellipse cx="100" cy="100" rx="70" ry="19" fill="none" stroke="rgba(94,234,212,.35)" stroke-width="1" stroke-dasharray="2 5"/></g><circle cx="100" cy="100" r="36" fill="url(#rd-pl)"/><g transform="rotate(-22 100 100)"><path d="M10 100 A90 26 0 0 0 190 100" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><circle class="sat" r="4" fill="#fff"><animateMotion dur="9s" repeatCount="indefinite" path="M10,100 a90,26 0 1,0 180,0 a90,26 0 1,0 -180,0"/></circle></g></svg>
+        <div><h3 class="radiant">Radiant</h3><p class="plan-for"><b>The tool every successful business needs.</b> Everything in Growth, plus an AI receptionist that answers when you can't.</p></div>
+        <p class="price"><b>$497</b><span>/month</span></p>
+        <p class="yearly">or <b>$5,069/year</b>. That's $422.42 a month, paid once up front. Save $895.</p>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><b>Everything in Growth, including the app</b></li>
+          <li><svg><use href="#i-check"/></svg><span><b>AI receptionist answers the calls you miss</b> and saves the message in your app (500 minutes a month included)</span></li>
+          <li><svg><use href="#i-check"/></svg>Invoice reminders and text-to-pay</li>
+          <li><svg><use href="#i-check"/></svg>Weekly Google Business posts</li>
+          <li><svg><use href="#i-check"/></svg>Replies to your Google reviews</li>
+        </ul>
+        <a class="btn btn-secondary" href="agreement.html?plan=pro">Get Radiant <span aria-hidden="true">&rarr;</span></a>
+      </article>
     </div>
-    <p class="price-terms radiant-line">Need even more? <b>Radiant</b> ($497/month, or $5,069/year) is by request while its extras are being built. <a href="sms:+15303773109">Text us about it</a>.</p>
   </div>
 </section>
 

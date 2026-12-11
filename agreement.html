@@ -450,6 +450,7 @@ p,li{color:var(--body)}
     <div class="planpick" role="group" aria-label="Choose a plan">
       <a href="?plan=starter" data-plan="starter">Starter</a>
       <a href="?plan=growth" data-plan="growth">Growth</a>
+      <a href="?plan=pro" data-plan="pro">Radiant</a>
     </div>
     <div class="planpick" role="group" aria-label="Choose how to pay">
       <a href="?billing=monthly" data-billing="monthly">Monthly</a>
@@ -561,8 +562,8 @@ var PLANS = {
   growth:  ["Growth plan","$297/month","Everything in Starter, plus a website built for you, website chat, a \"request a time\" form, a calendar in the app with reminder texts, estimate follow-ups and a monthly results report."],
   "starter-yearly": ["Starter plan, yearly","$2,009/year","Missed-call text-back, a phone app with all your customers where you can text them, a review request after each job you mark done, and a monthly text summary. Paid once up front for 12 months. That works out to $167.42 a month (15% off, saves $355)."],
   "growth-yearly":  ["Growth plan, yearly","$3,029/year","Everything in Starter, plus a website built for you, website chat, a \"request a time\" form, a calendar in the app with reminder texts, estimate follow-ups and a monthly results report. Paid once up front for 12 months. That works out to $252.42 a month (15% off, saves $535)."],
-  pro:     ["Radiant plan","$497/month","Everything in Growth, plus an after-hours AI receptionist, invoice reminders with text-to-pay, and Google Business posts and review replies. Radiant is by request; we will confirm what is ready."],
-  "pro-yearly": ["Radiant plan, yearly","$5,069/year","Everything in Growth, plus an after-hours AI receptionist, invoice reminders with text-to-pay, and Google Business posts and review replies. Paid once up front for 12 months. That works out to $422.42 a month (15% off, saves $895). Radiant is by request; we will confirm what is ready."]
+  pro:     ["Radiant plan","$497/month","Everything in Growth, plus an AI receptionist for calls you miss, invoice reminders with text-to-pay, and Google Business posts and review replies. Includes 500 AI receptionist minutes a month."],
+  "pro-yearly": ["Radiant plan, yearly","$5,069/year","Everything in Growth, plus an AI receptionist for calls you miss, invoice reminders with text-to-pay, and Google Business posts and review replies. Paid once up front for 12 months. That works out to $422.42 a month (15% off, saves $895). Includes 500 AI receptionist minutes a month."]
 };
 (function(){
   var q = new URLSearchParams(location.search);
@@ -579,16 +580,13 @@ var PLANS = {
   document.getElementById("plan-price").textContent = PLANS[plan][1];
   document.getElementById("plan-desc").textContent = PLANS[plan][2];
   var box = document.getElementById("agree-box"), btn = document.getElementById("pay-btn"), note = document.getElementById("pay-note");
-  // Radiant is by request: its pay button only works from the private link we text an approved client:
-  // agreement.html?plan=pro&invite=radiant
-  var invited = base === "pro" && q.get("invite") === "radiant";
-  var link = STRIPE_LINKS[plan], ready = (base !== "pro" || invited) && /^https:\/\//.test(link);
+  var link = STRIPE_LINKS[plan], ready = /^https:\/\//.test(link);
   function update(){
     if (box.checked && ready) { btn.href = link; btn.removeAttribute("aria-disabled"); }
     else { btn.href = "#"; btn.setAttribute("aria-disabled","true"); }
   }
   if (!ready) {
-    btn.textContent = base === "pro" ? "Radiant is by request" : "Online payment coming soon";
+    btn.textContent = "Online payment coming soon";
     note.innerHTML = 'Text us at <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> to get started.';
   }
   box.addEventListener("change", update); update();
