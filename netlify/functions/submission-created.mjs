@@ -33,6 +33,7 @@ const FIELDS = [
   ["reviews", "Favorite reviews"],
   ["booking-hours", "Days and hours they take jobs"],
   ["job-length", "Typical job length"],
+  ["ai-answer", "AI receptionist (Radiant)"],
   ["other-notes", "Other notes"],
 ];
 

@@ -450,10 +450,11 @@ p,li{color:var(--body)}
     <div class="planpick" role="group" aria-label="Choose a plan">
       <a href="?plan=starter" data-plan="starter">Starter</a>
       <a href="?plan=growth" data-plan="growth">Growth</a>
+      <a href="?plan=pro" data-plan="pro">Radiant</a>
     </div>
     <div class="planpick" role="group" aria-label="Choose how to pay">
       <a href="?billing=monthly" data-billing="monthly">Monthly</a>
-      <a href="?billing=yearly" data-billing="yearly">Yearly (save 18%)</a>
+      <a href="?billing=yearly" data-billing="yearly">Yearly (save 15%)</a>
     </div>
     <div class="row2"><h2 id="plan-name">Growth plan</h2><span class="amt" id="plan-price">$297/month</span></div>
     <p id="plan-desc">Everything in Starter, plus a website built for you, website chat, a "request a time" form, a calendar in the app with reminder texts, estimate follow-ups and a monthly results report.</p>
@@ -462,7 +463,7 @@ p,li{color:var(--body)}
 
   <section class="terms" tabindex="0" aria-label="Agreement terms">
     <h2>Ardeon Systems Client Service Agreement</h2>
-    <p class="fine">Version 2.0 · December 10, 2026 · Ardeon Systems was formerly called Northstate Callback</p>
+    <p class="fine">Version 2.1 · December 10, 2026 · Ardeon Systems was formerly called Northstate Callback</p>
 
     <h3>1. Who this agreement is between</h3>
     <p>This agreement is between Ardeon Systems, a sole proprietorship based in Redding, California ("we" or "us"), and the business that accepts it ("you" or "Client"). The person accepting confirms they are authorized to sign for the Client's business.</p>
@@ -473,9 +474,10 @@ p,li{color:var(--body)}
     <h3>3. Price, billing and setup</h3>
     <ol>
       <li><b>Monthly billing.</b> The monthly price is the price shown for your plan above. It is charged to your card through Stripe on the same day each month, starting on the day you pay.</li>
-      <li><b>Yearly billing.</b> If you choose yearly, you pay the yearly price shown above once, up front, for 12 months of service. It costs 18% less than 12 monthly payments.</li>
+      <li><b>Yearly billing.</b> If you choose yearly, you pay the yearly price shown above once, up front, for 12 months of service. It costs 15% less than 12 monthly payments.</li>
       <li>There is no setup fee.</li>
-      <li>The monthly price includes normal texting, phone and AI receptionist usage. If your usage is far above a typical small shop, we will tell you before charging anything extra, and you can choose to reduce usage or cancel.</li>
+      <li>The monthly price includes normal texting and phone usage. If your usage is far above a typical small shop, we will tell you before charging anything extra, and you can choose to reduce usage or cancel.</li>
+      <li><b>AI receptionist minutes (Radiant plan).</b> Radiant includes up to 500 minutes a month of calls answered by the AI receptionist, monthly or yearly. That is about 200 typical calls. We will let you know if you reach 400 minutes in a month. Minutes over 500 cost $0.25 each, billed the next month on a separate invoice. Unused minutes do not carry over. If you would rather not pay for extra minutes, tell us and we will send calls to voicemail instead once you reach 500.</li>
       <li>If a payment fails, we will contact you. If it is not resolved within 14 days, we may pause the service. If it is still unpaid 30 days after it was due, we may end the service under section 4a.</li>
       <li>If you think a charge is wrong, contact us first and we will work it out. Disputing a charge with your card company for service you received is not a way to cancel, and you still owe for that service.</li>
     </ol>
@@ -548,43 +550,43 @@ p,li{color:var(--body)}
 
 <script>
 var STRIPE_LINKS = {
-  "starter-yearly": "https://buy.stripe.com/00w6oB0se7ra6HX9wueAg04",
-  "growth-yearly":  "https://buy.stripe.com/cNi00dcaWaDmaYdeQOeAg05",
+  "starter-yearly": "https://buy.stripe.com/6oU3cpgrcdPy0jzaAyeAg07",
+  "growth-yearly":  "https://buy.stripe.com/5kQcMZ5My8ve2rHgYWeAg06",
   starter: "https://buy.stripe.com/7sY6oBa2O6n61nDaAyeAg02",
   growth:  "https://buy.stripe.com/6oU5kx8YKcLu8Q5242eAg01",
-  pro:     "https://buy.stripe.com/8x23cpej48ve3vLfUSeAg03"
+  pro:     "https://buy.stripe.com/8x23cpej48ve3vLfUSeAg03",
+  "pro-yearly": "https://buy.stripe.com/28E6oBfn85j2eap7omeAg08"
 };
 var PLANS = {
   starter: ["Starter plan","$197/month","Missed-call text-back, a phone app with all your customers where you can text them, a review request after each job you mark done, and a monthly text summary."],
   growth:  ["Growth plan","$297/month","Everything in Starter, plus a website built for you, website chat, a \"request a time\" form, a calendar in the app with reminder texts, estimate follow-ups and a monthly results report."],
-  "starter-yearly": ["Starter plan, yearly","$1,938/year","Missed-call text-back, a phone app with all your customers where you can text them, a review request after each job you mark done, and a monthly text summary. Paid once up front for 12 months. That works out to $161.50 a month (18% off, saves $426)."],
-  "growth-yearly":  ["Growth plan, yearly","$2,922/year","Everything in Starter, plus a website built for you, website chat, a \"request a time\" form, a calendar in the app with reminder texts, estimate follow-ups and a monthly results report. Paid once up front for 12 months. That works out to $243.50 a month (18% off, saves $642)."],
-  pro:     ["Radiant plan","$497/month","Everything in Growth, plus an after-hours AI receptionist, invoice reminders with text-to-pay, and Google Business posts and review replies. Radiant is by request; we will confirm what is ready."]
+  "starter-yearly": ["Starter plan, yearly","$2,009/year","Missed-call text-back, a phone app with all your customers where you can text them, a review request after each job you mark done, and a monthly text summary. Paid once up front for 12 months. That works out to $167.42 a month (15% off, saves $355)."],
+  "growth-yearly":  ["Growth plan, yearly","$3,029/year","Everything in Starter, plus a website built for you, website chat, a \"request a time\" form, a calendar in the app with reminder texts, estimate follow-ups and a monthly results report. Paid once up front for 12 months. That works out to $252.42 a month (15% off, saves $535)."],
+  pro:     ["Radiant plan","$497/month","Everything in Growth, plus an AI receptionist for calls you miss, invoice reminders with text-to-pay, and Google Business posts and review replies. Includes 500 AI receptionist minutes a month."],
+  "pro-yearly": ["Radiant plan, yearly","$5,069/year","Everything in Growth, plus an AI receptionist for calls you miss, invoice reminders with text-to-pay, and Google Business posts and review replies. Paid once up front for 12 months. That works out to $422.42 a month (15% off, saves $895). Includes 500 AI receptionist minutes a month."]
 };
 (function(){
   var q = new URLSearchParams(location.search);
   var base = (q.get("plan") || "growth").toLowerCase().replace(/-yearly$/,"");
   var billing = (q.get("billing") || (/-yearly$/i.test(q.get("plan")||"") ? "yearly" : "monthly")).toLowerCase();
   if (!PLANS[base]) base = "growth";
-  if (billing !== "yearly" || base === "pro") billing = "monthly";
+  if (billing !== "yearly") billing = "monthly";
   var plan = billing === "yearly" ? base + "-yearly" : base;
   document.querySelectorAll(".planpick a[data-plan]").forEach(function(a){ a.href = "?plan=" + a.dataset.plan + "&billing=" + billing; if (a.dataset.plan === base) a.setAttribute("aria-current","true"); });
-  document.querySelectorAll(".planpick a[data-billing]").forEach(function(a){ a.href = "?plan=" + base + "&billing=" + a.dataset.billing; if (a.dataset.billing === billing) a.setAttribute("aria-current","true"); });
+  var inv = q.get("invite") ? "&invite=" + encodeURIComponent(q.get("invite")) : "";
+  document.querySelectorAll(".planpick a[data-billing]").forEach(function(a){ a.href = "?plan=" + base + "&billing=" + a.dataset.billing + inv; if (a.dataset.billing === billing) a.setAttribute("aria-current","true"); });
   if (billing === "yearly") document.getElementById("plan-term").textContent = "12-month commitment, paid once up front. No refund for leaving early. No setup fee.";
   document.getElementById("plan-name").textContent = PLANS[plan][0];
   document.getElementById("plan-price").textContent = PLANS[plan][1];
   document.getElementById("plan-desc").textContent = PLANS[plan][2];
   var box = document.getElementById("agree-box"), btn = document.getElementById("pay-btn"), note = document.getElementById("pay-note");
-  // Radiant is by request: its pay button only works from the private link we text an approved client:
-  // agreement.html?plan=pro&invite=radiant
-  var invited = base === "pro" && q.get("invite") === "radiant";
-  var link = STRIPE_LINKS[plan], ready = (base !== "pro" || invited) && /^https:\/\//.test(link);
+  var link = STRIPE_LINKS[plan], ready = /^https:\/\//.test(link);
   function update(){
     if (box.checked && ready) { btn.href = link; btn.removeAttribute("aria-disabled"); }
     else { btn.href = "#"; btn.setAttribute("aria-disabled","true"); }
   }
   if (!ready) {
-    btn.textContent = base === "pro" ? "Radiant is by request" : "Online payment coming soon";
+    btn.textContent = "Online payment coming soon";
     note.innerHTML = 'Text us at <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> to get started.';
   }
   box.addEventListener("change", update); update();
