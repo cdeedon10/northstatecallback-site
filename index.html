@@ -772,6 +772,25 @@ p,li{color:var(--body)}
 .founder b span{color:#9aa1b9;font-weight:400}
 @media(max-width:600px){.founder{margin-top:20px;padding-top:18px}.founder img{width:84px;height:84px}}
 </style>
+<style id="quo">
+.built-for{margin:0;font-size:.95rem;color:var(--muted);max-width:34em}
+.built-for b{color:var(--brand);font-weight:600;margin-right:4px}
+#compare{padding-bottom:24px}
+.vs{max-width:860px;margin:0 auto;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.vs-row{display:grid;grid-template-columns:1fr 1fr 1.3fr;border-top:1px solid var(--line)}
+.vs-row:first-child{border-top:0}
+.vs-row>span{padding:14px 18px;font-size:.98rem;color:var(--muted)}
+.vs-row>span[role=rowheader]{color:var(--ink);font-weight:600}
+.vs-row>.vs-us{color:var(--ink);background:rgba(45,212,191,.08);border-left:1px solid rgba(45,212,191,.3)}
+.vs-top>span{font-weight:700;color:var(--ink);font-size:.9rem;text-transform:uppercase;letter-spacing:.08em}
+.vs-top>.vs-us{color:var(--brand)}
+@media (max-width:640px){
+ .vs-row{grid-template-columns:1fr 1fr}
+ .vs-row>span[role=rowheader]{grid-column:1/-1;padding-bottom:0}
+ .vs-top>span:first-child{display:none}
+ .vs-row>span{padding:10px 14px;font-size:.92rem}
+}
+</style>
 </head>
 <body><div class="space" aria-hidden="true"><i class="neb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i></div>
 
@@ -829,13 +848,15 @@ p,li{color:var(--body)}
       <p class="sub">Your <b>website</b>, <b>missed-call texts</b> and <b>Google reviews</b>, all in <b>one app on your phone</b>.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text (530) 377-3109</a>
-        <a class="btn btn-secondary" href="#demo">Watch the demo</a>
+        <a class="btn btn-secondary" href="#demo">Watch the demo (2 min)</a>
       </div>
       <ul class="checks">
+        <li><svg><use href="#i-check"/></svg>No setup fee</li>
+        <li><svg><use href="#i-check"/></svg>Keep your number</li>
         <li><svg><use href="#i-check"/></svg>Ready in about 7 days</li>
-        <li><svg><use href="#i-check"/></svg>Leads land in your app</li>
       </ul>
       <div class="founder"><img src="media/face.jpg" alt="Chris, founder of Ardeon Systems" width="104" height="104"><p><b>Chris <span>· Founder &amp; owner</span></b>I set up every account myself. Text me and you get me.</p></div>
+      <p class="built-for"><b>Built for</b> plumbers, electricians, HVAC, roofers, septic and excavation, garage doors, painters, concrete, fencing and general contractors.</p>
     </div>
 
     <div class="demo" id="demo">
@@ -858,7 +879,7 @@ p,li{color:var(--body)}
     <div class="head center">
       <span class="kicker">Pricing</span>
       <h2>Pick your <span class="hl">plan.</span></h2>
-      <p class="sub">No setup fee. Pay monthly and cancel any time with 30 days' notice, or pay yearly and save 15%.</p>
+      <p class="sub">Pay monthly and cancel any time with 30 days' notice, or pay yearly and save 15%.</p>
     </div>
     <div class="plans three">
       <article class="plan starter">
@@ -1068,6 +1089,23 @@ p,li{color:var(--body)}
 
 
 
+<section id="compare">
+  <div class="wrap">
+    <div class="head center">
+      <span class="kicker">When you miss a call</span>
+      <h2>Voicemail vs. <span class="hl">Ardeon.</span></h2>
+      <p class="sub">What the caller gets while you're on a roof or under a sink.</p>
+    </div>
+    <div class="vs" role="table" aria-label="Voicemail compared with Ardeon">
+      <div class="vs-row vs-top" role="row"><span role="columnheader"></span><span role="columnheader">Voicemail</span><span role="columnheader" class="vs-us">With Ardeon</span></div>
+      <div class="vs-row" role="row"><span role="rowheader">What the caller gets</span><span role="cell">A beep</span><span role="cell" class="vs-us">A text from your business number right away</span></div>
+      <div class="vs-row" role="row"><span role="rowheader">What they do next</span><span role="cell">Often hang up and call someone else</span><span role="cell" class="vs-us">Text back what they need</span></div>
+      <div class="vs-row" role="row"><span role="rowheader">Where it ends up</span><span role="cell">Your voicemail box</span><span role="cell" class="vs-us">Your app, with every other customer</span></div>
+      <div class="vs-row" role="row"><span role="rowheader">How you answer</span><span role="cell">Call back later and hope they pick up</span><span role="cell" class="vs-us">Text them from your phone when you have a minute</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="calc">
   <div class="wrap">
     <div class="calc">
@@ -1104,7 +1142,6 @@ p,li{color:var(--body)}
       <details><summary>Can I cancel a yearly plan early?<svg><use href="#i-plus"/></svg></summary><p>You can stop any time, but the year is already paid and is not refunded. Your service keeps running until the year is up. About 30 days before it ends, we'll remind you. It renews for another year unless you tell us to switch to monthly or stop.</p></details>
       <details><summary>Do you guarantee results?<svg><use href="#i-plus"/></svg></summary><p>No. We don't promise a set number of jobs, reviews or a spot on Google. Nobody honest can. If something isn't working, text us and we'll fix it.</p></details>
       <details><summary>Where do you work?<svg><use href="#i-plus"/></svg></summary><p>Anywhere in the U.S. Setup is done by phone and online, so it works wherever your shop is.</p></details>
-      <details><summary>What kinds of businesses is this for?<svg><use href="#i-plus"/></svg></summary><p>Any business that runs on phone calls. If your phone rings while your hands are busy, it fits, whether you pump septic tanks, fix roofs, cut trees, or run a shop.</p></details>
     </div>
   </div>
 </section>
