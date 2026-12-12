@@ -68,6 +68,8 @@ textarea{min-height:84px;resize:vertical}
 .hidden{display:none!important}
 .booking{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .booking iframe{display:block;width:100%;min-height:720px;border:0}
+.line .bignum{font-size:30px;font-weight:800;margin:6px 0 12px}.line .bignum a{color:var(--ink);text-decoration:none}
+.linebtns{display:flex;flex-wrap:wrap;gap:10px}.linebtns .btn{width:auto;flex:1 1 170px}.linebtns .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
 .thanks{background:var(--brand-soft);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);font-weight:500}
 ol.timeline{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
 ol.timeline li{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--brand)}
@@ -221,7 +223,7 @@ p,li{color:var(--body)}
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="index.html"><svg class="logo-svg" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0c1a"/><g transform="translate(50 50) scale(.86) translate(-50 -50)"><ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="#2dd4bf" stroke-width="3.2" transform="rotate(-22 50 57)"/><path d="M18,90 L50,16 L82,90" fill="none" stroke="#0b0c1a" stroke-width="17" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klg)"/><clipPath id="klg"><rect x="0" y="0" width="100" height="82"/></clipPath><path d="M18,90 L50,16 L82,90" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klg)"/><clipPath id="flg"><rect x="56" y="0" width="44" height="100"/></clipPath><ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="#2dd4bf" stroke-width="3.2" transform="rotate(-22 50 57)" clip-path="url(#flg)"/><circle cx="88.11" cy="47.30" r="4.96" fill="#2dd4bf"/></g></svg><span class="wm">ARDEON<i>SYSTEMS</i></span></a>
-    <a class="nav-phone" href="sms:+15303773109">Text (530) 377-3109</a>
+    <a class="nav-phone" href="sms:+15309997593">Text (530) 999-7593</a>
   </div>
 </header>
 
@@ -231,6 +233,13 @@ p,li{color:var(--body)}
     <h1>You're in. Thanks for signing up!</h1>
     <p class="sub">Two quick steps. First answer a few questions. Then pick a time for your setup call. Stripe is emailing you a receipt.</p>
   </div>
+
+  <section class="card line" aria-labelledby="s0">
+    <h2 id="s0">Save my number</h2>
+    <p class="note">This is my client line, just for paying clients. Text or call me here any time you need something changed or have a question.</p>
+    <p class="bignum"><a href="sms:+15309997593">(530) 999-7593</a></p>
+    <div class="linebtns"><a class="btn" href="ardeon-client-line.vcf">Add to my contacts</a><a class="btn ghost" href="sms:+15309997593">Text Chris</a><a class="btn ghost" href="tel:+15309997593">Call Chris</a></div>
+  </section>
 
   <section class="card" aria-labelledby="s1">
     <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
@@ -303,7 +312,7 @@ p,li{color:var(--body)}
         <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">Customers can't book into your calendar. Your website gets a "Request a time" form. You confirm by text or call, then add the job to your calendar in the app, and the customer gets a reminder text.</p>
         <label>What days and hours do you take jobs? <span>Example: Mon to Fri, 8 AM to 4 PM</span><input name="booking-hours" id="booking-hours"></label>
         <label>About how long does a typical job take? <span>Example: about 2 hours, or half a day</span><input name="job-length" id="job-length"></label>
-        <p class="note">Photos: text or email your logo and 5 to 10 job photos to us at <a href="sms:+15303773109">(530) 377-3109</a> or <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
+        <p class="note">Photos: text or email your logo and 5 to 10 job photos to us at <a href="sms:+15309997593">(530) 999-7593</a> or <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
       </div>
 
       <div class="group">
@@ -320,7 +329,7 @@ p,li{color:var(--body)}
     <p>About 30 minutes by phone. We'll call you. Have your cell phone with you, because we'll put the app on it together.</p>
     <div class="locked" id="locked">Finish step 1 first. Then you can pick a time here.</div>
     <div class="booking hidden" id="booking"></div>
-    <p class="note">No time that works? Text <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> and we'll find one.</p>
+    <p class="note">No time that works? Text <a href="sms:+15309997593">(530) 999-7593</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> and we'll find one.</p>
   </section>
 
   <section class="card" aria-labelledby="s3">
@@ -331,7 +340,7 @@ p,li{color:var(--body)}
       <li><b>Go-live</b><span>We test it with a real missed call before telling you it's on.</span></li>
       <li><b>Day 7 check-in</b><span>A quick check that it's working the way you want.</span></li>
     </ol>
-    <p class="note"><span id="term-note">Your plan is month to month.</span> Questions any time: text us at <a href="sms:+15303773109">(530) 377-3109</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
+    <p class="note"><span id="term-note">Your plan is month to month.</span> Questions any time: text us at <a href="sms:+15309997593">(530) 999-7593</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
   </section>
 </main>
 
@@ -432,7 +441,7 @@ p,li{color:var(--body)}
       .then(function(r){ if (!r.ok) throw new Error(r.status); markDone(); showBooking(data); $("step2").scrollIntoView({behavior:"smooth"}); })
       .catch(function(){
         btn.disabled = false; btn.textContent = "Send and pick a call time";
-        fail("Something went wrong sending your answers. Please try again. Still stuck? Text us at (530) 377-3109 or email chris@ardeonsystems.com.");
+        fail("Something went wrong sending your answers. Please try again. Still stuck? Text us at (530) 999-7593 or email chris@ardeonsystems.com.");
       });
   });
 })();
