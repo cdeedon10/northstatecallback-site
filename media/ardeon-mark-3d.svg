@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">
+<defs>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#5d6e72"/><stop offset=".16" stop-color="#1b2326"/><stop offset=".4" stop-color="#0c1113"/><stop offset=".49" stop-color="#3b4a4d"/><stop offset=".53" stop-color="#0b0f10"/><stop offset=".8" stop-color="#151c1e"/><stop offset="1" stop-color="#2c3739"/>
+ </linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#bff7ef"/><stop offset=".45" stop-color="#2dd4bf"/><stop offset="1" stop-color="#2dd4bf" stop-opacity=".15"/>
+ </linearGradient>
+ <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#2dd4bf" stop-opacity=".25"/><stop offset=".5" stop-color="#2dd4bf" stop-opacity=".7"/><stop offset=".85" stop-color="#c9fbf3"/><stop offset="1" stop-color="#2dd4bf"/>
+ </linearGradient>
+ <radialGradient id="ball" cx=".35" cy=".3" r=".75">
+  <stop offset="0" stop-color="#e6fffb"/><stop offset=".35" stop-color="#5eead4"/><stop offset=".8" stop-color="#0f766e"/><stop offset="1" stop-color="#083c37"/>
+ </radialGradient>
+ <linearGradient id="spec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <clipPath id="hk"><rect x="0" y="0" width="100" height="82"/></clipPath>
+ <clipPath id="hf"><rect x="56" y="0" width="44" height="100"/></clipPath>
+</defs>
+<g transform="translate(50 50) scale(.86) translate(-50 -50)">
+ <ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="url(#ring)" stroke-width="2.4" transform="rotate(-22 50 57)"/>
+ <path d="M18,90 L50,16 L82,90" fill="none" stroke="#0a0c0d" stroke-width="15" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#hk)"/>
+ <path d="M18,90 L50,16 L82,90" fill="none" stroke="url(#rim)" stroke-width="10.8" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#hk)"/>
+ <path d="M18,90 L50,16 L82,90" fill="none" stroke="url(#metal)" stroke-width="9.6" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#hk)"/>
+ <ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="url(#ring)" stroke-width="2.4" transform="rotate(-22 50 57)" clip-path="url(#hf)"/>
+ <circle cx="88.11" cy="47.30" r="4.6" fill="url(#ball)"/>
+</g>
+</svg>

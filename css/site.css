@@ -53,10 +53,20 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .sec-head .side{max-width:24em;color:var(--ink2)}
 /* hero */
 .hero{position:relative;padding-block:clamp(56px,8vw,110px) clamp(56px,7vw,96px);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:90%;background:radial-gradient(closest-side,rgba(45,212,191,.10),transparent 70%);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:90%;background:radial-gradient(closest-side,rgba(45,212,191,.06),transparent 70%);pointer-events:none}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
 .hero .wrap{position:relative;display:grid;gap:48px;align-items:center}
-@media (min-width:980px){.hero .wrap{grid-template-columns:1.05fr 1fr}}
+@media (min-width:980px){.hero .wrap{grid-template-columns:1fr 1fr;min-height:calc(100vh - 68px - 120px)}}
+.hv{position:relative;width:min(100%,600px);margin-inline:auto;aspect-ratio:1/1.12}
+.hv .beam{position:absolute;left:50%;top:-14%;width:70%;height:72%;transform:translateX(-50%);background:radial-gradient(50% 70% at 50% 0%,rgba(126,232,218,.20),transparent 72%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 45%);mask-image:linear-gradient(180deg,transparent,#000 45%);pointer-events:none}
+.hv .mk{position:absolute;left:0;top:0;width:100%}
+.hv .refl{position:absolute;left:0;width:100%;top:calc(100%/1.12*.775);height:calc(100%/1.12*.42);overflow:hidden;opacity:.28;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.hv .refl img{position:absolute;left:0;top:0;width:100%;transform-origin:50% 77.5%;transform:translateY(-77.5%) scaleY(-1);filter:blur(1.5px)}
+.hv .floor{position:absolute;left:5%;right:5%;top:calc(100%/1.12*.775 - 8px);height:60px;background:radial-gradient(50% 50% at 50% 30%,rgba(45,212,191,.18),transparent 70%)}
+@media (max-width:979px){.hv{width:min(80%,420px)}}
+.sidetab{position:fixed;right:0;top:50%;z-index:20;transform:translateY(-50%);writing-mode:vertical-rl;padding:16px 9px;background:var(--panel);border:1px solid var(--line2);border-right:0;border-radius:10px 0 0 10px;font:500 .78rem/1 var(--sans);color:var(--ink);text-decoration:none}
+.sidetab:hover{color:var(--teal)}
+@media (max-width:760px){.sidetab{display:none}}
 .hero h1{margin-top:22px}
 .hero .lead{margin-top:24px}
 .hero .row{margin-top:32px}
