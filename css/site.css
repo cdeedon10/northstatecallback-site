@@ -351,6 +351,14 @@ footer ul a:hover{color:var(--ink)}
 @keyframes float{50%{transform:translateY(-1.2%)}}
 @media (prefers-reduced-motion:reduce){.js .m-ring,.js .m-leg,.js .m-a,.js .m-ball,.js .hv .beam,.hv .mk{animation:none!important;opacity:1;stroke-dashoffset:0;transform:none}.js .m-leg,.js .m-glow,.js .m-head{opacity:0!important}}
 
+/* fonts: Geist + Geist Mono (SIL Open Font License), served from our own site so pages show faster */
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/geist-latin.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/geist-mono-latin.woff2) format('woff2')}
+.hero[data-hero] .hv{position:absolute;inset:0;width:auto;aspect-ratio:auto;transform:none;right:0;top:0;opacity:1}
+.hero[data-hero] .hv img{width:100%;height:100%;object-fit:cover;object-position:right center;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)}
+.hero[data-hero]::after{background:radial-gradient(55% 75% at 24% 52%,rgba(11,14,15,.78),rgba(11,14,15,.35) 55%,rgba(11,14,15,0) 80%)}
+@media (max-width:979px){.hero[data-hero] .hv{left:0;right:0;top:0;bottom:auto;height:520px;transform:none;width:auto}.hero[data-hero] .hv img{object-position:center top}.hero[data-hero]::after{background:linear-gradient(180deg,rgba(11,14,15,0) 0,rgba(11,14,15,0) 210px,rgba(11,14,15,.72) 300px,rgba(11,14,15,.72) 100%)}}
+.gl-canvas{opacity:0;transition:opacity .5s}.gl-ready .gl-canvas{opacity:1}
 /* 3D hero (js/hero3d.js). If WebGL is missing or slow to start, the SVG version shows instead. */
 .gl-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)}
 .gl .hero .hv{display:none}

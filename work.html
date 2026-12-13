@@ -19,11 +19,10 @@
 <link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=12">
-<script>(function(d){d.className+=' js';try{if(/(^\/$|index\.html$)/.test(location.pathname)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl')){d.className+=' gl';setTimeout(function(){if(d.className.indexOf('gl-ready')<0)d.className=d.className.replace(/\bgl\b/,'');},6000);}}}catch(e){}})(document.documentElement);</script>
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=13">
+<script>(function(d){d.className+=' js';try{var f=location.hash==='#h3test';if(/(^\/$|index\.html$)/.test(location.pathname)&&(f||!matchMedia('(prefers-reduced-motion: reduce)').matches)){var c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl'),r='';if(g){try{var x=g.getExtension('WEBGL_debug_renderer_info');r=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER));}catch(e){}if(f||!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)){d.className+=' gl';setTimeout(function(){if(d.className.indexOf('gl-ready')<0)d.className=d.className.replace(/\bgl\b/,'');},12000);}}}}catch(e){}})(document.documentElement);</script>
 </head>
 <body>
 <header class="top">
@@ -129,19 +128,19 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();if(r.top>vh*0.92){els[i].classList.add('rv');io.observe(els[i]);}}
 var p=document.querySelector('.prog'),t=0;function u(){t=0;var h=document.documentElement.scrollHeight-innerHeight;p.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';}
 addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(u);}},{passive:true});u();})();
-/* "Ask a question" opens the chat box; GHL's own round button and pop-up are hidden */
-(function(){var a=document.getElementById('ask'),n=0;
+/* "Ask a question" opens the chat box. GHL's chat code loads only once someone touches, scrolls or types (keeps the page fast); its own round button and pop-up are hidden */
+(function(){var a=document.getElementById('ask'),n=0,CL=0,want=0;
 function cw(){return window.leadConnector&&window.leadConnector.chatWidget;}
+function open(){want=0;cw().openWidget();a.classList.add('off');}
+function load(){if(CL)return;CL=1;var s=document.createElement('script');s.src='https://widgets.leadconnectorhq.com/loader.js';s.setAttribute('data-resources-url','https://widgets.leadconnectorhq.com/chat-widget/loader.js');s.setAttribute('data-widget-id','6b14704c0c9878b7d031b906');document.body.appendChild(s);hook();}
 function hook(){var el=document.querySelector('chat-widget');
 if(!el||!el.shadowRoot||!cw()){if(++n<80)setTimeout(hook,250);return;}
 if(!el.shadowRoot.getElementById('ard-hide')){var st=document.createElement('style');st.id='ard-hide';st.textContent='.lc_text-widget--prompt,.lc_text-widget--bubble{display:none!important}';el.shadowRoot.appendChild(st);}
 function sync(){a.classList.toggle('off',el.getAttribute('data-active')==='true');}
-new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['data-active']});sync();}
-a.addEventListener('click',function(e){var c=cw();if(c&&c.openWidget){e.preventDefault();c.openWidget();a.classList.add('off');}});
-hook();})();
+new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['data-active']});sync();if(want&&cw().openWidget)open();}
+a.addEventListener('click',function(e){var c=cw();e.preventDefault();if(c&&c.openWidget)open();else{want=1;load();setTimeout(function(){if(want){want=0;location.href=a.href;}},8000);}});
+['pointerdown','touchstart','keydown','wheel'].forEach(function(t){addEventListener(t,load,{once:true,passive:true});});})();
 </script>
-<!-- Chat box: GHL "Ardeon Site Chat" widget (its launcher is hidden; the "Ask a question" pill opens it) -->
-<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b14704c0c9878b7d031b906"></script>
 <script>
 (function(){var f=document.querySelector('form.mf');if(!f)return;var err=f.querySelector('.mf-err'),btn=f.querySelector('button[type=submit]');
 function bad(m,el){err.textContent=m;err.hidden=false;if(el){el.classList.add('bad');el.focus();}}
