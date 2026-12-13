@@ -790,6 +790,15 @@ p,li{color:var(--body)}
  .vs-top>span:first-child{display:none}
  .vs-row>span{padding:10px 14px;font-size:.92rem}
 }
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stats li{background:#171c38;border:1px solid var(--line);border-radius:14px;padding:12px 12px;font-size:.85rem;line-height:1.3;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.stats b{font-size:1.25rem;color:var(--ink);font-weight:700}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.needs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+.needs .need{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid rgba(45,212,191,.45);background:rgba(45,212,191,.1);color:var(--ink);font-weight:600;text-decoration:none}
+.needs .need:hover,.needs .need:focus-visible{background:rgba(45,212,191,.2)}
+.cta-alt{font-size:.95rem;color:var(--muted);margin-top:8px}
+.cta-alt a{color:var(--brand)}
 </style>
 </head>
 <body><div class="space" aria-hidden="true"><i class="neb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i></div>
@@ -807,7 +816,7 @@ p,li{color:var(--body)}
   <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
 </svg>
 
-<div class="announce"><div class="wrap">Now signing our first shops. <a href="#contact">Get a free missed-call check</a></div></div>
+<div class="announce"><div class="wrap">Now signing our first shops. <a href="#contact">Get a free website mockup</a></div></div>
 
 <header class="nav">
   <div class="wrap">
@@ -819,11 +828,11 @@ p,li{color:var(--body)}
       <a href="#app">The app</a>
             <a href="#website">Websites</a>
       <a href="#features">Features</a>
-      <a class="nav-wide" href="#how">Getting started</a>
+      <a class="nav-wide" href="#how">How it works</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="nav-phone" href="sms:+15303773109">Text (530) 377-3109</a>
-    <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text us</a>
+    <a class="btn btn-primary" href="#contact">Free mockup</a>
     <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <div class="mobile-menu" id="mobile-menu" hidden>
@@ -832,7 +841,7 @@ p,li{color:var(--body)}
       <a href="#app">The app</a>
             <a href="#website">Websites</a>
       <a href="#features">Features</a>
-      <a href="#how">Getting started</a>
+      <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -847,13 +856,14 @@ p,li{color:var(--body)}
       <h1 class="one-line">Get more <span class="hl">jobs.</span></h1>
       <p class="sub">Your <b>website</b>, <b>missed-call texts</b> and <b>Google reviews</b>, all in <b>one app on your phone</b>.</p>
       <div class="btn-row">
-        <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text (530) 377-3109</a>
+        <a class="btn btn-primary" href="#contact">Get a free website mockup</a>
         <a class="btn btn-secondary" href="#demo">Watch the demo (2 min)</a>
       </div>
-      <ul class="checks">
-        <li><svg><use href="#i-check"/></svg>No setup fee</li>
-        <li><svg><use href="#i-check"/></svg>Keep your number</li>
-        <li><svg><use href="#i-check"/></svg>Ready in about 7 days</li>
+      <ul class="stats">
+        <li><b>$0</b>setup fee</li>
+        <li><b>Free</b>mockup before you pay</li>
+        <li><b>~7 days</b>to go live</li>
+        <li><b>Same</b>phone number you have now</li>
       </ul>
       <div class="founder"><img src="media/face.jpg" alt="Chris, founder of Ardeon Systems" width="104" height="104"><p><b>Chris <span>· Founder &amp; owner</span></b>I set up every account myself. Text me and you get me.</p></div>
       <p class="built-for"><b>Built for</b> plumbers, electricians, HVAC, roofers, septic and excavation, garage doors, painters, concrete, fencing and general contractors.</p>
@@ -929,6 +939,34 @@ p,li{color:var(--body)}
   </div>
 </section>
 
+<section id="promise" style="padding-top:8px">
+  <div class="wrap">
+    <div class="guarantee">
+      <span class="f-ic"><svg><use href="#i-shield"/></svg></span>
+      <p class="big">Live in 7 days, or your first month is free.</p>
+      <p class="small">The 7 days start once we have your photos and details. Texting customers needs the phone carriers' OK, which usually takes 1 to 3 weeks and isn't up to us, so it's not part of the 7 days.</p>
+    </div>
+  </div>
+</section>
+
+<section class="what band" id="how">
+  <div class="wrap">
+    <div class="head center">
+      <span class="kicker">How it works</span>
+      <h2>See it before you <span class="hl">pay.</span></h2>
+      <p class="sub">We do the setup. You just answer a few questions.</p>
+    </div>
+    <div class="getting">
+      <ol>
+        <li><span>1</span><b>Free mockup.</b> Ask for one and we make a sample homepage for your business. You get a private link to look at. No cost, no obligation.</li>
+        <li><span>2</span><b>Pick a plan.</b> A 15-minute call to answer your questions, then you sign up online.</li>
+        <li><span>3</span><b>We build it in about 7 days.</b> Your website, your app and a business number that rings your cell.</li>
+        <li><span>4</span><b>Setup call.</b> We show you the app and turn it all on. Texting starts once the phone carriers approve you, usually 1 to 3 weeks.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <section class="appsec" id="app">
   <div class="wrap">
     <div class="app-grid">
@@ -955,22 +993,6 @@ p,li{color:var(--body)}
   </div>
 </section>
 
-<section class="what band" id="how">
-  <div class="wrap">
-    <div class="head center">
-      <span class="kicker">Getting started</span>
-      <h2>Three <span class="hl">easy</span> steps.</h2>
-      <p class="sub">We do the setup. You just answer a few questions.</p>
-    </div>
-    <div class="getting">
-      <ol>
-        <li><span>1</span><b>A 15-minute call.</b> We learn about your business and answer your questions.</li>
-        <li><span>2</span><b>We build it in about 7 days.</b> Your website, your app and a business number that rings your cell.</li>
-        <li><span>3</span><b>Setup call.</b> We show you the app and turn it all on. Texting starts once the phone carriers approve you, usually 1 to 3 weeks.</li>
-      </ol>
-    </div>
-  </div>
-</section>
 
 <section id="website">
   <div class="wrap">
@@ -1140,7 +1162,7 @@ p,li{color:var(--body)}
       <details><summary>Will customers know it's automatic?<svg><use href="#i-plus"/></svg></summary><p>The first text is a short, plain message in your words. After that it's you, texting them from the app on your phone.</p></details>
       <details><summary>Do you buy or filter reviews?<svg><use href="#i-plus"/></svg></summary><p>No. Every customer you finish a job for gets the same request. Buying reviews or only asking happy customers breaks Google's rules and can hurt your listing.</p></details>
       <details><summary>Can I cancel a yearly plan early?<svg><use href="#i-plus"/></svg></summary><p>You can stop any time, but the year is already paid and is not refunded. Your service keeps running until the year is up. About 30 days before it ends, we'll remind you. It renews for another year unless you tell us to switch to monthly or stop.</p></details>
-      <details><summary>Do you guarantee results?<svg><use href="#i-plus"/></svg></summary><p>No. We don't promise a set number of jobs, reviews or a spot on Google. Nobody honest can. If something isn't working, text us and we'll fix it.</p></details>
+      <details><summary>Do you guarantee anything?<svg><use href="#i-plus"/></svg></summary><p>We promise you'll be live in 7 days, or your first month is free. We don't promise a set number of jobs, reviews or a spot on Google. Nobody honest can. If something isn't working, text us and we'll fix it.</p></details>
       <details><summary>Where do you work?<svg><use href="#i-plus"/></svg></summary><p>Anywhere in the U.S. Setup is done by phone and online, so it works wherever your shop is.</p></details>
     </div>
   </div>
@@ -1149,12 +1171,16 @@ p,li{color:var(--body)}
 <section id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="cta">
-      <h2>Get a free <span class="hl">missed-call check.</span></h2>
-      <p>Text or email us to ask for one. We'll call your business at a busy time of day. If it goes to voicemail, you'll see exactly what that caller would have gotten with Ardeon Systems instead. It's free and there's no obligation.</p>
-      <div class="btn-row" style="justify-content:center">
-        <a class="btn btn-primary" href="sms:+15303773109"><svg><use href="#i-chat"/></svg>Text (530) 377-3109</a>
-        <a class="btn btn-secondary" href="mailto:chris@ardeonsystems.com"><svg><use href="#i-mail"/></svg>Email us</a>
+      <h2>See your website before you <span class="hl">pay a thing.</span></h2>
+      <p>Tap what you need. It opens a text to us with your answer filled in. Add your business name and town, and we'll make a free sample homepage and text you a private link. No cost, no obligation.</p>
+      <div class="needs">
+        <a class="need" href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20I%20need%3A%20A%20new%20website.%20My%20business%20name%20and%20town%3A%20">A new website</a>
+        <a class="need" href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20I%20need%3A%20A%20better%20website.%20My%20business%20name%20and%20town%3A%20">A better website</a>
+        <a class="need" href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20I%20need%3A%20Fewer%20missed%20calls.%20My%20business%20name%20and%20town%3A%20">Fewer missed calls</a>
+        <a class="need" href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20I%20need%3A%20More%20Google%20reviews.%20My%20business%20name%20and%20town%3A%20">More Google reviews</a>
+        <a class="need" href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20I%20need%3A%20Not%20sure%20yet.%20My%20business%20name%20and%20town%3A%20">Not sure yet</a>
       </div>
+      <p class="cta-alt">Rather email? <a href="mailto:chris@ardeonsystems.com?subject=Free%20mockup">chris@ardeonsystems.com</a>. Or text <a href="sms:+15303773109">(530) 377-3109</a> and ask for a free missed-call check: we call your business at a busy time and show you what that caller would get with us.</p>
     </div>
   </div>
 </section>
@@ -1167,7 +1193,7 @@ p,li{color:var(--body)}
         <a class="logo" href="#top"><svg class="logo-svg" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0c1a"/><g transform="translate(50 50) scale(.86) translate(-50 -50)"><ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="#2dd4bf" stroke-width="3.2" transform="rotate(-22 50 57)"/><path d="M18,90 L50,16 L82,90" fill="none" stroke="#0b0c1a" stroke-width="17" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klg)"/><clipPath id="klg"><rect x="0" y="0" width="100" height="82"/></clipPath><path d="M18,90 L50,16 L82,90" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klg)"/><clipPath id="flg"><rect x="56" y="0" width="44" height="100"/></clipPath><ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="#2dd4bf" stroke-width="3.2" transform="rotate(-22 50 57)" clip-path="url(#flg)"/><circle cx="88.11" cy="47.30" r="4.96" fill="#2dd4bf"/></g></svg><span class="wm">ARDEON<i>SYSTEMS</i></span></a>
         <p>Websites and a customer app for service businesses, set up for you.</p>
       </div>
-      <div><h4>Product</h4><ul><li><a href="#features">What you get</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#how">Getting started</a></li></ul></div>
+      <div><h4>Product</h4><ul><li><a href="#features">What you get</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#how">How it works</a></li></ul></div>
       <div><h4>Help</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="sms:+15303773109">Text (530) 377-3109</a></li><li><a href="mailto:chris@ardeonsystems.com">Email us</a></li></ul></div>
     </div>
