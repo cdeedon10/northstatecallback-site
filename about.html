@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=3">
-<script>(function(d){d.className+=' js';try{if(/(^\/$|index\.html$)/.test(location.pathname)&&!sessionStorage.getItem('ardIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.className+=' intro-on';sessionStorage.setItem('ardIntro','1');}}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="css/site.css?v=4">
+<script>document.documentElement.className+=' js';</script>
 </head>
 <body>
 <header class="top">
@@ -56,7 +56,7 @@
 </div></section>
 <section class="sec" id="mission"><div class="wrap">
   <div class="sec-head"><div><span class="mono">Mission</span><h2 style="margin-top:18px">Our mission</h2></div></div>
-  <div style="max-width:980px"><p class="statement">At Ardeon Systems, we help Redding-area contractors stop losing jobs to missed calls. We build your website, set up your texts and review requests, and put every customer in one app on your phone. <span>You stay on the job. We make sure the next one still finds you.</span></p></div>
+  <div style="max-width:980px"><p class="statement" data-words><span class="w">At</span> <span class="w">Ardeon</span> <span class="w">Systems,</span> <span class="w">we</span> <span class="w">help</span> <span class="w">Redding-area</span> <span class="w">contractors</span> <span class="w">stop</span> <span class="w">losing</span> <span class="w">jobs</span> <span class="w">to</span> <span class="w">missed</span> <span class="w">calls.</span> <span class="w">We</span> <span class="w">build</span> <span class="w">your</span> <span class="w">website,</span> <span class="w">set</span> <span class="w">up</span> <span class="w">your</span> <span class="w">texts</span> <span class="w">and</span> <span class="w">review</span> <span class="w">requests,</span> <span class="w">and</span> <span class="w">put</span> <span class="w">every</span> <span class="w">customer</span> <span class="w">in</span> <span class="w">one</span> <span class="w">app</span> <span class="w">on</span> <span class="w">your</span> <span class="w">phone.</span> <span class="st2"><span class="w">You</span> <span class="w">stay</span> <span class="w">on</span> <span class="w">the</span> <span class="w">job.</span> <span class="w">We</span> <span class="w">make</span> <span class="w">sure</span> <span class="w">the</span> <span class="w">next</span> <span class="w">one</span> <span class="w">still</span> <span class="w">finds</span> <span class="w">you.</span></span></p></div>
   <div class="values"><div><h3>Honest pricing</h3><p>Prices are on the site. No setup fee, no surprises.</p></div><div><h3>Done for you</h3><p>We set it all up. You answer a few questions.</p></div><div><h3>Local</h3><p>Based in the Redding area, working with local contractors.</p></div><div><h3>Real answers</h3><p>Text us and you get Chris, not a call center.</p></div></div>
 </div></section>
 <section class="sec" id="free"><div class="wrap">
@@ -94,6 +94,8 @@
 <a class="sidetab" href="seo-scan.html">Free SEO scan</a>
 <a class="ask" id="ask" href="sms:+15303773109"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 12a8 8 0 1 1 3.3 6.5L4 19.5l1-3.4A8 8 0 0 1 4 12z"/></svg><span>Ask a question</span></a>
 <div class="prog" aria-hidden="true"></div>
+<script src="js/lenis.min.js?v=1.3.30" defer></script>
+<script src="js/fx.js?v=2" defer></script>
 <script>
 (function(){var b=document.getElementById('menu-btn'),m=document.getElementById('mob');
 function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o));}

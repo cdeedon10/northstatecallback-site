@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Free SEO scan | Ardeon Systems</title>
-<meta name="description" content="A free check of how your business shows up on Google: your listing, reviews, website and the top 3 nearby. We email you the 3 fixes that matter most.">
+<meta name="description" content="Free instant SEO scan for contractor websites. Type your website and get a score out of 100 from real checks, plus your 3 biggest fixes.">
 <link rel="canonical" href="https://ardeonsystems.com/seo-scan">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ardeon Systems">
 <meta property="og:title" content="Free SEO scan | Ardeon Systems">
-<meta property="og:description" content="A free check of how your business shows up on Google: your listing, reviews, website and the top 3 nearby. We email you the 3 fixes that matter most.">
+<meta property="og:description" content="Free instant SEO scan for contractor websites. Type your website and get a score out of 100 from real checks, plus your 3 biggest fixes.">
 <meta property="og:url" content="https://ardeonsystems.com/seo-scan">
 <meta property="og:image" content="https://ardeonsystems.com/media/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=3">
-<script>(function(d){d.className+=' js';try{if(/(^\/$|index\.html$)/.test(location.pathname)&&!sessionStorage.getItem('ardIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.className+=' intro-on';sessionStorage.setItem('ardIntro','1');}}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="css/site.css?v=4">
+<script>document.documentElement.className+=' js';</script>
 </head>
 <body>
 <header class="top">
@@ -39,25 +39,30 @@
   </div>
 </header>
 <main>
-<section class="phero"><div class="wrap"><span class="pill"><i></i>Free SEO scan</span><h1>See how your business shows up on Google.</h1><p class="lead">SEO just means showing up when people search Google. We check yours by hand and email you a short report with the 3 fixes that matter most. Free, no obligation.</p></div></section>
-<div class="wrap" style="margin-top:-24px;margin-bottom:64px"><div class="row"><a class="btn btn-p" href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20SEO%20scan.%20Business%20name%20and%20town%3A%20.%20Email%20for%20the%20results%3A%20">Text us for a free scan</a><a class="btn btn-g" href="mailto:chris@ardeonsystems.com?subject=Free%20SEO%20scan&amp;body=Business%20name%20and%20town%3A%20">Email us instead</a></div><p class="note">Send your business name and town, and the email where you want the results.</p></div><section class="sec"><div class="wrap">
-  <div class="sec-head"><div><span class="mono">What we check</span><h2 style="margin-top:18px">What we look at.</h2></div></div>
-<div class="grid"><div class="cell"><h3>Your Google listing</h3><p>Is it there, claimed and open? Are your hours, phone number, category and website right? Do you have photos?</p></div><div class="cell"><h3>Your reviews</h3><p>Your stars, how many reviews you have, how recent they are and whether you reply to them.</p></div><div class="cell"><h3>You vs. the top 3</h3><p>We search for your trade in your town on Google Maps and compare you to the top 3 results.</p></div><div class="cell"><h3>Your website</h3><p>Does it load, is it secure, does it work on a phone, and is your number easy to tap?</p></div><div class="cell"><h3>Same info everywhere</h3><p>Do your business name and number match on Google, Facebook, Yelp and other listings?</p></div><div class="cell"><h3>3 fixes, in plain words</h3><p>The 3 things that matter most. Most of them you can fix yourself.</p></div></div>
+<section class="phero scan-hero" data-glow><div class="wrap">
+  <span class="pill"><i></i>Free SEO scan</span>
+  <h1>How does your website score on Google?</h1>
+  <p class="lead">SEO just means showing up when people search Google. Type your website and get a score in about 10 seconds. Free, no sign-up.</p>
+  <form class="scan-form" id="scan-form" novalidate>
+    <label class="sr" for="scan-url">Your website</label>
+    <input id="scan-url" name="url" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" required>
+    <button class="btn btn-p" type="submit">Scan my site</button>
+  </form>
+  <p class="note">No website yet? That's the first fix. <a href="#contact">Get a free website mockup</a>.</p>
+  <div class="scan-out" id="scan-out" aria-live="polite" hidden></div>
 </div></section>
+<form name="seo-scan-log" data-netlify="true" netlify-honeypot="bot" hidden><input name="site"><input name="score"><input name="bot"></form>
 <section class="sec"><div class="wrap">
-  <div class="sec-head"><div><span class="mono">How it works</span><h2 style="margin-top:18px">Three simple steps.</h2></div></div>
-<ol class="flow">
-  <li><span><b>Send us your business name and town</b> by text or email, plus the email where you want the results.</span></li>
-  <li><span><b>We check everything by hand.</b> Real checks only. If we can't check something, we say so. No made-up scores.</span></li>
-  <li><span><b>We email you a short report</b> with what looks good and the 3 fixes that matter most.</span></li></ol>
+  <div class="sec-head"><div><span class="mono">What we check</span><h2 style="margin-top:18px">What the scan looks at.</h2></div></div>
+<div class="grid"><div class="cell"><h3>Phones</h3><p>Is your site set up for phones, and can people tap your number to call?</p></div><div class="cell"><h3>Google basics</h3><p>Your page title and description, your main heading, and business info Google can read.</p></div><div class="cell"><h3>Can Google show it?</h3><p>Some sites accidentally tell Google to hide them. We check for that, and for a page list (sitemap).</p></div><div class="cell"><h3>Trust</h3><p>Is your site secure (https)? Does it show your phone number and a way to reach you besides calling?</p></div><div class="cell"><h3>Speed</h3><p>How fast your site starts answering.</p></div><div class="cell"><h3>Your 3 biggest fixes</h3><p>The 3 things that cost you the most points, in plain words.</p></div></div><p class="note">Every point comes from a real check on your page. If we can't check something, it isn't counted. The scan looks at your website, not your Google Business listing. Want that checked too? <a href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20SEO%20scan.%20Business%20name%20and%20town%3A%20.%20Email%20for%20the%20results%3A%20">Text us</a> and we'll look by hand.</p>
 </div></section>
 <section class="sec"><div class="wrap">
   <div class="sec-head"><div><span class="mono">Questions</span><h2 style="margin-top:18px">Good to know.</h2></div></div>
 <div class="faq">
-<details><summary>Is it really free?</summary><p>Yes. No cost and you don't owe anything.</p></details>
-<details><summary>Do I need a website for the scan?</summary><p>No. We check your Google listing either way, and tell you what a website would add.</p></details>
-<details><summary>Will this get me to the top of Google?</summary><p>The scan shows you what to fix. Nobody can honestly promise a spot on Google, and we won't.</p></details>
-<details><summary>What do you do with my info?</summary><p>We use it to do your scan and send you the results. See our <a class="t" href="privacy.html">privacy page</a>.</p></details>
+<details><summary>Is it really free?</summary><p>Yes. No cost, no sign-up, and you don't owe anything.</p></details>
+<details><summary>How is the score worked out?</summary><p>Each check is worth points. Bigger things (like being set up for phones, or Google being allowed to show your site) are worth more. Your score is the points you got out of the points possible.</p></details>
+<details><summary>Will a high score get me to the top of Google?</summary><p>No one can honestly promise a spot on Google. A good score means your website isn't holding you back. Reviews and your Google Business listing matter a lot too.</p></details>
+<details><summary>What do you keep?</summary><p>We keep a note of the website address you scanned and its score. Nothing else. See our <a class="t" href="privacy.html">privacy page</a>.</p></details>
 </div>
 </div></section>
 <section class="sec cta" id="contact">
@@ -87,6 +92,8 @@
 <a class="sidetab" href="seo-scan.html">Free SEO scan</a>
 <a class="ask" id="ask" href="sms:+15303773109"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 12a8 8 0 1 1 3.3 6.5L4 19.5l1-3.4A8 8 0 0 1 4 12z"/></svg><span>Ask a question</span></a>
 <div class="prog" aria-hidden="true"></div>
+<script src="js/lenis.min.js?v=1.3.30" defer></script>
+<script src="js/fx.js?v=2" defer></script>
 <script>
 (function(){var b=document.getElementById('menu-btn'),m=document.getElementById('mob');
 function set(o){m.hidden=!o;b.setAttribute('aria-expanded',String(o));}
@@ -114,5 +121,25 @@ hook();})();
 </script>
 <!-- Chat box: GHL "Ardeon Site Chat" widget (its launcher is hidden; the "Ask a question" pill opens it) -->
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b14704c0c9878b7d031b906"></script>
+<script>
+(function(){var f=document.getElementById('scan-form'),inp=document.getElementById('scan-url'),out=document.getElementById('scan-out'),btn=f.querySelector('button');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function grade(n){return n>=80?'Looking good':n>=50?'Getting there':'Needs work'}
+f.addEventListener('submit',function(e){e.preventDefault();var u=inp.value.trim();if(!u){inp.focus();return;}
+btn.disabled=true;btn.textContent='Scanning…';out.hidden=false;out.innerHTML='<div class="scan-wait"><span class="dot"></span><span class="dot"></span><span class="dot"></span><p>Loading your site and running the checks. This takes about 10 seconds.</p></div>';
+fetch('/api/seo-scan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:u})}).then(function(r){return r.json()}).then(function(j){
+ if(!j.ok){out.innerHTML='<div class="scan-err"><p>'+esc(j.error||'Something went wrong. Try again.')+'</p></div>';return;}
+ var C=2*Math.PI*52,fx={};(j.fixes||[]).forEach(function(id,i){fx[id]=i+1});
+ var rows=j.checks.map(function(c){var st=c.pass?'ok':c.half?'half':'bad';return '<li class="'+st+'"><i aria-hidden="true"></i><div><b>'+esc(c.label)+(fx[c.id]?' <em>Fix #'+fx[c.id]+'</em>':'')+'</b><span>'+esc(c.detail)+'</span></div><span class="pts">'+(c.pass?c.weight:c.half?Math.round(c.weight/2):0)+'/'+c.weight+'</span></li>'}).join('');
+ var passed=j.checks.filter(function(c){return c.pass}).length;
+ out.innerHTML='<div class="scan-res"><div class="scan-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="bar" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'"/></svg><div class="num"><b data-n="'+j.score+'">0</b><span>out of 100</span></div></div><div class="scan-sum"><span class="mono">'+esc(j.site)+'</span><h2>'+grade(j.score)+'</h2><p class="muted">'+passed+' of '+j.checks.length+' checks passed. Your 3 biggest fixes are marked below.</p><div class="row"><a class="btn btn-p" href="#contact">Get these fixed: free mockup</a><button class="btn btn-g" type="button" id="scan-again">Scan another site</button></div></div></div><ul class="scan-list">'+rows+'</ul>';
+ var bar=out.querySelector('.bar'),b=out.querySelector('.num b');requestAnimationFrame(function(){bar.style.transition='stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)';bar.style.strokeDashoffset=C*(1-j.score/100);});
+ var t0=performance.now();(function tick(t){var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);b.textContent=Math.round(j.score*e);if(p<1)requestAnimationFrame(tick)})(t0);
+ document.getElementById('scan-again').addEventListener('click',function(){inp.value='';inp.focus();window.scrollTo({top:0,behavior:'smooth'})});
+ out.scrollIntoView({behavior:'smooth',block:'start'});
+ try{var d=new URLSearchParams({'form-name':'seo-scan-log',site:j.url,score:String(j.score)});fetch('/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:d.toString()});}catch(_){}
+}).catch(function(){out.innerHTML='<div class="scan-err"><p>We couldn\'t run the scan just now. Please try again in a minute.</p></div>';}).finally(function(){btn.disabled=false;btn.textContent='Scan my site';});});
+var q=new URLSearchParams(location.search).get('site');if(q){inp.value=q;}})();
+</script>
 </body>
 </html>
