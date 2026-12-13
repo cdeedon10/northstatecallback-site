@@ -78,7 +78,7 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 @media (min-width:980px){.hero{min-height:calc(100vh - 68px);display:flex;align-items:flex-start;padding-top:clamp(48px,9vh,96px)}.hero .wrap{width:100%}}
 @media (max-width:979px){.hv{right:auto;left:50%;top:-2%;transform:translateX(-50%);width:min(125vw,720px);opacity:.8}
 .hero::after{background:linear-gradient(180deg,rgba(11,14,15,.1) 0%,rgba(11,14,15,.55) 30%,rgba(11,14,15,.86) 55%,rgba(11,14,15,.94) 80%)}
-.hero{padding-top:clamp(84px,24vw,130px)}}
+.hero{padding-top:200px}}
 .sidetab{position:fixed;right:0;top:50%;z-index:20;transform:translateY(-50%);writing-mode:vertical-rl;padding:16px 9px;background:var(--panel);color:var(--ink)!important;border:1px solid var(--line2);border-right:0;border-radius:10px 0 0 10px;font:500 .78rem/1 var(--sans);text-decoration:none}
 .sidetab:hover{color:var(--teal)}
 @media (max-width:760px){.sidetab{display:none}}
@@ -293,7 +293,8 @@ footer ul a:hover{color:var(--ink)}
 .hv svg{overflow:visible}
 .hv .mk{position:absolute;left:0;top:0;width:100%;height:auto}
 .hv .refl .mk2{position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:50% 77.5%;transform:translateY(-77.5%) scaleY(-1);filter:blur(1.5px)}
-.hv .water{position:absolute;left:-30%;right:-10%;top:calc(100%/1.12*.775 - 4px);height:46%;background:radial-gradient(60% 40% at 50% 0%,rgba(45,212,191,.16),transparent 70%),repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 1px,transparent 1px 7px);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hv .water{position:absolute;left:-30%;right:-10%;top:calc(100%/1.12*.775 - 4px);height:46%;background:radial-gradient(60% 40% at 50% 0%,rgba(45,212,191,.16),transparent 70%),repeating-linear-gradient(180deg,rgba(255,255,255,.018) 0 1px,transparent 1px 7px);-webkit-mask-image:radial-gradient(50% 100% at 50% 0%,#000 30%,transparent 100%);mask-image:radial-gradient(50% 100% at 50% 0%,#000 30%,transparent 100%)}
+.hv .refl{-webkit-mask-image:radial-gradient(60% 100% at 50% 0%,#000 20%,transparent 80%)!important;mask-image:radial-gradient(60% 100% at 50% 0%,#000 20%,transparent 80%)!important}
 .m-ring{stroke-dasharray:1 1;stroke-dashoffset:0}
 .m-glow,.m-head{opacity:0}
 .m-a{opacity:1}.m-leg{opacity:0}
@@ -318,6 +319,9 @@ footer ul a:hover{color:var(--ink)}
 @keyframes float{50%{transform:translateY(-1.2%)}}
 @media (prefers-reduced-motion:reduce){.js .m-ring,.js .m-leg,.js .m-a,.js .m-ball,.js .hv .beam,.hv .mk{animation:none!important;opacity:1;stroke-dashoffset:0;transform:none}.js .m-leg,.js .m-glow,.js .m-head{opacity:0!important}}
 
+/* 3D hero (js/hero3d.js). If WebGL is missing or slow to start, the SVG version shows instead. */
+.gl-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)}
+.gl .hero .hv{display:none}
 /* Lenis smooth scrolling (MIT) */
 html.lenis{scroll-behavior:auto!important}
 html.lenis,html.lenis body {  height: auto;}.lenis:not(.lenis-autoToggle).lenis-stopped {  overflow: clip;}.lenis [data-lenis-prevent],.lenis [data-lenis-prevent-wheel],.lenis [data-lenis-prevent-touch],.lenis [data-lenis-prevent-vertical],.lenis [data-lenis-prevent-horizontal] {  overscroll-behavior: contain;}.lenis.lenis-smooth iframe {  pointer-events: none;}.lenis.lenis-autoToggle {  transition-property: overflow;  transition-duration: 1ms;  transition-behavior: allow-discrete;}
