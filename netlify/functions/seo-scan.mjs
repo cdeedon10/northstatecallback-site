@@ -101,9 +101,9 @@ function metaByName(html, name) {
   return null;
 }
 
-async function pageSpeed(u, key) {
+async function pageSpeed(u, key, ms = 17000) {
   const api = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&url=${encodeURIComponent(u)}&key=${encodeURIComponent(key)}`;
-  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 17000);
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), Math.max(1000, ms));
   try {
     const r = await fetch(api, { signal: ctl.signal });
     if (!r.ok) return null;
@@ -247,6 +247,9 @@ export default async (req) => {
   const PK = process.env.PLACES_KEY || process.env.GOOGLE_KEY || "";
   const SK = process.env.PSI_KEY || process.env.GOOGLE_KEY || "";
   if (req.method === "GET") return json({ google: !!PK });
+  const DEADLINE = Date.now() + 26500;            // Netlify stops a function at 30 s
+  let psiEarly = null;
+  const startPsi = (raw) => SK ? (async () => { const s0 = await safeUrl(/^https?:\/\//i.test(raw) ? raw : "https://" + raw); return s0 ? pageSpeed(s0.href, SK, DEADLINE - Date.now()) : null; })() : null;
   if (req.method !== "POST") return json({ error: "Use POST" }, 405);
   let body; try { body = await req.json(); } catch { body = {}; }
   const name = String(body.name || "").trim().slice(0, 120);
@@ -284,6 +287,7 @@ export default async (req) => {
 
   if (biz) {
     if (!site && biz.websiteUri) site = biz.websiteUri;
+    if (site) psiEarly = startPsi(site);           // Google's speed test is the slow part: start it first
     const bcity = city || cityOf(biz); const trade = typeOf(biz);
     // 2. ranking vs the top 3, run alongside the website checks
     const rankP = trade && bcity ? placesSearch(PK, { textQuery: `${trade} in ${bcity}`, pageSize: 20, ...(biz.location ? { locationBias: { circle: { center: biz.location, radius: 25000 } } } : {}) }, F_RANK) : Promise.resolve(null);
@@ -318,7 +322,7 @@ export default async (req) => {
     if (!/^https?:\/\//i.test(site)) site = "https://" + site;
     const start = await safeUrl(site);
     if (!start) return json({ error: "That doesn't look like a website address we can check. Try something like yourbusiness.com" }, 400);
-    const psiP = SK ? pageSpeed(start.href, SK) : Promise.resolve(null);
+    const psiP = psiEarly || (SK ? pageSpeed(start.href, SK, DEADLINE - Date.now()) : Promise.resolve(null));
     let page;
     try { page = await getPage(start, 9000); }
     catch { try { const h = new URL(start.href); h.protocol = "http:"; page = await getPage(h, 7000); } catch { page = null; } }
