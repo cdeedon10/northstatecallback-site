@@ -41,7 +41,8 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .top .acts{display:flex;gap:10px;align-items:center}
 .menu-btn{display:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
 .menu-btn svg{width:18px;height:18px}
-.mob{border-top:1px solid var(--line);background:var(--bg)}
+.mob{border-top:1px solid var(--line);background:var(--bg);max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto}
+.top .mob .wrap{height:auto;display:flex;flex-direction:column;align-items:stretch;gap:0}
 .mob nav{display:flex;flex-direction:column;padding-block:8px 18px}
 .mob a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.1rem}
 @media (max-width:1060px){.nav{display:none}.menu-btn{display:inline-flex}.top .acts{margin-left:auto}}
