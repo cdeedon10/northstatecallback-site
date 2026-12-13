@@ -1,6 +1,6 @@
 /* Ardeon Systems: motion for the site.
    Smooth scrolling (mouse/trackpad only), scroll progress line, hero fade as you scroll,
-   mission words that light up, click ripple + tap burst, pointer glow, magnetic buttons,
+   mission words that light up, click ripple + tap burst, pointer glow, 
    card spotlight. Nothing moves when the visitor asks for reduced motion. */
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -80,16 +80,6 @@
       if (!run) { run = true; requestAnimationFrame(step); }
     });
     host.addEventListener('pointerleave', function () { on = false; host.classList.remove('fx-in'); });
-  });
-
-  /* buttons lean toward the pointer */
-  $$('.btn').forEach(function (b) {
-    b.classList.add('fx-mag');
-    b.addEventListener('pointermove', function (e) {
-      var r = b.getBoundingClientRect();
-      b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18) + 'px ' + ((e.clientY - r.top - r.height / 2) * 0.28) + 'px';
-    });
-    b.addEventListener('pointerleave', function () { b.style.translate = '0 0'; });
   });
 
   /* cards: a soft light follows the pointer */
