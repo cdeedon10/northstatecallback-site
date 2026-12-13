@@ -71,10 +71,10 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .hv .refl{position:absolute;left:0;width:100%;top:calc(100%/1.12*.775);height:calc(100%/1.12*.42);overflow:hidden;opacity:.28;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
 .hv .refl img{position:absolute;left:0;top:0;width:100%;transform-origin:50% 77.5%;transform:translateY(-77.5%) scaleY(-1);filter:blur(1.5px)}
 .hv .floor{position:absolute;left:5%;right:5%;top:calc(100%/1.12*.775 - 8px);height:60px;background:radial-gradient(50% 50% at 50% 30%,rgba(45,212,191,.18),transparent 70%)}
-@media (min-width:980px){.hero{min-height:calc(100vh - 68px);display:flex;align-items:center}.hero .wrap{width:100%}}
+@media (min-width:980px){.hero{min-height:calc(100vh - 68px);display:flex;align-items:flex-start;padding-top:clamp(48px,9vh,96px)}.hero .wrap{width:100%}}
 @media (max-width:979px){.hv{right:auto;left:50%;top:-2%;transform:translateX(-50%);width:min(125vw,720px);opacity:.8}
 .hero::after{background:linear-gradient(180deg,rgba(11,14,15,.1) 0%,rgba(11,14,15,.55) 30%,rgba(11,14,15,.86) 55%,rgba(11,14,15,.94) 80%)}
-.hero{padding-top:clamp(150px,42vw,300px)}}
+.hero{padding-top:clamp(84px,24vw,130px)}}
 .sidetab{position:fixed;right:0;top:50%;z-index:20;transform:translateY(-50%);writing-mode:vertical-rl;padding:16px 9px;background:var(--panel);color:var(--ink)!important;border:1px solid var(--line2);border-right:0;border-radius:10px 0 0 10px;font:500 .78rem/1 var(--sans);text-decoration:none}
 .sidetab:hover{color:var(--teal)}
 @media (max-width:760px){.sidetab{display:none}}
