@@ -6,13 +6,15 @@
 // Nothing is made up: a part that can't be checked is left out of the score and said so.
 // Keys live in Netlify env vars only (this repo is public): PLACES_KEY (Places API New) and
 // PSI_KEY (PageSpeed Insights), or one GOOGLE_KEY for both. No key = that part is skipped.
-// Cost guard: each full scan uses 2 Places "Text Search" calls. Keep the Google Cloud quota at
-// 30 Text Search requests a day (15 scans) so it stays inside Google's free monthly amount.
+// Cost guard: each full scan uses 2 Places "Text Search" calls. At most DAILY_GOOGLE scans a day use
+// Google (counted in Netlify Blobs, Pacific time); after that the scan is website-only until tomorrow.
+// 15 a day = at most ~930 Enterprise calls a month, inside Google's 1,000 free.
 // Safety: only http/https on normal ports, no private or local addresses, every redirect re-checked,
 // short timeouts, and at most 2 MB read.
 
 import { lookup } from "node:dns/promises";
 import net from "node:net";
+import { getStore } from "@netlify/blobs";
 
 export const config = { path: "/api/seo-scan" };
 
@@ -212,6 +214,21 @@ const typeOf = (p) => {
   return k ? k.replace(/_/g, " ") : "";
 };
 
+
+const DAILY_GOOGLE = 15;
+// Take one of today's Google scans. Returns false when today's are used up, or if the counter can't be read
+// (fails closed, so a problem here can never run up a Google bill).
+async function takeGoogleScan() {
+  try {
+    const store = getStore({ name: "seo-scan-limit", consistency: "strong" });
+    const day = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+    const n = Number((await store.get(day)) || 0);
+    if (n >= DAILY_GOOGLE) return false;
+    await store.set(day, String(n + 1));
+    return true;
+  } catch (e) { console.warn("scan limit store:", e?.message); return false; }
+}
+
 // ---------- scoring ----------
 // Sections and their points. A section that couldn't be checked is left out and the score is worked out from the rest.
 const SECTIONS = [["google", "Google profile & reviews", 30], ["rank", "Google Maps ranking", 20], ["site", "Your website", 30], ["speed", "Website speed on phones", 10], ["social", "Social pages", 10]];
@@ -242,7 +259,12 @@ export default async (req) => {
   let biz = null, top3 = null, rankInfo = null;
 
   // 1. find the business on Google
-  if (PK && (name || maps)) {
+  const googleOk = PK && (name || maps) ? await takeGoogleScan() : false;
+  if (PK && (name || maps) && !googleOk) {
+    if (!site) return json({ ok: false, error: "Today's free Google lookups are used up. Add your website to scan it now, or try again tomorrow for the full scan." });
+    notes.push("Today's free Google lookups are used up, so this score is from your website only. Try again tomorrow for the full scan.");
+  }
+  if (googleOk) {
     let q = null, bias = null;
     if (maps) {
       const m = await readMapsLink(maps);
