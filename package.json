@@ -1,0 +1,8 @@
+{
+  "name": "ardeonsystems-site",
+  "private": true,
+  "description": "Static site. The only dependency is for the free SEO scan's daily limit (Netlify Blobs).",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}

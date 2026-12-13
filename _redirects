@@ -6,3 +6,11 @@ http://www.northstatecallback.com/*   https://ardeonsystems.com/:splat  301!
 
 # Growth sales video page (Dec 7 2026)
 /video  /video.html  200
+
+# Build files are not pages (Dec 13 2026)
+/package.json       /404.html  404!
+/package-lock.json  /404.html  404!
+
+# Checklist page removed (Dec 13 2026): send old links to the free SEO scan
+/checklist.html  /seo-scan.html  301!
+/checklist       /seo-scan.html  301!

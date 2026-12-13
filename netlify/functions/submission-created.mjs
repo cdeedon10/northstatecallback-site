@@ -105,6 +105,39 @@ async function ghl(path, token, body) {
   return text ? JSON.parse(text) : {};
 }
 
+
+// ---------- free mockup form ("mockup-request", on every page) ----------
+const MOCKUP_FIELDS = [["name", "Name"], ["business", "Business"], ["town", "Town"], ["trade", "What they do"], ["phone", "Cell"], ["email", "Email"], ["website", "Website"], ["need", "Needs"], ["notes", "Notes"]];
+export function buildMockupContact(data, locationId) {
+  const name = clean(data.name); const parts = name.split(/\s+/).filter(Boolean);
+  const site = clean(data.website);
+  const c = {
+    locationId, name: name || undefined, firstName: parts[0] || undefined, lastName: parts.length > 1 ? parts.slice(1).join(" ") : undefined,
+    email: clean(data.email) || undefined, phone: toE164(data.phone), companyName: clean(data.business) || undefined,
+    city: clean(data.town) || undefined, website: site || undefined, source: "Website mockup form",
+  };
+  Object.keys(c).forEach((k) => c[k] === undefined && delete c[k]);
+  return c;
+}
+export function buildMockupNote(data) {
+  const lines = ["Free mockup request (website form)", ""];
+  for (const [key, label] of MOCKUP_FIELDS) { const v = Array.isArray(data[key]) ? data[key].join(", ") : clean(data[key]); if (v) lines.push(label + ": " + v); }
+  return lines.join("\n");
+}
+async function mockupToGhl(data, token, locationId) {
+  const contact = buildMockupContact(data, locationId);
+  if (!contact.email && !contact.phone) { console.log("mockup form: no phone or email, skipped GHL"); return; }
+  const up = await ghl("/contacts/upsert", token, contact);
+  const id = up.contact && up.contact.id;
+  if (!id) return;
+  await ghl("/contacts/" + id + "/tags", token, { tags: ["lead", "mockup-request"] });
+  await ghl("/contacts/" + id + "/notes", token, { body: buildMockupNote(data) });
+  const due = new Date(Date.now() + 24 * 3600 * 1000).toISOString();
+  try { await ghl("/contacts/" + id + "/tasks", token, { title: "Make free mockup: " + (clean(data.business) || clean(data.name)), body: buildMockupNote(data), dueDate: due, completed: false }); }
+  catch (e) { console.log("mockup task failed: " + e.message); }
+  console.log("GHL mockup lead " + (up.new ? "created" : "updated") + ": " + id);
+}
+
 export default async (req) => {
   let payload;
   try {
@@ -112,7 +145,8 @@ export default async (req) => {
   } catch {
     return new Response("bad event", { status: 400 });
   }
-  if (!payload || payload.form_name !== "setup-info") return new Response("skipped");
+  const formName = payload && payload.form_name;
+  if (formName !== "setup-info" && formName !== "mockup-request") return new Response("skipped");
 
   const token = process.env.GHL_TOKEN;
   if (!token) {
@@ -121,6 +155,11 @@ export default async (req) => {
   }
   const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION;
   const data = payload.data || {};
+  if (formName === "mockup-request") {
+    if (clean(data["company-site"])) return new Response("bot");
+    try { await mockupToGhl(data, token, locationId); } catch (err) { console.log("GHL mockup copy failed: " + err.message); }
+    return new Response("ok");
+  }
 
   try {
     const up = await ghl("/contacts/upsert", token, buildContact(data, locationId));
