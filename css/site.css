@@ -45,7 +45,11 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .top>.wrap{position:relative}
 .menu-btn .x{display:none}.menu-btn[aria-expanded=true] .x{display:block}.menu-btn[aria-expanded=true] .bars{display:none}
 .menu-btn[aria-expanded=true]{border-color:var(--ink)}
-.mob{position:absolute;z-index:40;right:max(20px,calc((100vw - var(--max))/2 + 20px));top:calc(var(--h) - 6px);width:300px;background:#121819;border:1px solid var(--line2);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:8px;max-height:calc(100dvh - 80px);overflow-y:auto}
+.top .acts{position:relative}
+.mob{position:absolute;z-index:40;right:0;top:calc(100% + 12px);width:300px;background:#121819;border:1px solid var(--line2);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:8px;max-height:calc(100dvh - 90px);overflow-y:auto;transform-origin:calc(100% - 21px) -12px;animation:mob-in .32s cubic-bezier(.22,1,.36,1)}
+.mob::before{content:"";position:absolute;top:-7px;right:15px;width:12px;height:12px;background:#121819;border-left:1px solid var(--line2);border-top:1px solid var(--line2);transform:rotate(45deg)}
+@keyframes mob-in{from{opacity:0;transform:scale(.6) translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mob{animation:none}}
 .mob nav{display:flex;flex-direction:column}
 .mob a{display:block;padding:13px 14px;border-radius:10px;text-decoration:none;font-size:1rem;color:var(--ink)}
 .mob a:hover{background:#1a2223}
@@ -53,7 +57,7 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .mob hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
 .mob .nl+hr{display:none}
 @media (max-width:1060px){.nav{display:none}.top .acts{margin-left:auto}.mob .nl{display:block}.mob .nl+hr{display:block}}
-@media (max-width:520px){.mob{left:12px;right:12px;width:auto}}
+@media (max-width:520px){.mob{width:min(320px,calc(100vw - 24px));right:0}}
 @media (max-width:520px){.top .acts .btn-g{display:none}}
 /* sections */
 .sec{padding-block:clamp(80px,11vw,150px);border-top:1px solid var(--line)}
@@ -330,7 +334,7 @@ html.lenis,html.lenis body {  height: auto;}.lenis:not(.lenis-autoToggle).lenis-
 @keyframes fx-ring{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.6);opacity:0}}
 @keyframes fx-dot{0%{transform:rotate(var(--a)) translateX(4px) scale(1);opacity:1}100%{transform:rotate(var(--a)) translateX(24px) scale(.2);opacity:0}}
 .fx-host{position:relative;overflow:clip;isolation:isolate}
-.fx-glow{position:absolute;top:0;left:0;width:680px;height:680px;margin:-340px 0 0 -340px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .8s ease;background:radial-gradient(closest-side,rgba(45,212,191,.13),rgba(45,212,191,.05) 45%,transparent 72%)}
+.fx-glow{position:absolute;top:0;left:0;width:680px;height:680px;margin:-340px 0 0 -340px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .8s ease;background:radial-gradient(closest-side,rgba(45,212,191,.065),rgba(45,212,191,.025) 45%,transparent 72%)}
 .fx-host.fx-in .fx-glow{opacity:1}
 #contact .fx-glow{z-index:-1}
 .fx-card{position:relative}
