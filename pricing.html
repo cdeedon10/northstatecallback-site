@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=10">
+<link rel="stylesheet" href="css/site.css?v=11">
 <script>(function(d){d.className+=' js';try{if(/(^\/$|index\.html$)/.test(location.pathname)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var c=document.createElement('canvas');if(c.getContext('webgl2')||c.getContext('webgl')){d.className+=' gl';setTimeout(function(){if(d.className.indexOf('gl-ready')<0)d.className=d.className.replace(/\bgl\b/,'');},6000);}}}catch(e){}})(document.documentElement);</script>
 </head>
 <body>
@@ -57,15 +57,34 @@
 </div><div class="calc-out" aria-live="polite"><span class="mono">Work you may be losing</span><b id="c-month">$2,167 a month</b><p class="muted" id="c-note">Growth is $297 a month. Getting back just 1 job a month covers it.</p></div></div>
 </div></section>
 <section class="sec cta" id="contact">
-  <div class="wrap">
-    <h2 style="max-width:11em;font-size:clamp(2.6rem,6.4vw,5rem)">See your website before you pay a thing.</h2>
-    <p class="lead" style="margin-top:24px">Send your business name and what you do. We'll design your homepage and send you a private link to look at. No cost, no obligation.</p>
-    <div class="row" style="margin-top:30px"><a class="btn btn-p" href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20My%20business%20name%20and%20town%3A%20.%20What%20I%20do%3A%20">Get a free mockup</a><a class="btn btn-g" href="mailto:chris@ardeonsystems.com?subject=Free%20mockup">Email us</a></div>
-    <div class="needs"><span class="mono" style="align-self:center;margin-right:6px">Or tap what you need:</span><a href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20I%20need%3A%20A%20new%20website.%20My%20business%20name%20and%20town%3A%20">A new website</a><a href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20I%20need%3A%20A%20better%20website.%20My%20business%20name%20and%20town%3A%20">A better website</a><a href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20I%20need%3A%20Fewer%20missed%20calls.%20My%20business%20name%20and%20town%3A%20">Fewer missed calls</a><a href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20I%20need%3A%20More%20Google%20reviews.%20My%20business%20name%20and%20town%3A%20">More Google reviews</a><a href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20I%20need%3A%20Not%20sure%20yet.%20My%20business%20name%20and%20town%3A%20">Not sure yet</a></div>
-    <div class="alts">
-      <p>Already have a website? <a href="seo-scan.html">Get a free SEO scan</a> and see what it's missing.</p>
-      <p>Not sure you miss calls? Text <a href="sms:+15303773109">(530) 377-3109</a> for a free missed-call check. We call your business at a busy time and show you what that caller would get with us.</p>
+  <div class="wrap cta-grid">
+    <div>
+      <h2 style="max-width:11em;font-size:clamp(2.6rem,6vw,4.6rem)">See your website before you pay a thing.</h2>
+      <p class="lead" style="margin-top:24px">Tell us about your business. We'll design your homepage and send you a private link to look at. No cost, no obligation.</p>
+      <div class="alts">
+        <p>Rather text? <a href="sms:+15303773109?&amp;body=Hi%2C%20I%20would%20like%20a%20free%20mockup.%20My%20business%20name%20and%20town%3A%20.%20What%20I%20do%3A%20">Text (530) 377-3109</a> or <a href="mailto:chris@ardeonsystems.com?subject=Free%20mockup">email us</a>.</p>
+        <p>Already have a website? <a href="seo-scan.html">Get a free SEO scan</a> and see what it's missing.</p>
+        <p>Not sure you miss calls? Text <a href="sms:+15303773109">(530) 377-3109</a> for a free missed-call check. We call your business at a busy time and show you what that caller would get with us.</p>
+      </div>
     </div>
+    <form class="mf" name="mockup-request" method="POST" data-netlify="true" netlify-honeypot="company-site" novalidate>
+      <input type="hidden" name="form-name" value="mockup-request">
+      <p hidden><label>Leave this empty <input name="company-site"></label></p>
+      <div class="mf-grid">
+        <label><span>Your name</span><input name="name" autocomplete="name" required></label>
+        <label><span>Business name</span><input name="business" autocomplete="organization" required></label>
+        <label><span>Town</span><input name="town" autocomplete="address-level2" placeholder="Redding" required></label>
+        <label><span>What you do</span><input name="trade" placeholder="Plumbing, roofing…" required></label>
+        <label><span>Cell phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
+        <label class="wide"><span>Website, if you have one</span><input name="website" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com"></label>
+      </div>
+      <fieldset class="mf-needs"><legend>What do you need?</legend><label class="nb"><input type="checkbox" name="need" value="A new website"><span>A new website</span></label><label class="nb"><input type="checkbox" name="need" value="A better website"><span>A better website</span></label><label class="nb"><input type="checkbox" name="need" value="Fewer missed calls"><span>Fewer missed calls</span></label><label class="nb"><input type="checkbox" name="need" value="More Google reviews"><span>More Google reviews</span></label><label class="nb"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label></fieldset>
+      <label class="wide mf-notes"><span>Anything else? (optional)</span><textarea name="notes" rows="3"></textarea></label>
+      <p class="mf-err" role="alert" hidden></p>
+      <button class="btn btn-p" type="submit">Get my free mockup</button>
+      <p class="mf-fine">We'll only use this to reach you about your mockup, by text or email. See our <a href="privacy.html">privacy page</a>.</p>
+    </form>
   </div>
 </section>
 </main>
@@ -112,6 +131,21 @@ hook();})();
 </script>
 <!-- Chat box: GHL "Ardeon Site Chat" widget (its launcher is hidden; the "Ask a question" pill opens it) -->
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b14704c0c9878b7d031b906"></script>
+<script>
+(function(){var f=document.querySelector('form.mf');if(!f)return;var err=f.querySelector('.mf-err'),btn=f.querySelector('button[type=submit]');
+function bad(m,el){err.textContent=m;err.hidden=false;if(el){el.classList.add('bad');el.focus();}}
+f.addEventListener('input',function(e){e.target.classList&&e.target.classList.remove('bad');});
+f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
+ var need=['name','business','town','trade'];for(var i=0;i<need.length;i++){var el=f.elements[need[i]];if(!el.value.trim())return bad('Please fill in '+el.previousElementSibling.textContent.toLowerCase()+'.',el);}
+ var ph=f.elements.phone.value.replace(/\D/g,''),em=f.elements.email.value.trim();
+ if(!ph&&!em)return bad('Add a cell phone or an email so we can send you the link.',f.elements.phone);
+ if(ph&&ph.length<10)return bad('That phone number looks short.',f.elements.phone);
+ if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return bad('That email doesn\'t look right.',f.elements.email);
+ var d=new URLSearchParams(new FormData(f));btn.disabled=true;btn.textContent='Sending…';
+ fetch('/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:d.toString()}).then(function(r){if(!r.ok)throw 0;
+  var n=f.elements.name.value.trim().split(/\s+/)[0];f.innerHTML='<div class="mf-done"><h3>Got it'+(n?', '+n.replace(/[<>&"]/g,''):'')+'.</h3><p>Chris will reach out by text or email about your free mockup. No cost, no obligation.</p></div>';
+ }).catch(function(){btn.disabled=false;btn.textContent='Get my free mockup';bad('That didn\'t send. Please try again, or text (530) 377-3109.');});});})();
+</script>
 <script>
 (function(){var $=function(id){return document.getElementById(id)};var calls=$("r-calls"),job=$("r-job"),rate=$("r-rate");if(!calls)return;
 function money(n){return "$"+Math.round(n).toLocaleString("en-US")}
