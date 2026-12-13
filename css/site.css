@@ -248,7 +248,12 @@ table.cmp{width:100%;border-collapse:collapse;font-size:.97rem}
 .flow b{color:var(--ink);font-weight:500}
 /* footer */
 footer{color:var(--ink);padding-block:80px 40px;background:var(--bg);border-top:1px solid var(--line)}
-.fgrid{display:grid;gap:44px;grid-template-columns:1.3fr 1fr 1fr;align-items:start}
+.fgrid{display:grid;gap:44px;grid-template-columns:1.3fr 1fr 1fr 1fr;align-items:start}
+.ftrades{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}.ftrades p{margin:0;color:var(--ink3);line-height:2;font-size:.92rem}.ftrades a{color:var(--ink2);text-decoration:none;white-space:nowrap}.ftrades a:hover{color:var(--ink)}
+.tlinks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.tlinks a{display:inline-block;padding:9px 16px;border:1px solid var(--line2);border-radius:999px;color:var(--ink2);text-decoration:none;font-size:.95rem}.tlinks a:hover{color:var(--ink);border-color:var(--teal)}
+a.tcell{text-decoration:none;color:inherit}a.tcell p{color:var(--ink2)}a.tcell .arrow{margin-top:auto}a.tcell:hover h3{color:var(--teal)}
+.cgrid h3 a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}.cgrid h3 a:hover{color:var(--teal)}
+@media (max-width:1020px){.fgrid{grid-template-columns:1fr 1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 @media (max-width:860px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
 @media (max-width:520px){.fgrid{grid-template-columns:1fr}}
 .fgrid .tagline{margin-top:20px;max-width:20em;color:var(--ink2);font-size:.98rem}
