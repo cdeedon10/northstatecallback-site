@@ -173,7 +173,7 @@ main.lg{background:none!important;background-image:none!important}
   <section class="card" aria-labelledby="s1">
     <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
     <p class="note">About 5 minutes. Questions with a <span class="req">*</span> are needed before your call. Not sure about one? Type "not sure." Please never enter a Social Security number.</p>
-    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers. Now pick a time for your call in step 2.<span class="hidden" id="google-thanks"> Also watch your email for a message from Google. Just tap Approve.</span></div>
+    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers. Now pick a time for your call in step 2.<span id="google-thanks"> Also watch your email for a message from Google. Just tap Approve.</span></div>
     <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="setup-info">
       <input type="hidden" name="plan" id="plan-field" value="">
@@ -220,6 +220,13 @@ main.lg{background:none!important;background-image:none!important}
         <label>Number customers call you on now <span class="req">*</span> <span>So we can swap it for the new one on your website, Google and Facebook.</span><input name="main-number" type="tel" required></label>
       </div>
 
+      <div class="group">
+        <h3>Your Google listing</h3>
+        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">We'll ask Google to make us a manager on your listing, so we can put your new business number on it and help you get reviews. Google will email you. Just tap Approve. You stay the owner.</p>
+        <label>Your business on Google <span>Paste the link, or type the name and town just like it shows on Google Maps. No Google listing yet? Type "none."</span><input name="google-listing" id="google-listing" required></label>
+        <label>Email that runs your Google listing <span>Not sure? Leave it blank.</span><input name="google-email" type="email" autocomplete="off"></label>
+      </div>
+
       <div class="group hidden" id="radiant-group">
         <h3>Your AI receptionist</h3>
         <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">An automated assistant can answer calls to your business number. It tells callers it's automated and the call is recorded, takes their name, number, town and what they need, and sends you a summary. You can change this later.</p>
@@ -237,10 +244,6 @@ main.lg{background:none!important;background-image:none!important}
         <label>What makes you different? <span>A sentence or two. Family owned? Fast? Fair prices? Years in business?</span><textarea name="different" id="different"></textarea></label>
         <label>Do you own a web address (like smithplumbing.com)? <span>If yes, which one, and where you bought it (GoDaddy, Google, Wix...). If no, type "no" and we'll buy one for you.</span><input name="domain" id="domain"></label>
         <label>Favorite Google reviews <span>Optional. Paste 3, or leave blank and we'll pick 3 from your Google page.</span><textarea name="reviews"></textarea></label>
-        <h3 style="margin-top:8px">Your Google listing</h3>
-        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">We'll ask Google to make us a manager on your listing, so we can add your new number and photos and help you get reviews. Google will email you. Just tap Approve. You stay the owner.</p>
-        <label>Your business on Google <span>Paste the link, or type the name and town just like it shows on Google Maps. No Google listing yet? Type "none."</span><input name="google-listing" id="google-listing"></label>
-        <label>Email that runs your Google listing <span>Optional. Not sure? Leave it blank.</span><input name="google-email" type="email" autocomplete="off"></label>
         <h3 style="margin-top:8px">Jobs and your calendar</h3>
         <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">Customers can't book into your calendar. Your website gets a "Request a time" form. You confirm by text or call, then add the job to your calendar in the app, and the customer gets a reminder text. Want customers to book online instead? Just tell us on the setup call.</p>
         <label>What days and hours do you take jobs? <span>Example: Mon to Fri, 8 AM to 4 PM</span><input name="booking-hours" id="booking-hours"></label>
@@ -368,9 +371,8 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     $("growth-note").textContent = "";
     $("different").required = true; $("domain").required = true;
     ["different","domain"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
-    $("booking-hours").required = true; $("job-length").required = true; $("google-listing").required = true;
-    $("google-thanks").classList.remove("hidden");
-    ["booking-hours","job-length","google-listing"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
+    $("booking-hours").required = true; $("job-length").required = true;
+    ["booking-hours","job-length"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
   }
 
   // AI receptionist question: Pro only (key "pro").
