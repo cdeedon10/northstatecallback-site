@@ -8,7 +8,7 @@
 //   REMINDER_TEST_TO=addr   send every reminder to this address instead (testing)
 //   REMINDERS_START=ISO     ignore payments before this time (default 2026-12-15)
 import { openStore } from "./welcome-done.mjs";
-import { runReminders } from "./reminders.mjs";
+import { runReminders, reminderEmail, formLink } from "./reminders.mjs";
 import { phoneKey } from "./welcome-done.mjs";
 
 const GHL = "https://services.leadconnectorhq.com";
@@ -58,4 +58,13 @@ export async function runLive() {
     testTo: process.env.REMINDER_TEST_TO || "",
     live: process.env.REMINDERS_ON === "yes",
   });
+}
+
+// Sends a sample reminder 1 to REMINDER_TEST_TO (or ardeonsystems@gmail.com), to prove Gmail sending works.
+export async function sendSample() {
+  if (!process.env.GMAIL_APP_PASSWORD) return { ok: false, why: "GMAIL_APP_PASSWORD not set" };
+  const to = process.env.REMINDER_TEST_TO || process.env.GMAIL_USER || "ardeonsystems@gmail.com";
+  const m = reminderEmail(1, { name: "Chris", plan: "growth", link: formLink("growth", "") });
+  await gmailSend({ to, subject: "[SAMPLE] " + m.subject, text: m.text, html: m.html });
+  return { ok: true, sentTo: to };
 }
