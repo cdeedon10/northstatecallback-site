@@ -197,6 +197,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
     <form name="website-info" id="web-form" method="POST" action="/website-welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="form-name" value="website-info">
       <input type="hidden" name="plan" value="website">
+      <input type="hidden" name="paid-ref" id="paid-ref" value="">
       <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
       <div class="group">
         <h3>About you</h3>
@@ -403,6 +404,8 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
   try { sentBefore = localStorage.getItem(DONE_KEY) === "1"; } catch(e) {}
   function markDone(){ form.classList.add("hidden"); $("thanks").classList.remove("hidden"); try { localStorage.setItem(DONE_KEY, "1"); } catch(e) {} }
   if (q.get("sent") === "1" || sentBefore) markDone();
+  // Who paid (Stripe checkout or customer id from the link), so reminder emails stop even if they type another email.
+  (function(){ var r = q.get("session_id") || q.get("c") || ""; if (/^(cs_(live|test)_|cus_)[A-Za-z0-9]+$/.test(r)) document.getElementById("paid-ref").value = r; })();
   // Form email defaults to their own email
   form.email.addEventListener("change", function(){ if (!$("form-email").value) $("form-email").value = this.value; });
   // Up to 5 pages

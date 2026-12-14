@@ -196,6 +196,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
     <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="setup-info">
       <input type="hidden" name="plan" id="plan-field" value="">
+      <input type="hidden" name="paid-ref" id="paid-ref" value="">
       <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
 
       <div class="group">
@@ -439,6 +440,8 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     $("plan-field").value = plan;
     if (/-yearly$/.test(plan)) $("term-note").textContent = "Your plan is paid for 12 months.";
   }
+  // Who paid (Stripe checkout or customer id from the link), so reminder emails stop even if they type another email.
+  (function(){ var r = q.get("session_id") || q.get("c") || ""; if (/^(cs_(live|test)_|cus_)[A-Za-z0-9]+$/.test(r)) document.getElementById("paid-ref").value = r; })();
   form.action = "/welcome.html?sent=1" + (plan ? "&plan=" + encodeURIComponent(plan) : "");
 
   // Website + booking questions: Growth and Pro (key "pro"). Unknown plan: show them, marked optional.
