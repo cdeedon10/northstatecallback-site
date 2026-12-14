@@ -1,0 +1,356 @@
+<!-- septic-warning-signs.html : GHL sample copy, no check-list bar. Paste into one Custom Code element. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>/* make GHL's section full width */
+.c-section:has(.fb){padding:0!important}
+.c-row:has(.fb),.c-column:has(.fb){padding:0!important;margin:0!important}
+.c-row:has(.fb)>.inner,.c-section:has(.fb)>.inner{max-width:none!important;width:100%!important}
+.custom-code-container:has(.fb){padding:0!important;margin:0!important}
+html:has(.fb){scroll-behavior:smooth}
+
+/* ===== Ford's Backhoe & Septic page (scoped to .fb) ===== */
+.fb{--white:#fff;--soft:#f5f2ea;--ink:#17201a;--text:#333b35;--muted:#5f6862;--line:#e4dfd3;--pine:#1d3527;--pine-d:#132419;--yel:#f2b705;--yel-d:#d9a300;
+  color:var(--text);background:var(--white);font:400 18px/1.7 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.fb *{box-sizing:border-box}
+.fb img{max-width:100%;display:block}
+.fb a{color:var(--pine)}
+.fb h1,.fb h2,.fb h3{font-family:"Zilla Slab",Georgia,serif;color:var(--ink);line-height:1.12;margin:0;letter-spacing:-.005em}
+.fb h2{font-size:clamp(30px,3vw,38px);font-weight:700;margin-bottom:14px}
+.fb h3{font-size:22px;font-weight:700}
+.fb .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.fb section{padding:88px 0}
+.fb .soft{background:var(--soft)}
+.fb .intro{max-width:640px;margin:0 0 40px}
+.fb .intro p,.fb .sub{margin:0;color:var(--muted)}
+.fb .btn{display:inline-flex;align-items:center;justify-content:center;font:700 17px/1 "Source Sans 3",sans-serif;text-decoration:none;border-radius:10px;padding:16px 24px;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s}
+.fb .btn:hover{transform:translateY(-1px)}
+.fb .btn-y{background:var(--yel);color:var(--ink)}
+.fb .btn-y:hover{background:var(--yel-d)}
+.fb .btn-line{border-color:var(--ink);color:var(--ink);background:#fff}
+.fb .btn-line:hover{background:var(--ink);color:#fff}
+
+/* top bar */
+.fb .top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.fb .top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.fb .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.fb .brand b{font:700 22px/1 "Zilla Slab",Georgia,serif;color:var(--ink);white-space:nowrap}
+.fb .brand small{font:700 11px/1 "Source Sans 3",sans-serif;letter-spacing:.16em;color:var(--muted);margin-top:5px}
+.fb .tphone{font:700 17px "Source Sans 3",sans-serif;color:var(--ink);text-decoration:none;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.fb .top.show-phone .tphone{opacity:1;pointer-events:auto}
+
+/* first screen: owner's real photo behind, soft dark tint so white text reads */
+.fb .hero{position:relative;padding:56px 0 64px;color:#fff;background:#18231b url(https://files.leadconnectorhq.com/file/6b19fa6b61801cc5f4c524af/fords-hero-dig.jpg) var(--pos,20% 35%)/cover no-repeat}
+.fb .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,22,16,.86) 0%,rgba(13,22,16,.7) 50%,rgba(13,22,16,.42) 100%)}
+.fb .hero .wrap{position:relative;display:grid;grid-template-columns:1fr 380px;gap:64px;align-items:center}
+.fb .hero h1{color:#fff;font-size:clamp(36px,4vw,52px);font-weight:700;margin:0 0 18px;text-wrap:balance}
+.fb .hero h1 span{color:var(--yel)}
+.fb .hero .lede{font-size:19px;margin:0 0 20px;max-width:30em;color:#eef1ee}
+.fb .owner{display:flex;align-items:center;gap:10px;margin:0 0 26px;font-weight:600;color:#fff}
+.fb .owner::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--yel)}
+.fb .owner small{font-size:16px;color:#cdd4cf;font-weight:400}
+.fb .acts{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.fb .hero .btn-line{border-color:#fff;color:#fff;background:transparent}
+.fb .hero .btn-line:hover{background:#fff;color:var(--ink)}
+.fb .info{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 40px;margin:0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.22);list-style:none;font-size:16px;line-height:1.5}
+.fb .info b{display:block;font:700 12px "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#c2cbc5;margin-bottom:2px}
+.fb .info span,.fb .info a{color:#fff;font-weight:600;text-decoration:none}
+.fb .photo-credit{position:absolute;right:16px;bottom:10px;font-size:12px;color:rgba(255,255,255,.75)}
+.fb .crumb{font-size:15px;color:#cdd4cf;margin:0 0 14px}
+.fb .crumb a{color:#fff}
+
+/* request box */
+.fb .req{background:var(--white);color:var(--text);border-radius:16px;padding:28px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.fb .req h2{font-size:26px;margin:0 0 4px}
+.fb .req p{margin:0 0 18px;font-size:16px;color:var(--muted)}
+.fb label{display:block;font-weight:600;font-size:15px;color:var(--ink);margin:0 0 6px}
+.fb .opt{font-weight:400;color:var(--muted)}
+.fb input,.fb select,.fb textarea{width:100%;font:17px "Source Sans 3",sans-serif;padding:11px 14px;border:1px solid #c9c3b6;border-radius:10px;background:#fff;color:var(--ink);margin-bottom:14px}
+.fb input:focus,.fb select:focus,.fb textarea:focus{outline:3px solid rgba(242,183,5,.4);border-color:var(--pine)}
+.fb .req .btn,.fb .qform .btn{width:100%;margin-top:4px}
+.fb .sent{display:none;background:#eef4ef;color:var(--pine);border-radius:10px;padding:12px;font-size:15px;line-height:1.45;margin-top:12px}
+.fb .hpot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* reviews */
+.fb .rv-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+.fb .rv{background:var(--white);border-radius:16px;padding:32px;display:flex;flex-direction:column}
+.fb .rv .s{color:#b8860b;letter-spacing:1px;font-size:16px}
+.fb .rv p{margin:12px 0 20px;flex:1;color:var(--ink)}
+.fb .rv.big p{font:600 clamp(24px,2.6vw,32px)/1.3 "Zilla Slab",Georgia,serif}
+.fb .rv .who{font-weight:700;color:var(--ink);font-size:16px}
+.fb .rv .who small{display:block;font-weight:400;color:var(--muted);font-size:14px}
+.fb .rv.ask{background:var(--pine);color:#e3eae5}
+.fb .rv.ask h3{color:#fff;margin-bottom:8px}
+.fb .rv.ask p{color:#e3eae5;font-size:17px}
+.fb .rv.ask a{color:var(--yel);font-weight:700}
+.fb .more{margin:32px 0 0;font-weight:600}
+
+/* photos */
+.fb .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fb .gal figure{margin:0}
+.fb .gal img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:var(--soft)}
+.fb .gal figcaption{font-size:15px;color:var(--muted);margin-top:10px}
+.fb .gal .tile{display:flex;flex-direction:column;justify-content:center;aspect-ratio:4/3;border-radius:14px;background:var(--soft);border:1px dashed #cfc8b8;padding:24px;color:var(--muted);font-size:16px}
+.fb .gal .tile b{font:700 20px "Zilla Slab",Georgia,serif;color:var(--ink);margin-bottom:6px}
+
+/* services */
+.fb .svc{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin:0;padding:0;list-style:none}
+.fb .svc li{padding:24px 0;border-top:1px solid var(--line)}
+.fb .svc p{margin:6px 0 0;color:var(--muted);font-size:17px}
+.fb .svc h3 a{color:var(--ink);text-decoration:none;border-bottom:2px solid rgba(242,183,5,.7)}
+.fb .svc h3 a:hover{color:var(--pine);border-color:var(--yel-d)}
+.fb .svc h3 a::after{content:" →";color:var(--pine)}
+
+/* area */
+.fb .area .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.fb .towns{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.fb .towns li{background:var(--white);border:1px solid var(--line);border-radius:99px;padding:8px 18px;font-weight:600;color:var(--ink);font-size:16px}
+.fb .area img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+
+/* quote */
+.fb .quote .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:start}
+.fb .contact{list-style:none;padding:0;margin:28px 0 0}
+.fb .contact li{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:20px}
+.fb .contact b{min-width:70px;color:var(--ink)}
+.fb .qform{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:32px;box-shadow:0 12px 40px rgba(22,24,27,.06)}
+.fb .qform .row{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.fb .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--muted);font-weight:400;margin:0 0 16px}
+.fb .chk input{width:auto;margin:3px 0 0}
+
+/* inner pages */
+.fb .prose{max-width:700px}
+.fb .prose p{margin:0 0 18px}
+.fb .two{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:start}
+.fb .ticks{list-style:none;margin:0;padding:0}
+.fb .ticks li{padding:12px 0 12px 32px;border-top:1px solid var(--line);position:relative}
+.fb .ticks li::before{content:"";position:absolute;left:4px;top:21px;width:12px;height:7px;border-left:3px solid var(--pine);border-bottom:3px solid var(--pine);transform:rotate(-45deg)}
+.fb .probs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fb .probs div{background:var(--white);border-radius:16px;padding:28px}
+.fb .probs p{margin:8px 0 0;color:var(--muted);font-size:17px}
+.fb .steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.fb .steps li{counter-increment:s;background:var(--white);border-radius:16px;padding:28px}
+.fb .steps li::before{content:counter(s);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--yel);color:var(--ink);font:700 18px "Zilla Slab",serif;margin-bottom:12px}
+.fb .steps b{display:block;font:700 20px "Zilla Slab",Georgia,serif;color:var(--ink)}
+.fb .steps span{display:block;color:var(--muted);font-size:17px;margin-top:4px}
+.fb .faq{max-width:800px}
+.fb .faq details{border-top:1px solid var(--line)}
+.fb .faq details:last-child{border-bottom:1px solid var(--line)}
+.fb .faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font:700 19px/1.35 "Zilla Slab",Georgia,serif;color:var(--ink);position:relative}
+.fb .faq summary::-webkit-details-marker{display:none}
+.fb .faq summary::after{content:"+";position:absolute;right:6px;top:14px;font:400 26px "Source Sans 3",sans-serif;color:var(--pine)}
+.fb .faq details[open] summary::after{content:"–"}
+.fb .faq details p{margin:0 0 18px;color:var(--text)}
+.fb .others{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fb .others a{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;font:700 19px "Zilla Slab",Georgia,serif;color:var(--ink);text-decoration:none;height:100%}
+.fb .others a:hover{border-color:var(--pine)}
+.fb .others small{display:block;font:400 15px "Source Sans 3",sans-serif;color:var(--muted);margin-top:4px}
+
+/* footer */
+.fb footer{border-top:1px solid var(--line);padding:40px 0;font-size:15px;color:var(--muted)}
+.fb footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fb footer b{color:var(--ink)}
+
+/* top menu */
+.fb .nav{display:flex;gap:22px;align-items:center;margin-left:auto;margin-right:26px}
+.fb .nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:16px;padding:6px 0}
+.fb .nav a:hover{color:var(--pine)}
+.fb .nav a[aria-current=page]{color:var(--pine);box-shadow:inset 0 -2px var(--yel)}
+.fb .mbtn{display:none;font:700 15px "Source Sans 3",sans-serif;background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
+@media (max-width:1080px){
+  .fb .top .wrap{position:relative}
+  .fb .mbtn{display:inline-flex;margin-left:auto}
+  .fb .tphone{display:none}
+  .fb .nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08);padding:4px 28px 12px}
+  .fb .top.open .nav{display:flex}
+  .fb .nav a{padding:13px 0;border-top:1px solid var(--line);font-size:17px}
+  .fb .nav a[aria-current=page]{box-shadow:none}
+}
+
+.fb .job textarea{min-height:64px}
+.fb .pbar{display:none}
+html{scroll-behavior:smooth}
+.fb #req,.fb #quote,.fb #reviews,.fb #work,.fb #services{scroll-margin-top:80px}
+.fb select:invalid{color:var(--muted)}
+.fb a:focus-visible,.fb button:focus-visible,.fb summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+
+@media (max-width:980px){
+  .fb .hero .wrap{grid-template-columns:1fr 340px;gap:36px}
+  .fb .info{grid-template-columns:1fr 1fr}
+  .fb .rv-grid,.fb .probs,.fb .steps{grid-template-columns:1fr 1fr}
+  .fb .two{gap:36px}
+}
+@media (max-width:760px){
+  .fb{font-size:17px}
+  .fb .wrap{padding:0 20px}
+  .fb section{padding:56px 0}
+  .fb .top .wrap{height:56px}
+  .fb .brand b{font-size:19px}
+  .fb .brand small{display:none}
+  .fb .hero{padding:24px 0 32px;background-position:var(--mpos,30% 40%)}
+  .fb .hero::before{background:rgba(13,22,16,.74)}
+  .fb .hero .wrap{grid-template-columns:1fr;gap:32px}
+  .fb .hero h1{font-size:31px;margin-bottom:10px}
+  .fb .hero .lede{font-size:17px;line-height:1.55;margin-bottom:12px}
+  .fb .owner{margin-bottom:16px;font-size:16px}
+  .fb .acts{margin-bottom:18px}
+  .fb .acts .call-d{display:none}
+  .fb .acts .btn{width:100%}
+  .fb .info{grid-template-columns:1fr 1fr;gap:12px 20px;font-size:15px}
+  .fb .info .full,.fb .owner{display:none}
+  .fb .rv-grid,.fb .gal,.fb .svc,.fb .area .wrap,.fb .quote .wrap,.fb .two,.fb .probs,.fb .steps,.fb .others{grid-template-columns:1fr;gap:20px}
+  .fb .svc{gap:0}
+  .fb .gal .hide-m{display:none}
+  .fb .qform{padding:22px}
+  .fb .qform .row{grid-template-columns:1fr}
+  .fb footer{padding-bottom:100px}
+  .fb .pbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  .fb .pbar a{display:flex;align-items:center;justify-content:center;height:48px;border-radius:10px;font:700 16px "Source Sans 3",sans-serif;text-decoration:none;border:1.5px solid var(--ink);color:var(--ink)}
+  .fb .pbar a.go{background:var(--yel);border-color:var(--yel);color:var(--ink)}
+}
+</style>
+<div class="fb" id="fb">
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="https://api.ardeonsystems.com/preview/xtFnZ7L8aXLMUmYzIvSm"><b>Ford's Backhoe &amp; Septic</b><small>BURNEY, CA</small></a>
+    <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE">Septic systems</a><a href="https://api.ardeonsystems.com/preview/OY9VKuyuUVeWMdBU5rtn">Excavation</a><a href="https://api.ardeonsystems.com/preview/avdMmsh70CRWyXztHlkQ">Forest mastication</a><a href="https://api.ardeonsystems.com/preview/GDlU7o84zUFYuBvIATMg">About</a><a href="https://api.ardeonsystems.com/preview/tE3CI67mkYZWohQwpU3C">FAQ</a><a href="https://api.ardeonsystems.com/preview/MZSn4IKG8BNP1vfmqeqr">Contact</a></nav>
+    <a class="tphone" href="tel:+15303352545">(530) 335-2545</a>
+  </div>
+</header>
+<main>
+
+<!-- FIRST SCREEN: all key info + request box -->
+<div class="hero" style="background-image:url(https://files.leadconnectorhq.com/file/6b19fa6bffa6a79e0e738795/fords-sage-dig.jpg);--pos:center 50%;--mpos:center 50%">
+  <div class="wrap">
+    <div>
+      <p class="crumb"><a href="https://api.ardeonsystems.com/preview/xtFnZ7L8aXLMUmYzIvSm">Home</a> / Septic warning signs</p>
+      <h1>Signs your septic needs <span>work</span></h1>
+      <p class="lede">A short guide for homes and cabins on septic: what to watch for, simple care, and what to do next.</p>
+      <p class="owner">Owner-run <small>· You talk to Troy</small></p>
+      <div class="acts" id="heroActs">
+        <a class="btn btn-y call-d" href="tel:+15303352545">Call (530) 335-2545</a>
+        <a class="btn btn-line" href="#quote">Get a quote</a>
+      </div>
+      <ul class="info">
+        <li><b>Hours</b><span>9 AM – 5 PM</span></li>
+        <li><b>Area</b><span>Burney &amp; nearby towns</span></li>
+        <li class="full"><b>Text Troy</b><a href="sms:+15303352545">(530) 335-2545</a></li>
+      </ul>
+    </div>
+    <form class="req" id="req" onsubmit="return demoSend(this)">
+      <h2>Request a time</h2>
+      <p>Troy will call or text you back to set it up.</p>
+      <label for="rq-name">Name</label>
+      <input id="rq-name" name="name" autocomplete="name" required>
+      <label for="rq-phone">Phone</label>
+      <input id="rq-phone" name="phone" type="tel" autocomplete="tel" required>
+      <label for="rq-what">What do you need?</label>
+      <select id="rq-what" name="service" required>
+        <option value="" disabled>Choose one</option>
+        <option selected>Septic system</option><option>Excavation or dirt work</option><option>Forest mastication</option><option>Something else</option>
+      </select>
+      <div class="job" hidden><label for="rq-job">Tell Troy about the job <span class="opt">(optional)</span></label><textarea id="rq-job" name="details" rows="2" placeholder="What's going on, and where?"></textarea></div>
+      <input class="hpot" tabindex="-1" autocomplete="off" aria-hidden="true" name="company">
+      <button class="btn btn-y" type="submit">Send request</button>
+      <div class="sent" role="status">Sample only, nothing was sent. On the real site this goes straight to Troy's phone.</div>
+    </form>
+  </div>
+  <span class="photo-credit">Photo: Ford's Backhoe &amp; Septic</span>
+</div>
+
+<section>
+  <div class="wrap two">
+    <div>
+      <h2>Five signs to watch for</h2>
+      <ul class="ticks">
+        <li><b>Slow drains</b> in more than one sink, tub or toilet.</li>
+        <li><b>Gurgling sounds</b> in the pipes when water drains.</li>
+        <li><b>A sewer smell</b> outside, near the tank or the leach field.</li>
+        <li><b>Wet, soggy or extra-green grass</b> over the leach field when it hasn't rained.</li>
+        <li><b>Sewage backing up</b> into the lowest drains in the house.</li>
+      </ul>
+      <p style="margin-top:18px">Seeing one of these? Don't wait. A small problem now can turn into a bigger one.</p>
+    </div>
+    <div>
+      <h2>Help your system last</h2>
+      <ul class="ticks">
+        <li>Don't drive or park on the tank or the leach field.</li>
+        <li>Keep grease, wipes and paper towels out of the drains.</li>
+        <li>Spread out laundry loads over the week.</li>
+        <li>Know where your tank and lid are.</li>
+        <li>Have the tank checked and pumped on a regular schedule. How often depends on the tank size and how many people live in the house.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap prose">
+    <h2>What to do next</h2>
+    <p>Tell Troy what you're seeing and where the house is. He fixes old systems, puts in new ones and can move an old tank. See <a href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE">septic systems</a> or the <a href="https://api.ardeonsystems.com/preview/tE3CI67mkYZWohQwpU3C">FAQ</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="intro"><h2>Other work Troy does</h2></div>
+    <ul class="others"><li><a href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE">Septic systems<small>New systems, repairs, tanks and lids</small></a></li><li><a href="https://api.ardeonsystems.com/preview/OY9VKuyuUVeWMdBU5rtn">Excavation<small>Trenches, lines, rocks and roots</small></a></li><li><a href="https://api.ardeonsystems.com/preview/avdMmsh70CRWyXztHlkQ">Forest mastication<small>Brush mulched where it stands</small></a></li></ul>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="quote" id="quote">
+  <div class="wrap">
+    <div>
+      <h2>Get a quote</h2>
+      <p class="sub">Tell Troy what you need and where. He'll get back to you with a straight price.</p>
+      <ul class="contact">
+        <li><b>Call</b><a href="tel:+15303352545">(530) 335-2545</a></li>
+        <li><b>Text</b><a href="sms:+15303352545">(530) 335-2545</a></li>
+        <li><b>Hours</b><span>9 AM – 5 PM</span></li>
+        <li><b>Area</b><span>Burney and the Intermountain area</span></li>
+      </ul>
+    </div>
+    <form class="qform" onsubmit="return demoSend(this)">
+      <div class="row">
+        <div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div>
+        <div><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <label for="q-addr">Job address or town</label>
+      <input id="q-addr" name="address" autocomplete="street-address">
+      <label for="q-what">What do you need?</label>
+      <textarea id="q-what" name="details" rows="4"></textarea>
+      <input class="hpot" tabindex="-1" autocomplete="off" aria-hidden="true" name="company">
+      <label class="chk"><input type="checkbox" name="sms_ok"> It's OK for Ford's Backhoe &amp; Septic to text me about my request. Msg &amp; data rates may apply. Reply STOP to stop.</label>
+      <button class="btn btn-y" type="submit">Send for a quote</button>
+      <div class="sent" role="status">Sample only, nothing was sent. On the real site this goes straight to Troy's phone.</div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Ford's Backhoe &amp; Septic</b> · Septic, excavation &amp; forest mastication · Burney, CA<br><a href="tel:+15303352545">(530) 335-2545</a> · 9 AM – 5 PM · <a href="https://www.google.com/maps?cid=13878939773841312949" target="_blank" rel="noopener">See us on Google</a> · © 2026</div>
+    <div><a href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE">Septic systems</a> · <a href="https://api.ardeonsystems.com/preview/OY9VKuyuUVeWMdBU5rtn">Excavation</a> · <a href="https://api.ardeonsystems.com/preview/avdMmsh70CRWyXztHlkQ">Forest mastication</a><br><a href="https://api.ardeonsystems.com/preview/GDlU7o84zUFYuBvIATMg">About</a> · <a href="https://api.ardeonsystems.com/preview/tE3CI67mkYZWohQwpU3C">FAQ</a> · <a href="https://api.ardeonsystems.com/preview/uMvGOtDWDHKYeXKE9m2S">Septic warning signs</a> · <a href="https://api.ardeonsystems.com/preview/MZSn4IKG8BNP1vfmqeqr">Contact</a><br>Privacy policy · Texting terms</div>
+  </div>
+</footer>
+
+<nav class="pbar" aria-label="Quick actions">
+  <a href="tel:+15303352545">Call</a>
+  <a href="sms:+15303352545">Text</a>
+  <a class="go" href="#req">Request a time</a>
+</nav>
+
+</div>
+
+<script>
+(function(){
+  var top=document.getElementById('top'),acts=document.getElementById('heroActs');
+  if(acts&&'IntersectionObserver' in window){new IntersectionObserver(function(e){top.classList.toggle('show-phone',!e[0].isIntersecting);}).observe(acts);}
+  var mb=document.querySelector('.fb .mbtn');if(mb){mb.addEventListener('click',function(){var o=top.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';});document.querySelectorAll('.fb .nav a').forEach(function(a){a.addEventListener('click',function(){top.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.textContent='Menu';});});}
+  document.querySelectorAll('.fb .req select').forEach(function(s){var o=s.form.querySelector('.job'),t=o&&o.querySelector('textarea'),l=o&&o.querySelector('.opt');if(!o)return;function u(e){var other=s.value==='Something else';o.hidden=!(e&&s.value)&&!other;t.required=other;if(l)l.textContent=other?'(required)':'(optional)';if(e&&other)t.focus();}s.addEventListener('change',u);u();});
+  window.demoSend=function(f){var s=f.querySelector('.sent');if(s)s.style.display='block';return false;};
+})();
+</script>
