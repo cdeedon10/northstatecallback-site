@@ -194,12 +194,21 @@ main.lg{background:none!important;background-image:none!important}
           <label>Phone number for your website <span class="req">*</span> <span>The number customers should call</span><input name="site-phone" type="tel" required></label>
           <label>Business hours <span class="req">*</span><input name="hours" placeholder="e.g. Mon to Fri 7 to 5" required></label>
         </div>
+        <label>Business address <span class="req">*</span> <span>Where your business is based. Google needs it even if you work from home.</span><input name="address" autocomplete="street-address" required></label>
+        <fieldset>
+          <legend>Show your address on your website? <span class="req">*</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="show-address" value="Show it" required> Show it</label>
+            <label class="choice"><input type="radio" name="show-address" value="Hide it, only show towns I serve"> Hide it, only show towns I serve</label>
+          </div>
+        </fieldset>
         <label>Towns or area you serve <span class="req">*</span><input name="towns" required></label>
         <label>Main services you offer <span class="req">*</span><textarea name="services" required></textarea></label>
         <label>What makes you different? <span>Optional. Family owned? Fast? Years in business? Licensed and insured?</span><textarea name="different"></textarea></label>
         <label>License number <span>Optional. Only if you want it on your site.</span><input name="license"></label>
         <label>Your Google listing <span class="req">*</span> <span>Paste the link, or type your business name and town as it shows on Google. No listing yet? Type "none" and we'll help you make one.</span><input name="google-listing" required></label>
         <label>Facebook page <span>Optional</span><input name="facebook"></label>
+        <label>Your old website <span>Optional. Have one now? Paste the link and we'll pull info from it.</span><input name="old-website" inputmode="url" placeholder="smithplumbing.com"></label>
       </div>
       <div class="group">
         <h3>Your website</h3>
