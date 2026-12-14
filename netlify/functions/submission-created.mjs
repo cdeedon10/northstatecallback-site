@@ -33,7 +33,7 @@ const FIELDS = [
   ["reviews", "Favorite reviews"],
   ["booking-hours", "Days and hours they take jobs"],
   ["job-length", "Typical job length"],
-  ["ai-answer", "AI receptionist (Radiant)"],
+  ["ai-answer", "AI receptionist (Pro)"],
   ["other-notes", "Other notes"],
 ];
 
@@ -72,7 +72,7 @@ export function buildContact(data, locationId) {
 export function buildTags(data) {
   const plan = clean(data.plan).toLowerCase();
   const tags = ["client", "welcome-form"];
-  // Yearly links send "starter-yearly" / "growth-yearly". Radiant's code key is "pro".
+  // Yearly links send "starter-yearly" / "growth-yearly". Pro's code key is "pro".
   const base = plan.replace(/-yearly$/, "");
   const names = { starter: "plan-starter", growth: "plan-growth", pro: "plan-radiant", radiant: "plan-radiant" };
   if (names[base]) tags.push(names[base]);
