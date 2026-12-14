@@ -79,8 +79,8 @@ export function buildTags(data) {
   const names = { starter: "plan-starter", growth: "plan-growth", pro: "plan-radiant", radiant: "plan-radiant" };
   if (names[base]) tags.push(names[base]);
   if (/-yearly$/.test(plan)) tags.push("billing-yearly");
-  // Growth and Pro: Claude requests Manager access to their Google listing.
-  if ((base === "growth" || base === "pro") && clean(data["google-listing"]) && !/^none$/i.test(clean(data["google-listing"]))) tags.push("google-access-todo");
+  // Starter, Growth and Pro: Claude requests Manager access to their Google listing.
+  if (names[base] && clean(data["google-listing"]) && !/^none$/i.test(clean(data["google-listing"]))) tags.push("google-access-todo");
   return tags;
 }
 
