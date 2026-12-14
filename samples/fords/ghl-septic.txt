@@ -106,6 +106,14 @@ html:has(.fd){scroll-behavior:smooth}
 
 /* body copy on job pages */
 .fd .copy{max-width:720px}
+.fd .faq details{border-top:1px solid var(--line);padding:18px 0}
+.fd .faq details:last-of-type{border-bottom:1px solid var(--line)}
+.fd .faq summary{cursor:pointer;font:700 20px/1.35 "Zilla Slab",Georgia,serif;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
+.fd .faq summary::-webkit-details-marker{display:none}
+.fd .faq summary::after{content:"+";color:var(--yel);font-size:26px;line-height:1;transition:transform .25s}
+.fd .faq details[open] summary::after{transform:rotate(45deg)}
+.fd .faq details p{margin:12px 0 0;color:var(--text)}
+.fd .faq a,.fd .copy a:not(.btn){color:#f6c544}
 .fd .copy p{margin:0 0 18px}
 .fd .copy h2{margin-top:8px}
 .fd .ticks{list-style:none;margin:8px 0 0;padding:0}
@@ -324,7 +332,7 @@ html{scroll-behavior:smooth}
   <div class="wrap">
     <a class="brand" href="https://api.ardeonsystems.com/preview/xtFnZ7L8aXLMUmYzIvSm">Ford's <i>Backhoe</i> &amp; Septic</a>
     <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><a href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE" aria-current="page">Septic systems</a><a href="https://api.ardeonsystems.com/preview/OY9VKuyuUVeWMdBU5rtn">Excavation</a><a href="https://api.ardeonsystems.com/preview/avdMmsh70CRWyXztHlkQ">Forest mastication</a><a href="https://api.ardeonsystems.com/preview/xtFnZ7L8aXLMUmYzIvSm#reviews">Reviews</a><a href="https://api.ardeonsystems.com/preview/xtFnZ7L8aXLMUmYzIvSm#quote">Get a quote</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><a href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE" aria-current="page">Septic systems</a><a href="https://api.ardeonsystems.com/preview/OY9VKuyuUVeWMdBU5rtn">Excavation</a><a href="https://api.ardeonsystems.com/preview/avdMmsh70CRWyXztHlkQ">Forest mastication</a><a href="https://api.ardeonsystems.com/preview/GDlU7o84zUFYuBvIATMg">About</a><a href="https://api.ardeonsystems.com/preview/tE3CI67mkYZWohQwpU3C">FAQ</a><a href="https://api.ardeonsystems.com/preview/MZSn4IKG8BNP1vfmqeqr">Contact</a></nav>
     <a class="tphone" href="tel:+15303352545">(530) 335-2545</a>
   </div>
 </header>
@@ -386,6 +394,7 @@ html{scroll-behavior:smooth}
       <li>Old tanks moved</li>
       <li>Sewer line repairs, out to the street</li>
     </ul>
+    <p style="margin-top:22px">Not sure if your system has a problem? Read <a href="https://api.ardeonsystems.com/preview/uMvGOtDWDHKYeXKE9m2S">signs your septic system needs work</a>, or see the <a href="https://api.ardeonsystems.com/preview/tE3CI67mkYZWohQwpU3C">common questions</a>.</p>
   </div>
 </section>
 
@@ -448,7 +457,7 @@ html{scroll-behavior:smooth}
 <footer>
   <div class="wrap">
     <div><b>Ford's Backhoe &amp; Septic</b> · Septic, excavation &amp; forest mastication · Burney &amp; the Intermountain area<br><a href="tel:+15303352545">(530) 335-2545</a> · 9 AM – 5 PM · © 2026</div>
-    <div><a href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE">Septic systems</a> · <a href="https://api.ardeonsystems.com/preview/OY9VKuyuUVeWMdBU5rtn">Excavation</a> · <a href="https://api.ardeonsystems.com/preview/avdMmsh70CRWyXztHlkQ">Forest mastication</a><br>Privacy policy · Texting terms</div>
+    <div><a href="https://api.ardeonsystems.com/preview/VNW67Jplt9wnylpUcvkE">Septic systems</a> · <a href="https://api.ardeonsystems.com/preview/OY9VKuyuUVeWMdBU5rtn">Excavation</a> · <a href="https://api.ardeonsystems.com/preview/avdMmsh70CRWyXztHlkQ">Forest mastication</a><br><a href="https://api.ardeonsystems.com/preview/GDlU7o84zUFYuBvIATMg">About</a> · <a href="https://api.ardeonsystems.com/preview/tE3CI67mkYZWohQwpU3C">FAQ</a> · <a href="https://api.ardeonsystems.com/preview/uMvGOtDWDHKYeXKE9m2S">Septic warning signs</a> · <a href="https://api.ardeonsystems.com/preview/MZSn4IKG8BNP1vfmqeqr">Contact</a><br>Privacy policy · Texting terms</div>
   </div>
 </footer>
 
