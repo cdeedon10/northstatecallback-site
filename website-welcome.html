@@ -144,6 +144,25 @@ main.lg > header,main.lg > footer{display:none!important}
 main.lg{background:none!important;background-image:none!important}
 </style>
 <!--/GEN:SKIN-->
+<style>
+/* Easier to read (Chris Dec 14): brighter, bigger text on the welcome pages */
+main.lg{--body:#e4eae8;--muted:#c4cecb;--mut:#c4cecb;font-size:18px;line-height:1.6}
+main.lg h1,main.lg h2{font-weight:500}
+main.lg h2{font-size:1.45rem}
+main.lg .group h3{font-size:1.15rem;font-weight:600;color:#5eead4}
+main.lg .fine,main.lg .sub,main.lg .note,main.lg .muted{color:#c4cecb!important;font-size:1rem!important}
+main.lg .sub{font-size:1.12rem!important;color:#dbe3e1!important}
+main.lg label,main.lg legend{font-size:1.05rem;font-weight:600;color:#f3f6f5}
+main.lg label span,main.lg legend span{font-size:.97rem;color:#c4cecb;line-height:1.45}
+main.lg .choice{font-size:1.02rem;color:#f3f6f5}
+main.lg input,main.lg select,main.lg textarea{font-size:1.05rem!important;border-color:#4a5958!important}
+main.lg input::placeholder,main.lg textarea::placeholder{color:#7f8c8a}
+main.lg ol.timeline span{color:#d3dbd9}
+main.lg .sendbox{border:2px solid #2dd4bf!important;background:rgba(45,212,191,.08)!important;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+main.lg .sendbox b.t{font-size:1.15rem;color:#f3f6f5}
+main.lg .sendbox p{margin:0;color:#dbe3e1}
+main.lg .sendbox .linebtns .btn{min-height:50px}
+</style>
 </head>
 <body>
 <!--GEN:HEADER--><header class="top">
