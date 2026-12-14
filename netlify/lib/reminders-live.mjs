@@ -42,7 +42,7 @@ async function ghlDone({ email, phone }) {
 async function gmailSend({ to, subject, text, html }) {
   const nodemailer = (await import("nodemailer")).default;
   const user = process.env.GMAIL_USER || "ardeonsystems@gmail.com";
-  const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass: process.env.GMAIL_APP_PASSWORD } });
+  const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass: String(process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "") } });
   await t.sendMail({ from: { name: "Ardeon Systems", address: user }, to, subject, text, html });
 }
 
