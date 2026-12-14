@@ -207,6 +207,8 @@ main.lg{background:none!important;background-image:none!important}
         <label>What makes you different? <span>Optional. Family owned? Fast? Years in business? Licensed and insured?</span><textarea name="different"></textarea></label>
         <label>License number <span>Optional. Only if you want it on your site.</span><input name="license"></label>
         <label>Your Google listing <span class="req">*</span> <span>Paste the link, or type your business name and town as it shows on Google. No listing yet? Type "none" and we'll help you make one.</span><input name="google-listing" required></label>
+        <button type="button" class="btn ghost" id="gfind">Find my business on Google</button>
+        <p class="note hidden" id="gfind-help">Find your business on the map. Tap <b>Share</b>, then <b>Copy link</b>, then come back and paste it in the box above.</p>
         <label>Facebook page <span>Optional</span><input name="facebook"></label>
         <label>Your old website <span>Optional. Have one now? Paste the link and we'll pull info from it.</span><input name="old-website" inputmode="url" placeholder="smithplumbing.com"></label>
       </div>
@@ -225,6 +227,15 @@ main.lg{background:none!important;background-image:none!important}
             <label class="choice"><input type="checkbox" name="pages" value="Service area"> Service area</label>
           </div>
         </fieldset>
+<style>
+main.lg .dsteps{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--brand-soft);display:flex;flex-direction:column;gap:10px;color:var(--ink)}
+main.lg .dsteps .dt{font-weight:700}
+main.lg .dsteps ol{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:6px}
+main.lg .copy{font:600 .85rem var(--font);padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;margin-left:4px}
+main.lg .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+main.lg .btn:disabled{opacity:.6}
+</style>
+        <div id="domain-box" data-mode="phone">
         <fieldset>
           <legend>Do you already own a web address (like smithplumbing.com)? <span class="req">*</span></legend>
           <div class="choices">
@@ -233,13 +244,42 @@ main.lg{background:none!important;background-image:none!important}
             <label class="choice"><input type="radio" name="has-domain" value="Not sure"> Not sure</label>
           </div>
         </fieldset>
-        <div class="hidden" id="domain-yes">
-          <div class="two">
-            <label>Which web address? <span class="req">*</span><input name="domain" id="domain" placeholder="smithplumbing.com"></label>
-            <label>Where did you buy it? <span class="req">*</span> <span>GoDaddy, Squarespace, Wix, Namecheap... "not sure" is OK</span><input name="domain-where" id="domain-where"></label>
-          </div>
+        <div class="hidden" id="domain-yes" style="display:flex;flex-direction:column;gap:14px">
+          <label>Which web address? <span class="req">*</span> <span>Type it, then tap the button. We'll find where it's kept.</span><input name="domain" id="domain" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="smithplumbing.com"></label>
+          <button type="button" class="btn ghost" id="domain-find">Find where it's kept</button>
+          <p class="note" id="domain-status" role="status" aria-live="polite"></p>
+          <label class="hidden" id="domain-pick-wrap">Where did you buy it?
+            <select name="domain-where" id="domain-where">
+              <option value="">Pick one</option>
+              <option value="godaddy">GoDaddy</option>
+              <option value="squarespace">Squarespace (or Google Domains)</option>
+              <option value="wix">Wix</option>
+              <option value="namecheap">Namecheap</option>
+              <option value="porkbun">Porkbun</option>
+              <option value="cloudflare">Cloudflare</option>
+              <option value="ionos">IONOS</option>
+              <option value="networksolutions">Network Solutions</option>
+              <option value="bluehost">Bluehost</option>
+              <option value="hostinger">Hostinger</option>
+              <option value="shopify">Shopify</option>
+              <option value="other">Somewhere else</option>
+              <option value="notsure">Not sure</option>
+            </select></label>
+          <div class="dsteps hidden" id="domain-steps"></div>
+          <fieldset>
+            <legend>Giving us access <span class="req">*</span> <span>We never need your password.</span></legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="domain-access" value="Done, I sent the invite"> Done, I sent the invite</label>
+              <label class="choice"><input type="radio" name="domain-access" value="Do it with me by phone"> Do it with me by phone</label>
+              <label class="choice"><input type="radio" name="domain-access" value="Someone else set it up for me"> Someone else set it up for me</label>
+            </div>
+          </fieldset>
+          <label class="hidden" id="domain-who-wrap">Who set it up? <span class="req">*</span> <span>Their name and phone or email. A web person, a family member... We'll ask them for you.</span><input name="domain-who" id="domain-who"></label>
+          <input type="hidden" name="domain-lookup" id="domain-lookup">
         </div>
+        <p class="note hidden" id="domain-unsure">No problem. We'll check for you.</p>
         <p class="note hidden" id="domain-no">No problem. You'll buy one in your own name (usually about $12 a year), so it's always yours. We'll send you simple steps, or walk you through it. Have a name in mind? Put it in the notes below.</p>
+        </div>
         <label>Favorite Google reviews to show <span>Optional. Paste up to 3, or leave blank and we'll pick from your Google page.</span><textarea name="reviews"></textarea></label>
       </div>
       <div class="group">
@@ -346,14 +386,6 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
   if (q.get("sent") === "1" || sentBefore) markDone();
   // Form email defaults to their own email
   form.email.addEventListener("change", function(){ if (!$("form-email").value) $("form-email").value = this.value; });
-  // Domain yes/no
-  Array.prototype.forEach.call(form.querySelectorAll('input[name="has-domain"]'), function(r){
-    r.addEventListener("change", function(){
-      var yes = form["has-domain"].value === "Yes";
-      $("domain-yes").classList.toggle("hidden", !yes); $("domain-no").classList.toggle("hidden", form["has-domain"].value !== "No");
-      $("domain").required = yes; $("domain-where").required = yes;
-    });
-  });
   // Up to 5 pages
   var boxes = form.querySelectorAll('input[name="pages"]');
   Array.prototype.forEach.call(boxes, function(b){ b.addEventListener("change", function(){
@@ -416,5 +448,6 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
   });
 })();
 </script>
+<script src="js/domain-help.js?v=1"></script>
 </body>
 </html>
