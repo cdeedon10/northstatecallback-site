@@ -6,6 +6,7 @@
 // Switches:
 //   REMINDERS_ON=yes        really email clients (off = only logs what it would send)
 //   REMINDER_TEST_TO=addr   send every reminder to this address instead (testing)
+//   REMINDER_SAMPLE_TO=addr  first run emails ONE sample reminder there (proves Gmail works)
 //   REMINDERS_START=ISO     ignore payments before this time (default 2026-12-15)
 import { openStore } from "./welcome-done.mjs";
 import { runReminders, reminderEmail, formLink } from "./reminders.mjs";
@@ -46,6 +47,7 @@ async function gmailSend({ to, subject, text, html }) {
 }
 
 export async function runLive() {
+  try { const r = await sendSampleOnce(); if (r) console.log(JSON.stringify(r)); } catch (e) { console.log("sample email failed: " + e.message); }
   if (!process.env.STRIPE_KEY || !process.env.GMAIL_APP_PASSWORD) {
     console.log("reminders: STRIPE_KEY or GMAIL_APP_PASSWORD not set yet, nothing to do");
     return [{ skip: "not set up" }];
@@ -60,11 +62,15 @@ export async function runLive() {
   });
 }
 
-// Sends a sample reminder 1 to REMINDER_TEST_TO (or ardeonsystems@gmail.com), to prove Gmail sending works.
-export async function sendSample() {
-  if (!process.env.GMAIL_APP_PASSWORD) return { ok: false, why: "GMAIL_APP_PASSWORD not set" };
-  const to = process.env.REMINDER_TEST_TO || process.env.GMAIL_USER || "ardeonsystems@gmail.com";
+// One-time proof that Gmail sending works: if REMINDER_SAMPLE_TO is set, the first run
+// emails one sample reminder there (marked [SAMPLE]) and never again.
+export async function sendSampleOnce() {
+  const to = process.env.REMINDER_SAMPLE_TO;
+  if (!to || !process.env.GMAIL_APP_PASSWORD) return null;
+  const store = await openStore("welcome-reminders");
+  if (await store.get("sample-sent", { type: "json" })) return null;
   const m = reminderEmail(1, { name: "Chris", plan: "growth", link: formLink("growth", "") });
   await gmailSend({ to, subject: "[SAMPLE] " + m.subject, text: m.text, html: m.html });
-  return { ok: true, sentTo: to };
+  await store.setJSON("sample-sent", { at: new Date().toISOString(), to });
+  return { sample: "sent to " + to };
 }
