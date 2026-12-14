@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website welcome · Ardeon Systems</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<!--
+  Where Stripe sends people after they pay.
+  Each Stripe Payment Link: After payment > Don't show confirmation page > redirect to
+  https://ardeonsystems.com/welcome.html?plan=starter   (or growth / pro / starter-yearly / growth-yearly / pro-yearly)
+  Step 1 is the setup form. The booking calendar (step 2) stays locked until the form is sent.
+  Step 2 embeds the GoHighLevel "Setup Call" calendar (Ardeon Systems sub-account,
+  calendar id UlN0jTSGOfQhAuJX2lzt). Hours, reminders and Google Calendar busy-time
+  blocking are set in GoHighLevel, not here.
+  The form posts to Netlify Forms (form detection must be enabled in Netlify > Forms).
+-->
+<style>
+:root{
+  --bg:#e3e8ef;--band:#d8dfe9;--ink:#0f172a;--body:#334155;--muted:#475569;--line:#d3dbe6;
+  --brand:#1d4ed8;--brand-hover:#1e40af;--brand-soft:#e8efff;--on-brand:#ffffff;--good:#16a34a;--card:#ffffff;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0b1120;--band:#111a2e;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--line:#1e293b;
+  --brand:#3b82f6;--brand-hover:#60a5fa;--brand-soft:#132244;--on-brand:#ffffff;--good:#22c55e;--card:#0f172a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1120;--band:#111a2e;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--line:#1e293b;
+  --brand:#3b82f6;--brand-hover:#60a5fa;--brand-soft:#132244;--on-brand:#ffffff;--good:#22c55e;--card:#0f172a;color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);margin:0;line-height:1.2;letter-spacing:-.02em}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:800;letter-spacing:-.03em}
+h2{font-size:1.3rem;font-weight:700}
+p{margin:0}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nav{background:var(--bg);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:1rem}
+.nav-phone{font-weight:600;color:var(--ink);text-decoration:none;font-size:.95rem;white-space:nowrap}
+main{display:flex;flex-direction:column;gap:20px;padding-block:36px 80px}
+.hero{display:flex;flex-direction:column;gap:12px}
+.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--ink)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
+.sub{font-size:1.08rem;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.step{display:flex;gap:12px;align-items:center}
+.num{width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-weight:700;font-size:.95rem;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;font:600 1rem var(--font);text-decoration:none;border:0;cursor:pointer;background:var(--brand);color:var(--on-brand);width:100%}
+.btn:hover{background:var(--brand-hover)}
+.note{font-size:.92rem;color:var(--muted)}
+form{display:flex;flex-direction:column;gap:14px}
+label{display:block;font-size:.95rem;font-weight:600;color:var(--ink)}
+label span{display:block;font-weight:400;color:var(--muted);font-size:.88rem;margin-top:2px}
+label span.req{display:inline;color:#dc2626;font-size:inherit}
+label input,label select,label textarea{margin-top:6px}
+input,textarea{font:400 1rem var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;gap:14px}
+@media (min-width:620px){.two{grid-template-columns:1fr 1fr}}
+.hidden{display:none!important}
+.booking{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.booking iframe{display:block;width:100%;min-height:720px;border:0}
+.line .bignum{font-size:30px;font-weight:800;margin:6px 0 12px}.line .bignum a{color:var(--ink);text-decoration:none}
+.linebtns{display:flex;flex-wrap:wrap;gap:10px}.linebtns .btn{width:auto;flex:1 1 170px}.linebtns .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.thanks{background:var(--brand-soft);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--ink);font-weight:500}
+ol.timeline{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px}
+ol.timeline li{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--brand)}
+ol.timeline b{color:var(--ink)}
+select{font:400 1rem var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-height:48px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+legend{font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:6px;padding:0}
+legend span{font-weight:400;color:var(--muted);font-size:.88rem}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:500;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.choice input{width:auto;margin:0!important;accent-color:var(--brand)}
+.check{display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:500}
+.check input{width:auto;margin:0!important;accent-color:var(--brand)}
+.group{display:flex;flex-direction:column;gap:14px;padding-top:6px}
+.group h3{font-size:1.02rem;color:var(--brand);text-transform:none}
+.req{color:#dc2626;font-weight:700}
+.err{color:#dc2626;font-size:.9rem;font-weight:500}
+.locked{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center;color:var(--muted);font-weight:500}
+input:disabled{opacity:.5}
+footer{padding-block:28px 40px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
+footer a{color:var(--muted)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+input[type=file]{padding:10px;background:var(--bg)}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@100..125,400..700&display=swap">
+<style id="ardeon-theme">
+/* Ardeon Systems theme: dark graphite, safety orange, wide Saira headings. Overrides the older blue theme above. */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{
+  --bg:#0f1114;--band:#14171b;--card:#1a1d22;--ink:#f2f3f5;--body:#c9ced6;--muted:#9aa1ab;--line:rgba(255,255,255,.11);
+  --brand:#2dd4bf;--brand-hover:#5eead4;--brand-soft:rgba(45,212,191,.12);--on-brand:#111214;--good:#22c55e;--miss:#f87171;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 16px 40px -16px rgba(0,0,0,.7);color-scheme:dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1114;--band:#14171b;--card:#1a1d22;--ink:#f2f3f5;--body:#c9ced6;--muted:#9aa1ab;--line:rgba(255,255,255,.11);--brand:#2dd4bf;--brand-hover:#5eead4;--brand-soft:rgba(45,212,191,.12);--on-brand:#111214}}
+body{background:var(--bg);background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:56px 56px}
+h1,h2,.plan h3,.price b{font-family:"Saira",var(--font);font-stretch:118%;font-weight:600;letter-spacing:-.01em}
+h1{font-weight:600}
+.kicker{font-family:"Saira",var(--font);font-stretch:125%;letter-spacing:.22em;text-transform:uppercase;font-size:.78rem}
+.logo{gap:12px}
+.logo .wm{display:flex;flex-direction:column;font-family:"Saira",var(--font);font-stretch:125%;font-weight:500;letter-spacing:.2em;font-size:1.02rem;line-height:1;color:var(--ink)}
+.logo .wm i{font-style:normal;font-weight:400;font-size:.52rem;letter-spacing:.78em;color:var(--brand);margin-top:5px}
+.logo-svg{border-radius:9px}
+.btn-primary{background:var(--brand);color:var(--on-brand)}
+.btn-primary:hover{background:var(--brand-hover)}
+.hero{background:radial-gradient(900px 600px at 88% -10%,rgba(45,212,191,.22),transparent 60%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/56px 56px,var(--bg)!important;color:var(--body)}
+@media (min-width:901px){.hero{background-image:radial-gradient(900px 600px at 88% -10%,rgba(45,212,191,.22),transparent 60%),linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px)!important}}
+.hero h1 .hl{color:var(--brand)}
+.hero .checks svg{color:var(--brand)}
+.photo-credit{display:none}
+.plan-pro{background:linear-gradient(160deg,#1f2328,#121417 70%);border:1px solid rgba(45,212,191,.5)}
+.plan-pro .tag,.plan-pro .btn-secondary:hover{background:var(--brand);color:#111}
+.plan.pop{box-shadow:0 0 0 2px var(--brand),0 0 60px rgba(45,212,191,.15)}
+.flow-ic.good{background:var(--brand);box-shadow:0 6px 16px -6px rgba(45,212,191,.7)}
+.mock-hero{background:linear-gradient(135deg,#23272d,#15181b);color:#c9ced6}
+.mock-hero em{color:#111;background:var(--brand)}
+.mock-row span:first-child,.stars{color:var(--brand)}
+.cta{background:radial-gradient(800px 400px at 50% 0%,rgba(45,212,191,.25),transparent 70%),#121417;color:#c9ced6}
+.cta .btn-primary{background:var(--brand);color:#111}
+.tag{color:#111}
+</style>
+
+<style id="stellar-theme">
+/* Stellar theme: deep space, nebula glows (violet, magenta, teal), orange sun = Ardeon brand. Text stays high-contrast. */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--bg:#060714;--band:transparent;--card:rgba(17,17,40,.78);--line:rgba(190,170,255,.16);--ink:#f5f3ff;--body:#d6d3e6;--muted:#a7a3c2;--violet:#a78bfa;--pink:#f472b6;--teal:#5eead4}
+html{background:#060714}
+body{background:transparent!important;background-image:none!important}
+.space{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.space .neb{position:absolute;inset:-15%;background:
+ radial-gradient(38% 30% at 82% 12%,rgba(45,212,191,.30),transparent 70%),
+ radial-gradient(45% 38% at 12% 22%,rgba(124,58,237,.38),transparent 70%),
+ radial-gradient(40% 34% at 68% 58%,rgba(219,39,119,.22),transparent 70%),
+ radial-gradient(42% 34% at 22% 82%,rgba(13,148,136,.24),transparent 70%),
+ radial-gradient(30% 24% at 92% 88%,rgba(99,102,241,.28),transparent 70%),
+ #060714;filter:blur(18px) saturate(120%);animation:drift 60s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(-3%,2%,0) scale(1.06)}}
+.space .st{position:absolute;top:0;left:0;width:1px;height:1px;border-radius:50%;background:transparent}
+.space .s1{box-shadow:1326px 308px rgba(255,255,255,.75),1617px 1333px rgba(255,255,255,.75),197px 148px rgba(255,255,255,.75),2194px 192px rgba(255,255,255,.75),1497px 1193px rgba(255,255,255,.75),237px 1039px rgba(255,255,255,.75),879px 76px rgba(255,255,255,.75),352px 888px rgba(255,255,255,.75),1712px 143px rgba(255,255,255,.75),985px 185px rgba(255,255,255,.75),2257px 869px rgba(255,255,255,.75),242px 1693px rgba(255,255,255,.75),2316px 253px rgba(255,255,255,.75),914px 1291px rgba(255,255,255,.75),2387px 126px rgba(255,255,255,.75),2363px 1199px rgba(255,255,255,.75),1624px 101px rgba(255,255,255,.75),905px 95px rgba(255,255,255,.75),2280px 1758px rgba(255,255,255,.75),545px 593px rgba(255,255,255,.75),1716px 295px rgba(255,255,255,.75),2214px 241px rgba(255,255,255,.75),2338px 631px rgba(255,255,255,.75),2294px 1671px rgba(255,255,255,.75),740px 211px rgba(255,255,255,.75),2382px 1169px rgba(255,255,255,.75),769px 762px rgba(255,255,255,.75),399px 1121px rgba(255,255,255,.75),257px 1155px rgba(255,255,255,.75),244px 1267px rgba(255,255,255,.75),843px 1016px rgba(255,255,255,.75),2177px 875px rgba(255,255,255,.75),1286px 953px rgba(255,255,255,.75),2398px 928px rgba(255,255,255,.75),1481px 613px rgba(255,255,255,.75),1017px 1626px rgba(255,255,255,.75),736px 1431px rgba(255,255,255,.75),999px 167px rgba(255,255,255,.75),2352px 614px rgba(255,255,255,.75),2151px 1013px rgba(255,255,255,.75),1406px 1493px rgba(255,255,255,.75),1838px 589px rgba(255,255,255,.75),299px 241px rgba(255,255,255,.75),2096px 856px rgba(255,255,255,.75),675px 1550px rgba(255,255,255,.75),1401px 311px rgba(255,255,255,.75),2002px 863px rgba(255,255,255,.75),160px 1368px rgba(255,255,255,.75),317px 1565px rgba(255,255,255,.75),2285px 1173px rgba(255,255,255,.75),1285px 696px rgba(255,255,255,.75),1434px 1217px rgba(255,255,255,.75),2034px 1187px rgba(255,255,255,.75),1868px 140px rgba(255,255,255,.75),383px 552px rgba(255,255,255,.75),1941px 1427px rgba(255,255,255,.75),266px 124px rgba(255,255,255,.75),1268px 1325px rgba(255,255,255,.75),2367px 1395px rgba(255,255,255,.75),1825px 582px rgba(255,255,255,.75),1580px 1369px rgba(255,255,255,.75),1421px 46px rgba(255,255,255,.75),1891px 727px rgba(255,255,255,.75),688px 1251px rgba(255,255,255,.75),479px 1011px rgba(255,255,255,.75),241px 446px rgba(255,255,255,.75),1177px 264px rgba(255,255,255,.75),1014px 814px rgba(255,255,255,.75),1601px 1784px rgba(255,255,255,.75),2033px 165px rgba(255,255,255,.75),681px 919px rgba(255,255,255,.75),1645px 1125px rgba(255,255,255,.75),1138px 280px rgba(255,255,255,.75),1763px 1769px rgba(255,255,255,.75),2253px 570px rgba(255,255,255,.75),1701px 734px rgba(255,255,255,.75),1558px 472px rgba(255,255,255,.75),618px 169px rgba(255,255,255,.75),721px 309px rgba(255,255,255,.75),950px 1348px rgba(255,255,255,.75),955px 24px rgba(255,255,255,.75),1986px 1702px rgba(255,255,255,.75),746px 538px rgba(255,255,255,.75),1154px 8px rgba(255,255,255,.75),596px 858px rgba(255,255,255,.75),2189px 756px rgba(255,255,255,.75),2319px 652px rgba(255,255,255,.75),514px 1414px rgba(255,255,255,.75),2111px 1264px rgba(255,255,255,.75),221px 935px rgba(255,255,255,.75),2290px 803px rgba(255,255,255,.75),1630px 817px rgba(255,255,255,.75),1614px 212px rgba(255,255,255,.75),1972px 1299px rgba(255,255,255,.75),1640px 127px rgba(255,255,255,.75),780px 137px rgba(255,255,255,.75),855px 902px rgba(255,255,255,.75),664px 225px rgba(255,255,255,.75),1392px 1230px rgba(255,255,255,.75),215px 209px rgba(255,255,255,.75),0px 1160px rgba(255,255,255,.75),619px 1098px rgba(255,255,255,.75),415px 744px rgba(255,255,255,.75),104px 144px rgba(255,255,255,.75),851px 1257px rgba(255,255,255,.75),1541px 304px rgba(255,255,255,.75),1033px 711px rgba(255,255,255,.75),1491px 971px rgba(255,255,255,.75),503px 236px rgba(255,255,255,.75),1999px 954px rgba(255,255,255,.75),1967px 990px rgba(255,255,255,.75),1277px 175px rgba(255,255,255,.75),590px 209px rgba(255,255,255,.75),1403px 1516px rgba(255,255,255,.75),1084px 980px rgba(255,255,255,.75),661px 1057px rgba(255,255,255,.75),94px 420px rgba(255,255,255,.75),2163px 740px rgba(255,255,255,.75),600px 1413px rgba(255,255,255,.75),2224px 55px rgba(255,255,255,.75),2163px 610px rgba(255,255,255,.75),372px 1425px rgba(255,255,255,.75),1069px 1061px rgba(255,255,255,.75),1502px 342px rgba(255,255,255,.75),1456px 1580px rgba(255,255,255,.75),912px 1090px rgba(255,255,255,.75),2218px 1595px rgba(255,255,255,.75),2059px 675px rgba(255,255,255,.75),913px 1255px rgba(255,255,255,.75),799px 1650px rgba(255,255,255,.75),980px 1675px rgba(255,255,255,.75),1641px 1515px rgba(255,255,255,.75),928px 409px rgba(255,255,255,.75),2120px 1009px rgba(255,255,255,.75),1456px 1497px rgba(255,255,255,.75),118px 57px rgba(255,255,255,.75),1144px 967px rgba(255,255,255,.75),1061px 396px rgba(255,255,255,.75),1410px 915px rgba(255,255,255,.75),1431px 746px rgba(255,255,255,.75),329px 451px rgba(255,255,255,.75),418px 464px rgba(255,255,255,.75),1925px 402px rgba(255,255,255,.75),1383px 418px rgba(255,255,255,.75),1976px 1278px rgba(255,255,255,.75),7px 981px rgba(255,255,255,.75),1409px 1637px rgba(255,255,255,.75),347px 1709px rgba(255,255,255,.75),491px 795px rgba(255,255,255,.75),816px 979px rgba(255,255,255,.75),731px 888px rgba(255,255,255,.75),1361px 177px rgba(255,255,255,.75),1621px 948px rgba(255,255,255,.75),1644px 1522px rgba(255,255,255,.75),347px 1484px rgba(255,255,255,.75),650px 348px rgba(255,255,255,.75),520px 56px rgba(255,255,255,.75),619px 1209px rgba(255,255,255,.75),1906px 1651px rgba(255,255,255,.75),598px 1252px rgba(255,255,255,.75),1942px 1346px rgba(255,255,255,.75),1435px 319px rgba(255,255,255,.75),2247px 1122px rgba(255,255,255,.75),536px 43px rgba(255,255,255,.75),58px 1637px rgba(255,255,255,.75),420px 1078px rgba(255,255,255,.75),570px 888px rgba(255,255,255,.75),797px 1691px rgba(255,255,255,.75),864px 57px rgba(255,255,255,.75),1031px 435px rgba(255,255,255,.75),1199px 1026px rgba(255,255,255,.75),985px 1564px rgba(255,255,255,.75),1335px 531px rgba(255,255,255,.75),2229px 858px rgba(255,255,255,.75),536px 124px rgba(255,255,255,.75),1449px 938px rgba(255,255,255,.75),2389px 1669px rgba(255,255,255,.75),2116px 861px rgba(255,255,255,.75),2054px 267px rgba(255,255,255,.75),2178px 310px rgba(255,255,255,.75),2144px 1045px rgba(255,255,255,.75),76px 1787px rgba(255,255,255,.75),1802px 1590px rgba(255,255,255,.75),750px 1246px rgba(255,255,255,.75),16px 1589px rgba(255,255,255,.75),613px 352px rgba(255,255,255,.75),579px 969px rgba(255,255,255,.75),492px 1139px rgba(255,255,255,.75),252px 667px rgba(255,255,255,.75),2123px 1086px rgba(255,255,255,.75),2275px 988px rgba(255,255,255,.75),434px 1147px rgba(255,255,255,.75),232px 508px rgba(255,255,255,.75),783px 567px rgba(255,255,255,.75),172px 1581px rgba(255,255,255,.75),400px 1039px rgba(255,255,255,.75),1852px 1150px rgba(255,255,255,.75),114px 1556px rgba(255,255,255,.75),259px 907px rgba(255,255,255,.75),1333px 1254px rgba(255,255,255,.75),2070px 1241px rgba(255,255,255,.75),2097px 408px rgba(255,255,255,.75),1135px 926px rgba(255,255,255,.75),2081px 1092px rgba(255,255,255,.75),1958px 1039px rgba(255,255,255,.75),1014px 1431px rgba(255,255,255,.75),2143px 1795px rgba(255,255,255,.75),1063px 1145px rgba(255,255,255,.75),829px 1720px rgba(255,255,255,.75),1833px 280px rgba(255,255,255,.75),1706px 249px rgba(255,255,255,.75),1607px 905px rgba(255,255,255,.75),1294px 148px rgba(255,255,255,.75),985px 877px rgba(255,255,255,.75),299px 435px rgba(255,255,255,.75),1240px 1605px rgba(255,255,255,.75),501px 1591px rgba(255,255,255,.75),632px 1466px rgba(255,255,255,.75),1499px 292px rgba(255,255,255,.75),1036px 281px rgba(255,255,255,.75),1915px 449px rgba(255,255,255,.75),385px 815px rgba(255,255,255,.75),1995px 333px rgba(255,255,255,.75),916px 330px rgba(255,255,255,.75),1767px 1055px rgba(255,255,255,.75),1654px 694px rgba(255,255,255,.75),1725px 400px rgba(255,255,255,.75),1460px 652px rgba(255,255,255,.75),377px 1478px rgba(255,255,255,.75),1498px 39px rgba(255,255,255,.75),1384px 1134px rgba(255,255,255,.75),1878px 902px rgba(255,255,255,.75),74px 787px rgba(255,255,255,.75),1357px 1059px rgba(255,255,255,.75),1210px 1049px rgba(255,255,255,.75),263px 231px rgba(255,255,255,.75),936px 1794px rgba(255,255,255,.75),429px 172px rgba(255,255,255,.75),1087px 556px rgba(255,255,255,.75),162px 1595px rgba(255,255,255,.75),743px 553px rgba(255,255,255,.75),530px 1678px rgba(255,255,255,.75),1729px 1739px rgba(255,255,255,.75),1059px 831px rgba(255,255,255,.75),611px 1098px rgba(255,255,255,.75),2108px 1168px rgba(255,255,255,.75),2025px 1434px rgba(255,255,255,.75),1339px 183px rgba(255,255,255,.75),1143px 117px rgba(255,255,255,.75),750px 871px rgba(255,255,255,.75),296px 550px rgba(255,255,255,.75),68px 1299px rgba(255,255,255,.75),362px 1641px rgba(255,255,255,.75),1067px 171px rgba(255,255,255,.75),910px 136px rgba(255,255,255,.75),1083px 1766px rgba(255,255,255,.75),498px 929px rgba(255,255,255,.75),47px 694px rgba(255,255,255,.75),2265px 855px rgba(255,255,255,.75),1097px 1273px rgba(255,255,255,.75)}
+.space .s2{width:2px;height:2px;box-shadow:529px 88px #fff,2158px 1453px #fff,976px 224px #fff,661px 536px #fff,206px 370px #fff,826px 638px #fff,1249px 1087px #fff,843px 593px #fff,1825px 1024px #fff,728px 554px #fff,1421px 1645px #fff,74px 512px #fff,151px 31px #fff,75px 1501px #fff,2071px 1128px #fff,776px 1053px #fff,1944px 503px #fff,1831px 217px #fff,1770px 1344px #fff,2027px 1118px #fff,1610px 1037px #fff,1260px 1408px #fff,881px 470px #fff,1403px 406px #fff,572px 828px #fff,1423px 111px #fff,531px 29px #fff,289px 1280px #fff,1046px 882px #fff,668px 113px #fff,346px 1362px #fff,1560px 1782px #fff,2072px 1373px #fff,1154px 1226px #fff,992px 1418px #fff,1200px 92px #fff,1881px 379px #fff,645px 550px #fff,1826px 7px #fff,1078px 745px #fff,1347px 1120px #fff,1325px 500px #fff,141px 633px #fff,892px 730px #fff,749px 2px #fff,1373px 781px #fff,343px 972px #fff,1142px 1029px #fff,823px 508px #fff,2067px 1589px #fff,20px 186px #fff,1082px 1673px #fff,367px 294px #fff,1636px 1201px #fff,170px 806px #fff,92px 613px #fff,1246px 1289px #fff,953px 173px #fff,2398px 1083px #fff,635px 1346px #fff,1595px 1565px #fff,1335px 1475px #fff,2024px 306px #fff,1163px 1483px #fff,592px 89px #fff,2101px 1284px #fff,1758px 1502px #fff,2070px 285px #fff,2145px 1541px #fff,2065px 1164px #fff,65px 1692px #fff,2392px 1634px #fff,941px 174px #fff,127px 85px #fff,545px 1304px #fff,1477px 214px #fff,1542px 1711px #fff,1848px 1143px #fff,207px 1285px #fff,77px 1282px #fff,2176px 1394px #fff,1001px 1002px #fff,1080px 6px #fff,1871px 1633px #fff,287px 1532px #fff,2060px 1096px #fff,376px 1350px #fff,2154px 135px #fff,1940px 516px #fff,304px 1732px #fff;animation:tw 5s ease-in-out infinite alternate}
+.space .s3{width:3px;height:3px;box-shadow:485px 1124px 0 0 #c4b5fd,816px 638px 0 0 #fff,351px 968px 0 0 #ccfbf1,71px 593px 0 0 #fff,1879px 156px 0 0 #a5f3fc,2075px 920px 0 0 #c4b5fd,1100px 792px 0 0 #c4b5fd,859px 431px 0 0 #c4b5fd,305px 1190px 0 0 #fff,369px 290px 0 0 #a5f3fc,2146px 536px 0 0 #fff,1472px 271px 0 0 #fff,2083px 572px 0 0 #ccfbf1,461px 1440px 0 0 #ccfbf1,1495px 473px 0 0 #c4b5fd,2039px 1794px 0 0 #fff,1991px 807px 0 0 #c4b5fd,101px 325px 0 0 #fff,14px 1006px 0 0 #ccfbf1,1846px 830px 0 0 #ccfbf1,1236px 1489px 0 0 #c4b5fd,576px 852px 0 0 #fff,1408px 770px 0 0 #fff,1294px 247px 0 0 #fff,1357px 3px 0 0 #c4b5fd,1329px 1537px 0 0 #fff,1385px 1718px 0 0 #c4b5fd,1631px 245px 0 0 #c4b5fd;filter:drop-shadow(0 0 4px #fff);animation:tw 7s ease-in-out infinite alternate-reverse}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.space .neb,.space .s2,.space .s3{animation:none}}
+.hero{background:radial-gradient(520px 520px at 92% 8%,rgba(45,212,191,.32),rgba(45,212,191,.06) 45%,transparent 70%)!important;background-image:radial-gradient(520px 520px at 92% 8%,rgba(45,212,191,.32),rgba(45,212,191,.06) 45%,transparent 70%)!important}
+.band,.appsec{background:linear-gradient(180deg,rgba(30,20,70,.35),rgba(10,10,30,.25))!important;border-block:1px solid var(--line)}
+.nav{background:rgba(6,7,20,.72)!important;border-bottom:1px solid var(--line)}
+.announce,:root[data-theme="dark"] .announce{background:rgba(20,14,48,.85)!important;border-bottom:1px solid var(--line)}
+.kicker{color:var(--violet)!important}
+h1,h2{color:#fff;text-shadow:0 0 30px rgba(167,139,250,.25)}
+.hero h1 .hl{background:linear-gradient(90deg,#2dd4bf,#99f6e4 55%,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px rgba(45,212,191,.35))}
+.pill{background:rgba(124,58,237,.16)!important;border:1px solid rgba(167,139,250,.4)!important;color:#ede9fe!important}
+.btn-secondary{background:rgba(255,255,255,.06)!important;border:1px solid rgba(190,170,255,.35)!important;color:#fff!important}
+.plan-pro .btn-secondary{background:linear-gradient(90deg,#2dd4bf,#5eead4)!important;border:0!important;color:#111!important}
+.plan,.app-tiles li,.c-box,.faq details,.promises li,.web,.slide,.calc,.getting,.flow li,.web-mock,.guarantee{border-color:var(--line)!important}
+.plan:not(.plan-pro):not(.pop){background:linear-gradient(180deg,rgba(40,30,90,.45),rgba(14,14,34,.85))!important}
+.plan.pop{background:linear-gradient(180deg,rgba(45,212,191,.16),rgba(40,20,70,.55) 45%,rgba(14,14,34,.9))!important}
+.f-ic{background:linear-gradient(140deg,rgba(45,212,191,.22),rgba(124,58,237,.22))!important}
+.app-phone{box-shadow:0 0 0 7px #14122b,0 0 0 8px rgba(190,170,255,.18),0 40px 100px -20px rgba(124,58,237,.55),0 30px 80px -30px rgba(45,212,191,.5)!important}
+.c-main{background:linear-gradient(160deg,rgba(45,212,191,.18),rgba(124,58,237,.18) 60%,rgba(14,14,34,.9))!important}
+.cta{background:radial-gradient(600px 300px at 50% 0%,rgba(45,212,191,.3),transparent 70%),radial-gradient(500px 300px at 10% 100%,rgba(124,58,237,.35),transparent 70%),rgba(12,10,32,.9)!important;border:1px solid var(--line)}
+footer{background:rgba(6,7,20,.6)}
+.callbar{background:rgba(6,7,20,.85)!important;backdrop-filter:blur(8px)}
+</style>
+<style id="teal-brand">
+/* Ardeon brand color: Cosmic Teal #2dd4bf (Chris chose Dec 4 2026). Dark text on teal buttons. */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--brand:#2dd4bf;--brand-hover:#5eead4;--brand-soft:rgba(45,212,191,.12);--on-brand:#042f2e}
+.btn-primary,.plan .tag,.tag,.cta .btn-primary,.plan-pro .btn-secondary,.mock-hero em,.ap-top span,.btn-pop,.nav .btn,.mock-btn{color:#042f2e!important}
+</style><style id="subtle-space">
+/* Subtle space (Dec 4): calmer nebula, solid teal headline word, clean cards. Radiant keeps the bold planet look. */
+.space .neb{opacity:.6}
+.space .s1{opacity:.55}.space .s2{opacity:.5;animation:none}.space .s3{opacity:.6;animation:none}
+h1,h2{text-shadow:none!important}
+.hero h1 .hl{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--brand)!important;filter:none!important}
+.kicker{color:var(--brand)!important}
+.pill{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.18)!important}
+.plan:not(.plan-pro):not(.pop){background:rgba(14,16,34,.88)!important}
+.plan.pop{background:linear-gradient(180deg,rgba(45,212,191,.10),rgba(14,16,34,.92) 40%)!important}
+.band,.appsec{background:rgba(10,12,28,.55)!important}
+</style><style id="calm">
+/* Calm pass (Dec 5, Chris: "too glowy"): no glows on text, buttons or cards; plain soft shadows; nebula dimmed. Growth keeps its teal border so it still stands out. */
+.space .neb{opacity:.28!important;animation:none!important}
+.space .s1{opacity:.35!important}.space .s2{opacity:.3!important}.space .s3{opacity:.3!important}
+.hero{background:radial-gradient(520px 520px at 92% 8%,rgba(45,212,191,.10),transparent 70%)!important;background-image:radial-gradient(520px 520px at 92% 8%,rgba(45,212,191,.10),transparent 70%)!important}
+h1,h2,h3,.hero h1 .hl,.price b,.plan.pop .price b,.plan-pro .price b,.calc-out b{text-shadow:none!important}
+.plan-pro .radiant{filter:none!important}
+.btn-primary,.btn-primary:hover,.btn-pop,.btn-pop:hover,.f-ic,.getting li span,.flow-ic.good,.plan .tag,.plan.pop .tag,.plan-pro .tag,.plan-pro .btn-secondary,.ap-reply i{box-shadow:0 2px 8px rgba(0,0,0,.35)!important}
+.btn-primary:hover,.btn-pop:hover{transform:none!important}
+.plan.pop{box-shadow:0 14px 34px -18px rgba(0,0,0,.8)!important;background:rgba(14,16,34,.92)!important}
+.plan-pro{box-shadow:0 14px 34px -18px rgba(0,0,0,.8)!important}
+.plan-pro::after{opacity:.35}
+.plan-pro::before{opacity:.6;animation:none!important}
+.app-phone{box-shadow:0 0 0 7px #14122b,0 0 0 8px rgba(255,255,255,.10),0 30px 60px -24px rgba(0,0,0,.9)!important}
+.c-main{box-shadow:none!important;background:rgba(14,16,34,.92)!important}
+.mock-ping{box-shadow:0 18px 40px -12px rgba(0,0,0,.8)!important}
+.mock-ping i{box-shadow:none!important}
+.demo video{box-shadow:0 20px 50px -24px rgba(0,0,0,.9)!important;border-color:var(--line)!important}
+.vplay span{box-shadow:0 0 0 8px rgba(45,212,191,.14),0 10px 24px -8px rgba(0,0,0,.7)!important}
+.cta{background:radial-gradient(600px 300px at 50% 0%,rgba(45,212,191,.10),transparent 70%),rgba(12,10,32,.9)!important}
+.calc-out{background:rgba(14,16,34,.92)!important}
+.kicker{background:rgba(45,212,191,.08)!important;border-color:rgba(45,212,191,.25)!important}
+.hero .checks li{background:rgba(255,255,255,.04)!important;border-color:rgba(255,255,255,.16)!important}
+</style><style id="bright">
+/* Readability pass (Dec 5, Chris: calm version "too dark and hard to read"): lighter navy, brighter text, lighter cards, a bit of nebula color back. Still no glows. */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--bg:#0d1126;--ink:#ffffff;--body:#eef0f7;--muted:#cfd3e4;--line:rgba(255,255,255,.2);--card:#171c38}
+html{background:#0d1126!important}
+.space .neb{opacity:.55!important}
+.space .s1{opacity:.5!important}.space .s2{opacity:.45!important}.space .s3{opacity:.45!important}
+.hero{background:radial-gradient(620px 520px at 90% 8%,rgba(45,212,191,.14),transparent 70%)!important;background-image:radial-gradient(620px 520px at 90% 8%,rgba(45,212,191,.14),transparent 70%)!important}
+.plan:not(.plan-pro):not(.pop),.plan.pop,.c-main,.calc-out,.calc,.app-tiles li,.c-box,.faq details,.promises li,.feature,.flow li,.getting,.getting li,.web,.slide,.web-mock,.guarantee{background:#171c38!important}
+.band,.appsec{background:rgba(23,28,60,.55)!important}
+.cta{background:radial-gradient(600px 300px at 50% 0%,rgba(45,212,191,.12),transparent 70%),#151a36!important}
+.nav{background:rgba(13,17,38,.88)!important}
+p,li{color:var(--body)}
+.muted,.fine,.sub{color:var(--muted)!important}
+</style></head>
+<body><div class="space" aria-hidden="true"><i class="neb"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html"><svg class="logo-svg" viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0b0c1a"/><g transform="translate(50 50) scale(.86) translate(-50 -50)"><ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="#2dd4bf" stroke-width="3.2" transform="rotate(-22 50 57)"/><path d="M18,90 L50,16 L82,90" fill="none" stroke="#0b0c1a" stroke-width="17" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klg)"/><clipPath id="klg"><rect x="0" y="0" width="100" height="82"/></clipPath><path d="M18,90 L50,16 L82,90" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klg)"/><clipPath id="flg"><rect x="0" y="57" width="100" height="43"/></clipPath><ellipse cx="50" cy="57" rx="43" ry="12.5" fill="none" stroke="#2dd4bf" stroke-width="3.2" transform="rotate(-22 50 57)" clip-path="url(#flg)"/><circle cx="88.11" cy="47.30" r="4.96" fill="#2dd4bf"/></g></svg><span class="wm">ARDEON<i>SYSTEMS</i></span></a>
+    <a class="nav-phone" href="sms:+15309997593">Text (530) 999-7593</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="pill"><span class="dot"></span><span>Payment received · Website only</span></span>
+    <h1>You're in. Let's build your website!</h1>
+    <p class="sub">One quick step: tell us about your business below. We build your site from your answers, your Google listing and your photos. Stripe is emailing you a receipt.</p>
+  </div>
+  <section class="card line" aria-labelledby="s0">
+    <h2 id="s0">Save my number</h2>
+    <p class="note">This is my client line, just for paying clients. Text me here any time you have a question or want your monthly edit.</p>
+    <p class="bignum"><a href="sms:+15309997593">(530) 999-7593</a></p>
+    <div class="linebtns"><a class="btn" href="ardeon-client-line.vcf">Add to my contacts</a><a class="btn ghost" href="sms:+15309997593">Text Chris</a><a class="btn ghost" href="mailto:chris@ardeonsystems.com">Email Chris</a></div>
+  </section>
+  <section class="card" aria-labelledby="s1">
+    <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
+    <p class="note">About 5 minutes. Questions with a <span class="req">*</span> are needed to start. Not sure about one? Type "not sure."</p>
+    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers and we're starting on your site. We'll text or email you a private preview link when it's ready.</div>
+    <form name="website-info" id="web-form" method="POST" action="/website-welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="form-name" value="website-info">
+      <input type="hidden" name="plan" value="website">
+      <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+      <div class="group">
+        <h3>About you</h3>
+        <div class="two">
+          <label>Your name <span class="req">*</span><input name="owner-name" autocomplete="name" required></label>
+          <label>Your cell phone <span class="req">*</span><input name="cell" type="tel" autocomplete="tel" required></label>
+        </div>
+        <label>Your email <span class="req">*</span><input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div class="group">
+        <h3>Your business</h3>
+        <label>Business name customers know <span class="req">*</span><input name="business-name" autocomplete="organization" required></label>
+        <div class="two">
+          <label>Phone number for your website <span class="req">*</span> <span>The number customers should call</span><input name="site-phone" type="tel" required></label>
+          <label>Business hours <span class="req">*</span><input name="hours" placeholder="e.g. Mon to Fri 7 to 5" required></label>
+        </div>
+        <label>Towns or area you serve <span class="req">*</span><input name="towns" required></label>
+        <label>Main services you offer <span class="req">*</span><textarea name="services" required></textarea></label>
+        <label>What makes you different? <span>Optional. Family owned? Fast? Years in business? Licensed and insured?</span><textarea name="different"></textarea></label>
+        <label>License number <span>Optional. Only if you want it on your site.</span><input name="license"></label>
+        <label>Your Google listing <span class="req">*</span> <span>Paste the link, or type your business name and town as it shows on Google. No listing yet? Type "none" and we'll help you make one.</span><input name="google-listing" required></label>
+        <label>Facebook page <span>Optional</span><input name="facebook"></label>
+      </div>
+      <div class="group">
+        <h3>Your website</h3>
+        <label>Email for "Request a time" form requests <span class="req">*</span> <span>Each request from your website goes to this email</span><input name="form-email" id="form-email" type="email" required></label>
+        <fieldset>
+          <legend>Pages you want (up to 5) <span>We'll suggest the rest if you're not sure</span></legend>
+          <div class="choices" id="pages">
+            <label class="choice"><input type="checkbox" name="pages" value="Home" checked> Home</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Services" checked> Services</label>
+            <label class="choice"><input type="checkbox" name="pages" value="About" checked> About</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Photos of our work"> Photos of our work</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Contact / Request a time" checked> Contact / Request a time</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Reviews"> Reviews</label>
+            <label class="choice"><input type="checkbox" name="pages" value="Service area"> Service area</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Do you already own a web address (like smithplumbing.com)? <span class="req">*</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="has-domain" value="Yes" required> Yes</label>
+            <label class="choice"><input type="radio" name="has-domain" value="No"> No</label>
+            <label class="choice"><input type="radio" name="has-domain" value="Not sure"> Not sure</label>
+          </div>
+        </fieldset>
+        <div class="hidden" id="domain-yes">
+          <div class="two">
+            <label>Which web address? <span class="req">*</span><input name="domain" id="domain" placeholder="smithplumbing.com"></label>
+            <label>Where did you buy it? <span class="req">*</span> <span>GoDaddy, Squarespace, Wix, Namecheap... "not sure" is OK</span><input name="domain-where" id="domain-where"></label>
+          </div>
+        </div>
+        <p class="note hidden" id="domain-no">No problem. You'll buy one in your own name (usually about $12 a year), so it's always yours. We'll send you simple steps, or walk you through it. Have a name in mind? Put it in the notes below.</p>
+        <label>Favorite Google reviews to show <span>Optional. Paste up to 3, or leave blank and we'll pick from your Google page.</span><textarea name="reviews"></textarea></label>
+      </div>
+      <div class="group">
+        <h3>Logo and photos</h3>
+        <label>Your logo <span>Optional. A picture file. No logo? Leave it blank and we'll use your business name.</span><input type="file" name="logo" id="logo" accept="image/*"></label>
+        <label>Photos of your work <span>Up to 8. Job photos, your truck, your team. We shrink them before sending, so big phone photos are fine.</span><input type="file" id="photos" accept="image/*" multiple></label>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="hidden"><input type="file" name="photo-1"><input type="file" name="photo-2"><input type="file" name="photo-3"><input type="file" name="photo-4"><input type="file" name="photo-5"><input type="file" name="photo-6"><input type="file" name="photo-7"><input type="file" name="photo-8"></div>
+        <p class="note">More photos, or trouble uploading? Text them to <a href="sms:+15309997593">(530) 999-7593</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
+      </div>
+      <div class="group">
+        <label>Anything else we should know? <span>Colors you like, websites you like, things to avoid</span><textarea name="other-notes"></textarea></label>
+      </div>
+      <p class="err hidden" id="form-err" role="alert"></p>
+      <button class="btn" type="submit" id="send-btn">Send my answers</button>
+    </form>
+  </section>
+  <section class="card" aria-labelledby="s3">
+    <h2 id="s3">What happens next</h2>
+    <ol class="timeline">
+      <li><b>We build your site</b><span>From your answers, your Google listing and your photos.</span></li>
+      <li><b>You see a private preview</b><span>We text or email you a link. Send us your changes in one list. You get 2 rounds of changes.</span></li>
+      <li><b>We connect your web address</b><span>Your web address gets pointed at your new site. It takes a few minutes, and we walk you through it or do it with you.</span></li>
+      <li><b>Live, then Google</b><span>We check it on a phone and a computer, tell you it's live, then set up your Google Business Profile and basic Google search setup.</span></li>
+      <li><b>Every month</b><span>$25 hosting is charged on its own. Text us for your 1 small edit a month.</span></li>
+    </ol>
+    <p class="note">Questions any time: text <a href="sms:+15309997593">(530) 999-7593</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Ardeon Systems · <a href="privacy.html">Privacy</a> · <a href="agreement.html?plan=website">Client agreement</a></div>
+</footer>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var form = $("web-form"), DONE_KEY = "ardeon-website-sent", MAX = 8, photos = [];
+  var q = new URLSearchParams(location.search), sentBefore = false;
+  try { sentBefore = localStorage.getItem(DONE_KEY) === "1"; } catch(e) {}
+  function markDone(){ form.classList.add("hidden"); $("thanks").classList.remove("hidden"); try { localStorage.setItem(DONE_KEY, "1"); } catch(e) {} }
+  if (q.get("sent") === "1" || sentBefore) markDone();
+  // Form email defaults to their own email
+  form.email.addEventListener("change", function(){ if (!$("form-email").value) $("form-email").value = this.value; });
+  // Domain yes/no
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="has-domain"]'), function(r){
+    r.addEventListener("change", function(){
+      var yes = form["has-domain"].value === "Yes";
+      $("domain-yes").classList.toggle("hidden", !yes); $("domain-no").classList.toggle("hidden", form["has-domain"].value !== "No");
+      $("domain").required = yes; $("domain-where").required = yes;
+    });
+  });
+  // Up to 5 pages
+  var boxes = form.querySelectorAll('input[name="pages"]');
+  Array.prototype.forEach.call(boxes, function(b){ b.addEventListener("change", function(){
+    var n = form.querySelectorAll('input[name="pages"]:checked').length;
+    if (n > 5) { this.checked = false; fail("Up to 5 pages. Untick one first.", null); } else $("form-err").classList.add("hidden");
+  }); });
+  // Shrink a photo to max 1600 px JPEG so 8 photos fit Netlify's 8 MB form limit
+  function shrink(file, max){
+    return new Promise(function(ok){
+      if (!/^image\//.test(file.type) || /svg/.test(file.type)) return ok(file);
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        var s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob(function(b){ ok(b ? new File([b], file.name.replace(/\.\w+$/, "") + ".jpg", {type:"image/jpeg"}) : file); }, "image/jpeg", 0.8);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); ok(file); };
+      img.src = url;
+    });
+  }
+  $("photos").addEventListener("change", function(){
+    var files = Array.prototype.slice.call(this.files, 0, MAX);
+    if (this.files.length > MAX) fail("We took the first 8 photos. Text or email us the rest.", null);
+    Promise.all(files.map(function(f){ return shrink(f, 1600); })).then(function(out){
+      photos = out; var t = $("thumbs"); t.innerHTML = "";
+      out.forEach(function(f){ var i = document.createElement("img"); i.alt = ""; i.src = URL.createObjectURL(f); t.appendChild(i); });
+    });
+  });
+  function fail(msg, el){
+    var err = $("form-err"); err.textContent = msg; err.classList.remove("hidden");
+    var box = el && el.closest("label, fieldset");
+    if (box) box.parentNode.insertBefore(err, box); else $("send-btn").parentNode.insertBefore(err, $("send-btn"));
+    if (el) el.focus({preventScroll:true});
+    (box || err).scrollIntoView({block:"center"});
+  }
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    $("form-err").classList.add("hidden");
+    var bad = Array.prototype.find.call(form.elements, function(el){ return el.willValidate && !el.checkValidity(); });
+    if (bad) {
+      var box = bad.type === "radio" ? bad.closest("fieldset") : bad.closest("label, fieldset");
+      var label = box ? (box.querySelector("legend") || box).firstChild.textContent.trim() : "a question";
+      return fail('Please answer this one: "' + label + '"', bad);
+    }
+    var btn = $("send-btn"); btn.disabled = true; btn.textContent = "Sending...";
+    var logo = $("logo").files[0];
+    (logo ? shrink(logo, 1200) : Promise.resolve(null)).then(function(lg){
+      var data = new FormData(form);
+      data.set("pages", Array.prototype.map.call(form.querySelectorAll('input[name="pages"]:checked'), function(b){ return b.value; }).join(", "));
+      data.delete("logo"); if (lg) data.append("logo", lg);
+      for (var i = 1; i <= MAX; i++) data.delete("photo-" + i);
+      photos.forEach(function(f, i){ data.append("photo-" + (i + 1), f); });
+      return fetch("/", {method:"POST", body:data});
+    }).then(function(r){ if (!r.ok) throw new Error(r.status); markDone(); window.scrollTo({top:0, behavior:"smooth"}); })
+      .catch(function(){
+        btn.disabled = false; btn.textContent = "Send my answers";
+        fail("Something went wrong sending your answers. Please try again, or try with fewer photos. Still stuck? Text (530) 999-7593 or email chris@ardeonsystems.com.");
+      });
+  });
+})();
+</script>
+</body>
+</html>

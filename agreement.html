@@ -451,8 +451,9 @@ p,li{color:var(--body)}
       <a href="?plan=starter" data-plan="starter">Starter</a>
       <a href="?plan=growth" data-plan="growth">Growth</a>
       <a href="?plan=pro" data-plan="pro">Pro</a>
+      <a href="?plan=website" data-plan="website">Website only</a>
     </div>
-    <div class="planpick" role="group" aria-label="Choose how to pay">
+    <div class="planpick" id="billing-pick" role="group" aria-label="Choose how to pay">
       <a href="?billing=monthly" data-billing="monthly">Monthly</a>
       <a href="?billing=yearly" data-billing="yearly">Yearly (save 15%)</a>
     </div>
@@ -463,12 +464,13 @@ p,li{color:var(--body)}
 
   <section class="terms" tabindex="0" aria-label="Agreement terms">
     <h2>Ardeon Systems Client Service Agreement</h2>
-    <p class="fine">Version 2.5 · December 14, 2026 · Ardeon Systems was formerly called Northstate Callback · The Pro plan was formerly called Radiant</p>
+    <p class="fine">Version 2.6 · December 14, 2026 · Ardeon Systems was formerly called Northstate Callback · The Pro plan was formerly called Radiant</p>
 
     <h3>1. Who this agreement is between</h3>
     <p>This agreement is between Ardeon Systems, a sole proprietorship based in Redding, California ("we" or "us"), and the business that accepts it ("you" or "Client"). The person accepting confirms they are authorized to sign for the Client's business.</p>
 
     <h3>2. Services</h3>
+    <p><b>Website only package:</b> if you chose Website only, section 13 describes your service and your price, and it replaces sections 2, 3, 4, 4a, 6 and 8a. The rest of this agreement applies to you too.</p>
     <p>We provide the features listed for the plan you choose on this page, set up and managed by us using third-party software. Features can include a business phone number that rings the cell phone you choose, missed-call text-back for calls to that number, a phone app with your customers and messages (a shared inbox), review request messages, a monthly results text, and, on higher plans, a website, web chat, an online time request form and a calendar, estimate follow-ups, and, on the Pro plan, an AI phone receptionist that answers calls you miss (or all calls, if you choose) and takes a message for you. We may change the underlying software or vendors as long as the plan's core features stay substantially the same.</p>
 
     <h3>3. Price, billing and setup</h3>
@@ -539,6 +541,20 @@ p,li{color:var(--body)}
 
     <h3>12. Contact</h3>
     <p>Ardeon Systems · Redding, California · (530) 377-3109 · chris@ardeonsystems.com</p>
+    <h3>13. Website only package</h3>
+    <p>This section applies only if you chose Website only. If anything in this section conflicts with another section, this section wins for your package.</p>
+    <ol>
+      <li><b>What you get.</b> We build a website for your business with up to 5 pages, made to work well on phones. It includes a "Request a time" form that emails each request to the email you choose. We also set up your Google Business Profile (you add us as a manager, and Google may ask you to verify it) and basic Google search setup: page titles and descriptions, a sitemap, and adding your site to Google Search Console. This package does not include a phone number, texting, missed-call text-back, a phone app, chat, review requests, a calendar or any other automation.</li>
+      <li><b>Price.</b> The build fee is $997, paid once when you sign up. Hosting is $25 a month, charged to your card through Stripe on the same day each month, starting on the day you pay. Your first payment is $1,022 ($997 plus your first month of hosting).</li>
+      <li><b>Building your site.</b> We build it from the form you fill out after paying, your Google listing, and the photos and logo you send us. We send you a private preview link. You get 2 rounds of changes before the site goes live. A round is one list of changes you send us at once. More changes after that, or a bigger job such as adding pages beyond 5, are quoted first and only done if you say yes.</li>
+      <li><b>Refund of the build fee.</b> If you cancel before we send you the first preview link, we refund the $997. After we send the first preview, the build fee is not refunded.</li>
+      <li><b>Your web address (domain).</b> You buy and own your web address (usually about $12 a year, paid to the company you buy it from), or use one you already own. We never hold it for you. To put the site live, the web address has to be pointed at our hosting. We walk you through it, or you can give us access to do it.</li>
+      <li><b>Hosting and monthly edit.</b> The $25 a month keeps your site online and covers 1 small edit a month, such as new hours, prices, photos or a few lines of text. Unused edits don't carry over. Text us at (530) 999-7593 or email chris@ardeonsystems.com to ask for one.</li>
+      <li><b>Moving up to Growth.</b> If you move up to the Growth plan within 90 days of paying the build fee, the $997 becomes a credit that pays your Growth bills until it runs out. The $25 hosting stops when Growth starts, because Growth includes a website. Section 4 then applies to your Growth plan.</li>
+      <li><b>Canceling hosting.</b> Hosting is month to month. Either side can cancel with 30 days' written notice (email or text is fine). If a billing date falls within the 30 days, that month is charged as usual and your site stays up to the end of that paid month. There are no cancellation fees. When hosting ends, we take the site offline and, if you ask within 30 days, email you the site's files (pages and photos) for free. Your web address stays yours. If a hosting payment fails, we will contact you. If it is not fixed within 14 days, we may take the site offline until it is paid. If it is still unpaid 30 days after it was due, we may end hosting.</li>
+      <li><b>Your content.</b> Section 7, item 7 (your website content) and section 7a apply to the photos, logos and text you give us.</li>
+      <li><b>No guaranteed results.</b> We don't promise any number of calls, jobs, visitors or a spot on Google.</li>
+    </ol>
   </section>
 
   <section class="agree">
@@ -555,9 +571,11 @@ var STRIPE_LINKS = {
   starter: "https://buy.stripe.com/7sY6oBa2O6n61nDaAyeAg02",
   growth:  "https://buy.stripe.com/6oU5kx8YKcLu8Q5242eAg01",
   pro:     "https://buy.stripe.com/8x23cpej48ve3vLfUSeAg03",
-  "pro-yearly": "https://buy.stripe.com/28E6oBfn85j2eap7omeAg08"
+  "pro-yearly": "https://buy.stripe.com/28E6oBfn85j2eap7omeAg08",
+  website: "" // Website only: $997 one time + $25/month. Paste the Stripe link here once Chris OKs it.
 };
 var PLANS = {
+  website: ["Website only","$997 + $25/month","A website built for you, up to 5 pages, with a \"Request a time\" form that emails you, Google Business Profile setup and basic Google search setup. 2 rounds of changes. $25 a month covers hosting and 1 small edit a month. No app or automation. Your first payment is $1,022."],
   starter: ["Starter plan","$197/month","Missed-call text-back, a phone app with all your customers where you can text them, a review request after each job you mark done, and a monthly results text."],
   growth:  ["Growth plan","$297/month","Everything in Starter, plus a website built for you, website chat, a \"request a time\" form, a calendar in the app with reminder texts, and estimate follow-ups."],
   "starter-yearly": ["Starter plan, yearly","$2,009/year","Missed-call text-back, a phone app with all your customers where you can text them, a review request after each job you mark done, and a monthly results text. Paid once up front for 12 months. That works out to $167.42 a month (15% off, saves $355)."],
@@ -570,11 +588,12 @@ var PLANS = {
   var base = (q.get("plan") || "growth").toLowerCase().replace(/-yearly$/,"");
   var billing = (q.get("billing") || (/-yearly$/i.test(q.get("plan")||"") ? "yearly" : "monthly")).toLowerCase();
   if (!PLANS[base]) base = "growth";
-  if (billing !== "yearly") billing = "monthly";
+  if (billing !== "yearly" || base === "website") billing = "monthly";
   var plan = billing === "yearly" ? base + "-yearly" : base;
   document.querySelectorAll(".planpick a[data-plan]").forEach(function(a){ a.href = "?plan=" + a.dataset.plan + "&billing=" + billing; if (a.dataset.plan === base) a.setAttribute("aria-current","true"); });
   var inv = q.get("invite") ? "&invite=" + encodeURIComponent(q.get("invite")) : "";
   document.querySelectorAll(".planpick a[data-billing]").forEach(function(a){ a.href = "?plan=" + base + "&billing=" + a.dataset.billing + inv; if (a.dataset.billing === billing) a.setAttribute("aria-current","true"); });
+  if (base === "website") { document.getElementById("billing-pick").style.display = "none"; document.getElementById("plan-term").textContent = "$997 build fee paid once, then $25 a month for hosting. Hosting is month to month with 30 days' notice. See section 13."; }
   if (billing === "yearly") document.getElementById("plan-term").textContent = "12-month commitment, paid once up front. No refund for leaving early. No setup fee.";
   document.getElementById("plan-name").textContent = PLANS[plan][0];
   document.getElementById("plan-price").textContent = PLANS[plan][1];

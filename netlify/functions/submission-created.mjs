@@ -138,6 +138,29 @@ async function mockupToGhl(data, token, locationId) {
   console.log("GHL mockup lead " + (up.new ? "created" : "updated") + ": " + id);
 }
 
+// ---------- website-only client form ("website-info", website-welcome.html) ----------
+const WEBSITE_FIELDS = [["owner-name", "Owner name"], ["cell", "Owner cell"], ["email", "Email"], ["business-name", "Business name"], ["site-phone", "Phone for website"], ["hours", "Hours"], ["towns", "Area served"], ["services", "Services"], ["different", "What makes them different"], ["license", "License number"], ["google-listing", "Google listing"], ["facebook", "Facebook"], ["form-email", "Request-a-time emails go to"], ["pages", "Pages wanted"], ["has-domain", "Owns a web address"], ["domain", "Web address"], ["domain-where", "Bought it at"], ["reviews", "Favorite reviews"], ["other-notes", "Other notes"]];
+const fileUrl = (v) => (v && typeof v === "object" ? v.url || "" : clean(v));
+export function buildWebsiteNote(data) {
+  const lines = ["Website only: client form answers (website-welcome page)", ""];
+  for (const [key, label] of WEBSITE_FIELDS) { const v = Array.isArray(data[key]) ? data[key].join(", ") : clean(data[key]); if (v) lines.push(label + ": " + v); }
+  const files = ["logo", "photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6", "photo-7", "photo-8"].map((k) => [k, fileUrl(data[k])]).filter(([, u]) => u);
+  if (files.length) lines.push("", "Files (also in Netlify > Forms > website-info): " + files.map(([k]) => k).join(", "));
+  return lines.join("\n");
+}
+async function websiteToGhl(data, token, locationId) {
+  const name = clean(data["owner-name"]); const parts = name.split(/\s+/).filter(Boolean);
+  const c = { locationId, name: name || undefined, firstName: parts[0] || undefined, lastName: parts.length > 1 ? parts.slice(1).join(" ") : undefined,
+    email: clean(data.email) || undefined, phone: toE164(data.cell), companyName: clean(data["business-name"]) || undefined, source: "Website-only welcome form" };
+  Object.keys(c).forEach((k) => c[k] === undefined && delete c[k]);
+  const up = await ghl("/contacts/upsert", token, c);
+  const id = up.contact && up.contact.id;
+  if (!id) return;
+  await ghl("/contacts/" + id + "/tags", token, { tags: ["client", "website-form", "plan-website"] });
+  await ghl("/contacts/" + id + "/notes", token, { body: buildWebsiteNote(data) });
+  console.log("GHL website client " + (up.new ? "created" : "updated") + ": " + id);
+}
+
 export default async (req) => {
   let payload;
   try {
@@ -146,7 +169,7 @@ export default async (req) => {
     return new Response("bad event", { status: 400 });
   }
   const formName = payload && payload.form_name;
-  if (formName !== "setup-info" && formName !== "mockup-request") return new Response("skipped");
+  if (formName !== "setup-info" && formName !== "mockup-request" && formName !== "website-info") return new Response("skipped");
 
   const token = process.env.GHL_TOKEN;
   if (!token) {
@@ -155,6 +178,10 @@ export default async (req) => {
   }
   const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION;
   const data = payload.data || {};
+  if (formName === "website-info") {
+    try { await websiteToGhl(data, token, locationId); } catch (err) { console.log("GHL website copy failed: " + err.message); }
+    return new Response("ok");
+  }
   if (formName === "mockup-request") {
     if (clean(data["company-site"])) return new Response("bot");
     try { await mockupToGhl(data, token, locationId); } catch (err) { console.log("GHL mockup copy failed: " + err.message); }
