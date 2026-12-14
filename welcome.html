@@ -349,6 +349,8 @@ p,li{color:var(--body)}
 </footer>
 
 <script>
+// Website-only clients have their own welcome page (no setup call).
+if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) location.replace("website-welcome.html");
 (function(){
   var BOOKING = "https://api.leadconnectorhq.com/widget/booking/UlN0jTSGOfQhAuJX2lzt";
   var DONE_KEY = "nc-setup-sent";
