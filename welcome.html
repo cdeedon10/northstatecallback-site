@@ -314,7 +314,10 @@ main.lg .btn:disabled{opacity:.6}
           <input type="hidden" name="domain-lookup" id="domain-lookup">
         </div>
         <p class="note hidden" id="domain-unsure">No problem. We'll check for you on the setup call.</p>
-        <p class="note hidden" id="domain-no">No problem. We'll get one for you.</p>
+        <div class="hidden" id="domain-no" style="display:flex;flex-direction:column;gap:14px">
+          <p class="note">No problem. You'll buy one in your own name on your setup call, and we walk you through it. It's usually about $12 a year, paid to the domain company, and it's yours to keep.</p>
+          <label>Any names you'd like? <span>Optional. Give us 1 or 2 ideas, like smithplumbing.com. We'll check which ones are free.</span><input name="domain-ideas" id="domain-ideas" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+        </div>
         </div>
         <label>Favorite Google reviews <span>Optional. Paste 3, or leave blank and we'll pick 3 from your Google page.</span><textarea name="reviews"></textarea></label>
         <h3 style="margin-top:8px">Jobs and your calendar</h3>

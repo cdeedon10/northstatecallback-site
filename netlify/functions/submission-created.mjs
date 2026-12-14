@@ -31,6 +31,7 @@ const FIELDS = [
   ["different", "What makes them different"],
   ["has-domain", "Owns a web address"],
   ["domain", "Web address they own"],
+  ["domain-ideas", "No web address yet: name ideas (owner buys it on the setup call)"],
   ["reviews", "Favorite reviews"],
   ["google-listing", "Google listing (request Manager access)"],
   ["google-email", "Email that runs their Google listing"],
@@ -163,7 +164,7 @@ async function mockupToGhl(data, token, locationId) {
 }
 
 // ---------- website-only client form ("website-info", website-welcome.html) ----------
-const WEBSITE_FIELDS = [["owner-name", "Owner name"], ["cell", "Owner cell"], ["email", "Email"], ["business-name", "Business name"], ["site-phone", "Phone for website"], ["hours", "Hours"], ["address", "Business address"], ["show-address", "Address on site"], ["towns", "Area served"], ["services", "Services"], ["different", "What makes them different"], ["license", "License number"], ["google-listing", "Google listing"], ["facebook", "Facebook"], ["old-website", "Old website"], ["form-email", "Request-a-time emails go to"], ["pages", "Pages wanted"], ["has-domain", "Owns a web address"], ["reviews", "Favorite reviews"], ["other-notes", "Other notes"]];
+const WEBSITE_FIELDS = [["owner-name", "Owner name"], ["cell", "Owner cell"], ["email", "Email"], ["business-name", "Business name"], ["site-phone", "Phone for website"], ["hours", "Hours"], ["address", "Business address"], ["show-address", "Address on site"], ["towns", "Area served"], ["services", "Services"], ["different", "What makes them different"], ["license", "License number"], ["google-listing", "Google listing"], ["facebook", "Facebook"], ["old-website", "Old website"], ["form-email", "Request-a-time emails go to"], ["pages", "Pages wanted"], ["has-domain", "Owns a web address"], ["domain-ideas", "No web address yet: name ideas (owner buys it, we help)"], ["reviews", "Favorite reviews"], ["other-notes", "Other notes"]];
 const fileUrl = (v) => (v && typeof v === "object" ? v.url || "" : clean(v));
 export function buildWebsiteNote(data) {
   const lines = ["Website only: client form answers (website-welcome page)", ""];
