@@ -29,6 +29,7 @@ const FIELDS = [
   ["iphone", "iPhone or Android"],
   ["alert-cell", "Cell for business calls + app"],
   ["different", "What makes them different"],
+  ["has-domain", "Owns a web address"],
   ["domain", "Web address they own"],
   ["reviews", "Favorite reviews"],
   ["google-listing", "Google listing (request Manager access)"],
@@ -81,6 +82,7 @@ export function buildTags(data) {
   if (/-yearly$/.test(plan)) tags.push("billing-yearly");
   // Starter, Growth and Pro: Claude requests Manager access to their Google listing.
   if (names[base] && clean(data["google-listing"]) && !/^none$/i.test(clean(data["google-listing"]))) tags.push("google-access-todo");
+  if (clean(data["has-domain"]) === "Yes") tags.push("domain-access-todo");
   return tags;
 }
 
@@ -90,7 +92,25 @@ export function buildNote(data) {
     const v = clean(data[key]);
     if (v) lines.push(label + ": " + v);
   }
-  return lines.join("\n");
+  return lines.concat(domainLines(data)).join("\n");
+}
+
+// Web address access (both welcome forms). Owner never types a password: they invite
+// ardeonsystems@gmail.com at their domain company, or we do it with them on a call.
+const WHERE_NAMES = { godaddy: "GoDaddy", squarespace: "Squarespace (or Google Domains)", wix: "Wix", namecheap: "Namecheap", porkbun: "Porkbun",
+  cloudflare: "Cloudflare", ionos: "IONOS", networksolutions: "Network Solutions", bluehost: "Bluehost", hostinger: "Hostinger", shopify: "Shopify", other: "Somewhere else", notsure: "Not sure" };
+export function domainLines(data) {
+  if (clean(data["has-domain"]) !== "Yes" || !clean(data.domain)) return [];
+  const where = clean(data["domain-where"]);
+  const access = clean(data["domain-access"]);
+  const out = ["", "WEB ADDRESS ACCESS", "Domain: " + clean(data.domain)];
+  if (where) out.push("Kept at: " + (WHERE_NAMES[where] || where));
+  if (access) out.push("Access: " + access);
+  if (clean(data["domain-who"])) out.push("Set up by (contact them): " + clean(data["domain-who"]));
+  if (clean(data["domain-lookup"])) out.push(clean(data["domain-lookup"]));
+  if (/^Done/.test(access)) out.push("NEXT: accept the invite in ardeonsystems@gmail.com (GoDaddy invites run out in 2 to 3 days).");
+  if (/email on it: (?!none)/.test(clean(data["domain-lookup"]))) out.push("EMAIL RUNS ON THIS DOMAIN: never change MX records.");
+  return out;
 }
 
 async function ghl(path, token, body) {
@@ -143,14 +163,14 @@ async function mockupToGhl(data, token, locationId) {
 }
 
 // ---------- website-only client form ("website-info", website-welcome.html) ----------
-const WEBSITE_FIELDS = [["owner-name", "Owner name"], ["cell", "Owner cell"], ["email", "Email"], ["business-name", "Business name"], ["site-phone", "Phone for website"], ["hours", "Hours"], ["address", "Business address"], ["show-address", "Address on site"], ["towns", "Area served"], ["services", "Services"], ["different", "What makes them different"], ["license", "License number"], ["google-listing", "Google listing"], ["facebook", "Facebook"], ["old-website", "Old website"], ["form-email", "Request-a-time emails go to"], ["pages", "Pages wanted"], ["has-domain", "Owns a web address"], ["domain", "Web address"], ["domain-where", "Bought it at"], ["reviews", "Favorite reviews"], ["other-notes", "Other notes"]];
+const WEBSITE_FIELDS = [["owner-name", "Owner name"], ["cell", "Owner cell"], ["email", "Email"], ["business-name", "Business name"], ["site-phone", "Phone for website"], ["hours", "Hours"], ["address", "Business address"], ["show-address", "Address on site"], ["towns", "Area served"], ["services", "Services"], ["different", "What makes them different"], ["license", "License number"], ["google-listing", "Google listing"], ["facebook", "Facebook"], ["old-website", "Old website"], ["form-email", "Request-a-time emails go to"], ["pages", "Pages wanted"], ["has-domain", "Owns a web address"], ["reviews", "Favorite reviews"], ["other-notes", "Other notes"]];
 const fileUrl = (v) => (v && typeof v === "object" ? v.url || "" : clean(v));
 export function buildWebsiteNote(data) {
   const lines = ["Website only: client form answers (website-welcome page)", ""];
   for (const [key, label] of WEBSITE_FIELDS) { const v = Array.isArray(data[key]) ? data[key].join(", ") : clean(data[key]); if (v) lines.push(label + ": " + v); }
   const files = ["logo", "photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6", "photo-7", "photo-8"].map((k) => [k, fileUrl(data[k])]).filter(([, u]) => u);
   if (files.length) lines.push("", "Files (also in Netlify > Forms > website-info): " + files.map(([k]) => k).join(", "));
-  return lines.join("\n");
+  return lines.concat(domainLines(data)).join("\n");
 }
 async function websiteToGhl(data, token, locationId) {
   const name = clean(data["owner-name"]); const parts = name.split(/\s+/).filter(Boolean);
@@ -160,7 +180,7 @@ async function websiteToGhl(data, token, locationId) {
   const up = await ghl("/contacts/upsert", token, c);
   const id = up.contact && up.contact.id;
   if (!id) return;
-  await ghl("/contacts/" + id + "/tags", token, { tags: ["client", "website-form", "plan-website"] });
+  await ghl("/contacts/" + id + "/tags", token, { tags: ["client", "website-form", "plan-website"].concat(clean(data["has-domain"]) === "Yes" ? ["domain-access-todo"] : []) });
   await ghl("/contacts/" + id + "/notes", token, { body: buildWebsiteNote(data) });
   console.log("GHL website client " + (up.new ? "created" : "updated") + ": " + id);
 }
