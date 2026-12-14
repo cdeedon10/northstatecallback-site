@@ -141,6 +141,25 @@ main.lg > header,main.lg > footer{display:none!important}
 main.lg{background:none!important;background-image:none!important}
 </style>
 <!--/GEN:SKIN-->
+<style>
+/* Easier to read (Chris Dec 14): brighter, bigger text on the welcome pages */
+main.lg{--body:#e4eae8;--muted:#c4cecb;--mut:#c4cecb;font-size:18px;line-height:1.6}
+main.lg h1,main.lg h2{font-weight:500}
+main.lg h2{font-size:1.45rem}
+main.lg .group h3{font-size:1.15rem;font-weight:600;color:#5eead4}
+main.lg .fine,main.lg .sub,main.lg .note,main.lg .muted{color:#c4cecb!important;font-size:1rem!important}
+main.lg .sub{font-size:1.12rem!important;color:#dbe3e1!important}
+main.lg label,main.lg legend{font-size:1.05rem;font-weight:600;color:#f3f6f5}
+main.lg label span,main.lg legend span{font-size:.97rem;color:#c4cecb;line-height:1.45}
+main.lg .choice{font-size:1.02rem;color:#f3f6f5}
+main.lg input,main.lg select,main.lg textarea{font-size:1.05rem!important;border-color:#4a5958!important}
+main.lg input::placeholder,main.lg textarea::placeholder{color:#7f8c8a}
+main.lg ol.timeline span{color:#d3dbd9}
+main.lg .sendbox{border:2px solid #2dd4bf!important;background:rgba(45,212,191,.08)!important;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+main.lg .sendbox b.t{font-size:1.15rem;color:#f3f6f5}
+main.lg .sendbox p{margin:0;color:#dbe3e1}
+main.lg .sendbox .linebtns .btn{min-height:50px}
+</style>
 </head>
 <body>
 <!--GEN:HEADER--><header class="top">
@@ -302,7 +321,11 @@ main.lg .btn:disabled{opacity:.6}
         <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">Customers can't book into your calendar. Your website gets a "Request a time" form. You confirm by text or call, then add the job to your calendar in the app, and the customer gets a reminder text. Want customers to book online instead? Just tell us on the setup call.</p>
         <label>What days and hours do you take jobs? <span>Example: Mon to Fri, 8 AM to 4 PM</span><input name="booking-hours" id="booking-hours"></label>
         <label>About how long does a typical job take? <span>Example: about 2 hours, or half a day</span><input name="job-length" id="job-length"></label>
-        <p class="note">Photos: text or email your logo and 5 to 10 job photos to us at <a href="sms:+15309997593">(530) 999-7593</a> or <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
+        <div class="sendbox">
+          <b class="t">Send us your logo and 5 to 10 job photos</b>
+          <p>We use them on your new website. Job photos, your truck, your team. Phone photos are fine.</p>
+          <div class="linebtns"><a class="btn" href="sms:+15309997593">Text photos to (530) 999-7593</a><a class="btn ghost" href="mailto:chris@ardeonsystems.com?subject=Logo%20and%20job%20photos">Email photos</a></div>
+        </div>
       </div>
 
       <div class="group">
