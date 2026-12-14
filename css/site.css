@@ -112,6 +112,9 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .plan ul{list-style:none;margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;flex:1}
 .plan li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:.97rem;line-height:1.45;color:var(--ink)}
 .plan li::before{content:"";width:16px;height:16px;margin-top:2px;border-radius:50%;background:rgba(45,212,191,.14) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%235eead4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plan .rec.out{color:var(--teal);background:transparent;border:1px solid rgba(94,234,212,.55)}
+.plan.top{border-color:rgba(94,234,212,.35);background:linear-gradient(180deg,#141c1d,#0e1314)}
+.plan.top::before{content:"";position:absolute;left:30px;right:30px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
 .plan .yr{font-size:.86rem;color:var(--ink3);margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
 .plan .btn{margin-top:16px;width:100%}
 /* Growth stands out: a little bigger and raised, like it's being hovered */

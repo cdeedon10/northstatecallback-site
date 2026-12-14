@@ -304,7 +304,7 @@ p,li{color:var(--body)}
       </div>
 
       <div class="group" id="growth-group">
-        <h3>Your new website <span id="growth-note" style="font-weight:400;color:var(--muted);font-size:.88rem">(Growth and Radiant plans only. On Starter? Skip this part.)</span></h3>
+        <h3>Your new website <span id="growth-note" style="font-weight:400;color:var(--muted);font-size:.88rem">(Growth and Pro plans only. On Starter? Skip this part.)</span></h3>
         <label>What makes you different? <span>A sentence or two. Family owned? Fast? Fair prices? Years in business?</span><textarea name="different" id="different"></textarea></label>
         <label>Do you own a web address (like smithplumbing.com)? <span>If yes, which one, and where you bought it (GoDaddy, Google, Wix...). If no, type "no" and we'll buy one for you.</span><input name="domain" id="domain"></label>
         <label>Favorite Google reviews <span>Optional. Paste 3, or leave blank and we'll pick 3 from your Google page.</span><textarea name="reviews"></textarea></label>
@@ -354,7 +354,7 @@ p,li{color:var(--body)}
   var DONE_KEY = "nc-setup-sent";
   var $ = function(id){ return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
-  var names = {starter:"Starter plan", growth:"Growth plan", pro:"Radiant plan", "starter-yearly":"Starter plan (yearly)", "growth-yearly":"Growth plan (yearly)", "pro-yearly":"Radiant plan (yearly)"};
+  var names = {starter:"Starter plan", growth:"Growth plan", pro:"Pro plan", "starter-yearly":"Starter plan (yearly)", "growth-yearly":"Growth plan (yearly)", "pro-yearly":"Pro plan (yearly)"};
   var plan = (q.get("plan") || "").toLowerCase();
   var form = $("setup-form");
   if (names[plan]) {
@@ -364,7 +364,7 @@ p,li{color:var(--body)}
   }
   form.action = "/welcome.html?sent=1" + (plan ? "&plan=" + encodeURIComponent(plan) : "");
 
-  // Website + booking questions: Growth and Radiant (key "pro"). Unknown plan: show them, marked optional.
+  // Website + booking questions: Growth and Pro (key "pro"). Unknown plan: show them, marked optional.
   var isGrowth = /^(growth|pro)/.test(plan);
   if (plan && !isGrowth) $("growth-group").classList.add("hidden");
   if (isGrowth) {
@@ -375,7 +375,7 @@ p,li{color:var(--body)}
     ["booking-hours","job-length"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
   }
 
-  // AI receptionist question: Radiant only (key "pro").
+  // AI receptionist question: Pro only (key "pro").
   if (/^pro/.test(plan)) { $("radiant-group").classList.remove("hidden"); $("ai-answer-1").required = true; }
 
   $("no-ein").addEventListener("change", function(){
