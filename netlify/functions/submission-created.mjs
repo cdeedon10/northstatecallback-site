@@ -139,7 +139,7 @@ async function mockupToGhl(data, token, locationId) {
 }
 
 // ---------- website-only client form ("website-info", website-welcome.html) ----------
-const WEBSITE_FIELDS = [["owner-name", "Owner name"], ["cell", "Owner cell"], ["email", "Email"], ["business-name", "Business name"], ["site-phone", "Phone for website"], ["hours", "Hours"], ["towns", "Area served"], ["services", "Services"], ["different", "What makes them different"], ["license", "License number"], ["google-listing", "Google listing"], ["facebook", "Facebook"], ["form-email", "Request-a-time emails go to"], ["pages", "Pages wanted"], ["has-domain", "Owns a web address"], ["domain", "Web address"], ["domain-where", "Bought it at"], ["reviews", "Favorite reviews"], ["other-notes", "Other notes"]];
+const WEBSITE_FIELDS = [["owner-name", "Owner name"], ["cell", "Owner cell"], ["email", "Email"], ["business-name", "Business name"], ["site-phone", "Phone for website"], ["hours", "Hours"], ["address", "Business address"], ["show-address", "Address on site"], ["towns", "Area served"], ["services", "Services"], ["different", "What makes them different"], ["license", "License number"], ["google-listing", "Google listing"], ["facebook", "Facebook"], ["old-website", "Old website"], ["form-email", "Request-a-time emails go to"], ["pages", "Pages wanted"], ["has-domain", "Owns a web address"], ["domain", "Web address"], ["domain-where", "Bought it at"], ["reviews", "Favorite reviews"], ["other-notes", "Other notes"]];
 const fileUrl = (v) => (v && typeof v === "object" ? v.url || "" : clean(v));
 export function buildWebsiteNote(data) {
   const lines = ["Website only: client form answers (website-welcome page)", ""];
@@ -151,7 +151,7 @@ export function buildWebsiteNote(data) {
 async function websiteToGhl(data, token, locationId) {
   const name = clean(data["owner-name"]); const parts = name.split(/\s+/).filter(Boolean);
   const c = { locationId, name: name || undefined, firstName: parts[0] || undefined, lastName: parts.length > 1 ? parts.slice(1).join(" ") : undefined,
-    email: clean(data.email) || undefined, phone: toE164(data.cell), companyName: clean(data["business-name"]) || undefined, source: "Website-only welcome form" };
+    email: clean(data.email) || undefined, phone: toE164(data.cell), companyName: clean(data["business-name"]) || undefined, address1: clean(data.address) || undefined, source: "Website-only welcome form" };
   Object.keys(c).forEach((k) => c[k] === undefined && delete c[k]);
   const up = await ghl("/contacts/upsert", token, c);
   const id = up.contact && up.contact.id;
