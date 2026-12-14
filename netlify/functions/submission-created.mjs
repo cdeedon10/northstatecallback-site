@@ -3,6 +3,8 @@
 // contact in GoHighLevel, then adds a note with all their answers.
 // The GHL token lives ONLY in Netlify's environment variables (GHL_TOKEN). Never put it in this repo.
 
+import { doneKeys, markDone, openStore } from "../lib/welcome-done.mjs";
+
 const API = "https://services.leadconnectorhq.com";
 // Ardeon Systems sub-account. Can be changed with the GHL_LOCATION_ID env var.
 const DEFAULT_LOCATION = "jj9haAB2A5ORnpbfcrlv";
@@ -113,22 +115,125 @@ export function domainLines(data) {
   return out;
 }
 
-async function ghl(path, token, body) {
+async function ghl(path, token, body, method = "POST") {
   const res = await fetch(API + path, {
-    method: "POST",
+    method,
     headers: {
       Authorization: "Bearer " + token,
       Version: "2021-07-28",
       "Content-Type": "application/json",
       Accept: "application/json",
     },
-    body: JSON.stringify(body),
+    body: body === undefined ? undefined : JSON.stringify(body),
   });
   const text = await res.text();
-  if (!res.ok) throw new Error(path + " failed: " + res.status + " " + text.slice(0, 300));
+  if (!res.ok) throw new Error(method + " " + path.split("?")[0] + " failed: " + res.status + " " + text.slice(0, 300));
   return text ? JSON.parse(text) : {};
 }
 
+// ---------- sent twice? no duplicates (Chris, Dec 14) ----------
+// A client may send the welcome form again (new phone, other computer, fixed an answer).
+// Then we find the SAME contact (by email, then by cell) and REPLACE the old answers note,
+// so GHL never gets a second contact or a second copy of the answers.
+async function findContact(token, locationId, email, phones) {
+  const tries = [];
+  if (email) tries.push("email=" + encodeURIComponent(email));
+  for (const p of phones) if (p) tries.push("number=" + encodeURIComponent(p));
+  for (const q of tries) {
+    try {
+      const r = await ghl("/contacts/search/duplicate?locationId=" + locationId + "&" + q, token, undefined, "GET");
+      if (r && r.contact && r.contact.id) return r.contact;
+    } catch (e) { console.log("lookup failed: " + e.message); }
+  }
+  return null;
+}
+
+// What to change on a contact we already have. Email and phone are only filled in when
+// empty: a different one stays in the note, so we never clash with another contact.
+export function updateFields(contact, existing) {
+  const out = { ...contact };
+  delete out.locationId;
+  if (existing.email && out.email && existing.email.toLowerCase() !== out.email.toLowerCase()) delete out.email;
+  if (existing.phone && out.phone && existing.phone !== out.phone) delete out.phone;
+  if (existing.source) delete out.source;
+  return out;
+}
+
+const ptTime = (d = new Date()) => d.toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT";
+
+// First line of the note says which form it is. A second send replaces that note.
+export function updatedNote(body, when) {
+  const lines = body.split("\n");
+  lines.splice(1, 0, "UPDATED " + when + ": they sent the form again. These are their newest answers (the old copy was replaced).");
+  return lines.join("\n");
+}
+
+async function saveNote(token, id, body) {
+  const head = body.split("\n")[0];
+  let old = null;
+  try {
+    const r = await ghl("/contacts/" + id + "/notes", token, undefined, "GET");
+    old = (r.notes || []).find((n) => typeof n.body === "string" && n.body.split("\n")[0] === head) || null;
+  } catch (e) { console.log("notes list failed: " + e.message); }
+  if (old) {
+    await ghl("/contacts/" + id + "/notes/" + old.id, token, { body: updatedNote(body, ptTime()) }, "PUT");
+    return "replaced";
+  }
+  await ghl("/contacts/" + id + "/notes", token, { body });
+  return "added";
+}
+
+// Sent again? Don't bring back "-todo" tags we already cleared after doing the work.
+// (The replaced note is marked UPDATED, so a new answer still gets seen.)
+export function resendTags(tags, found) {
+  const had = (found && found.tags) || [];
+  if (!had.includes("welcome-form") && !had.includes("website-form")) return tags;
+  return tags.filter((t) => !/-todo$/.test(t) || had.includes(t));
+}
+
+// Create or update ONE contact, add tags, add or replace the answers note.
+async function saveClient(token, locationId, contact, tags, note) {
+  const phones = [contact.phone];
+  const found = await findContact(token, locationId, contact.email, phones);
+  let id, how;
+  if (found) {
+    id = found.id; how = "updated";
+    await ghl("/contacts/" + id, token, updateFields(contact, found), "PUT");
+  } else {
+    const up = await ghl("/contacts/upsert", token, contact);
+    id = up.contact && up.contact.id; how = up.new ? "created" : "updated";
+  }
+  if (!id) return null;
+  await ghl("/contacts/" + id + "/tags", token, { tags: resendTags(tags, found) });
+  const n = await saveNote(token, id, note);
+  console.log("GHL contact " + how + " (note " + n + "): " + id);
+  return id;
+}
+
+// Marks this client as "form sent" so reminder emails stop. The welcome link can carry
+// the Stripe checkout (session_id=cs_...) or customer (c=cus_...), so we know who paid
+// even if they type a different email on the form.
+async function resolveCustomer(ref) {
+  ref = clean(ref);
+  if (/^cus_[A-Za-z0-9]+$/.test(ref)) return ref;
+  if (/^cs_(live|test)_[A-Za-z0-9]+$/.test(ref) && process.env.STRIPE_KEY) {
+    try {
+      const r = await fetch("https://api.stripe.com/v1/checkout/sessions/" + ref, { headers: { Authorization: "Bearer " + process.env.STRIPE_KEY } });
+      const j = await r.json();
+      if (r.ok && typeof j.customer === "string") return j.customer;
+    } catch (e) { console.log("stripe lookup failed: " + e.message); }
+  }
+  return "";
+}
+async function rememberSent(data, form) {
+  try {
+    const cus = await resolveCustomer(data["paid-ref"]);
+    const keys = doneKeys({ cus, email: data.email, phones: [data.cell] });
+    if (!keys.length) return;
+    const store = await openStore("welcome-done");
+    await markDone(store, keys, { form, at: new Date().toISOString() });
+  } catch (e) { console.log("could not mark form sent: " + e.message); }
+}
 
 // ---------- free mockup form ("mockup-request", on every page) ----------
 const MOCKUP_FIELDS = [["name", "Name"], ["business", "Business"], ["town", "Town"], ["trade", "What they do"], ["phone", "Cell"], ["email", "Email"], ["website", "Website"], ["need", "Needs"], ["notes", "Notes"]];
@@ -177,12 +282,7 @@ async function websiteToGhl(data, token, locationId) {
   const c = { locationId, name: name || undefined, firstName: parts[0] || undefined, lastName: parts.length > 1 ? parts.slice(1).join(" ") : undefined,
     email: clean(data.email) || undefined, phone: toE164(data.cell), companyName: clean(data["business-name"]) || undefined, address1: clean(data.address) || undefined, source: "Website-only welcome form" };
   Object.keys(c).forEach((k) => c[k] === undefined && delete c[k]);
-  const up = await ghl("/contacts/upsert", token, c);
-  const id = up.contact && up.contact.id;
-  if (!id) return;
-  await ghl("/contacts/" + id + "/tags", token, { tags: ["client", "website-form", "plan-website"].concat(clean(data["has-domain"]) === "Yes" ? ["domain-access-todo"] : []) });
-  await ghl("/contacts/" + id + "/notes", token, { body: buildWebsiteNote(data) });
-  console.log("GHL website client " + (up.new ? "created" : "updated") + ": " + id);
+  await saveClient(token, locationId, c, ["client", "website-form", "plan-website"].concat(clean(data["has-domain"]) === "Yes" ? ["domain-access-todo"] : []), buildWebsiteNote(data));
 }
 
 export default async (req) => {
@@ -195,13 +295,16 @@ export default async (req) => {
   const formName = payload && payload.form_name;
   if (formName !== "setup-info" && formName !== "mockup-request" && formName !== "website-info") return new Response("skipped");
 
+  const data = payload.data || {};
+  // Reminder emails stop as soon as either welcome form is sent (even if GHL is down).
+  if (formName === "setup-info" || formName === "website-info") await rememberSent(data, formName);
+
   const token = process.env.GHL_TOKEN;
   if (!token) {
     console.log("GHL_TOKEN not set; skipping GHL copy");
     return new Response("no token");
   }
   const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION;
-  const data = payload.data || {};
   if (formName === "website-info") {
     try { await websiteToGhl(data, token, locationId); } catch (err) { console.log("GHL website copy failed: " + err.message); }
     return new Response("ok");
@@ -213,13 +316,7 @@ export default async (req) => {
   }
 
   try {
-    const up = await ghl("/contacts/upsert", token, buildContact(data, locationId));
-    const id = up.contact && up.contact.id;
-    if (id) {
-      await ghl("/contacts/" + id + "/tags", token, { tags: buildTags(data) });
-      await ghl("/contacts/" + id + "/notes", token, { body: buildNote(data) });
-    }
-    console.log("GHL contact " + (up.new ? "created" : "updated") + ": " + id);
+    await saveClient(token, locationId, buildContact(data, locationId), buildTags(data), buildNote(data));
   } catch (err) {
     // The form itself still saved and emailed Chris. This only logs the GHL problem.
     console.log("GHL copy failed: " + err.message);

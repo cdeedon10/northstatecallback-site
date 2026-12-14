@@ -1,8 +1,9 @@
 {
   "name": "ardeonsystems-site",
   "private": true,
-  "description": "Static site. The only dependency is for the free SEO scan's daily limit (Netlify Blobs).",
+  "description": "Static site. Dependencies are for Netlify functions only: Blobs (SEO scan limit, welcome form reminders) and nodemailer (reminder emails from Gmail).",
   "dependencies": {
-    "@netlify/blobs": "^11.1.13"
+    "@netlify/blobs": "^11.1.13",
+    "nodemailer": "^10.6.7"
   }
 }
