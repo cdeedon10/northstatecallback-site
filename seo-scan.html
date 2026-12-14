@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=15">
 <script>(function(d){d.className+=' js';try{var f=location.hash==='#h3test';if(/(^\/$|index\.html$)/.test(location.pathname)&&(f||!matchMedia('(prefers-reduced-motion: reduce)').matches)){var c=document.createElement('canvas'),g=c.getContext('webgl2')||c.getContext('webgl'),r='';if(g){try{var x=g.getExtension('WEBGL_debug_renderer_info');r=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER));}catch(e){}if(f||!/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r)){d.className+=' gl';setTimeout(function(){if(d.className.indexOf('gl-ready')<0)d.className=d.className.replace(/\bgl\b/,'');},12000);}}}}catch(e){}})(document.documentElement);</script>
 </head>
 <body>
@@ -93,13 +93,18 @@
         <label><span>Your name</span><input name="name" autocomplete="name" required></label>
         <label><span>Business name</span><input name="business" autocomplete="organization" required></label>
         <label><span>Town</span><input name="town" autocomplete="address-level2" placeholder="Redding" required></label>
-        <label><span>What you do</span><input name="trade" placeholder="Plumbing, roofing…" required></label>
         <label><span>Cell phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
         <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email"></label>
-        <label class="wide"><span>Website, if you have one</span><input name="website" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com"></label>
+      </div>
+      <p class="mf-hint">Cell phone or email, whichever you'd like us to use.</p>
+      <details class="mf-more"><summary>Add more details (optional)</summary>
+      <div class="mf-grid">
+        <label><span>What you do</span><input name="trade" placeholder="Plumbing, roofing…"></label>
+        <label><span>Website, if you have one</span><input name="website" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com"></label>
       </div>
       <fieldset class="mf-needs"><legend>What do you need?</legend><label class="nb"><input type="checkbox" name="need" value="A new website"><span>A new website</span></label><label class="nb"><input type="checkbox" name="need" value="A better website"><span>A better website</span></label><label class="nb"><input type="checkbox" name="need" value="Fewer missed calls"><span>Fewer missed calls</span></label><label class="nb"><input type="checkbox" name="need" value="More Google reviews"><span>More Google reviews</span></label><label class="nb"><input type="checkbox" name="need" value="Not sure yet"><span>Not sure yet</span></label></fieldset>
-      <label class="wide mf-notes"><span>Anything else? (optional)</span><textarea name="notes" rows="3"></textarea></label>
+      <label class="wide mf-notes"><span>Anything else?</span><textarea name="notes" rows="3"></textarea></label>
+      </details>
       <p class="mf-err" role="alert" hidden></p>
       <button class="btn btn-p" type="submit">Get my free mockup</button>
       <p class="mf-fine">We'll only use this to reach you about your mockup, by text or email. See our <a href="privacy.html">privacy page</a>.</p>
@@ -149,14 +154,20 @@ if(!el.shadowRoot.getElementById('ard-hide')){var st=document.createElement('sty
 function sync(){a.classList.toggle('off',el.getAttribute('data-active')==='true');}
 new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['data-active']});sync();if(want&&cw().openWidget)open();}
 a.addEventListener('click',function(e){var c=cw();e.preventDefault();if(c&&c.openWidget)open();else{want=1;load();setTimeout(function(){if(want){want=0;location.href=a.href;}},8000);}});
-['pointerdown','touchstart','keydown','wheel'].forEach(function(t){addEventListener(t,load,{once:true,passive:true});});})();
+['pointerdown','touchstart','keydown','wheel'].forEach(function(t){addEventListener(t,load,{once:true,passive:true});});
+if('IntersectionObserver' in window){var on=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on.add(e.target);else on.delete(e.target);});a.classList.toggle('hide',on.size>0);},{rootMargin:'0px 0px -0px 0px'});
+document.querySelectorAll('.hero .row, .plans, .plan .btn, form.mf .btn, .cmp, .phero .row').forEach(function(el){io.observe(el);});}})();
+/* computers can't send texts: show the number instead, tap copies it */
+(function(){if(!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+document.querySelectorAll('.top .acts a[href^="sms:"]').forEach(function(b){b.textContent='Text (530) 377-3109';b.title='Text this number from your phone';
+b.addEventListener('click',function(e){e.preventDefault();try{navigator.clipboard.writeText('5303773109');}catch(x){}var t=b.textContent;b.textContent='Number copied';setTimeout(function(){b.textContent=t;},1600);});});})();
 </script>
 <script>
 (function(){var f=document.querySelector('form.mf');if(!f)return;var err=f.querySelector('.mf-err'),btn=f.querySelector('button[type=submit]');
 function bad(m,el){err.textContent=m;err.hidden=false;if(el){el.classList.add('bad');el.focus();}}
 f.addEventListener('input',function(e){e.target.classList&&e.target.classList.remove('bad');});
 f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
- var need=['name','business','town','trade'];for(var i=0;i<need.length;i++){var el=f.elements[need[i]];if(!el.value.trim())return bad('Please fill in '+el.previousElementSibling.textContent.toLowerCase()+'.',el);}
+ var need=['name','business','town'];for(var i=0;i<need.length;i++){var el=f.elements[need[i]];if(!el.value.trim())return bad('Please fill in '+el.previousElementSibling.textContent.toLowerCase()+'.',el);}
  var ph=f.elements.phone.value.replace(/\D/g,''),em=f.elements.email.value.trim();
  if(!ph&&!em)return bad('Add a cell phone or an email so we can send you the link.',f.elements.phone);
  if(ph&&ph.length<10)return bad('That phone number looks short.',f.elements.phone);
