@@ -465,6 +465,8 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
   var DONE_KEY = "nc-setup-sent";
   var $ = function(id){ return document.getElementById(id); };
   var q = new URLSearchParams(location.search);
+  // ?with=1: Chris fills it in with the client (Hub button). Nothing about it is remembered on his device.
+  var STAFF = q.get("with") === "1";
   var names = {starter:"Starter plan", growth:"Growth plan", pro:"Pro plan", "starter-yearly":"Starter plan (yearly)", "growth-yearly":"Growth plan (yearly)", "pro-yearly":"Pro plan (yearly)"};
   var plan = (q.get("plan") || "").toLowerCase();
   var form = $("setup-form");
@@ -568,12 +570,12 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
   }
   function markDone(){
     form.classList.add("hidden"); $("thanks").classList.remove("hidden");
-    try { localStorage.setItem(DONE_KEY, "1"); } catch(e) {}
+    if (!STAFF) try { localStorage.setItem(DONE_KEY, "1"); } catch(e) {}
     if (window.ardeonDraftClear) window.ardeonDraftClear(); // half-done answers (js/form-draft.js) aren't needed once sent
   }
 
   var sentBefore = false;
-  try { sentBefore = localStorage.getItem(DONE_KEY) === "1"; } catch(e) {}
+  if (!STAFF) try { sentBefore = localStorage.getItem(DONE_KEY) === "1"; } catch(e) {}
   if (q.get("sent") === "1" || sentBefore) { markDone(); showBooking(null); var sl = ""; try { sl = localStorage.getItem("ardeon-start-link") || ""; } catch(e) {} if (sl) showStart(sl); }
 
   function fail(msg, el){
@@ -610,7 +612,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     fetch("/api/start-link", {method:"POST", body:u}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
       .then(function(j){ var l = /^https:\/\/ardeonsystems\.com\/start\.html\?/.test(j.link || "") ? j.link : "";
         if (l && location.hostname !== "ardeonsystems.com") l = l.replace("https://ardeonsystems.com", location.origin); // test copies of the site
-        try { if (l) localStorage.setItem(LINK_KEY, l); } catch(e) {}
+        if (!STAFF) try { if (l) localStorage.setItem(LINK_KEY, l); } catch(e) {}
         showStart(l); });
   }
   form.addEventListener("submit", function(ev){
@@ -647,6 +649,6 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
 </script>
 <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
 <script src="js/domain-help.js?v=2"></script>
-<script src="js/form-draft.js?v=1"></script>
+<script src="js/form-draft.js?v=2"></script>
 </body>
 </html>
