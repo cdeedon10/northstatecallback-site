@@ -4,7 +4,7 @@
 // The GHL token lives ONLY in Netlify's environment variables (GHL_TOKEN). Never put it in this repo.
 
 import { doneKeys, markDone, openStore } from "../lib/welcome-done.mjs";
-import { checkKey, doneTag, startLink } from "../lib/start-page.mjs";
+import { startSecret, checkKey, doneTag, startLink } from "../lib/start-page.mjs";
 
 const API = "https://services.leadconnectorhq.com";
 // Ardeon Systems sub-account. Can be changed with the GHL_LOCATION_ID env var.
@@ -324,7 +324,7 @@ export function startFormTags(formName, data) {
   return clean(data.kind) === "photos" ? [doneTag("photos"), "photos-todo"] : [doneTag("list"), "customer-list-todo"];
 }
 async function startFormToGhl(formName, data, token, locationId) {
-  if (!checkKey(process.env.START_SECRET, data.c, data.k)) { console.log(formName + ": bad or missing link key, skipped GHL"); return; }
+  if (!checkKey(startSecret(), data.c, data.k)) { console.log(formName + ": bad or missing link key, skipped GHL"); return; }
   if (formName === "change-request" && !clean(data.request)) return;
   const c = clean(data.c);
   const got = await ghl("/contacts/" + c, token, undefined, "GET");
@@ -377,7 +377,7 @@ export default async (req) => {
 
   try {
     const id = await saveClient(token, locationId, buildContact(data, locationId), buildTags(data), buildNote(data));
-    if (id && process.env.START_SECRET) await saveNote(token, id, startNote(startLink(process.env.START_SECRET, id)));
+    if (id) await saveNote(token, id, startNote(startLink(startSecret(), id)));
   } catch (err) {
     // The form itself still saved and emailed Chris. This only logs the GHL problem.
     console.log("GHL copy failed: " + err.message);

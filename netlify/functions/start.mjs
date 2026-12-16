@@ -2,8 +2,8 @@
 //   GET  ?c=&l=&k=                      -> { first, business, plan, steps, done, stripeUrl }
 //   POST {c, l, k, step, done:true|false} -> ticks or unticks a step (GHL tag "start-<step>")
 // The link itself is made when the welcome form comes in (submission-created.mjs adds it as a note
-// on the GHL contact, and the Hub picks it up). Netlify secrets (never in this repo): START_SECRET, GHL_TOKEN.
-import { checkKey, startLink, pageInfo, isClient, STEP_IDS, doneTag } from "../lib/start-page.mjs";
+// on the GHL contact, and the Hub picks it up). Netlify secrets (never in this repo): GHL_TOKEN (also signs the links unless START_SECRET is set).
+import { startSecret, checkKey, startLink, pageInfo, isClient, STEP_IDS, doneTag } from "../lib/start-page.mjs";
 
 export const config = { path: "/api/start" };
 
@@ -29,7 +29,7 @@ async function loadClient(c) {
 }
 
 export default async (req) => {
-  const secret = process.env.START_SECRET;
+  const secret = startSecret();
   if (!secret || !process.env.GHL_TOKEN) return json({ error: "off" }, 503);
   const url = new URL(req.url);
 

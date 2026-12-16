@@ -12,6 +12,9 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 const clean = (v) => (v == null ? "" : String(v).trim());
+// Signing key: START_SECRET if set, else the GHL token Netlify already has (so nothing new to set up).
+// If that key ever changes, old start links stop working: the Hub's link must be made again.
+export const startSecret = () => process.env.START_SECRET || process.env.GHL_TOKEN || "";
 const ID = /^[A-Za-z0-9]{6,40}$/;
 
 export function signKey(secret, c) {
