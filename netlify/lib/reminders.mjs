@@ -5,6 +5,7 @@
 // Sent from ardeonsystems@gmail.com as "Ardeon Systems" (Gmail app password), so the
 // emails show in Chris's Gmail Sent folder and replies land in his inbox. No texts.
 import { doneKeys, findDone } from "./welcome-done.mjs";
+import { sendNextStepsOnce } from "./next-steps.mjs";
 
 const clean = (v) => (v == null ? "" : String(v).trim());
 const HOUR = 3600 * 1000;
@@ -80,7 +81,13 @@ export async function runReminders(deps) {
     if (sub && ["canceled", "incomplete_expired", "unpaid"].includes(sub.status)) { report.push({ ...who, skip: "subscription " + sub.status }); continue; }
     if (!who.email) { report.push({ ...who, skip: "no email" }); continue; }
     const keys = doneKeys({ cus: s.customer, email: cd.email, phones: [cd.phone] });
-    if (await findDone(doneStore, keys)) { report.push({ ...who, skip: "form sent" }); continue; }
+    const formDone = !!(await findDone(doneStore, keys));
+    // Backup for the "what happens next" email, in case the welcome page never loaded.
+    if (deps.nextSteps && (deps.live || deps.testTo)) {
+      try { const r = await sendNextStepsOnce(s, plan, { stateStore, send, formDone, start: deps.nextStart, testTo: deps.testTo }); if (/^sent/.test(r)) report.push({ ...who, nextSteps: r }); }
+      catch (e) { log("next steps email failed: " + e.message); }
+    }
+    if (formDone) { report.push({ ...who, skip: "form sent" }); continue; }
     if (await ghlDone({ email: cd.email, phone: cd.phone })) { report.push({ ...who, skip: "form sent (GHL)" }); continue; }
     const skey = (deps.testTo ? "test:" : "") + s.id;
     const state = (await stateStore.get(skey, { type: "json" })) || {};

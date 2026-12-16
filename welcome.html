@@ -462,6 +462,17 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
   }
   // Who paid (Stripe checkout or customer id from the link), so reminder emails stop even if they type another email.
   (function(){ var r = q.get("session_id") || q.get("c") || ""; if (/^(cs_(live|test)_|cus_)[A-Za-z0-9]+$/.test(r)) document.getElementById("paid-ref").value = r; })();
+
+  // Start the form filled in with what they typed at Stripe checkout (only right after paying).
+  (function(){
+    var sid = q.get("session_id") || "";
+    if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid) || !window.fetch) return;
+    fetch("/api/checkout-info?session_id=" + encodeURIComponent(sid)).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
+      function put(n, v){ var el = form.elements[n]; if (el && v && !el.value) { el.value = v; el.dispatchEvent(new Event("change")); } }
+      var ph = (d.phone || "").replace(/^\+1(?=\d{10}$)/, "");
+      var FIELDS = [["owner-name","name"],["email","email"],["cell","phone"],["call-number","phone"],["alert-cell","phone"]]; FIELDS.forEach(function(f){ put(f[0], f[1] === "name" ? d.name : f[1] === "email" ? d.email : ph); });
+    }).catch(function(){});
+  })();
   form.action = "/welcome.html?sent=1" + (plan ? "&plan=" + encodeURIComponent(plan) : "");
 
   // Website + booking questions: Growth and Pro (key "pro"). Unknown plan: show them, marked optional.
