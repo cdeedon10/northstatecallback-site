@@ -1,0 +1,54 @@
+/* Saves a half-done welcome form on this phone or computer (Chris, Dec 16), so an owner who
+   closes the page can pick up where they left off. Text answers and ticks only: never the EIN,
+   never files, never hidden fields. Kept 30 days, deleted the moment the form is sent
+   (the page calls window.ardeonDraftClear()). Nothing leaves the device. */
+(function(){
+  var form = document.querySelector('form[name="setup-info"], form[name="website-info"]');
+  if (!form) return;
+  var KEY = "ardeon-draft-" + form.getAttribute("name"), DAYS = 30, SKIP = { ein: 1, "bot-field": 1, "paid-ref": 1, "form-name": 1 };
+  var store; try { store = window.localStorage; store.getItem("x"); } catch (e) { return; }
+  var cleared = false, touched = false; // only save once the owner has typed something (not just the payment prefill)
+  function fields(){ return Array.prototype.filter.call(form.elements, function(el){
+    return el.name && !SKIP[el.name] && !/^(file|hidden|submit|button|password)$/.test(el.type) && el.tagName !== "BUTTON"; }); }
+  function save(){
+    if (cleared || !touched) return;
+    var d = {}, any = false;
+    fields().forEach(function(el){
+      if (el.type === "checkbox" || el.type === "radio") { if (el.checked) { (d[el.name] = d[el.name] || []).push(el.value); any = true; } }
+      else if (el.value) { d[el.name] = el.value; any = true; }
+    });
+    try { if (any) store.setItem(KEY, JSON.stringify({ at: Date.now(), d: d })); else store.removeItem(KEY); } catch (e) {}
+  }
+  var t = null;
+  function later(){ clearTimeout(t); t = setTimeout(save, 400); }
+  window.ardeonDraftClear = function(){ cleared = true; clearTimeout(t); try { store.removeItem(KEY); } catch (e) {} };
+  // Restore (only when the form is still showing, i.e. not already sent).
+  var raw = null; try { raw = JSON.parse(store.getItem(KEY) || "null"); } catch (e) {}
+  if (raw && raw.d && Date.now() - raw.at > DAYS * 864e5) { store.removeItem(KEY); raw = null; }
+  if (raw && raw.d && !form.classList.contains("hidden")) {
+    var n = 0;
+    fields().forEach(function(el){
+      var v = raw.d[el.name]; if (v == null) return;
+      if (el.type === "checkbox" || el.type === "radio") {
+        var on = [].concat(v).indexOf(el.value) >= 0;
+        if (on && !el.checked) { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); n++; }
+      } else if (!el.value) {
+        el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); n++;
+      }
+    });
+    if (n) {
+      touched = true;
+      var p = document.createElement("p");
+      p.className = "draft-note";
+      p.setAttribute("role", "status");
+      p.textContent = "Welcome back! We saved your answers from last time. " + (form.elements.ein ? "Your logo, photos and EIN aren't saved, so add those again." : "Your logo and photos aren't saved, so add those again.");
+      p.style.cssText = "background:rgba(13,138,125,.12);border:1px solid rgba(13,138,125,.5);border-radius:10px;padding:10px 12px;margin:0 0 16px;font-size:15px";
+      form.insertBefore(p, form.firstChild);
+    }
+  }
+  function typed(ev){ if (ev.isTrusted) { touched = true; later(); } else if (touched) later(); }
+  form.addEventListener("input", typed);
+  form.addEventListener("change", typed);
+  window.addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function(){ if (document.hidden) save(); });
+})();

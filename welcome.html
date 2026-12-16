@@ -569,6 +569,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
   function markDone(){
     form.classList.add("hidden"); $("thanks").classList.remove("hidden");
     try { localStorage.setItem(DONE_KEY, "1"); } catch(e) {}
+    if (window.ardeonDraftClear) window.ardeonDraftClear(); // half-done answers (js/form-draft.js) aren't needed once sent
   }
 
   var sentBefore = false;
@@ -645,6 +646,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
 })();
 </script>
 <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
-<script src="js/domain-help.js?v=1"></script>
+<script src="js/domain-help.js?v=2"></script>
+<script src="js/form-draft.js?v=1"></script>
 </body>
 </html>
