@@ -8,6 +8,8 @@
 //   REMINDER_TEST_TO=addr   send every reminder to this address instead (testing)
 //   REMINDER_SAMPLE_TO=addr  first run emails ONE sample reminder there (proves Gmail works)
 //   REMINDERS_START=ISO     ignore payments before this time (default 2026-12-15)
+//   NEXT_STEPS_OFF=yes      stop the "what happens next" email (../lib/next-steps.mjs)
+//   NEXT_STEPS_START=ISO    no "what happens next" email for payments before this (default 2026-12-16)
 import { openStore } from "./welcome-done.mjs";
 import { runReminders, reminderEmail, formLink } from "./reminders.mjs";
 import { phoneKey } from "./welcome-done.mjs";
@@ -15,7 +17,7 @@ import { phoneKey } from "./welcome-done.mjs";
 const GHL = "https://services.leadconnectorhq.com";
 const LOCATION = () => process.env.GHL_LOCATION_ID || "jj9haAB2A5ORnpbfcrlv";
 
-async function stripe(path) {
+export async function stripe(path) {
   const r = await fetch("https://api.stripe.com" + path, { headers: { Authorization: "Bearer " + process.env.STRIPE_KEY } });
   const j = await r.json();
   if (!r.ok) throw new Error("Stripe " + path.split("?")[0] + " " + r.status + " " + JSON.stringify(j.error || j).slice(0, 200));
@@ -39,7 +41,7 @@ async function ghlDone({ email, phone }) {
   return false;
 }
 
-async function gmailSend({ to, subject, text, html }) {
+export async function gmailSend({ to, subject, text, html }) {
   const nodemailer = (await import("nodemailer")).default;
   const user = process.env.GMAIL_USER || "ardeonsystems@gmail.com";
   const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user, pass: String(process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "") } });
@@ -59,6 +61,8 @@ export async function runLive() {
     start: process.env.REMINDERS_START || "2026-12-15T00:00:00Z",
     testTo: process.env.REMINDER_TEST_TO || "",
     live: process.env.REMINDERS_ON === "yes",
+    nextSteps: process.env.NEXT_STEPS_OFF !== "yes",
+    nextStart: process.env.NEXT_STEPS_START,
   });
 }
 
