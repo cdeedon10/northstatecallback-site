@@ -16,7 +16,7 @@ const FIELDS = [
   ["owner-name", "Owner name"],
   ["cell", "Owner cell"],
   ["email", "Login email"],
-  ["call-number", "Best number for setup call"],
+  ["call-number", "Best number for setup call"], // old form (before Dec 16 trim); now the cell
   ["business-name", "Business name"],
   ["legal-name", "Legal business name"],
   ["ein", "EIN"],
@@ -31,7 +31,8 @@ const FIELDS = [
   ["facebook", "Facebook"],
   ["main-number", "Number customers call now"],
   ["iphone", "iPhone or Android"],
-  ["alert-cell", "Cell for business calls + app"],
+  ["ring-on", "New number rings"],
+  ["alert-cell", "Phone the new number rings (External Phone Number)"],
   ["other-alerts", "Others who get alerts (make each a GHL user + app)"],
   ["different", "What makes them different"],
   ["has-domain", "Owns a web address"],
@@ -94,6 +95,10 @@ export function buildTags(data) {
   // Starter, Growth and Pro: Claude requests Manager access to their Google listing.
   if (names[base] && clean(data["google-listing"]) && !/^none$/i.test(clean(data["google-listing"]))) tags.push("google-access-todo");
   if (clean(data["has-domain"]) === "Yes") tags.push("domain-access-todo");
+  // New number rings an office landline (not a cell): set it up + test it on the setup call.
+  if (/landline/i.test(clean(data["ring-on"]))) tags.push("rings-landline");
+  // Pro: job photos already sent on this form, so the start page doesn't ask for them again.
+  if (base === "pro" && FILE_KEYS.some((k) => k !== "logo" && fileUrl(data[k]))) tags.push(doneTag("photos"));
   return tags;
 }
 
