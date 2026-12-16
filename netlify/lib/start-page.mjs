@@ -49,25 +49,40 @@ export function planFromTags(tags = []) {
 
 // Every step the page can show. "when" says which clients see it.
 export const STEPS = [
+  { id: "google", when: (p) => p !== "website" && p !== "" },
+  { id: "domain", when: (p, t) => t.includes("domain-access-todo") || t.includes("start-domain") || t.includes("start-domain-ok") },
   { id: "app", when: (p) => p !== "website" },
   { id: "line", when: () => true },
-  { id: "google", when: (p, t) => p !== "website" && t.includes("google-access-todo") },
-  { id: "domain", when: (p, t) => t.includes("domain-access-todo") },
-  { id: "list", when: (p) => p !== "website" },
+  // Customer list: done on the setup call (Chris, Dec 16), not on this page. Old "start-list" tags stay harmless.
   { id: "photos", when: (p) => p === "pro" },
-  { id: "stripe", when: (p, t, l) => p === "pro" && !!l },
+  { id: "stripe", when: (p) => p === "pro" },
 ];
+// Steps that need their own HighLevel login. Locked ("ready once your account is built") until
+// the build is done: tag "account-built" on their contact (the build adds it once their login
+// email has gone out), or a link that already has their sub-account id (l).
+export const LOGIN_STEPS = ["app", "stripe"];
+export const BUILT_TAG = "account-built";
+export const isBuilt = (tags = [], l = "") => tags.includes(BUILT_TAG) || !!clean(l) || tags.includes(okTag("app"));
+// The build also leaves a note "Sub-account id: <id>" so old links (made before the build) get the Stripe button.
+export function subAccountFromNotes(notes = []) {
+  for (const n of notes) { const m = String(n.body || n.bodyText || "").match(/^Sub-account id: ([A-Za-z0-9]{6,40})\s*$/m); if (m) return m[1]; }
+  return "";
+}
 export const STEP_IDS = STEPS.map((s) => s.id);
+// "start-<step>": the owner tapped Done. "start-<step>-ok": we checked it really happened
+// (Claude's hourly check adds these: Google invite accepted, web address invite accepted, owner logged in to GHL).
 export const doneTag = (id) => "start-" + id;
+export function okTag(id) { return "start-" + id + "-ok"; }
 
 export function stepsFor(plan, tags = [], l = "") {
   return STEPS.filter((s) => s.when(plan, tags, l)).map((s) => s.id);
 }
 
-// What the page gets back. Only the first name, business name, plan and ticks:
-// nothing else from the contact leaves GHL.
-export function pageInfo(contact, l = "") {
+// What the page gets back: first name, business name, plan, ticks, their own login email and
+// their web address + where it's kept. Nothing else from the contact leaves GHL.
+export function pageInfo(contact, l = "", extra = {}) {
   if (!okLoc(l)) l = "";
+  if (!l && okLoc(extra.sub)) l = clean(extra.sub);
   const tags = (contact && contact.tags) || [];
   const plan = planFromTags(tags);
   const steps = stepsFor(plan, tags, l);
@@ -76,9 +91,30 @@ export function pageInfo(contact, l = "") {
     business: clean(contact.companyName),
     plan,
     steps,
-    done: steps.filter((id) => tags.includes(doneTag(id))),
+    done: steps.filter((id) => tags.includes(doneTag(id)) || tags.includes(okTag(id))),
+    ok: steps.filter((id) => tags.includes(okTag(id))),
+    built: isBuilt(tags, l),
+    l,
     stripeUrl: l && steps.includes("stripe") ? "https://app.ardeonsystems.com/v2/location/" + l + "/payments/integrations" : "",
+    domain: steps.includes("domain") ? clean(extra.domain) : "",
+    where: steps.includes("domain") ? clean(extra.where) : "",
+    email: clean(contact.email),
   };
+}
+
+// From the welcome form note: which web address they own and where it's kept (see domainLines in submission-created).
+// Label text (lower case, as the note writes it) -> key the start page knows. "Somewhere else" / "Not sure" -> "" (the page looks it up).
+const WHERE_KEYS = { "godaddy": "godaddy", "squarespace": "squarespace", "wix": "wix", "namecheap": "namecheap", "porkbun": "porkbun", "cloudflare": "cloudflare",
+  "ionos": "ionos", "network solutions": "networksolutions", "bluehost": "bluehost", "hostinger": "hostinger", "shopify": "shopify" };
+export function domainFromNotes(notes = []) {
+  const n = notes.find((x) => /^Setup form answers/.test(String(x.body || x.bodyText || "")));
+  if (!n) return {};
+  const b = String(n.body || n.bodyText);
+  const dm = b.match(/^Domain: (.+)$/m), wm = b.match(/^Kept at: (.+)$/m);
+  const w = wm ? wm[1].toLowerCase() : "";
+  const hit = Object.keys(WHERE_KEYS).find((k) => w.includes(k));
+  const where = hit ? WHERE_KEYS[hit] : "";
+  return { domain: dm ? dm[1].trim() : "", where };
 }
 
 // A real client of ours: in the Ardeon sub-account and tagged "client" by the welcome form.
