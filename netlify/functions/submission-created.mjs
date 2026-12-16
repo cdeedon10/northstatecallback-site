@@ -4,7 +4,7 @@
 // The GHL token lives ONLY in Netlify's environment variables (GHL_TOKEN). Never put it in this repo.
 
 import { doneKeys, markDone, openStore } from "../lib/welcome-done.mjs";
-import { checkKey, doneTag } from "../lib/start-page.mjs";
+import { checkKey, doneTag, startLink } from "../lib/start-page.mjs";
 
 const API = "https://services.leadconnectorhq.com";
 // Ardeon Systems sub-account. Can be changed with the GHL_LOCATION_ID env var.
@@ -301,6 +301,9 @@ async function websiteToGhl(data, token, locationId) {
 }
 
 // ---------- owner "start here" page (start.html): files + change requests ----------
+// The owner's private start-page link, saved as its own note (same first line every time, so a
+// second welcome form replaces it). The Hub reads it from here.
+export const startNote = (link) => ["Start page link (send to the owner)", "", link].join("\n");
 // Both forms carry the page's signed link (c, l, k), so only a real client's page can write to GHL.
 const START_FILES = ["file-1", "file-2", "file-3", "file-4", "file-5"];
 export function startFormNote(formName, data, when) {
@@ -315,17 +318,24 @@ export function startFormNote(formName, data, when) {
   return lines.join("\n");
 }
 export function startFormTags(formName, data) {
-  if (formName === "change-request") return ["change-request-todo"];
+  // -todo: the Hub picks it up. -new: starts the GHL workflow "Change request alert" (inbox note on
+  // their conversation + HighLevel app alert to Chris; never a text), which then removes -new.
+  if (formName === "change-request") return ["change-request-todo", "change-request-new"];
   return clean(data.kind) === "photos" ? [doneTag("photos"), "photos-todo"] : [doneTag("list"), "customer-list-todo"];
 }
 async function startFormToGhl(formName, data, token, locationId) {
-  if (!checkKey(process.env.START_SECRET, data.c, data.l || "", data.k)) { console.log(formName + ": bad or missing link key, skipped GHL"); return; }
+  if (!checkKey(process.env.START_SECRET, data.c, data.k)) { console.log(formName + ": bad or missing link key, skipped GHL"); return; }
   if (formName === "change-request" && !clean(data.request)) return;
   const c = clean(data.c);
   const got = await ghl("/contacts/" + c, token, undefined, "GET");
   const contact = got.contact || got;
   if (!contact || contact.locationId !== locationId) { console.log(formName + ": contact not in our account, skipped"); return; }
   await ghl("/contacts/" + c + "/notes", token, { body: startFormNote(formName, data, ptTime()) });
+  if (formName === "change-request") {
+    // The workflow shows this field in the inbox note and the app alert. GHL field "Change request" (contact.change_request).
+    const field = process.env.GHL_CHANGE_FIELD_ID || "wW4aIqkK4oOXzbob1JdY";
+    await ghl("/contacts/" + c, token, { customFields: [{ id: field, field_value: clean(data.request).slice(0, 2000) }] }, "PUT");
+  }
   await ghl("/contacts/" + c + "/tags", token, { tags: startFormTags(formName, data) });
   console.log(formName + " saved on GHL contact " + c);
 }
@@ -366,7 +376,8 @@ export default async (req) => {
   }
 
   try {
-    await saveClient(token, locationId, buildContact(data, locationId), buildTags(data), buildNote(data));
+    const id = await saveClient(token, locationId, buildContact(data, locationId), buildTags(data), buildNote(data));
+    if (id && process.env.START_SECRET) await saveNote(token, id, startNote(startLink(process.env.START_SECRET, id)));
   } catch (err) {
     // The form itself still saved and emailed Chris. This only logs the GHL problem.
     console.log("GHL copy failed: " + err.message);

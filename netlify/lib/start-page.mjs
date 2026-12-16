@@ -4,22 +4,26 @@
 // so the Hub and Claude's hourly check can see it without asking anyone.
 //
 // The link is  https://ardeonsystems.com/start.html?c=<GHL contact id>&l=<their own sub-account id>&k=<key>
-// k = a short signature of c + l made with the Netlify secret START_SECRET, so nobody can
-// guess another client's link. l is optional (only used for the Pro "connect Stripe" button).
+// k = a short signature of c made with the Netlify secret START_SECRET, so nobody can guess
+// another client's link. l is optional and not signed: it only builds the Pro "connect Stripe"
+// button (a link to their own GHL page, which still needs their login), so the link can be made
+// the moment the welcome form comes in and l added later, once their account is built.
 
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 const clean = (v) => (v == null ? "" : String(v).trim());
 const ID = /^[A-Za-z0-9]{6,40}$/;
 
-export function signKey(secret, c, l = "") {
-  return createHmac("sha256", secret).update(clean(c) + "|" + clean(l)).digest("base64url").slice(0, 22);
+export function signKey(secret, c) {
+  return createHmac("sha256", secret).update("start|" + clean(c)).digest("base64url").slice(0, 22);
 }
 
-export function checkKey(secret, c, l, k) {
-  c = clean(c); l = clean(l); k = clean(k);
-  if (!secret || !ID.test(c) || (l && !ID.test(l)) || k.length !== 22) return false;
-  const want = Buffer.from(signKey(secret, c, l));
+export const okLoc = (l) => !clean(l) || ID.test(clean(l));
+
+export function checkKey(secret, c, k) {
+  c = clean(c); k = clean(k);
+  if (!secret || !ID.test(c) || k.length !== 22) return false;
+  const want = Buffer.from(signKey(secret, c));
   const got = Buffer.from(k);
   return want.length === got.length && timingSafeEqual(want, got);
 }
@@ -27,7 +31,7 @@ export function checkKey(secret, c, l, k) {
 export function startLink(secret, c, l = "") {
   const q = new URLSearchParams({ c: clean(c) });
   if (clean(l)) q.set("l", clean(l));
-  q.set("k", signKey(secret, c, l));
+  q.set("k", signKey(secret, c));
   return "https://ardeonsystems.com/start.html?" + q.toString();
 }
 
@@ -60,6 +64,7 @@ export function stepsFor(plan, tags = [], l = "") {
 // What the page gets back. Only the first name, business name, plan and ticks:
 // nothing else from the contact leaves GHL.
 export function pageInfo(contact, l = "") {
+  if (!okLoc(l)) l = "";
   const tags = (contact && contact.tags) || [];
   const plan = planFromTags(tags);
   const steps = stepsFor(plan, tags, l);
