@@ -31,6 +31,8 @@
   }
   var t = null;
   function later(){ clearTimeout(t); t = setTimeout(save, 400); }
+  // A deliberate tap that fills a box (Google pick, ready answer) counts like typing.
+  window.ardeonDraftTouch = function(){ touched = true; later(); };
   window.ardeonDraftClear = function(){ cleared = true; clearTimeout(t); try { store.removeItem(KEY); } catch (e) {} };
   // Restore (only when the form is still showing, i.e. not already sent).
   var raw = null; try { raw = JSON.parse(store.getItem(KEY) || "null"); } catch (e) {}
@@ -47,7 +49,7 @@
       }
     });
     if (n) {
-      touched = true;
+      touched = true; window.ardeonDraftRestored = n;
       var p = document.createElement("p");
       p.className = "draft-note";
       p.setAttribute("role", "status");
