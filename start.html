@@ -54,6 +54,7 @@ ol.how li{margin:.4em 0}
 .upbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border:2px dashed #3b82f6;border-radius:14px;background:rgba(59,130,246,.12);color:#fff;font-weight:700;font-size:1.1rem}
 .upbtn:before{content:"";width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M6 10l6-6 6 6M4 20h16'/%3E%3C/svg%3E")}
 .upwrap input:focus-visible+.upbtn{outline:3px solid #93c5fd;outline-offset:2px}
+.step.is-locked .unlocked,.step:not(.is-locked) .locked{display:none}
 .wait{background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.45);border-radius:12px;padding:12px 14px;color:#fde68a}
 .upnames{font-size:.95rem;color:#86efac;margin:4px 0}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #334155}
@@ -117,10 +118,13 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       <div class="stepno"></div>
       <h2>Let us into your web address</h2>
       <p>So we can point <b id="dm-name">your web address</b> to your new website. You stay the owner. We can't buy anything or see your card.</p>
+      <p id="dm-where" class="hide"></p>
       <ol class="how" id="dm-steps"></ol>
+      <div class="copybox hide" id="dm-copy"><code>ardeonsystems@gmail.com</code><button type="button" data-copy="ardeonsystems@gmail.com">Copy</button></div>
       <div class="btns">
-        <a class="btn hide" id="dm-open" target="_blank" rel="noopener"></a>
-        <button class="btn next" data-next>Done</button>
+        <a class="btn ghost hide" id="dm-open" target="_blank" rel="noopener"></a>
+        <button class="btn next" data-next id="dm-done">I sent the invite</button>
+        <button class="btn ghost" type="button" id="dm-call">Can't find it? We'll do it together on your setup call</button>
       </div>
       <p class="small" id="dm-later"></p>
     </section>
@@ -129,7 +133,8 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <section class="card step hide" data-step="app">
       <div class="stepno"></div>
       <h2>Make your password and get the app</h2>
-      <p class="wait hide" id="app-wait">⏳ We're building your account now. Your login email comes in about an hour, and we'll email you this page again. You can get the app now and finish this step then.</p>
+      <p class="wait locked">🔒 Ready once your account is built. We'll email you when it is, and this step opens here by itself.</p>
+      <div class="unlocked">
       <ol class="how">
         <li>Find the email <b>“Activate Your Account | Ardeon Systems”</b> (it comes once your account is built). Tap <b>Click Here To Login</b> and make your password.</li>
         <li>Get the <b>LeadConnector</b> app and log in with <b id="app-email">your email</b> and that password.</li>
@@ -144,6 +149,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
         <button class="btn next" data-next>Done</button>
       </div>
       <p class="small">No email yet? Skip this for now. We'll tell you when your account is ready.</p>
+      </div>
     </section>
 
     <!-- ===== Client line ===== -->
@@ -181,6 +187,8 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <section class="card step hide" data-step="stripe">
       <div class="stepno"></div>
       <h2>Connect Stripe so customers can pay you from the app</h2>
+      <p class="wait locked">🔒 Ready once your account is built. We'll email you when it is, and this step opens here by itself.</p>
+      <div class="unlocked">
       <p>The money goes straight to your own bank. We never touch it. Invoices by email work right away. Pay-by-text links start once your texting is approved (usually 1 to 3 weeks).</p>
       <p>Do this after you've made your password. Tap the button, sign in, then tap <b>Connect</b> next to Stripe. No Stripe account? It walks you through making one. Have your bank info handy.</p>
       <div class="btns">
@@ -188,6 +196,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
         <button class="btn next" data-next>Done</button>
       </div>
       <p class="small">Easier on a computer. Stuck? Skip it. We'll do it on the call.</p>
+      </div>
     </section>
 
     <!-- ===== All done ===== -->
@@ -229,14 +238,17 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     wix: { name: "Wix", url: "https://manage.wix.com", steps: ["Tap <b>Open Wix</b> and sign in.", "Open your site. Tap <b>Settings</b>, then <b>Roles &amp; permissions</b>.", "Tap <b>Invite people</b> and paste our email (below).", "Pick the role <b>Domain Manager</b>, send the invite, then come back and tap <b>Done</b>."] },
     namecheap: { name: "Namecheap", url: "https://ap.www.namecheap.com/domains/list/", steps: ["Tap <b>Open Namecheap</b> and sign in.", "Tap <b>Manage</b> next to your web address.", "Tap <b>Sharing &amp; Transfer</b>. Under <b>Share Access</b>, paste our email (below) and tap <b>Add</b>.", "Tick only the DNS settings, confirm, then come back and tap <b>Done</b>."] }
   };
-  var state = { steps: [], done: [], ok: [] }, cur = 0, skipped = {};
+  var state = { steps: [], done: [], ok: [] }, cur = 0, skipped = {}, wasBuilt = false;
   try { skipped = JSON.parse(localStorage.getItem("ard-skip-" + c) || "{}"); } catch (e) {}
   function show(id){ ["loading","bad","page"].forEach(function(x){ $("#"+x).classList.toggle("hide", x !== id); }); }
   function isDone(id){ return state.done.indexOf(id) >= 0; }
   function isOk(id){ return state.ok.indexOf(id) >= 0; }
-  function firstOpen(){ for (var i = 0; i < state.steps.length; i++){ var id = state.steps[i]; if (!isDone(id) && !skipped[id]) return i; } return state.steps.length; }
-  function nextOpen(){ for (var i = cur + 1; i < state.steps.length; i++){ var id = state.steps[i]; if (!isDone(id) && !skipped[id]) return i; } return state.steps.length; }
-  function statusText(id){ return isDone(id) ? "✓ Done" : skipped[id] ? "Skipped: on the call" : "Not yet"; }
+  var LOGIN = ["app", "stripe"];
+  function isLocked(id){ return !state.built && LOGIN.indexOf(id) >= 0 && !isDone(id); }
+  function open_(id){ return !isDone(id) && !skipped[id] && !isLocked(id); }
+  function firstOpen(){ for (var i = 0; i < state.steps.length; i++){ if (open_(state.steps[i])) return i; } return state.steps.length; }
+  function nextOpen(){ for (var i = cur + 1; i < state.steps.length; i++){ if (open_(state.steps[i])) return i; } return state.steps.length; }
+  function statusText(id){ return isDone(id) ? "✓ Done" : isLocked(id) ? "🔒 Once your account is built" : skipped[id] ? "Skipped: on the call" : "Not yet"; }
   function draw(){
     var n = state.steps.length;
     $$(".step").forEach(function(s){ s.classList.add("hide"); });
@@ -250,14 +262,16 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     $("#count").textContent = got + " of " + n + " done";
     if (cur < n) {
       var id = state.steps[cur], s = $('[data-step="'+id+'"]');
-      s.classList.remove("hide");
+      s.classList.remove("hide"); s.classList.toggle("is-locked", isLocked(id));
       $(".stepno", s).textContent = "STEP " + (cur+1) + " OF " + n + (isDone(id) ? " · ✓ DONE" : "");
       $("#end").classList.add("hide"); $("#stepnav").classList.remove("hide");
     } else {
       $("#end").classList.remove("hide"); $("#stepnav").classList.add("hide");
-      var all = got === n;
+      var all = got === n, locked = state.steps.filter(isLocked).length, skips = state.steps.filter(function(id){ return !isDone(id) && !isLocked(id); }).length;
       $("#end-title").textContent = all ? "All done. Thank you!" : "That's everything for now";
-      $("#end-lead").textContent = all ? "We'll take it from here. See you on the setup call." : "Thank you! Anything you skipped, we'll do together on the setup call. Tap one to try it again.";
+      $("#end-lead").textContent = all ? "We'll take it from here. See you on the setup call."
+        : (locked ? "Thank you! The last " + (locked > 1 ? "steps open" : "step opens") + " once your account is built. We'll email you. " : "Thank you! ")
+          + (skips ? "Anything you skipped, we'll do together on the setup call. Tap one to try it again." : "");
       var ul = $("#sum"); ul.innerHTML = "";
       state.steps.forEach(function(id, j){
         var li = document.createElement("li"), b = document.createElement("button"), sp = document.createElement("span");
@@ -284,32 +298,67 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
         $("#saveerr").classList.remove("hide"); draw();
       });
   }
+  // Companies we don't have checked steps for: where to sign in. The steps are the same general ones for all of them.
+  var DM_OTHER = {
+    porkbun: { name: "Porkbun", url: "https://porkbun.com/account/login" },
+    cloudflare: { name: "Cloudflare", url: "https://dash.cloudflare.com" },
+    ionos: { name: "IONOS", url: "https://my.ionos.com" },
+    networksolutions: { name: "Network Solutions", url: "https://www.networksolutions.com" },
+    bluehost: { name: "Bluehost", url: "https://my.bluehost.com" },
+    hostinger: { name: "Hostinger", url: "https://hpanel.hostinger.com" },
+    shopify: { name: "Shopify", url: "https://admin.shopify.com" }
+  };
+  var dmLooked = false;
   function setupDomain(){
-    var w = DM[state.where];
+    var key = state.where || "", w = DM[key], o = DM_OTHER[key];
+    var name = w ? w.name : o ? o.name : (state.whereName || "");
     if (state.domain) $("#dm-name").textContent = state.domain;
-    var ol = $("#dm-steps"); ol.innerHTML = "";
-    if (w) {
-      w.steps.forEach(function(t){ var li = document.createElement("li"); li.innerHTML = t; ol.appendChild(li); });
-      var cb = document.createElement("div"); cb.className = "copybox"; cb.innerHTML = "<code>" + EMAIL + "</code><button type=\"button\" data-copy=\"" + EMAIL + "\">Copy</button>";
-      ol.after(cb);
-      var o = $("#dm-open"); o.href = w.url; o.textContent = "Open " + w.name; o.classList.remove("hide");
-      $("#dm-later").textContent = "Stuck? Skip it. We'll do it together on the call.";
-    } else {
-      ol.classList.add("hide");
-      $("#dm-later").textContent = state.where ? "This company takes a few extra steps, so we'll do it together on the call. Just have your login for it handy." : "We'll do this together on the call. Just have your login handy for wherever you bought your web address.";
-      $('[data-step="domain"] [data-next]').textContent = "Got it";
+    var wh = $("#dm-where");
+    wh.classList.toggle("hide", !name);
+    if (name) { wh.innerHTML = "Your web address is kept at <b></b>."; $("b", wh).textContent = name; }
+    var steps = w ? w.steps : [
+      name ? "Tap <b>Open " + name.replace(/[<>&]/g, "") + "</b> and sign in." : "Sign in where you bought your web address. Not sure where? Search your email for a receipt with your web address in it.",
+      "Look for <b>Users</b>, <b>Team</b>, <b>Sharing</b>, <b>Members</b> or <b>Account access</b>. It's often under your name or <b>Settings</b>.",
+      "Invite our email (below). If it asks what we can do, pick the one for <b>domains</b> or <b>DNS</b>, not billing.",
+      "Send it, then come back and tap <b>I sent the invite</b>."
+    ];
+    var ol = $("#dm-steps"); ol.innerHTML = ""; ol.classList.remove("hide");
+    steps.forEach(function(t){ var li = document.createElement("li"); li.innerHTML = t; ol.appendChild(li); });
+    $("#dm-copy").classList.remove("hide");
+    var url = w ? w.url : o ? o.url : "", a = $("#dm-open");
+    a.classList.toggle("hide", !url);
+    if (url) { a.href = url; a.textContent = "Open " + name; }
+    $("#dm-done").textContent = w ? "Done" : "I sent the invite";
+    $("#dm-later").textContent = "You stay in charge. You can remove us any time.";
+    // They didn't say (or said "somewhere else" / "not sure"): look the web address up and fill in the company.
+    if (!w && !o && state.domain && !dmLooked) {
+      dmLooked = true;
+      fetch("/api/domain-lookup?d=" + encodeURIComponent(state.domain)).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+        if (!j || !j.found) return;
+        var hit = j.where || j.bought;
+        if (hit && (DM[hit.key] || DM_OTHER[hit.key])) { state.where = hit.key; state.whereName = hit.name; }
+        else if (j.registrar) state.whereName = j.registrar;
+        else return;
+        setupDomain();
+      }).catch(function(){});
     }
   }
   function load(first){
     return fetch("/api/start?" + new URLSearchParams({ c: c, l: l, k: k })).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
-      var keepDone = state.done || [];
+      var keepDone = state.done || [], curId = cur < (state.steps || []).length ? state.steps[cur] : "";
       state = j; state.ok = j.ok || [];
-      // No account yet (link from the welcome form, before we build it): the app step goes last and says so.
-      if (!l && state.steps.indexOf("app") >= 0 && state.done.indexOf("app") < 0) { state.steps = state.steps.filter(function(x){ return x !== "app"; }).concat("app"); $("#app-wait").classList.remove("hide"); }
+      // No account yet (link from the welcome form, before we build it): steps that need their login go last, locked.
+      if (!state.built) { var lk = state.steps.filter(function(x){ return LOGIN.indexOf(x) >= 0 && state.done.indexOf(x) < 0; }); state.steps = state.steps.filter(function(x){ return lk.indexOf(x) < 0; }).concat(lk); }
+      // Link made before the build: use the sub-account id the server found, for the Stripe button.
+      if (!l && j.l) { l = j.l; $$('input[name="l"]').forEach(function(i){ i.value = l; }); }
+      if (j.stripeUrl) $("#stripebtn").href = j.stripeUrl;
+      // Just got built while the page is open: if they were on the end card, take them to the step that opened.
+      if (!first && j.built && !wasBuilt && cur >= state.steps.length) cur = firstOpen();
+      else if (!first && curId && state.steps.indexOf(curId) >= 0) cur = state.steps.indexOf(curId); // order can change once built: stay on the same step
+      wasBuilt = !!j.built;
       keepDone.forEach(function(id){ if (state.done.indexOf(id) < 0 && state.steps.indexOf(id) >= 0) state.done.push(id); });
       if (first) {
         $("#hello").textContent = "Hi " + (j.first || "there") + ", let's get " + (j.business || "you") + " set up.";
-        if (j.stripeUrl) $("#stripebtn").href = j.stripeUrl;
         if (j.email) $("#app-email").textContent = j.email;
         $("#mail-find").href = "https://mail.google.com/mail/u/0/#search/" + encodeURIComponent("\"Activate Your Account\"");
         $$('input[name="c"]').forEach(function(i){ i.value = c; });
@@ -329,11 +378,11 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
   $$("[data-next]").forEach(function(b){
     b.addEventListener("click", function(){
       var id = state.steps[cur]; delete skipped[id]; saveSkip();
-      if (!(id === "domain" && !DM[state.where])) mark(id);
-      else { skipped[id] = 1; saveSkip(); }
+      mark(id);
       go(nextOpen());
     });
   });
+  $("#dm-call").addEventListener("click", function(){ if (!isDone("domain")) { skipped.domain = 1; saveSkip(); } go(nextOpen()); });
   $("#skipbtn").addEventListener("click", function(){ var id = state.steps[cur]; if (!isDone(id)) { skipped[id] = 1; saveSkip(); } go(nextOpen()); });
   document.addEventListener("click", function(e){
     var b = e.target.closest && e.target.closest("[data-copy]"); if (!b) return;

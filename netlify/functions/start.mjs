@@ -1,9 +1,9 @@
 // /api/start: backs the owner "start here" page (start.html). See ../lib/start-page.mjs.
-//   GET  ?c=&l=&k=                      -> { first, business, plan, steps, done, ok, stripeUrl, domain, where, email }
+//   GET  ?c=&l=&k=                      -> { first, business, plan, steps, done, ok, built, l, stripeUrl, domain, where, email }
 //   POST {c, l, k, step, done:true|false} -> ticks or unticks a step (GHL tag "start-<step>")
 // The link itself is made when the welcome form comes in (submission-created.mjs adds it as a note
 // on the GHL contact, and the Hub picks it up). Netlify secrets (never in this repo): GHL_TOKEN (also signs the links unless START_SECRET is set).
-import { startSecret, checkKey, pageInfo, isClient, STEP_IDS, doneTag, domainFromNotes } from "../lib/start-page.mjs";
+import { startSecret, checkKey, pageInfo, isClient, STEP_IDS, doneTag, domainFromNotes, subAccountFromNotes, LOGIN_STEPS, BUILT_TAG } from "../lib/start-page.mjs";
 
 export const config = { path: "/api/start" };
 
@@ -40,8 +40,12 @@ export default async (req) => {
       const contact = await loadClient(c);
       if (!contact) return json({ error: "bad link" }, 404);
       let extra = {};
-      if ((contact.tags || []).some((t) => /domain/.test(t))) {
-        try { extra = domainFromNotes((await ghl("/contacts/" + c + "/notes")).notes || []); } catch (e) { console.log("start notes: " + e.message); }
+      const tags = contact.tags || [];
+      if (tags.some((t) => /domain/.test(t)) || (tags.includes(BUILT_TAG) && !l)) {
+        try {
+          const notes = (await ghl("/contacts/" + c + "/notes")).notes || [];
+          extra = { ...domainFromNotes(notes), sub: subAccountFromNotes(notes) };
+        } catch (e) { console.log("start notes: " + e.message); }
       }
       return json(pageInfo(contact, l, extra));
     }
@@ -55,6 +59,7 @@ export default async (req) => {
       if (!contact) return json({ error: "bad link" }, 404);
       const info = pageInfo(contact, l);
       if (!info.steps.includes(step)) return json({ error: "bad" }, 400);
+      if (LOGIN_STEPS.includes(step) && !info.built && b.done !== false) return json({ error: "not built yet" }, 409);
       await ghl("/contacts/" + c + "/tags", { tags: [doneTag(step)] }, b.done === false ? "DELETE" : "POST");
       const done = b.done === false ? info.done.filter((s) => s !== step) : [...new Set([...info.done, step])];
       return json({ ok: true, done });
