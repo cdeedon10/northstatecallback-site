@@ -385,7 +385,18 @@ export async function welcomeToGhl(formName, data) {
       ? await websiteToGhl(data, token, locationId)
       : await saveClient(token, locationId, buildContact(data, locationId), buildTags(data), buildNote(data));
     // The owner's private start page link, as a note (the Hub and the "account built" email use it).
-    if (id) await saveNote(token, id, startNote(startLink(startSecret(), id)));
+    if (id) {
+      const link = startLink(startSecret(), id);
+      await saveNote(token, id, startNote(link));
+      // Email them the link too, once, in case they close the page (../lib/start-email.mjs).
+      if (process.env.GMAIL_APP_PASSWORD) {
+        try {
+          const { sendStartEmailOnce } = await import("../lib/start-email.mjs");
+          const { gmailSend } = await import("../lib/reminders-live.mjs");
+          console.log("start email: " + await sendStartEmailOnce(id, data, link, { store: await openStore("start-email"), send: gmailSend, off: process.env.START_EMAIL_OFF === "yes", testTo: process.env.REMINDER_TEST_TO || "" }));
+        } catch (e) { console.log("start email failed: " + e.message); }
+      }
+    }
     return id || "";
   } catch (err) {
     // The form itself still saved and emailed Chris. This only logs the GHL problem.
