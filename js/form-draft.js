@@ -5,6 +5,16 @@
 (function(){
   var form = document.querySelector('form[name="setup-info"], form[name="website-info"]');
   if (!form) return;
+  // Chris filling it in with a client (Hub "Fill welcome form with them", ?with=1): never save or
+  // restore anything on his device, so one client's answers can't show up in another's form.
+  if (new URLSearchParams(location.search).get("with") === "1") {
+    var s = document.createElement("p");
+    s.className = "draft-note"; s.setAttribute("role", "status");
+    s.textContent = "Filling this in for your client. Type THEIR name, email and cell, not yours. Nothing is saved on this device.";
+    s.style.cssText = "background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.45);border-radius:10px;padding:10px 12px;margin:0 0 16px;font-size:15px";
+    form.insertBefore(s, form.firstChild);
+    return;
+  }
   var KEY = "ardeon-draft-" + form.getAttribute("name"), DAYS = 30, SKIP = { ein: 1, "bot-field": 1, "paid-ref": 1, "form-name": 1 };
   var store; try { store = window.localStorage; store.getItem("x"); } catch (e) { return; }
   var cleared = false, touched = false; // only save once the owner has typed something (not just the payment prefill)
