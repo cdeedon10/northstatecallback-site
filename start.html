@@ -10,51 +10,58 @@
 <link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <!--
-  Owner "start here" page. One private link per client:
-    /start.html?c=<GHL contact id in Ardeon Systems>&l=<their sub-account id>&k=<key>
-  Made by /api/start?make=... (netlify/functions/start.mjs). Ticks are GHL tags "start-<step>".
-  The two forms below post to Netlify Forms; submission-created.mjs copies them to GHL
-  (note + tags) after checking the link key. Inputs must stay in this HTML so Netlify sees them at deploy.
+  Owner "start here" page: ONE STEP AT A TIME (Chris, Dec 16). Private link per client:
+    /start.html?c=<GHL contact id in Ardeon Systems>&k=<key>[&l=<their sub-account id>]
+  Made when the welcome form comes in (submission-created.mjs). API: /api/start (netlify/functions/start.mjs).
+  Tags on the GHL contact: start-<step> = owner tapped Done; start-<step>-ok = we checked it happened.
+  Google step: Chris wants its own page that tells them to add us as Manager, with a Done button they tap.
+  The two forms below post to Netlify Forms; submission-created.mjs copies them to GHL after checking the key.
+  Form inputs must stay in this HTML so Netlify sees them at deploy.
 -->
 <style>
 :root{--bg:#0b1120;--card:#0f172a;--line:#1e293b;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--brand:#3b82f6;--brand2:#60a5fa;--good:#22c55e;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
-.wrap{max-width:640px;margin:0 auto;padding:20px 16px 60px}
-header img{height:28px;display:block}
-h1{color:var(--ink);font-size:1.75rem;line-height:1.2;margin:22px 0 6px;letter-spacing:-.02em}
-h2{color:var(--ink);font-size:1.15rem;margin:0;line-height:1.3}
-p{margin:.4em 0}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+header img{height:26px;display:block}
+h1{color:var(--ink);font-size:1.6rem;line-height:1.2;margin:20px 0 4px;letter-spacing:-.02em}
+h2{color:var(--ink);font-size:1.3rem;margin:4px 0 8px;line-height:1.25}
+p{margin:.45em 0}
 .lead{color:var(--muted)}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 4px}
-.bar i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.dots{display:flex;gap:6px;margin:16px 0 6px}
+.dots button{flex:1;height:8px;border:0;border-radius:99px;background:var(--line);padding:0;cursor:pointer}
+.dots button.done{background:var(--good)}
+.dots button.cur{background:var(--brand2)}
 .count{font-size:.9rem;color:var(--muted)}
-.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
-.step.done{border-color:#14532d}
-.step .top{display:flex;gap:12px;align-items:flex-start}
-.num{flex:0 0 30px;height:30px;border-radius:50%;background:#132244;color:var(--brand2);display:grid;place-items:center;font-weight:700;font-size:.95rem}
-.done .num{background:#14532d;color:#bbf7d0}
-.done .num::before{content:"✓"}
-.done .num span{display:none}
-.step ol{margin:.5em 0 .2em;padding-left:1.2em}
-.step li{margin:.25em 0}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.btn{appearance:none;border:0;border-radius:10px;background:var(--brand);color:#fff;font-family:inherit;font-size:16px;font-weight:600;line-height:1;padding:13px 16px;text-decoration:none;display:inline-flex;align-items:center;min-height:46px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.stepno{font-size:.85rem;color:var(--brand2);font-weight:600;letter-spacing:.02em}
+ol.how{margin:.6em 0;padding-left:1.3em}
+ol.how li{margin:.4em 0}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--brand);color:#fff;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;padding:15px 16px;text-decoration:none;display:flex;align-items:center;justify-content:center;min-height:52px;cursor:pointer;text-align:center}
 .btn:hover{background:var(--brand2)}
 .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.btn.tick{background:transparent;border:1px solid #166534;color:#bbf7d0}
-.done .btn.tick{background:#14532d;border-color:#14532d}
+.btn.next{background:var(--good);color:#052e16}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1}
+.copybox{display:flex;align-items:center;gap:8px;background:#0b1328;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px;margin:10px 0}
+.copybox code{flex:1;color:var(--ink);font-size:15px;word-break:break-all}
+.copybox button{border:0;border-radius:8px;background:var(--brand);color:#fff;font-family:inherit;font-size:14px;font-weight:600;padding:10px 12px;cursor:pointer}
 .small{font-size:.9rem;color:var(--muted)}
+.ok{color:#86efac}
+.skip{background:none;border:0;color:var(--muted);font:inherit;font-size:.95rem;text-decoration:underline;cursor:pointer;margin-top:4px;padding:8px}
 input[type=file]{display:block;width:100%;margin:6px 0;color:var(--body);font-size:.95rem}
-textarea{width:100%;min-height:96px;border-radius:10px;border:1px solid var(--line);background:#0b1328;color:var(--ink);font:inherit;padding:10px}
+input[type=file].later{display:none}
+textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid var(--line);background:#0b1328;color:var(--ink);font:inherit;padding:10px}
 label.chk{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:.95rem}
-.msg{margin-top:8px;font-size:.95rem}
-.msg.ok{color:#86efac}.msg.err{color:#fca5a5}
+.msg{margin-top:8px;font-size:.95rem}.msg.ok{color:#86efac}.msg.err{color:#fca5a5}
 .hide{display:none!important}
-.help{margin-top:26px;text-align:center;color:var(--muted);font-size:.95rem}
+.sum{list-style:none;padding:0;margin:10px 0}
+.sum li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sum li button{background:none;border:0;color:var(--brand2);font:inherit;cursor:pointer;padding:0;text-align:left}
+.help{margin-top:22px;text-align:center;color:var(--muted);font-size:.95rem}
 .help a{color:var(--brand2)}
 .hp{position:absolute;left:-9999px}
-input[type=file].later{display:none}
+details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
 </style>
 </head>
 <body>
@@ -69,115 +76,140 @@ input[type=file].later{display:none}
   </div>
 
   <div id="page" class="hide">
-    <h1>Hi <span id="first"></span>, let's get <span id="biz">you</span> set up.</h1>
-    <p class="lead">Each step takes a minute or two. Do what you can now. Anything you skip, we'll do together on the setup call.</p>
-    <div class="bar"><i id="barfill"></i></div>
+    <h1 id="hello"></h1>
+    <p class="lead">One step at a time. Each one takes a minute or two. Skip anything you're not sure about. We'll do it together on the call.</p>
+    <div class="dots" id="dots"></div>
     <div class="count" id="count"></div>
 
-    <section class="step hide" data-step="app">
-      <div class="top"><div class="num"><span></span></div><div>
-        <h2>Get the app</h2>
-        <ol>
-          <li>Open the email <b>“Activate Your Account | Ardeon Systems”</b> and make your password. Not there? Check spam.</li>
-          <li>Get the <b>LeadConnector</b> app and log in with that email and password.</li>
-          <li>When it asks about notifications, tap <b>Allow</b>. That's how you'll hear about new customers.</li>
-        </ol>
-        <div class="btns">
+    <!-- ===== Google ===== -->
+    <section class="card step hide" data-step="google">
+      <div class="stepno"></div>
+      <h2>Add Chris as a manager on your Google listing</h2>
+      <p>This lets us put your new number on Google and answer your reviews. You stay the owner. A manager can't remove you or delete your listing.</p>
+      <ol class="how">
+        <li>Tap <b>Open my Google listing</b> below. Sign in with the Google account that runs your listing.</li>
+        <li>On your business, tap <b>⋮ More</b>, then <b>Business Profile settings</b>, then <b>People and access</b>.</li>
+        <li>Tap <b>Add</b> and paste our email:</li>
+      </ol>
+      <div class="copybox"><code>ardeonsystems@gmail.com</code><button type="button" data-copy="ardeonsystems@gmail.com">Copy</button></div>
+      <ol class="how" start="4">
+        <li>Under Access, pick <b>Manager</b> (not Owner). Tap <b>Invite</b>.</li>
+        <li>Come back here and tap <b>Done</b>.</li>
+      </ol>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/search?q=my+business" target="_blank" rel="noopener">Open my Google listing</a>
+        <button class="btn next" data-next>Done</button>
+      </div>
+      <details><summary>Got an email from Google about Ardeon Systems?</summary><p class="small">That's our request to be a manager. Open it and tap <b>Approve</b>, then tap Done here. Same result.</p></details>
+      <details><summary>Don't see "People and access"?</summary><p class="small">Try the Google Maps app: tap your profile picture, then <b>Your Business Profile</b>, then <b>⋮</b>, <b>Business Profile settings</b>, <b>People and access</b>. Still stuck? Skip it and we'll do it on the call.</p></details>
+    </section>
+
+    <!-- ===== Web address ===== -->
+    <section class="card step hide" data-step="domain">
+      <div class="stepno"></div>
+      <h2>Let us into your web address</h2>
+      <p>So we can point <b id="dm-name">your web address</b> to your new website. You stay the owner. We can't buy anything or see your card.</p>
+      <ol class="how" id="dm-steps"></ol>
+      <div class="btns">
+        <a class="btn hide" id="dm-open" target="_blank" rel="noopener"></a>
+        <button class="btn next" data-next>Done</button>
+      </div>
+      <p class="small" id="dm-later"></p>
+    </section>
+
+    <!-- ===== App ===== -->
+    <section class="card step hide" data-step="app">
+      <div class="stepno"></div>
+      <h2>Make your password and get the app</h2>
+      <ol class="how">
+        <li>Find the email <b>“Activate Your Account | Ardeon Systems”</b> (it comes once your account is built). Tap <b>Click Here To Login</b> and make your password.</li>
+        <li>Get the <b>LeadConnector</b> app and log in with <b id="app-email">your email</b> and that password.</li>
+        <li>When it asks about notifications, tap <b>Allow</b>. That's how you hear about new customers.</li>
+      </ol>
+      <div class="btns">
+        <a class="btn ghost" id="mail-find" target="_blank" rel="noopener">Find the email in Gmail</a>
+        <div class="row2">
           <a class="btn" href="https://apps.apple.com/us/app/lead-connector/id1564302502" target="_blank" rel="noopener">iPhone app</a>
           <a class="btn" href="https://play.google.com/store/apps/details?id=com.LeadConnector" target="_blank" rel="noopener">Android app</a>
-          <button class="btn tick" data-tick>I'm logged in</button>
         </div>
-        <p class="small">No activation email yet? It comes once your account is built. We'll tell you.</p>
-      </div></div>
+        <button class="btn next" data-next>Done</button>
+      </div>
+      <p class="small">No email yet? Skip this for now. We'll tell you when your account is ready.</p>
     </section>
 
-    <section class="step hide" data-step="line">
-      <div class="top"><div class="num"><span></span></div><div>
-        <h2>Save our number</h2>
-        <p>Text or call this number with any question about your account. It's just for our clients.</p>
+    <!-- ===== Client line ===== -->
+    <section class="card step hide" data-step="line">
+      <div class="stepno"></div>
+      <h2>Save our number</h2>
+      <p>Text or call <b>(530) 999-7593</b> any time you need something. It's just for our clients.</p>
+      <div class="btns">
+        <a class="btn" href="ardeon-client-line.vcf">Add to my contacts</a>
+        <button class="btn next" data-next>Done</button>
+      </div>
+    </section>
+
+    <!-- ===== Customer list ===== -->
+    <section class="card step hide" data-step="list">
+      <div class="stepno"></div>
+      <h2>Send your customer list</h2>
+      <p>People you've done work for in the last year, so we can ask them for a Google review. A spreadsheet, an export from the app you use now, or phone photos of your notebook all work.</p>
+      <form name="owner-files" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" data-up="list">
+        <input type="hidden" name="form-name" value="owner-files">
+        <input type="hidden" name="kind" value="list">
+        <input type="hidden" name="c"><input type="hidden" name="l"><input type="hidden" name="k">
+        <p class="hp"><label>Leave empty <input name="bot-field"></label></p>
+        <input type="file" name="file-1"><input type="file" class="later" name="file-2"><input type="file" class="later" name="file-3"><input type="file" class="later" name="file-4"><input type="file" class="later" name="file-5">
+        <textarea name="note" placeholder="Anything we should know? (optional)"></textarea>
         <div class="btns">
-          <a class="btn" href="ardeon-client-line.vcf">Add to my contacts</a>
-          <button class="btn tick" data-tick>I saved it</button>
+          <button class="btn" type="submit">Send my list</button>
+          <a class="btn ghost" href="files/customer-list.csv" download>Blank list to fill in</a>
         </div>
-      </div></div>
+        <p class="small">Up to 8 MB in all. Only real customers. We never text anyone who said no to texts.</p>
+        <div class="msg"></div>
+      </form>
     </section>
 
-    <section class="step hide" data-step="google">
-      <div class="top"><div class="num"><span></span></div><div>
-        <h2>Approve us on Google</h2>
-        <p>Google emailed you asking if <b>Ardeon Systems</b> can be a manager on your Google listing. Open that email and tap <b>Approve</b>. You stay the owner. We can't remove you or delete your listing.</p>
-        <div class="btns">
-          <a class="btn" href="https://business.google.com/" target="_blank" rel="noopener">Open my Google listing</a>
-          <button class="btn tick" data-tick>I tapped Approve</button>
-        </div>
-        <p class="small">Can't find the email? Open your Google listing with the button and look for the request there. It runs out after a few days, so sooner is better.</p>
-      </div></div>
+    <!-- ===== Photos (Pro) ===== -->
+    <section class="card step hide" data-step="photos">
+      <div class="stepno"></div>
+      <h2>Send a few job photos</h2>
+      <p>Real photos of your work for your Google posts. Before and after shots are great. Up to 5.</p>
+      <form name="owner-files" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" data-up="photos">
+        <input type="hidden" name="form-name" value="owner-files">
+        <input type="hidden" name="kind" value="photos">
+        <input type="hidden" name="c"><input type="hidden" name="l"><input type="hidden" name="k">
+        <p class="hp"><label>Leave empty <input name="bot-field"></label></p>
+        <input type="file" name="file-1" accept="image/*"><input type="file" class="later" name="file-2" accept="image/*"><input type="file" class="later" name="file-3" accept="image/*"><input type="file" class="later" name="file-4" accept="image/*"><input type="file" class="later" name="file-5" accept="image/*">
+        <label class="chk"><input type="checkbox" name="photo-rights" value="yes" required> These are my photos (or my business's), and Ardeon Systems may use them for my business.</label>
+        <div class="btns"><button class="btn" type="submit">Send photos</button></div>
+        <p class="small">Up to 8 MB in all. Big photos? Send 2 or 3 at a time.</p>
+        <div class="msg"></div>
+      </form>
     </section>
 
-    <section class="step hide" data-step="domain">
-      <div class="top"><div class="num"><span></span></div><div>
-        <h2>Let us into your web address</h2>
-        <p>Invite <b>ardeonsystems@gmail.com</b> at the company that holds your web address, like the steps on your setup form showed. You stay the owner, and we can't see your card.</p>
-        <div class="btns">
-          <button class="btn ghost" data-copy="ardeonsystems@gmail.com">Copy our email</button>
-          <button class="btn tick" data-tick>I sent the invite</button>
-        </div>
-        <p class="small">Stuck? Skip it. We'll do it together on the call.</p>
-      </div></div>
+    <!-- ===== Stripe (Pro) ===== -->
+    <section class="card step hide" data-step="stripe">
+      <div class="stepno"></div>
+      <h2>Connect Stripe to get paid by text</h2>
+      <p>Do this after you've made your password. Tap the button, sign in, then tap <b>Connect</b> next to Stripe. No Stripe account? It walks you through making one. Have your bank info handy.</p>
+      <div class="btns">
+        <a class="btn" id="stripebtn" href="#" target="_blank" rel="noopener">Open my payments page</a>
+        <button class="btn next" data-next>Done</button>
+      </div>
+      <p class="small">Easier on a computer. Stuck? Skip it. We'll do it on the call.</p>
     </section>
 
-    <section class="step hide" data-step="list">
-      <div class="top"><div class="num"><span></span></div><div>
-        <h2>Send your customer list</h2>
-        <p>Customers you've done work for in the last year, so we can ask them for a Google review. A spreadsheet, an export from the app you use now, or phone photos of your notebook all work.</p>
-        <form name="owner-files" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" data-up="list">
-          <input type="hidden" name="form-name" value="owner-files">
-          <input type="hidden" name="kind" value="list">
-          <input type="hidden" name="c"><input type="hidden" name="l"><input type="hidden" name="k">
-          <p class="hp"><label>Leave empty <input name="bot-field"></label></p>
-          <input type="file" name="file-1"><input type="file" class="later" name="file-2"><input type="file" class="later" name="file-3"><input type="file" class="later" name="file-4"><input type="file" class="later" name="file-5">
-          <textarea name="note" placeholder="Anything we should know? (optional)"></textarea>
-          <div class="btns">
-            <button class="btn" type="submit">Send my list</button>
-            <a class="btn ghost" href="files/customer-list.csv" download>Blank list to fill in</a>
-          </div>
-          <p class="small">Up to 8 MB in all. Only people who were your customers. We never text anyone who said no to texts.</p>
-          <div class="msg"></div>
-        </form>
-      </div></div>
+    <!-- ===== All done ===== -->
+    <section class="card hide" id="end">
+      <h2 id="end-title">That's everything for now</h2>
+      <p class="lead" id="end-lead"></p>
+      <ul class="sum" id="sum"></ul>
     </section>
 
-    <section class="step hide" data-step="photos">
-      <div class="top"><div class="num"><span></span></div><div>
-        <h2>Send a few job photos</h2>
-        <p>Real photos of your work for your Google posts. Before and after shots are great. Up to 5.</p>
-        <form name="owner-files" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" data-up="photos">
-          <input type="hidden" name="form-name" value="owner-files">
-          <input type="hidden" name="kind" value="photos">
-          <input type="hidden" name="c"><input type="hidden" name="l"><input type="hidden" name="k">
-          <p class="hp"><label>Leave empty <input name="bot-field"></label></p>
-          <input type="file" name="file-1" accept="image/*"><input type="file" class="later" name="file-2" accept="image/*"><input type="file" class="later" name="file-3" accept="image/*"><input type="file" class="later" name="file-4" accept="image/*"><input type="file" class="later" name="file-5" accept="image/*">
-          <label class="chk"><input type="checkbox" name="photo-rights" value="yes" required> These are my photos (or my business's), and Ardeon Systems may use them for my business.</label>
-          <div class="btns"><button class="btn" type="submit">Send photos</button></div>
-          <p class="small">Up to 8 MB in all. Big photos? Send 2 or 3 at a time.</p>
-          <div class="msg"></div>
-        </form>
-      </div></div>
-    </section>
+    <div id="stepnav"><button class="skip" id="skipbtn" type="button">Skip for now</button></div>
 
-    <section class="step hide" data-step="stripe">
-      <div class="top"><div class="num"><span></span></div><div>
-        <h2>Connect Stripe to get paid by text</h2>
-        <p>Do this after you've made your password. Tap the button, then <b>Connect</b> next to Stripe. No Stripe account yet? It walks you through making one. Have your bank info handy.</p>
-        <div class="btns">
-          <a class="btn" id="stripebtn" href="#" target="_blank" rel="noopener">Open payments</a>
-          <button class="btn tick" data-tick>Stripe is connected</button>
-        </div>
-        <p class="small">Easier on a computer. Stuck? Skip it. We'll do it on the call.</p>
-      </div></div>
-    </section>
-
-    <section class="step" id="change">
+    <!-- ===== Change request (always at the bottom) ===== -->
+    <section class="card" id="change">
       <h2>Need something changed?</h2>
       <p>Now or any time later. Type it here and it comes straight to us.</p>
       <form name="change-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-up="change">
@@ -197,53 +229,113 @@ input[type=file].later{display:none}
 (function(){
   var q = new URLSearchParams(location.search), c = q.get("c")||"", l = q.get("l")||"", k = q.get("k")||"";
   var $ = function(s, r){ return (r||document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-  var state = { steps: [], done: [] };
+  var EMAIL = "ardeonsystems@gmail.com";
+  var NAMES = { google: "Google manager", domain: "Web address", app: "Password and app", line: "Our number", list: "Customer list", photos: "Job photos", stripe: "Stripe" };
+  // Invite steps per domain company (checked against each company's help pages, Dec 14 2026; same as js/domain-help.js).
+  var DM = {
+    godaddy: { name: "GoDaddy", url: "https://account.godaddy.com/access", steps: ["Tap <b>Open GoDaddy</b> and sign in.", "Tap <b>Invite to Access</b>.", "Name: <b>Ardeon Systems</b>. Email: paste ours (below).", "Pick <b>Domains Only</b>. If it asks, pick <b>Management</b> (not Transfer).", "Tap <b>Invite</b>, then come back and tap <b>Done</b>."] },
+    squarespace: { name: "Squarespace", url: "https://domains.squarespace.com", steps: ["Tap <b>Open Squarespace</b> and sign in.", "Tap your web address, then <b>Permissions</b>.", "Tap <b>Invite domain manager</b> and paste our email (below).", "Tap <b>Submit</b>, then come back and tap <b>Done</b>."] },
+    wix: { name: "Wix", url: "https://manage.wix.com", steps: ["Tap <b>Open Wix</b> and sign in.", "Open your site. Tap <b>Settings</b>, then <b>Roles &amp; permissions</b>.", "Tap <b>Invite people</b> and paste our email (below).", "Pick the role <b>Domain Manager</b>, send the invite, then come back and tap <b>Done</b>."] },
+    namecheap: { name: "Namecheap", url: "https://ap.www.namecheap.com/domains/list/", steps: ["Tap <b>Open Namecheap</b> and sign in.", "Tap <b>Manage</b> next to your web address.", "Tap <b>Sharing &amp; Transfer</b>. Under <b>Share Access</b>, paste our email (below) and tap <b>Add</b>.", "Tick only the DNS settings, confirm, then come back and tap <b>Done</b>."] }
+  };
+  var state = { steps: [], done: [], ok: [] }, cur = 0, skipped = {};
+  try { skipped = JSON.parse(localStorage.getItem("ard-skip-" + c) || "{}"); } catch (e) {}
   function show(id){ ["loading","bad","page"].forEach(function(x){ $("#"+x).classList.toggle("hide", x !== id); }); }
+  function isDone(id){ return state.done.indexOf(id) >= 0; }
+  function isOk(id){ return state.ok.indexOf(id) >= 0; }
+  function firstOpen(){ for (var i = 0; i < state.steps.length; i++){ var id = state.steps[i]; if (!isDone(id) && !skipped[id]) return i; } return state.steps.length; }
+  function nextOpen(){ for (var i = cur + 1; i < state.steps.length; i++){ var id = state.steps[i]; if (!isDone(id) && !skipped[id]) return i; } return state.steps.length; }
+  function statusText(id){ return isDone(id) ? "✓ Done" : skipped[id] ? "Skipped: on the call" : "Not yet"; }
   function draw(){
-    var n = 0;
-    state.steps.forEach(function(id){
-      var s = $('[data-step="'+id+'"]'); if (!s) return;
-      s.classList.remove("hide"); n++;
-      $(".num span", s).textContent = n;
-      var d = state.done.indexOf(id) >= 0;
-      s.classList.toggle("done", d);
-      var t = $("[data-tick]", s); if (t) t.textContent = d ? "Done ✓" : t.getAttribute("data-label");
+    var n = state.steps.length;
+    $$(".step").forEach(function(s){ s.classList.add("hide"); });
+    var dots = $("#dots"); dots.innerHTML = "";
+    state.steps.forEach(function(id, j){
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", "Step " + (j+1) + ": " + NAMES[id]);
+      b.className = (isDone(id) ? "done " : "") + (j === cur ? "cur" : "");
+      b.onclick = function(){ go(j); }; dots.appendChild(b);
     });
-    var total = state.steps.length, got = state.done.length;
-    $("#barfill").style.width = total ? (100*got/total) + "%" : "0";
-    $("#count").textContent = got === total ? "All done. Thank you! See you on the call." : got + " of " + total + " done";
+    var got = state.steps.filter(isDone).length;
+    $("#count").textContent = got + " of " + n + " done";
+    if (cur < n) {
+      var id = state.steps[cur], s = $('[data-step="'+id+'"]');
+      s.classList.remove("hide");
+      $(".stepno", s).textContent = "STEP " + (cur+1) + " OF " + n + (isDone(id) ? " · ✓ DONE" : "");
+      $("#end").classList.add("hide"); $("#stepnav").classList.remove("hide");
+    } else {
+      $("#end").classList.remove("hide"); $("#stepnav").classList.add("hide");
+      var all = got === n;
+      $("#end-title").textContent = all ? "All done. Thank you!" : "That's everything for now";
+      $("#end-lead").textContent = all ? "We'll take it from here. See you on the setup call." : "Thank you! Anything you skipped, we'll do together on the setup call. Tap one to try it again.";
+      var ul = $("#sum"); ul.innerHTML = "";
+      state.steps.forEach(function(id, j){
+        var li = document.createElement("li"), b = document.createElement("button"), sp = document.createElement("span");
+        b.type = "button"; b.textContent = NAMES[id]; b.onclick = function(){ go(j); };
+        sp.textContent = statusText(id); if (isDone(id)) sp.className = "ok";
+        li.appendChild(b); li.appendChild(sp); ul.appendChild(li);
+      });
+    }
   }
-  $$("[data-tick]").forEach(function(b){ b.setAttribute("data-label", b.textContent); });
+  function go(j){ cur = Math.max(0, Math.min(j, state.steps.length)); draw(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+  function saveSkip(){ try { localStorage.setItem("ard-skip-" + c, JSON.stringify(skipped)); } catch (e) {} }
+  function mark(id){
+    if (state.done.indexOf(id) < 0) state.done.push(id);
+    return fetch("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: c, l: l, k: k, step: id, done: true }) })
+      .then(function(r){ if (!r.ok) throw 0; });
+  }
+  function setupDomain(){
+    var w = DM[state.where];
+    if (state.domain) $("#dm-name").textContent = state.domain;
+    var ol = $("#dm-steps"); ol.innerHTML = "";
+    if (w) {
+      w.steps.forEach(function(t){ var li = document.createElement("li"); li.innerHTML = t; ol.appendChild(li); });
+      var cb = document.createElement("div"); cb.className = "copybox"; cb.innerHTML = "<code>" + EMAIL + "</code><button type=\"button\" data-copy=\"" + EMAIL + "\">Copy</button>";
+      ol.after(cb);
+      var o = $("#dm-open"); o.href = w.url; o.textContent = "Open " + w.name; o.classList.remove("hide");
+      $("#dm-later").textContent = "Stuck? Skip it. We'll do it together on the call.";
+    } else {
+      ol.classList.add("hide");
+      $("#dm-later").textContent = state.where ? "This company takes a few extra steps, so we'll do it together on the call. Just have your login for it handy." : "We'll do this together on the call. Just have your login handy for wherever you bought your web address.";
+      $('[data-step="domain"] [data-next]').textContent = "Got it";
+    }
+  }
+  function load(first){
+    return fetch("/api/start?" + new URLSearchParams({ c: c, l: l, k: k })).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
+      var keepDone = state.done || [];
+      state = j; state.ok = j.ok || [];
+      keepDone.forEach(function(id){ if (state.done.indexOf(id) < 0 && state.steps.indexOf(id) >= 0) state.done.push(id); });
+      if (first) {
+        $("#hello").textContent = "Hi " + (j.first || "there") + ", let's get " + (j.business || "you") + " set up.";
+        if (j.stripeUrl) $("#stripebtn").href = j.stripeUrl;
+        if (j.email) $("#app-email").textContent = j.email;
+        $("#mail-find").href = "https://mail.google.com/mail/u/0/#search/" + encodeURIComponent("\"Activate Your Account\"");
+        $$('input[name="c"]').forEach(function(i){ i.value = c; });
+        $$('input[name="l"]').forEach(function(i){ i.value = l; });
+        $$('input[name="k"]').forEach(function(i){ i.value = k; });
+        if (state.steps.indexOf("domain") >= 0) setupDomain();
+        cur = firstOpen(); show("page");
+      }
+      draw();
+    });
+  }
   if (!c || !k) return show("bad");
-  fetch("/api/start?" + new URLSearchParams({ c: c, l: l, k: k })).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
-    state = j;
-    $("#first").textContent = j.first || "there";
-    if (j.business) $("#biz").textContent = j.business;
-    if (j.stripeUrl) $("#stripebtn").href = j.stripeUrl;
-    $$('input[name="c"]').forEach(function(i){ i.value = c; });
-    $$('input[name="l"]').forEach(function(i){ i.value = l; });
-    $$('input[name="k"]').forEach(function(i){ i.value = k; });
-    draw(); show("page");
-  }).catch(function(){ show("bad"); });
+  load(true).catch(function(){ show("bad"); });
+  // Steps we confirm on our side (Google, web address, app login) update by themselves while the page is open.
+  setInterval(function(){ if (!document.hidden) load(false).catch(function(){}); }, 60000);
 
-  function setDone(id, on){
-    var i = state.done.indexOf(id);
-    if (on && i < 0) state.done.push(id);
-    if (!on && i >= 0) state.done.splice(i, 1);
-    draw();
-  }
-  $$("[data-tick]").forEach(function(b){
+  $$("[data-next]").forEach(function(b){
     b.addEventListener("click", function(){
-      var id = b.closest("[data-step]").getAttribute("data-step"), on = state.done.indexOf(id) < 0;
-      setDone(id, on);
-      fetch("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: c, l: l, k: k, step: id, done: on }) })
-        .then(function(r){ if (!r.ok) throw 0; }).catch(function(){ setDone(id, !on); alertBox(b, "That didn't save. Try again in a minute."); });
+      var id = state.steps[cur]; delete skipped[id]; saveSkip();
+      if (!(id === "domain" && !DM[state.where])) mark(id).catch(function(){});
+      else { skipped[id] = 1; saveSkip(); }
+      go(nextOpen());
     });
   });
-  function alertBox(el, t){ var s = el.closest(".step"); var m = $(".msg", s) || s.appendChild(Object.assign(document.createElement("div"), { className: "msg" })); m.className = "msg err"; m.textContent = t; }
-  $$("[data-copy]").forEach(function(b){
-    b.addEventListener("click", function(){ var t = b.getAttribute("data-copy"), o = b.textContent;
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = o; }, 1500); }).catch(function(){ prompt("Copy this:", t); }); });
+  $("#skipbtn").addEventListener("click", function(){ var id = state.steps[cur]; if (!isDone(id)) { skipped[id] = 1; saveSkip(); } go(nextOpen()); });
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("[data-copy]"); if (!b) return;
+    var t = b.getAttribute("data-copy"), o = b.textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = o; }, 1500); }).catch(function(){ prompt("Copy this:", t); });
   });
   // One file box at a time: the next one shows after a file is picked.
   $$('input[type="file"]').forEach(function(i){
@@ -261,9 +353,10 @@ input[type=file].later{display:none}
       btn.disabled = true; m.className = "msg"; m.textContent = "Sending…";
       fetch("/", { method: "POST", body: new FormData(f) }).then(function(r){
         if (!r.ok) throw 0;
-        f.reset(); $$('input[type="file"]', f).forEach(function(i, n){ i.classList.toggle("later", n > 0); }); $$('input[name="c"],input[name="l"],input[name="k"]', f).forEach(function(i){ i.value = ({c:c,l:l,k:k})[i.name]; });
-        m.className = "msg ok"; m.textContent = kind === "change" ? "Got it. We'll let you know when it's done." : "Got it, thank you! You can send more any time.";
-        if (kind !== "change") setDone(kind, true);
+        f.reset(); $$('input[type="file"]', f).forEach(function(i, n){ i.classList.toggle("later", n > 0); });
+        $$('input[name="c"],input[name="l"],input[name="k"]', f).forEach(function(i){ i.value = ({c:c,l:l,k:k})[i.name]; });
+        m.className = "msg ok"; m.textContent = kind === "change" ? "Got it. We'll let you know when it's done." : "Got it, thank you!";
+        if (kind !== "change") { if (state.done.indexOf(kind) < 0) state.done.push(kind); delete skipped[kind]; saveSkip(); setTimeout(function(){ m.textContent = ""; go(nextOpen()); }, 1200); }
       }).catch(function(){ m.className = "msg err"; m.textContent = "That didn't send. Try again, or text it to Chris."; })
         .then(function(){ btn.disabled = false; });
     });

@@ -3,7 +3,7 @@
 //   POST {c, l, k, step, done:true|false} -> ticks or unticks a step (GHL tag "start-<step>")
 // The link itself is made when the welcome form comes in (submission-created.mjs adds it as a note
 // on the GHL contact, and the Hub picks it up). Netlify secrets (never in this repo): GHL_TOKEN (also signs the links unless START_SECRET is set).
-import { startSecret, checkKey, startLink, pageInfo, isClient, STEP_IDS, doneTag } from "../lib/start-page.mjs";
+import { startSecret, checkKey, pageInfo, isClient, STEP_IDS, doneTag, domainFromNotes } from "../lib/start-page.mjs";
 
 export const config = { path: "/api/start" };
 
@@ -39,7 +39,11 @@ export default async (req) => {
       if (!checkKey(secret, c, k)) return json({ error: "bad link" }, 404);
       const contact = await loadClient(c);
       if (!contact) return json({ error: "bad link" }, 404);
-      return json(pageInfo(contact, l));
+      let extra = {};
+      if ((contact.tags || []).some((t) => /domain/.test(t))) {
+        try { extra = domainFromNotes((await ghl("/contacts/" + c + "/notes")).notes || []); } catch (e) { console.log("start notes: " + e.message); }
+      }
+      return json(pageInfo(contact, l, extra));
     }
 
     if (req.method === "POST") {
