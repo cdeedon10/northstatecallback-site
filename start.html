@@ -79,6 +79,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <h1 id="hello"></h1>
     <p class="lead">One step at a time. Each one takes a minute or two. Skip anything you're not sure about. We'll do it together on the call.</p>
     <div class="dots" id="dots"></div>
+    <p class="msg err hide" id="saveerr" role="alert"></p>
     <div class="count" id="count"></div>
 
     <!-- ===== Google ===== -->
@@ -278,10 +279,20 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
   }
   function go(j){ cur = Math.max(0, Math.min(j, state.steps.length)); draw(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   function saveSkip(){ try { localStorage.setItem("ard-skip-" + c, JSON.stringify(skipped)); } catch (e) {} }
-  function mark(id){
-    if (state.done.indexOf(id) < 0) state.done.push(id);
+  function post(id){
     return fetch("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: c, l: l, k: k, step: id, done: true }) })
       .then(function(r){ if (!r.ok) throw 0; });
+  }
+  // Shows Done right away; tries twice to save it. If it can't save, the step goes back to not done and the owner is told.
+  function mark(id){
+    if (state.done.indexOf(id) < 0) state.done.push(id);
+    $("#saveerr").classList.add("hide");
+    return post(id).catch(function(){ return new Promise(function(ok){ setTimeout(ok, 2000); }).then(function(){ return post(id); }); })
+      .catch(function(){
+        state.done = state.done.filter(function(x){ return x !== id; });
+        $("#saveerr").textContent = "\"" + NAMES[id] + "\" didn't save. Check your internet, then open it and tap Done again.";
+        $("#saveerr").classList.remove("hide"); draw();
+      });
   }
   function setupDomain(){
     var w = DM[state.where];
@@ -326,7 +337,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
   $$("[data-next]").forEach(function(b){
     b.addEventListener("click", function(){
       var id = state.steps[cur]; delete skipped[id]; saveSkip();
-      if (!(id === "domain" && !DM[state.where])) mark(id).catch(function(){});
+      if (!(id === "domain" && !DM[state.where])) mark(id);
       else { skipped[id] = 1; saveSkip(); }
       go(nextOpen());
     });

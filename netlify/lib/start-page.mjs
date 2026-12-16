@@ -67,8 +67,8 @@ export function stepsFor(plan, tags = [], l = "") {
   return STEPS.filter((s) => s.when(plan, tags, l)).map((s) => s.id);
 }
 
-// What the page gets back. Only the first name, business name, plan and ticks:
-// nothing else from the contact leaves GHL.
+// What the page gets back: first name, business name, plan, ticks, their own login email and
+// their web address + where it's kept. Nothing else from the contact leaves GHL.
 export function pageInfo(contact, l = "", extra = {}) {
   if (!okLoc(l)) l = "";
   const tags = (contact && contact.tags) || [];
