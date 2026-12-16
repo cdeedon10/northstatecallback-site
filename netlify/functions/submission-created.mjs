@@ -32,7 +32,7 @@ const FIELDS = [
   ["main-number", "Number customers call now"],
   ["iphone", "iPhone or Android"],
   ["ring-on", "New number rings"],
-  ["alert-cell", "Phone the new number rings (External Phone Number)"],
+  ["alert-cell", "Number to ring (External Phone Number)"],
   ["other-alerts", "Others who get alerts (make each a GHL user + app)"],
   ["different", "What makes them different"],
   ["has-domain", "Owns a web address"],
