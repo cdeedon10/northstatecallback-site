@@ -80,7 +80,7 @@
       if (!j.found) {
         hidden.value = "Lookup: not found (" + j.domain + ")";
         status.textContent = "We couldn't find " + j.domain + ". Check the spelling, or pick where you bought it below.";
-        pickWrap.classList.remove("hidden"); pick.value = ""; showSteps("", ""); return;
+        pickWrap.classList.remove("hidden"); showSteps(pick.value, ""); // keep a company they already picked (or a saved draft) return;
       }
       var w = j.where, parts = [];
       hidden.value = "Lookup: " + j.domain + " | bought at: " + (j.registrar || "?") + " | settings (DNS) at: " + (w ? w.name : "?") +
@@ -92,7 +92,7 @@
         showSteps(w.key, w.name);
       } else {
         parts.push("Found " + j.domain + (j.registrar ? " (bought at " + j.registrar + ")" : "") + ", but we couldn't tell which company runs it. Pick it below, or pick Not sure.");
-        pickWrap.classList.remove("hidden"); pick.value = ""; showSteps("", "");
+        pickWrap.classList.remove("hidden"); showSteps(pick.value, ""); // keep a company they already picked (or a saved draft)
       }
       if (j.email) parts.push("Your email on this address keeps working. We won't touch it.");
       status.textContent = parts.join(" ");

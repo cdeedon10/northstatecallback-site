@@ -420,7 +420,7 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
   var form = $("web-form"), DONE_KEY = "ardeon-website-sent", MAX = 8, photos = [];
   var q = new URLSearchParams(location.search), sentBefore = false;
   try { sentBefore = localStorage.getItem(DONE_KEY) === "1"; } catch(e) {}
-  function markDone(){ form.classList.add("hidden"); $("thanks").classList.remove("hidden"); try { localStorage.setItem(DONE_KEY, "1"); } catch(e) {} }
+  function markDone(){ form.classList.add("hidden"); $("thanks").classList.remove("hidden"); try { localStorage.setItem(DONE_KEY, "1"); } catch(e) {} if (window.ardeonDraftClear) window.ardeonDraftClear(); }
   if (q.get("sent") === "1" || sentBefore) { markDone(); var sl = ""; try { sl = localStorage.getItem("ardeon-start-link") || ""; } catch(e) {} if (sl) showStart(sl); }
   // Who paid (Stripe checkout or customer id from the link), so reminder emails stop even if they type another email.
   (function(){ var r = q.get("session_id") || q.get("c") || ""; if (/^(cs_(live|test)_|cus_)[A-Za-z0-9]+$/.test(r)) document.getElementById("paid-ref").value = r; })();
@@ -536,6 +536,7 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
   });
 })();
 </script>
-<script src="js/domain-help.js?v=1"></script>
+<script src="js/domain-help.js?v=2"></script>
+<script src="js/form-draft.js?v=1"></script>
 </body>
 </html>
