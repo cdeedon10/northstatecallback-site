@@ -4,6 +4,7 @@
 // The GHL token lives ONLY in Netlify's environment variables (GHL_TOKEN). Never put it in this repo.
 
 import { doneKeys, markDone, openStore } from "../lib/welcome-done.mjs";
+import { checkKey, doneTag } from "../lib/start-page.mjs";
 
 const API = "https://services.leadconnectorhq.com";
 // Ardeon Systems sub-account. Can be changed with the GHL_LOCATION_ID env var.
@@ -299,6 +300,36 @@ async function websiteToGhl(data, token, locationId) {
   await saveClient(token, locationId, c, ["client", "website-form", "plan-website"].concat(clean(data["has-domain"]) === "Yes" ? ["domain-access-todo"] : []), buildWebsiteNote(data));
 }
 
+// ---------- owner "start here" page (start.html): files + change requests ----------
+// Both forms carry the page's signed link (c, l, k), so only a real client's page can write to GHL.
+const START_FILES = ["file-1", "file-2", "file-3", "file-4", "file-5"];
+export function startFormNote(formName, data, when) {
+  const what = clean(data.kind) === "photos" ? "Job photos" : "Customer list";
+  if (formName === "change-request") {
+    return ["Change request (start page)", "", "Sent: " + when, "", clean(data.request)].join("\n");
+  }
+  const got = START_FILES.filter((k) => fileUrl(data[k]));
+  const lines = [what + " from the owner (start page)", "", "Sent: " + when];
+  if (got.length) lines.push("Files (in Netlify > Forms > owner-files): " + got.length);
+  if (clean(data.note)) lines.push("Owner's note: " + clean(data.note));
+  return lines.join("\n");
+}
+export function startFormTags(formName, data) {
+  if (formName === "change-request") return ["change-request-todo"];
+  return clean(data.kind) === "photos" ? [doneTag("photos"), "photos-todo"] : [doneTag("list"), "customer-list-todo"];
+}
+async function startFormToGhl(formName, data, token, locationId) {
+  if (!checkKey(process.env.START_SECRET, data.c, data.l || "", data.k)) { console.log(formName + ": bad or missing link key, skipped GHL"); return; }
+  if (formName === "change-request" && !clean(data.request)) return;
+  const c = clean(data.c);
+  const got = await ghl("/contacts/" + c, token, undefined, "GET");
+  const contact = got.contact || got;
+  if (!contact || contact.locationId !== locationId) { console.log(formName + ": contact not in our account, skipped"); return; }
+  await ghl("/contacts/" + c + "/notes", token, { body: startFormNote(formName, data, ptTime()) });
+  await ghl("/contacts/" + c + "/tags", token, { tags: startFormTags(formName, data) });
+  console.log(formName + " saved on GHL contact " + c);
+}
+
 export default async (req) => {
   let payload;
   try {
@@ -307,7 +338,7 @@ export default async (req) => {
     return new Response("bad event", { status: 400 });
   }
   const formName = payload && payload.form_name;
-  if (formName !== "setup-info" && formName !== "mockup-request" && formName !== "website-info") return new Response("skipped");
+  if (!["setup-info", "mockup-request", "website-info", "owner-files", "change-request"].includes(formName)) return new Response("skipped");
 
   const data = payload.data || {};
   // Reminder emails stop as soon as either welcome form is sent (even if GHL is down).
@@ -319,6 +350,11 @@ export default async (req) => {
     return new Response("no token");
   }
   const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION;
+  if (formName === "owner-files" || formName === "change-request") {
+    if (clean(data["bot-field"])) return new Response("bot");
+    try { await startFormToGhl(formName, data, token, locationId); } catch (err) { console.log("GHL " + formName + " copy failed: " + err.message); }
+    return new Response("ok");
+  }
   if (formName === "website-info") {
     try { await websiteToGhl(data, token, locationId); } catch (err) { console.log("GHL website copy failed: " + err.message); }
     return new Response("ok");
