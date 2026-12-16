@@ -96,6 +96,7 @@ main.lg .locked,main.lg.locked{background:var(--bg);border:1px dashed var(--line
 main.lg input:disabled{opacity:.5}
 main.lg footer{padding-block:28px 40px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 main.lg footer a{color:var(--muted)}
+main.lg .choice input,main.lg .check input{flex:none;width:20px!important;height:20px}
 main.lg .thumbs,main.lg.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 main.lg .thumbs img,main.lg.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 main.lg input[type=file]{padding:10px;background:var(--bg)}
@@ -311,6 +312,7 @@ main.lg .btn:disabled{opacity:.6}
         <label>Photos of your work <span>Up to 8. Job photos, your truck, your team. We shrink them before sending, so big phone photos are fine.</span><input type="file" id="photos" accept="image/*" multiple></label>
         <div class="thumbs" id="thumbs"></div>
         <div class="hidden"><input type="file" name="photo-1"><input type="file" name="photo-2"><input type="file" name="photo-3"><input type="file" name="photo-4"><input type="file" name="photo-5"><input type="file" name="photo-6"><input type="file" name="photo-7"><input type="file" name="photo-8"></div>
+        <label class="check hidden" id="rights-wrap" style="align-items:flex-start"><input type="checkbox" name="photo-rights" id="photo-rights" value="Yes, owner says they took or own these and OK to use"> These are mine (I or my team took or made them). OK to use them on my website and Google.</label>
         <p class="note">More photos, or trouble uploading? Text them to <a href="sms:+15309997593">(530) 999-7593</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a>.</p>
       </div>
       <div class="group">
@@ -438,8 +440,15 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
     Promise.all(files.map(function(f){ return shrink(f, 1600); })).then(function(out){
       photos = out; var t = $("thumbs"); t.innerHTML = "";
       out.forEach(function(f){ var i = document.createElement("img"); i.alt = ""; i.src = URL.createObjectURL(f); t.appendChild(i); });
+      rights();
     });
   });
+  // "These are mine, OK to use" shows (and is needed) only once a logo or photo is picked.
+  function rights(){
+    var any = photos.length > 0 || $("logo").files.length > 0;
+    $("rights-wrap").classList.toggle("hidden", !any); $("photo-rights").required = any;
+  }
+  $("logo").addEventListener("change", rights);
   function fail(msg, el){
     var err = $("form-err"); err.textContent = msg; err.classList.remove("hidden");
     var box = el && el.closest("label, fieldset");
@@ -454,6 +463,7 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
     if (bad) {
       var box = bad.type === "radio" ? bad.closest("fieldset") : bad.closest("label, fieldset");
       var label = box ? (box.querySelector("legend") || box).firstChild.textContent.trim() : "a question";
+      if (!label && box) label = box.textContent.replace(/\s*\*\s*$/, "").trim();
       return fail('Please answer this one: "' + label + '"', bad);
     }
     var btn = $("send-btn"); btn.disabled = true; btn.textContent = "Sending...";

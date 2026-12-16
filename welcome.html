@@ -155,6 +155,9 @@ main.lg .choice{font-size:1.02rem;color:#f3f6f5}
 main.lg input,main.lg select,main.lg textarea{font-size:1.05rem!important;border-color:#4a5958!important}
 main.lg input::placeholder,main.lg textarea::placeholder{color:#7f8c8a}
 main.lg ol.timeline span{color:#d3dbd9}
+main.lg .thumbs{display:flex;flex-wrap:wrap;gap:8px}
+main.lg .thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+main.lg .choice input,main.lg .check input{flex:none;width:20px!important;height:20px}
 main.lg .sendbox{border:2px solid #2dd4bf!important;background:rgba(45,212,191,.08)!important;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
 main.lg .sendbox b.t{font-size:1.15rem;color:#f3f6f5}
 main.lg .sendbox p{margin:0;color:#dbe3e1}
@@ -193,7 +196,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
     <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
     <p class="note">About 5 minutes. Questions with a <span class="req">*</span> are needed before your call. Not sure about one? Type "not sure." Please never enter a Social Security number.</p>
     <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers. Now pick a time for your call in step 2.<span id="google-thanks"> Also watch your email for a message from Google. Just tap Approve.</span></div>
-    <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="form-name" value="setup-info">
       <input type="hidden" name="plan" id="plan-field" value="">
       <input type="hidden" name="paid-ref" id="paid-ref" value="">
@@ -216,6 +219,13 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         <label>EIN (business tax number) <span class="req" id="ein-star">*</span> <span>9 digits, from your IRS letter. Phone companies need it to approve your texts. Never a Social Security number.</span><input name="ein" id="ein" inputmode="numeric" autocomplete="off" placeholder="12-3456789" required></label>
         <label class="check"><input type="checkbox" name="no-ein" id="no-ein" value="yes"> I don't have an EIN</label>
         <label>Business address <span class="req">*</span> <span>The one on your IRS papers. No P.O. box.</span><input name="address" autocomplete="street-address" required></label>
+        <fieldset>
+          <legend>Show your address on Google and your website? <span class="req">*</span> <span style="display:block;margin-top:2px">Work from home? Most people hide it and only show the towns they serve.</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="show-address" value="Show it" required> Show it</label>
+            <label class="choice"><input type="radio" name="show-address" value="Hide it, only show the towns I serve"> Hide it, only show the towns I serve</label>
+          </div>
+        </fieldset>
         <div class="two">
           <label>Website <span class="req">*</span> <span>Or type "none"</span><input name="website" required></label>
           <label>Business hours <span class="req">*</span><input name="hours" placeholder="e.g. Mon to Fri 7 to 5" required></label>
@@ -238,6 +248,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
           </div>
         </fieldset>
         <label>Number customers call you on now <span class="req">*</span> <span>So we can swap it for the new one on your website, Google and Facebook.</span><input name="main-number" type="tel" required></label>
+        <label>Anyone else who should get alerts? <span>Optional. Like a spouse or office help. Name, cell and email. They get their own login and the app.</span><textarea name="other-alerts" style="min-height:64px"></textarea></label>
       </div>
 
       <div class="group">
@@ -259,6 +270,10 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
             <label class="choice"><input type="radio" name="ai-answer" value="AI answers every call right away"> The AI answers every call right away.</label>
           </div>
         </fieldset>
+        <label>What can the AI say about prices? <span>Optional. Like "Free estimates" or "$95 trip charge." The AI never quotes a price for a job.</span><input name="ai-prices"></label>
+        <label>Jobs you don't take? <span>Optional. Like "No commercial work." The AI tells those callers kindly.</span><input name="ai-no-jobs"></label>
+        <label>What counts as an emergency for you? <span>Optional. Like "Sewage coming up in the house." The AI marks those urgent so you see them first.</span><input name="ai-emergency"></label>
+        <label>Name to sign your Google review replies <span>Optional. Your first name, or something like "The Smith Plumbing team."</span><input name="review-name" id="review-name"></label>
       </div>
 
       <div class="group" id="growth-group">
@@ -325,11 +340,12 @@ main.lg .btn:disabled{opacity:.6}
         <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">Customers can't book into your calendar. Your website gets a "Request a time" form. You confirm by text or call, then add the job to your calendar in the app, and the customer gets a reminder text. Want customers to book online instead? Just tell us on the setup call.</p>
         <label>What days and hours do you take jobs? <span>Example: Mon to Fri, 8 AM to 4 PM</span><input name="booking-hours" id="booking-hours"></label>
         <label>About how long does a typical job take? <span>Example: about 2 hours, or half a day</span><input name="job-length" id="job-length"></label>
-        <div class="sendbox">
-          <b class="t">Send us your logo and 5 to 10 job photos</b>
-          <p>We use them on your new website. Job photos, your truck, your team. Phone photos are fine.</p>
-          <div class="linebtns"><a class="btn" href="sms:+15309997593">Text photos to (530) 999-7593</a><a class="btn ghost" href="mailto:chris@ardeonsystems.com?subject=Logo%20and%20job%20photos">Email photos</a></div>
-        </div>
+        <h3 style="margin-top:8px">Logo and photos</h3>
+        <label>Your logo <span>Optional. No logo? Leave it blank and we'll use your business name.</span><input type="file" name="logo" id="logo" accept="image/*"></label>
+        <label>Photos of your work <span>Optional. Up to 8. Job photos, your truck, your team. Phone photos are fine. Or text them to (530) 999-7593 later.</span><input type="file" id="photos" accept="image/*" multiple></label>
+        <div class="thumbs" id="thumbs"></div>
+        <div class="hidden"><input type="file" name="photo-1"><input type="file" name="photo-2"><input type="file" name="photo-3"><input type="file" name="photo-4"><input type="file" name="photo-5"><input type="file" name="photo-6"><input type="file" name="photo-7"><input type="file" name="photo-8"></div>
+        <label class="check hidden" id="rights-wrap" style="align-items:flex-start"><input type="checkbox" name="photo-rights" id="photo-rights" value="Yes, owner says they took or own these and OK to use"> These are mine (I or my team took or made them). OK to use them on my website and Google.</label>
       </div>
 
       <div class="group">
@@ -344,6 +360,7 @@ main.lg .btn:disabled{opacity:.6}
   <section class="card" aria-labelledby="s2" id="step2">
     <div class="step"><span class="num">2</span><h2 id="s2">Book your setup call</h2></div>
     <p>About 30 minutes by phone. We'll call you. Have your cell phone with you, because we'll put the app on it together.</p>
+    <p><b>Also have your driver's license (or other photo ID) handy.</b> The phone company needs a 2-minute ID check with a selfie before we can turn on your new business number. Only you can do it.</p>
     <div class="locked" id="locked">Finish step 1 first. Then you can pick a time here.</div>
     <div class="booking hidden" id="booking"></div>
     <p class="note">No time that works? Text <a href="sms:+15309997593">(530) 999-7593</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> and we'll find one.</p>
@@ -462,6 +479,44 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
   // AI receptionist question: Pro only (key "pro").
   if (/^pro/.test(plan)) { $("radiant-group").classList.remove("hidden"); $("ai-answer-1").required = true; }
 
+  // Logo and photos (Growth/Pro). Shrunk in the phone first so 8 photos fit Netlify's 8 MB form limit.
+  var MAX = 8, photos = [];
+  function shrink(file, max){
+    return new Promise(function(ok){
+      if (!/^image\//.test(file.type) || /svg/.test(file.type)) return ok(file);
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        var s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        c.toBlob(function(b){ ok(b ? new File([b], file.name.replace(/\.\w+$/, "") + ".jpg", {type:"image/jpeg"}) : file); }, "image/jpeg", 0.8);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); ok(file); };
+      img.src = url;
+    });
+  }
+  // "These are mine, OK to use" shows (and is needed) only once a logo or photo is picked.
+  function rights(){
+    var any = photos.length > 0 || $("logo").files.length > 0;
+    $("rights-wrap").classList.toggle("hidden", !any); $("photo-rights").required = any;
+  }
+  $("logo").addEventListener("change", rights);
+  $("photos").addEventListener("change", function(){
+    var files = Array.prototype.slice.call(this.files, 0, MAX);
+    if (this.files.length > MAX) fail("We took the first 8 photos. Text or email us the rest.", null);
+    Promise.all(files.map(function(f){ return shrink(f, 1600); })).then(function(out){
+      photos = out; var t = $("thumbs"); t.innerHTML = "";
+      out.forEach(function(f){ var i = document.createElement("img"); i.alt = ""; i.src = URL.createObjectURL(f); t.appendChild(i); });
+      rights();
+    });
+  });
+  // Review reply name starts as their first name.
+  form.elements["owner-name"].addEventListener("change", function(){
+    var r = $("review-name"), n = this.value.trim().split(/\s+/)[0];
+    if (n && (!r.value || r.dataset.auto === "1")) { r.value = n; r.dataset.auto = "1"; }
+  });
+  $("review-name").addEventListener("input", function(){ this.dataset.auto = ""; });
+
   $("no-ein").addEventListener("change", function(){
     var e = $("ein"); e.disabled = this.checked; e.required = !this.checked;
     if (this.checked) e.value = "";
@@ -511,6 +566,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     if (bad) {
       var name = bad.type === "radio" ? bad.closest("fieldset") : bad.closest("label, fieldset");
       var label = name ? (name.querySelector("legend") || name).firstChild.textContent.trim() : "a question";
+      if (!label && name) label = name.textContent.replace(/\s*\*\s*$/, "").trim();
       return fail('Please answer this one: "' + label + '"', bad);
     }
     var ein = $("ein");
@@ -520,12 +576,17 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
       if (v.replace(/\D/g, "").length !== 9) return fail("The EIN should be 9 digits, like 12-3456789. No EIN? Tick \"I don't have an EIN.\"", ein);
     }
     var btn = $("send-btn"); btn.disabled = true; btn.textContent = "Sending...";
-    var data = new FormData(form);
-    fetch("/", {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:new URLSearchParams(data).toString()})
-      .then(function(r){ if (!r.ok) throw new Error(r.status); markDone(); showBooking(data); $("step2").scrollIntoView({behavior:"smooth"}); })
+    var data, logo = $("logo").files[0];
+    (logo ? shrink(logo, 1200) : Promise.resolve(null)).then(function(lg){
+      data = new FormData(form);
+      data.delete("logo"); if (lg) data.append("logo", lg);
+      for (var i = 1; i <= MAX; i++) data.delete("photo-" + i);
+      photos.forEach(function(f, i){ data.append("photo-" + (i + 1), f); });
+      return fetch("/", {method:"POST", body:data});
+    }).then(function(r){ if (!r.ok) throw new Error(r.status); markDone(); showBooking(data); $("step2").scrollIntoView({behavior:"smooth"}); })
       .catch(function(){
         btn.disabled = false; btn.textContent = "Send and pick a call time";
-        fail("Something went wrong sending your answers. Please try again. Still stuck? Text us at (530) 999-7593 or email chris@ardeonsystems.com.");
+        fail("Something went wrong sending your answers. Please try again" + (photos.length || logo ? ", or try with fewer photos" : "") + ". Still stuck? Text us at (530) 999-7593 or email chris@ardeonsystems.com.");
       });
   });
 })();

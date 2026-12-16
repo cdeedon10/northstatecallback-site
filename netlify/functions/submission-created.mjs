@@ -21,6 +21,7 @@ const FIELDS = [
   ["ein", "EIN"],
   ["no-ein", "No EIN"],
   ["address", "Business address"],
+  ["show-address", "Address on Google + website"],
   ["website", "Website"],
   ["hours", "Hours"],
   ["towns", "Towns served"],
@@ -30,6 +31,7 @@ const FIELDS = [
   ["main-number", "Number customers call now"],
   ["iphone", "iPhone or Android"],
   ["alert-cell", "Cell for business calls + app"],
+  ["other-alerts", "Others who get alerts (make each a GHL user + app)"],
   ["different", "What makes them different"],
   ["has-domain", "Owns a web address"],
   ["domain", "Web address they own"],
@@ -40,6 +42,11 @@ const FIELDS = [
   ["booking-hours", "Days and hours they take jobs"],
   ["job-length", "Typical job length"],
   ["ai-answer", "AI receptionist (Pro)"],
+  ["ai-prices", "AI: what to say about prices (Pro)"],
+  ["ai-no-jobs", "AI: jobs they don't take (Pro)"],
+  ["ai-emergency", "AI: what counts as an emergency (Pro)"],
+  ["review-name", "Sign review replies as (Pro)"],
+  ["photo-rights", "Photo/logo rights"],
   ["other-notes", "Other notes"],
 ];
 
@@ -89,13 +96,22 @@ export function buildTags(data) {
   return tags;
 }
 
+const FILE_KEYS = ["logo", "photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6", "photo-7", "photo-8"];
+// Netlify sends an uploaded file as {url, filename, ...}. The url only works for a short time,
+// so the note just lists which files came in; the files stay in Netlify > Forms.
+const fileUrl = (v) => (v && typeof v === "object" ? v.url || "" : clean(v));
+const fileLine = (data, formName) => {
+  const got = FILE_KEYS.filter((k) => fileUrl(data[k]));
+  return got.length ? ["", "Files (in Netlify > Forms > " + formName + "): " + got.join(", ")] : [];
+};
+
 export function buildNote(data) {
   const lines = ["Setup form answers (welcome page)", ""];
   for (const [key, label] of FIELDS) {
     const v = clean(data[key]);
     if (v) lines.push(label + ": " + v);
   }
-  return lines.concat(domainLines(data)).join("\n");
+  return lines.concat(fileLine(data, "setup-info"), domainLines(data)).join("\n");
 }
 
 // Web address access (both welcome forms). Owner never types a password: they invite
@@ -269,14 +285,11 @@ async function mockupToGhl(data, token, locationId) {
 }
 
 // ---------- website-only client form ("website-info", website-welcome.html) ----------
-const WEBSITE_FIELDS = [["owner-name", "Owner name"], ["cell", "Owner cell"], ["email", "Email"], ["business-name", "Business name"], ["site-phone", "Phone for website"], ["hours", "Hours"], ["address", "Business address"], ["show-address", "Address on site"], ["towns", "Area served"], ["services", "Services"], ["different", "What makes them different"], ["license", "License number"], ["google-listing", "Google listing"], ["facebook", "Facebook"], ["old-website", "Old website"], ["form-email", "Request-a-time emails go to"], ["pages", "Pages wanted"], ["has-domain", "Owns a web address"], ["domain-ideas", "No web address yet: name ideas (owner buys it, we help)"], ["reviews", "Favorite reviews"], ["other-notes", "Other notes"]];
-const fileUrl = (v) => (v && typeof v === "object" ? v.url || "" : clean(v));
+const WEBSITE_FIELDS = [["owner-name", "Owner name"], ["cell", "Owner cell"], ["email", "Email"], ["business-name", "Business name"], ["site-phone", "Phone for website"], ["hours", "Hours"], ["address", "Business address"], ["show-address", "Address on site"], ["towns", "Area served"], ["services", "Services"], ["different", "What makes them different"], ["license", "License number"], ["google-listing", "Google listing"], ["facebook", "Facebook"], ["old-website", "Old website"], ["form-email", "Request-a-time emails go to"], ["pages", "Pages wanted"], ["photo-rights", "Photo/logo rights"], ["has-domain", "Owns a web address"], ["domain-ideas", "No web address yet: name ideas (owner buys it, we help)"], ["reviews", "Favorite reviews"], ["other-notes", "Other notes"]];
 export function buildWebsiteNote(data) {
   const lines = ["Website only: client form answers (website-welcome page)", ""];
   for (const [key, label] of WEBSITE_FIELDS) { const v = Array.isArray(data[key]) ? data[key].join(", ") : clean(data[key]); if (v) lines.push(label + ": " + v); }
-  const files = ["logo", "photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6", "photo-7", "photo-8"].map((k) => [k, fileUrl(data[k])]).filter(([, u]) => u);
-  if (files.length) lines.push("", "Files (also in Netlify > Forms > website-info): " + files.map(([k]) => k).join(", "));
-  return lines.concat(domainLines(data)).join("\n");
+  return lines.concat(fileLine(data, "website-info"), domainLines(data)).join("\n");
 }
 async function websiteToGhl(data, token, locationId) {
   const name = clean(data["owner-name"]); const parts = name.split(/\s+/).filter(Boolean);
