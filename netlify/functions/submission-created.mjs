@@ -297,7 +297,7 @@ async function websiteToGhl(data, token, locationId) {
   const c = { locationId, name: name || undefined, firstName: parts[0] || undefined, lastName: parts.length > 1 ? parts.slice(1).join(" ") : undefined,
     email: clean(data.email) || undefined, phone: toE164(data.cell), companyName: clean(data["business-name"]) || undefined, address1: clean(data.address) || undefined, source: "Website-only welcome form" };
   Object.keys(c).forEach((k) => c[k] === undefined && delete c[k]);
-  await saveClient(token, locationId, c, ["client", "website-form", "plan-website"].concat(clean(data["has-domain"]) === "Yes" ? ["domain-access-todo"] : []), buildWebsiteNote(data));
+  return saveClient(token, locationId, c, ["client", "website-form", "plan-website"].concat(clean(data["has-domain"]) === "Yes" ? ["domain-access-todo"] : []), buildWebsiteNote(data));
 }
 
 // ---------- owner "start here" page (start.html): files + change requests ----------
@@ -351,7 +351,7 @@ export default async (req) => {
   if (!["setup-info", "mockup-request", "website-info", "owner-files", "change-request"].includes(formName)) return new Response("skipped");
 
   const data = payload.data || {};
-  if (formName === "setup-info" || formName === "website-info") return new Response(await welcomeToGhl(formName, data));
+  if (formName === "setup-info" || formName === "website-info") { await welcomeToGhl(formName, data); return new Response("ok"); }
 
   const token = process.env.GHL_TOKEN;
   if (!token) {
@@ -369,26 +369,39 @@ export default async (req) => {
   return new Response("ok");
 };
 
-// Both welcome forms: the normal path (Netlify's form event) and the spam rescue (../lib/form-rescue.mjs) both run this.
+// Both welcome forms: the normal path (Netlify's form event), the spam rescue (../lib/form-rescue.mjs)
+// and the instant start-page link (start-link.mjs) all run this. Returns the GHL contact id ("" if none).
 export async function welcomeToGhl(formName, data) {
   // Reminder emails stop as soon as either welcome form is sent (even if GHL is down).
   await rememberSent(data, formName);
   const token = process.env.GHL_TOKEN;
   if (!token) {
     console.log("GHL_TOKEN not set; skipping GHL copy");
-    return "no token";
+    return "";
   }
   const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION;
-  if (formName === "website-info") {
-    try { await websiteToGhl(data, token, locationId); } catch (err) { console.log("GHL website copy failed: " + err.message); }
-    return "ok";
-  }
   try {
-    const id = await saveClient(token, locationId, buildContact(data, locationId), buildTags(data), buildNote(data));
+    const id = formName === "website-info"
+      ? await websiteToGhl(data, token, locationId)
+      : await saveClient(token, locationId, buildContact(data, locationId), buildTags(data), buildNote(data));
+    // The owner's private start page link, as a note (the Hub and the "account built" email use it).
     if (id) await saveNote(token, id, startNote(startLink(startSecret(), id)));
+    return id || "";
   } catch (err) {
     // The form itself still saved and emailed Chris. This only logs the GHL problem.
-    console.log("GHL copy failed: " + err.message);
+    console.log("GHL copy failed (" + formName + "): " + err.message);
+    return "";
   }
-  return "ok";
+}
+
+// Finds the client's contact the welcome form made (by email, then cell). Used by start-link.mjs.
+export async function findWelcomeContact(data) {
+  const token = process.env.GHL_TOKEN;
+  if (!token) return null;
+  const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION;
+  const found = await findContact(token, locationId, clean(data.email), [toE164(data.cell)]);
+  if (!found) return null;
+  let tags = found.tags;
+  if (!Array.isArray(tags)) { try { const r = await ghl("/contacts/" + found.id, token, undefined, "GET"); tags = (r.contact || r).tags || []; } catch (e) { tags = []; } }
+  return tags.includes("welcome-form") || tags.includes("website-form") ? found : null;
 }

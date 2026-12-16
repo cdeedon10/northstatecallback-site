@@ -54,6 +54,7 @@ ol.how li{margin:.4em 0}
 .upbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border:2px dashed #3b82f6;border-radius:14px;background:rgba(59,130,246,.12);color:#fff;font-weight:700;font-size:1.1rem}
 .upbtn:before{content:"";width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M6 10l6-6 6 6M4 20h16'/%3E%3C/svg%3E")}
 .upwrap input:focus-visible+.upbtn{outline:3px solid #93c5fd;outline-offset:2px}
+.wait{background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.45);border-radius:12px;padding:12px 14px;color:#fde68a}
 .upnames{font-size:.95rem;color:#86efac;margin:4px 0}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #334155}
 textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid var(--line);background:#0b1328;color:var(--ink);font:inherit;padding:10px}
@@ -128,6 +129,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <section class="card step hide" data-step="app">
       <div class="stepno"></div>
       <h2>Make your password and get the app</h2>
+      <p class="wait hide" id="app-wait">⏳ We're building your account now. Your login email comes in about an hour, and we'll email you this page again. You can get the app now and finish this step then.</p>
       <ol class="how">
         <li>Find the email <b>“Activate Your Account | Ardeon Systems”</b> (it comes once your account is built). Tap <b>Click Here To Login</b> and make your password.</li>
         <li>Get the <b>LeadConnector</b> app and log in with <b id="app-email">your email</b> and that password.</li>
@@ -159,7 +161,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <section class="card step hide" data-step="photos">
       <div class="stepno"></div>
       <h2>Send a few job photos</h2>
-      <p>Real photos of your work for your Google posts. Before and after shots are great. Up to 5.</p>
+      <p>Real photos of your work for your Google posts. Before and after shots are great. Up to 5. Your Google listing already has good photos? Skip this. We'll use those.</p>
       <form name="owner-files" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" data-up="photos">
         <input type="hidden" name="form-name" value="owner-files">
         <input type="hidden" name="kind" value="photos">
@@ -302,6 +304,8 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     return fetch("/api/start?" + new URLSearchParams({ c: c, l: l, k: k })).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
       var keepDone = state.done || [];
       state = j; state.ok = j.ok || [];
+      // No account yet (link from the welcome form, before we build it): the app step goes last and says so.
+      if (!l && state.steps.indexOf("app") >= 0 && state.done.indexOf("app") < 0) { state.steps = state.steps.filter(function(x){ return x !== "app"; }).concat("app"); $("#app-wait").classList.remove("hide"); }
       keepDone.forEach(function(id){ if (state.done.indexOf(id) < 0 && state.steps.indexOf(id) >= 0) state.done.push(id); });
       if (first) {
         $("#hello").textContent = "Hi " + (j.first || "there") + ", let's get " + (j.business || "you") + " set up.";

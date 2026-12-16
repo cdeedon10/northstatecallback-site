@@ -9,7 +9,7 @@ const LOCATION = () => process.env.GHL_LOCATION_ID || "jj9haAB2A5ORnpbfcrlv";
 const clean = (v) => (v == null ? "" : String(v).trim());
 
 // Paid checkouts from the last 60 days (up to 300).
-async function sessions() {
+export async function paidSessions() {
   if (!process.env.STRIPE_KEY) throw new Error("STRIPE_KEY not set");
   const since = Math.floor(Date.now() / 1000) - 60 * 24 * 3600;
   let out = [], after = "";
@@ -38,7 +38,7 @@ export async function runRescue() {
   return checkBackups({
     store: await openStore("form-backup"),
     doneStore: await openStore("welcome-done"),
-    sessions,
+    sessions: paidSessions,
     rescue: (form, data) => welcomeToGhl(form, data),
     alert,
   });

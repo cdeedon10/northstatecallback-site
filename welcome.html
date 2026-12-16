@@ -101,6 +101,8 @@ main.lg label .upbtn{display:flex;align-items:center;justify-content:center;gap:
 main.lg label .upbtn:before{content:"";width:22px;height:22px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M6 10l6-6 6 6M4 20h16'/%3E%3C/svg%3E")}
 main.lg .upfile:focus-visible+.upbtn{outline:3px solid #5eead4;outline-offset:2px}
 main.lg label .upnames{display:block;margin-top:6px;color:#86efac;font-size:.97rem;font-weight:600}
+main.lg .startbtn{display:flex;align-items:center;justify-content:center;min-height:60px;font-size:1.12rem;font-weight:700;width:100%;margin-top:6px}
+main.lg .startbtn[aria-disabled="true"]{opacity:.55;pointer-events:none}
 </style>
 
 
@@ -233,10 +235,10 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         </fieldset>
         <div class="two">
           <label>Website <span class="req">*</span> <span>Or type "none"</span><input name="website" required></label>
-          <label>Business hours <span class="req">*</span><input name="hours" placeholder="e.g. Mon to Fri 7 to 5" required></label>
+          <label>Business hours <span>Optional if it's right on your Google listing. We'll copy it from there.</span><input name="hours" placeholder="e.g. Mon to Fri 7 to 5"></label>
         </div>
-        <label>Towns you serve <span class="req">*</span><input name="towns" placeholder="e.g. the towns or areas you cover" required></label>
-        <label>Main services you offer <span class="req">*</span><textarea name="services" required></textarea></label>
+        <label>Towns you serve <span>Optional if it's right on your Google listing. We'll copy it from there.</span><input name="towns" placeholder="e.g. the towns or areas you cover"></label>
+        <label>Main services you offer <span>Optional if it's right on your Google listing. We'll copy it from there.</span><textarea name="services"></textarea></label>
         <label>How do you track jobs now? <span>Paper, an app, memory...</span><input name="job-tracking"></label>
         <label>Facebook page <span>Optional</span><input name="facebook"></label>
       </div>
@@ -371,6 +373,12 @@ main.lg .btn:disabled{opacity:.6}
     <p class="note">No time that works? Text <a href="sms:+15309997593">(530) 999-7593</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> and we'll find one.</p>
   </section>
 
+  <section class="card hidden" aria-labelledby="s-start" id="step-start">
+    <div class="step"><span class="num">3</span><h2 id="s-start">Do your setup steps</h2></div>
+    <p>After you pick a call time above, tap the button. A few quick things only you can do, one at a time. About 5 to 10 minutes. Skip anything and we'll do it on the call.</p>
+    <a class="btn startbtn" id="start-go" aria-disabled="true">Getting your page ready…</a>
+    <p class="note hidden" id="start-later">We'll text and email you the link to your setup steps shortly.</p>
+  </section>
   <section class="card" aria-labelledby="s3">
     <h2 id="s3">What happens next</h2>
     <ol class="timeline">
@@ -565,7 +573,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
 
   var sentBefore = false;
   try { sentBefore = localStorage.getItem(DONE_KEY) === "1"; } catch(e) {}
-  if (q.get("sent") === "1" || sentBefore) { markDone(); showBooking(null); }
+  if (q.get("sent") === "1" || sentBefore) { markDone(); showBooking(null); var sl = ""; try { sl = localStorage.getItem("ardeon-start-link") || ""; } catch(e) {} if (sl) showStart(sl); }
 
   function fail(msg, el){
     var err = $("form-err"); err.textContent = msg; err.classList.remove("hidden");
@@ -587,6 +595,23 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     i.addEventListener("change", show); show();
   }
   upLabel("logo", "Upload your logo", "Change logo"); upLabel("photos", "Upload photos", "Pick different photos");
+  // One flow (Chris, Dec 16): after the form, take them straight to their start page.
+  var LINK_KEY = "ardeon-start-link";
+  function showStart(link){
+    $("step-start").classList.remove("hidden");
+    var a = $("start-go");
+    if (link) { a.href = link; a.textContent = "Start my setup steps →"; a.removeAttribute("aria-disabled"); $("start-later").classList.add("hidden"); }
+    else if (link === "") { a.classList.add("hidden"); $("start-later").classList.remove("hidden"); }
+  }
+  function getStart(fd){
+    showStart(null);
+    var u = new URLSearchParams(); fd.forEach(function(v, k){ if (typeof v === "string" && k !== "ein") u.append(k, v); });
+    fetch("/api/start-link", {method:"POST", body:u}).then(function(r){ return r.ok ? r.json() : {}; }).catch(function(){ return {}; })
+      .then(function(j){ var l = /^https:\/\/ardeonsystems\.com\/start\.html\?/.test(j.link || "") ? j.link : "";
+        if (l && location.hostname !== "ardeonsystems.com") l = l.replace("https://ardeonsystems.com", location.origin); // test copies of the site
+        try { if (l) localStorage.setItem(LINK_KEY, l); } catch(e) {}
+        showStart(l); });
+  }
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     $("form-err").classList.add("hidden");
@@ -611,7 +636,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
       for (var i = 1; i <= MAX; i++) data.delete("photo-" + i);
       photos.forEach(function(f, i){ data.append("photo-" + (i + 1), f); });
       return fetch("/", {method:"POST", body:data});
-    }).then(function(r){ if (!r.ok) throw new Error(r.status); backup(data); markDone(); showBooking(data); $("step2").scrollIntoView({behavior:"smooth"}); })
+    }).then(function(r){ if (!r.ok) throw new Error(r.status); backup(data); markDone(); showBooking(data); getStart(data); $("step2").scrollIntoView({behavior:"smooth"}); })
       .catch(function(){
         btn.disabled = false; btn.textContent = "Send and pick a call time";
         fail("Something went wrong sending your answers. Please try again" + (photos.length || logo ? ", or try with fewer photos" : "") + ". Still stuck? Text us at (530) 999-7593 or email chris@ardeonsystems.com.");
