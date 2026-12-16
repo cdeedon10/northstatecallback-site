@@ -23,7 +23,8 @@ export function prefillFrom(session, now = Date.now()) {
   if (!session || session.status !== "complete") return null;
   if (now - session.created * 1000 > 14 * DAY) return null;
   const cd = session.customer_details || {};
-  return { name: niceName(cd.individual_name || cd.name), email: clean(cd.email), phone: clean(cd.phone) };
+  // Only the person's own name. When a link collects a business name, Stripe puts the BUSINESS in cd.name.
+  return { name: niceName(cd.individual_name), email: clean(cd.email), phone: clean(cd.phone) };
 }
 
 // The wording. Very simple words, nothing promised that isn't true.
