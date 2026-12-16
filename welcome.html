@@ -213,10 +213,9 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         <h3>About you</h3>
         <div class="two">
           <label>Your name <span class="req">*</span><input name="owner-name" autocomplete="name" required></label>
-          <label>Your cell phone <span class="req">*</span><input name="cell" type="tel" autocomplete="tel" required></label>
+          <label>Your cell phone <span class="req">*</span> <span>We call you here for your setup call. The app goes on it.</span><input name="cell" type="tel" autocomplete="tel" required></label>
         </div>
         <label>Email you'll use to log in <span class="req">*</span> <span>We send your login to this email</span><input name="email" type="email" autocomplete="email" required></label>
-        <label>Best number to call you for the setup call <span class="req">*</span> <span>Usually your cell. We'll put the app on it during the call.</span><input name="call-number" type="tel" required></label>
       </div>
 
       <div class="group">
@@ -234,27 +233,35 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
           </div>
         </fieldset>
         <div class="two">
-          <label>Website <span class="req">*</span> <span>Or type "none"</span><input name="website" required></label>
+          <label>Website <span>Optional. No website? Leave it blank.</span><input name="website"></label>
           <label>Business hours <span>Optional if it's right on your Google listing. We'll copy it from there.</span><input name="hours" placeholder="e.g. Mon to Fri 7 to 5"></label>
         </div>
         <label>Towns you serve <span>Optional if it's right on your Google listing. We'll copy it from there.</span><input name="towns" placeholder="e.g. the towns or areas you cover"></label>
         <label>Main services you offer <span>Optional if it's right on your Google listing. We'll copy it from there.</span><textarea name="services"></textarea></label>
-        <label>How do you track jobs now? <span>Paper, an app, memory...</span><input name="job-tracking"></label>
         <label>Facebook page <span>Optional</span><input name="facebook"></label>
       </div>
 
       <div class="group">
         <h3>Your phones</h3>
-        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">We give you a new business number. It goes on your website, Google and Facebook. Calls to it ring your cell. If you miss one, the caller gets a text right away. Your old number keeps working like before.</p>
-        <label>Cell phone for business calls and the app <span class="req">*</span> <span>Calls to your new business number ring this phone. The app goes on it too.</span><input name="alert-cell" type="tel" required></label>
+        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">We give you a new business number. It goes on your website, Google and Facebook. Calls to it ring the phone you pick below. If you miss one, the caller gets a text right away. Your old number keeps working like before.</p>
+        <label>Number customers call you on now <span class="req">*</span> <span>So we can swap it for the new one on your website, Google and Facebook.</span><input name="main-number" id="main-number" type="tel" required></label>
         <fieldset>
-          <legend>Is that cell an iPhone? <span class="req">*</span></legend>
+          <legend>Which number do you want to ring for work? <span class="req">*</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="ring-on" value="My cell" id="ring-cell" checked required> My cell</label>
+            <label class="choice"><input type="radio" name="ring-on" value="A different cell"> A different cell</label>
+            <label class="choice"><input type="radio" name="ring-on" value="My office landline"> My office landline</label>
+          </div>
+        </fieldset>
+        <label class="hidden" id="ring-wrap">Number it should ring <span class="req">*</span> <span id="ring-hint"></span><input name="ring-number" id="ring-number" type="tel"></label>
+        <input type="hidden" name="alert-cell" id="alert-cell">
+        <fieldset>
+          <legend>Is your cell an iPhone? <span class="req">*</span> <span style="display:block;margin-top:2px">The app goes on your cell, so you see texts and missed calls.</span></legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="iphone" value="iPhone" required> iPhone</label>
             <label class="choice"><input type="radio" name="iphone" value="Android"> Android</label>
           </div>
         </fieldset>
-        <label>Number customers call you on now <span class="req">*</span> <span>So we can swap it for the new one on your website, Google and Facebook.</span><input name="main-number" type="tel" required></label>
         <label>Anyone else who should get alerts? <span>Optional. Like a spouse or office help. Name, cell and email. They get their own login and the app.</span><textarea name="other-alerts" style="min-height:64px"></textarea></label>
       </div>
 
@@ -264,7 +271,6 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         <label>Your business on Google <span>Paste the link, or type the name and town just like it shows on Google Maps. No Google listing yet? Type "none."</span><input name="google-listing" id="google-listing" required></label>
         <button type="button" class="btn ghost" id="gfind">Find my business on Google</button>
         <p class="note hidden" id="gfind-help">Find your business on the map. Tap <b>Share</b>, then <b>Copy link</b>, then come back and paste it in the box above.</p>
-        <label>Email that runs your Google listing <span>Not sure? Leave it blank.</span><input name="google-email" type="email" autocomplete="off"></label>
       </div>
 
       <div class="group hidden" id="radiant-group">
@@ -273,7 +279,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         <fieldset>
           <legend>When should the AI answer? <span class="req">*</span></legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="ai-answer" value="Ring my cell first (about 10 seconds, press 1 to answer), then AI" id="ai-answer-1"> Ring my cell first (about 10 seconds). I press 1 to answer. If I don't, the AI answers.</label>
+            <label class="choice"><input type="radio" name="ai-answer" value="Ring my phone first (about 10 seconds, press 1 to answer), then AI" id="ai-answer-1"> Ring my phone first (about 10 seconds). I press 1 to answer. If I don't, the AI answers.</label>
             <label class="choice"><input type="radio" name="ai-answer" value="AI answers every call right away"> The AI answers every call right away.</label>
           </div>
         </fieldset>
@@ -342,11 +348,9 @@ main.lg .btn:disabled{opacity:.6}
           <label>Any names you'd like? <span>Optional. Give us 1 or 2 ideas, like smithplumbing.com. We'll check which ones are free.</span><input name="domain-ideas" id="domain-ideas" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
         </div>
         </div>
-        <label>Favorite Google reviews <span>Optional. Paste 3, or leave blank and we'll pick 3 from your Google page.</span><textarea name="reviews"></textarea></label>
         <h3 style="margin-top:8px">Jobs and your calendar</h3>
         <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">Customers can't book into your calendar. Your website gets a "Request a time" form. You confirm by text or call, then add the job to your calendar in the app, and the customer gets a reminder text. Want customers to book online instead? Just tell us on the setup call.</p>
-        <label>What days and hours do you take jobs? <span>Example: Mon to Fri, 8 AM to 4 PM</span><input name="booking-hours" id="booking-hours"></label>
-        <label>About how long does a typical job take? <span>Example: about 2 hours, or half a day</span><input name="job-length" id="job-length"></label>
+        <label>About how long does a typical job take? <span>Optional. Like "about 2 hours" or "half a day." Not sure? We'll ask on the call.</span><input name="job-length" id="job-length"></label>
         <h3 style="margin-top:8px">Logo and photos</h3>
         <label>Your logo <span>Optional. No logo? Leave it blank and we'll use your business name.</span><input type="file" name="logo" id="logo" accept="image/*" class="upfile"><span class="upbtn">Upload your logo</span><span class="upnames"></span></label>
         <label>Photos of your work <span>Optional. Up to 8. Job photos, your truck, your team. Phone photos are fine. Or text them to (530) 999-7593 later.</span><input type="file" id="photos" accept="image/*" multiple class="upfile"><span class="upbtn">Upload photos</span><span class="upnames"></span></label>
@@ -485,7 +489,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     fetch("/api/checkout-info?session_id=" + encodeURIComponent(sid)).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
       function put(n, v){ var el = form.elements[n]; if (el && v && !el.value) { el.value = v; el.dispatchEvent(new Event("change")); } }
       var ph = (d.phone || "").replace(/^\+1(?=\d{10}$)/, "");
-      var FIELDS = [["owner-name","name"],["email","email"],["cell","phone"],["call-number","phone"],["alert-cell","phone"]]; FIELDS.forEach(function(f){ put(f[0], f[1] === "name" ? d.name : f[1] === "email" ? d.email : ph); });
+      put("owner-name", d.name); put("email", d.email); put("cell", ph); put("business-name", d.business);
     }).catch(function(){});
   })();
   form.action = "/welcome.html?sent=1" + (plan ? "&plan=" + encodeURIComponent(plan) : "");
@@ -498,9 +502,18 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     $("different").required = true;
     form.querySelector('input[name="has-domain"]').required = true;
     ["different"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
-    $("booking-hours").required = true; $("job-length").required = true;
-    ["booking-hours","job-length"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
   }
+
+  // Which phone the new number rings. "My cell" = the cell above (no second box).
+  function ringPick(){
+    var on = (form.querySelector('input[name="ring-on"]:checked') || {}).value || "My cell";
+    var other = on !== "My cell", land = on === "My office landline", r = $("ring-number");
+    $("ring-wrap").classList.toggle("hidden", !other); r.required = other;
+    $("ring-hint").textContent = land ? "Your office phone. Often the same as the number customers call now. You still get the app on your cell." : "The cell that should ring. You still get the app on your own cell.";
+    if (land && !r.value && $("main-number").value) r.value = $("main-number").value;
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="ring-on"]'), function(el){ el.addEventListener("change", ringPick); });
+  window.addEventListener("load", ringPick); // after a restored half-done form
 
   // AI receptionist question: Pro only (key "pro").
   if (/^pro/.test(plan)) { $("radiant-group").classList.remove("hidden"); $("ai-answer-1").required = true; }
@@ -558,7 +571,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
         if (n[0]) p.set("first_name", n[0]);
         if (n.length > 1) p.set("last_name", n.slice(1).join(" "));
         if (data.get("email")) p.set("email", data.get("email"));
-        if (data.get("call-number")) p.set("phone", data.get("call-number"));
+        if (data.get("cell")) p.set("phone", data.get("cell"));
         if (String(p)) url += "?" + p;
       }
       var f = document.createElement("iframe");
@@ -618,6 +631,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     $("form-err").classList.add("hidden");
+    ringPick(); // the second phone box is only needed for "a different cell" / "landline"
     var bad = Array.prototype.find.call(form.elements, function(el){ return el.willValidate && !el.checkValidity(); });
     if (bad) {
       var name = bad.type === "radio" ? bad.closest("fieldset") : bad.closest("label, fieldset");
@@ -631,6 +645,8 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
       if (/^\d{3}-\d{2}-\d{4}$/.test(v)) return fail("That looks like a Social Security number. We only need the EIN (written like 12-3456789). No EIN? Tick \"I don't have an EIN.\"", ein);
       if (v.replace(/\D/g, "").length !== 9) return fail("The EIN should be 9 digits, like 12-3456789. No EIN? Tick \"I don't have an EIN.\"", ein);
     }
+    var ringOther = !$("ring-number").required ? "" : $("ring-number").value.trim();
+    $("alert-cell").value = ringOther || form.elements["cell"].value.trim();
     var btn = $("send-btn"); btn.disabled = true; btn.textContent = "Sending...";
     var data, logo = $("logo").files[0];
     (logo ? shrink(logo, 1200) : Promise.resolve(null)).then(function(lg){

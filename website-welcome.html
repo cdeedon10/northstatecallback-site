@@ -434,7 +434,7 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
     fetch("/api/checkout-info?session_id=" + encodeURIComponent(sid)).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
       function put(n, v){ var el = form.elements[n]; if (el && v && !el.value) { el.value = v; el.dispatchEvent(new Event("change")); } }
       var ph = (d.phone || "").replace(/^\+1(?=\d{10}$)/, "");
-      var FIELDS = [["owner-name","name"],["email","email"],["cell","phone"],["form-email","email"]]; FIELDS.forEach(function(f){ put(f[0], f[1] === "name" ? d.name : f[1] === "email" ? d.email : ph); });
+      var FIELDS = [["owner-name","name"],["email","email"],["cell","phone"],["form-email","email"]]; FIELDS.forEach(function(f){ put(f[0], f[1] === "name" ? d.name : f[1] === "email" ? d.email : ph); }); put("business-name", d.business);
     }).catch(function(){});
   })();
   // Form email defaults to their own email
