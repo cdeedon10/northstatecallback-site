@@ -53,7 +53,7 @@ export const STEPS = [
   { id: "domain", when: (p, t) => t.includes("domain-access-todo") || t.includes("start-domain") || t.includes("start-domain-ok") },
   { id: "app", when: (p) => p !== "website" },
   { id: "line", when: () => true },
-  { id: "list", when: (p) => p !== "website" },
+  // Customer list: done on the setup call (Chris, Dec 16), not on this page. Old "start-list" tags stay harmless.
   { id: "photos", when: (p) => p === "pro" },
   { id: "stripe", when: (p, t, l) => p === "pro" && !!l },
 ];

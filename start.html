@@ -49,8 +49,13 @@ ol.how li{margin:.4em 0}
 .small{font-size:.9rem;color:var(--muted)}
 .ok{color:#86efac}
 .skip{background:none;border:0;color:var(--muted);font:inherit;font-size:.95rem;text-decoration:underline;cursor:pointer;margin-top:4px;padding:8px}
-input[type=file]{display:block;width:100%;margin:6px 0;color:var(--body);font-size:.95rem}
-input[type=file].later{display:none}
+.upwrap{display:block;position:relative;margin:10px 0 6px;cursor:pointer}
+.upwrap input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.upbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border:2px dashed #3b82f6;border-radius:14px;background:rgba(59,130,246,.12);color:#fff;font-weight:700;font-size:1.1rem}
+.upbtn:before{content:"";width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M6 10l6-6 6 6M4 20h16'/%3E%3C/svg%3E")}
+.upwrap input:focus-visible+.upbtn{outline:3px solid #93c5fd;outline-offset:2px}
+.upnames{font-size:.95rem;color:#86efac;margin:4px 0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #334155}
 textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid var(--line);background:#0b1328;color:var(--ink);font:inherit;padding:10px}
 label.chk{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:.95rem}
 .msg{margin-top:8px;font-size:.95rem}.msg.ok{color:#86efac}.msg.err{color:#fca5a5}
@@ -150,27 +155,6 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       </div>
     </section>
 
-    <!-- ===== Customer list ===== -->
-    <section class="card step hide" data-step="list">
-      <div class="stepno"></div>
-      <h2>Send your customer list</h2>
-      <p>People you've done work for in the last year, so we can ask them for a Google review. A spreadsheet, an export from the app you use now, or phone photos of your notebook all work.</p>
-      <form name="owner-files" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" data-up="list">
-        <input type="hidden" name="form-name" value="owner-files">
-        <input type="hidden" name="kind" value="list">
-        <input type="hidden" name="c"><input type="hidden" name="l"><input type="hidden" name="k">
-        <p class="hp"><label>Leave empty <input name="bot-field"></label></p>
-        <input type="file" name="file-1"><input type="file" class="later" name="file-2"><input type="file" class="later" name="file-3"><input type="file" class="later" name="file-4"><input type="file" class="later" name="file-5">
-        <textarea name="note" placeholder="Anything we should know? (optional)"></textarea>
-        <div class="btns">
-          <button class="btn" type="submit">Send my list</button>
-          <a class="btn ghost" href="files/customer-list.csv" download>Blank list to fill in</a>
-        </div>
-        <p class="small">Up to 8 MB in all. Only real customers. We never text anyone who said no to texts.</p>
-        <div class="msg"></div>
-      </form>
-    </section>
-
     <!-- ===== Photos (Pro) ===== -->
     <section class="card step hide" data-step="photos">
       <div class="stepno"></div>
@@ -181,7 +165,9 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
         <input type="hidden" name="kind" value="photos">
         <input type="hidden" name="c"><input type="hidden" name="l"><input type="hidden" name="k">
         <p class="hp"><label>Leave empty <input name="bot-field"></label></p>
-        <input type="file" name="file-1" accept="image/*"><input type="file" class="later" name="file-2" accept="image/*"><input type="file" class="later" name="file-3" accept="image/*"><input type="file" class="later" name="file-4" accept="image/*"><input type="file" class="later" name="file-5" accept="image/*">
+        <div class="hide"><input type="file" name="file-1"><input type="file" name="file-2"><input type="file" name="file-3"><input type="file" name="file-4"><input type="file" name="file-5"></div>
+        <label class="upwrap"><input type="file" id="ph-pick" accept="image/*" multiple><span class="upbtn">Upload photos</span></label>
+        <div class="upnames" id="ph-names"></div><div class="thumbs" id="ph-thumbs"></div>
         <label class="chk"><input type="checkbox" name="photo-rights" value="yes" required> These are my photos (or my business's), and Ardeon Systems may use them for my business.</label>
         <div class="btns"><button class="btn" type="submit">Send photos</button></div>
         <p class="small">Up to 8 MB in all. Big photos? Send 2 or 3 at a time.</p>
@@ -192,7 +178,8 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <!-- ===== Stripe (Pro) ===== -->
     <section class="card step hide" data-step="stripe">
       <div class="stepno"></div>
-      <h2>Connect Stripe to get paid by text</h2>
+      <h2>Connect Stripe so customers can pay you from the app</h2>
+      <p>The money goes straight to your own bank. We never touch it. Invoices by email work right away. Pay-by-text links start once your texting is approved (usually 1 to 3 weeks).</p>
       <p>Do this after you've made your password. Tap the button, sign in, then tap <b>Connect</b> next to Stripe. No Stripe account? It walks you through making one. Have your bank info handy.</p>
       <div class="btns">
         <a class="btn" id="stripebtn" href="#" target="_blank" rel="noopener">Open my payments page</a>
@@ -349,23 +336,46 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     var t = b.getAttribute("data-copy"), o = b.textContent;
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = o; }, 1500); }).catch(function(){ prompt("Copy this:", t); });
   });
-  // One file box at a time: the next one shows after a file is picked.
-  $$('input[type="file"]').forEach(function(i){
-    i.addEventListener("change", function(){ var n = i.nextElementSibling; if (n && n.type === "file" && i.files.length) n.classList.remove("later"); });
+  // Job photos: one big Upload button (pick several at once, or tap again to add more). Shrunk on the phone first.
+  var PMAX = 5, picked = [];
+  function shrink(file, max){
+    return new Promise(function(ok){
+      if (!/^image\//.test(file.type) || /svg|gif/.test(file.type)) return ok(file);
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function(){
+        var r = Math.min(1, max / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * r); cv.height = Math.round(img.height * r);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(url);
+        cv.toBlob(function(bl){ ok(bl ? new File([bl], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" }) : file); }, "image/jpeg", 0.82);
+      };
+      img.onerror = function(){ URL.revokeObjectURL(url); ok(file); };
+      img.src = url;
+    });
+  }
+  function showPicked(){
+    var t = $("#ph-thumbs"); t.innerHTML = "";
+    picked.forEach(function(f){ var im = document.createElement("img"); im.alt = ""; im.src = URL.createObjectURL(f); t.appendChild(im); });
+    $("#ph-names").textContent = picked.length ? "✓ " + picked.length + (picked.length === 1 ? " photo" : " photos") + " ready" + (picked.length < PMAX ? ". Tap again to add more." : ".") : "";
+    $(".upbtn", $("#ph-pick").parentNode).textContent = picked.length ? "Add more photos" : "Upload photos";
+  }
+  $("#ph-pick").addEventListener("change", function(){
+    var inp = this, room = PMAX - picked.length, files = Array.prototype.slice.call(inp.files, 0, Math.max(0, room));
+    var m = $('[data-step="photos"] .msg'); m.textContent = inp.files.length > room ? "We took the first " + PMAX + " photos." : ""; m.className = "msg";
+    Promise.all(files.map(function(f){ return shrink(f, 1600); })).then(function(out){ picked = picked.concat(out); inp.value = ""; showPicked(); });
   });
   $$("form[data-up]").forEach(function(f){
     f.addEventListener("submit", function(e){
       e.preventDefault();
       var m = $(".msg", f), kind = f.getAttribute("data-up"), btn = $('button[type="submit"]', f);
-      var files = $$('input[type="file"]', f).filter(function(i){ return i.files && i.files.length; });
-      if (kind !== "change" && !files.length) { m.className = "msg err"; m.textContent = "Pick at least one file first."; return; }
-      var size = files.reduce(function(a, i){ return a + i.files[0].size; }, 0);
+      var files = kind === "photos" ? picked : [];
+      if (kind === "photos" && !files.length) { m.className = "msg err"; m.textContent = "Tap Upload photos first."; return; }
+      var size = files.reduce(function(a, x){ return a + x.size; }, 0);
       if (size > 8 * 1024 * 1024) { m.className = "msg err"; m.textContent = "That's more than 8 MB. Send fewer files at a time."; return; }
       if (!f.reportValidity()) return;
       btn.disabled = true; m.className = "msg"; m.textContent = "Sending…";
-      fetch("/", { method: "POST", body: new FormData(f) }).then(function(r){
+      fetch("/", { method: "POST", body: (function(){ var fd = new FormData(f); for (var n = 1; n <= PMAX; n++) fd.delete("file-" + n); files.forEach(function(x, n){ fd.append("file-" + (n + 1), x); }); return fd; })() }).then(function(r){
         if (!r.ok) throw 0;
-        f.reset(); $$('input[type="file"]', f).forEach(function(i, n){ i.classList.toggle("later", n > 0); });
+        f.reset(); if (kind === "photos") { picked = []; showPicked(); }
         $$('input[name="c"],input[name="l"],input[name="k"]', f).forEach(function(i){ i.value = ({c:c,l:l,k:k})[i.name]; });
         m.className = "msg ok"; m.textContent = kind === "change" ? "Got it. We'll let you know when it's done." : "Got it, thank you!";
         if (kind !== "change") { if (state.done.indexOf(kind) < 0) state.done.push(kind); delete skipped[kind]; saveSkip(); setTimeout(function(){ m.textContent = ""; go(nextOpen()); }, 1200); }

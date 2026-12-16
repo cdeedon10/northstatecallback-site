@@ -100,6 +100,11 @@ main.lg .choice input,main.lg .check input{flex:none;width:20px!important;height
 main.lg .thumbs,main.lg.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 main.lg .thumbs img,main.lg.thumbs img{width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 main.lg input[type=file]{padding:10px;background:var(--bg)}
+main.lg .upfile{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+main.lg label .upbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;margin-top:8px;border:2px dashed #2dd4bf;border-radius:14px;background:rgba(45,212,191,.10);color:#f3f6f5;font-weight:700;font-size:1.08rem;cursor:pointer;line-height:1.2}
+main.lg label .upbtn:before{content:"";width:22px;height:22px;flex:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M6 10l6-6 6 6M4 20h16'/%3E%3C/svg%3E")}
+main.lg .upfile:focus-visible+.upbtn{outline:3px solid #5eead4;outline-offset:2px}
+main.lg label .upnames{display:block;margin-top:6px;color:#86efac;font-size:.97rem;font-weight:600}
 </style>
 
 
@@ -308,8 +313,8 @@ main.lg .btn:disabled{opacity:.6}
       </div>
       <div class="group">
         <h3>Logo and photos</h3>
-        <label>Your logo <span>Optional. A picture file. No logo? Leave it blank and we'll use your business name.</span><input type="file" name="logo" id="logo" accept="image/*"></label>
-        <label>Photos of your work <span>Up to 8. Job photos, your truck, your team. We shrink them before sending, so big phone photos are fine.</span><input type="file" id="photos" accept="image/*" multiple></label>
+        <label>Your logo <span>Optional. A picture file. No logo? Leave it blank and we'll use your business name.</span><input type="file" name="logo" id="logo" accept="image/*" class="upfile"><span class="upbtn">Upload your logo</span><span class="upnames"></span></label>
+        <label>Photos of your work <span>Up to 8. Job photos, your truck, your team. We shrink them before sending, so big phone photos are fine.</span><input type="file" id="photos" accept="image/*" multiple class="upfile"><span class="upbtn">Upload photos</span><span class="upnames"></span></label>
         <div class="thumbs" id="thumbs"></div>
         <div class="hidden"><input type="file" name="photo-1"><input type="file" name="photo-2"><input type="file" name="photo-3"><input type="file" name="photo-4"><input type="file" name="photo-5"><input type="file" name="photo-6"><input type="file" name="photo-7"><input type="file" name="photo-8"></div>
         <label class="check hidden" id="rights-wrap" style="align-items:flex-start"><input type="checkbox" name="photo-rights" id="photo-rights" value="Yes, owner says they took or own these and OK to use"> These are mine (I or my team took or made them). OK to use them on my website and Google.</label>
@@ -467,6 +472,18 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
     if (el) el.focus({preventScroll:true});
     (box || err).scrollIntoView({block:"center"});
   }
+  // Text-only backup copy in case Netlify files the form under Spam (netlify/lib/form-rescue.mjs).
+  function backup(fd){ try { var u = new URLSearchParams(); fd.forEach(function(v, k){ if (typeof v === "string" && k !== "ein") u.append(k, v); });
+    if (!(navigator.sendBeacon && navigator.sendBeacon("/api/form-backup", u))) fetch("/api/form-backup", {method:"POST", body:u, keepalive:true}).catch(function(){}); } catch (e) {} }
+  // Big "Upload" buttons instead of the tiny built-in file picker (Chris, Dec 16). The file input stays (hidden) inside the label.
+  function upLabel(id, empty, again){
+    var i = $(id), b = i.parentNode.querySelector(".upbtn"), n = i.parentNode.querySelector(".upnames");
+    function show(){ var k = i.files.length;
+      b.textContent = k ? again : empty;
+      n.textContent = !k ? "" : i.multiple ? "✓ " + Math.min(k, 8) + (k === 1 ? " photo" : " photos") + " picked" : "✓ " + i.files[0].name; }
+    i.addEventListener("change", show); show();
+  }
+  upLabel("logo", "Upload your logo", "Change logo"); upLabel("photos", "Upload photos", "Pick different photos");
   form.addEventListener("submit", function(ev){
     ev.preventDefault();
     $("form-err").classList.add("hidden");
@@ -478,15 +495,15 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
       return fail('Please answer this one: "' + label + '"', bad);
     }
     var btn = $("send-btn"); btn.disabled = true; btn.textContent = "Sending...";
-    var logo = $("logo").files[0];
+    var logo = $("logo").files[0], data;
     (logo ? shrink(logo, 1200) : Promise.resolve(null)).then(function(lg){
-      var data = new FormData(form);
+      data = new FormData(form);
       data.set("pages", Array.prototype.map.call(form.querySelectorAll('input[name="pages"]:checked'), function(b){ return b.value; }).join(", "));
       data.delete("logo"); if (lg) data.append("logo", lg);
       for (var i = 1; i <= MAX; i++) data.delete("photo-" + i);
       photos.forEach(function(f, i){ data.append("photo-" + (i + 1), f); });
       return fetch("/", {method:"POST", body:data});
-    }).then(function(r){ if (!r.ok) throw new Error(r.status); markDone(); window.scrollTo({top:0, behavior:"smooth"}); })
+    }).then(function(r){ if (!r.ok) throw new Error(r.status); backup(data); markDone(); window.scrollTo({top:0, behavior:"smooth"}); })
       .catch(function(){
         btn.disabled = false; btn.textContent = "Send my answers";
         fail("Something went wrong sending your answers. Please try again, or try with fewer photos. Still stuck? Text (530) 999-7593 or email chris@ardeonsystems.com.");

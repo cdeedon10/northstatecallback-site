@@ -210,7 +210,7 @@ export function resendTags(tags, found) {
 }
 
 // Create or update ONE contact, add tags, add or replace the answers note.
-async function saveClient(token, locationId, contact, tags, note) {
+export async function saveClient(token, locationId, contact, tags, note) {
   const phones = [contact.phone];
   const found = await findContact(token, locationId, contact.email, phones);
   let id, how;
@@ -351,8 +351,7 @@ export default async (req) => {
   if (!["setup-info", "mockup-request", "website-info", "owner-files", "change-request"].includes(formName)) return new Response("skipped");
 
   const data = payload.data || {};
-  // Reminder emails stop as soon as either welcome form is sent (even if GHL is down).
-  if (formName === "setup-info" || formName === "website-info") await rememberSent(data, formName);
+  if (formName === "setup-info" || formName === "website-info") return new Response(await welcomeToGhl(formName, data));
 
   const token = process.env.GHL_TOKEN;
   if (!token) {
@@ -365,16 +364,25 @@ export default async (req) => {
     try { await startFormToGhl(formName, data, token, locationId); } catch (err) { console.log("GHL " + formName + " copy failed: " + err.message); }
     return new Response("ok");
   }
+  if (clean(data["company-site"])) return new Response("bot");
+  try { await mockupToGhl(data, token, locationId); } catch (err) { console.log("GHL mockup copy failed: " + err.message); }
+  return new Response("ok");
+};
+
+// Both welcome forms: the normal path (Netlify's form event) and the spam rescue (../lib/form-rescue.mjs) both run this.
+export async function welcomeToGhl(formName, data) {
+  // Reminder emails stop as soon as either welcome form is sent (even if GHL is down).
+  await rememberSent(data, formName);
+  const token = process.env.GHL_TOKEN;
+  if (!token) {
+    console.log("GHL_TOKEN not set; skipping GHL copy");
+    return "no token";
+  }
+  const locationId = process.env.GHL_LOCATION_ID || DEFAULT_LOCATION;
   if (formName === "website-info") {
     try { await websiteToGhl(data, token, locationId); } catch (err) { console.log("GHL website copy failed: " + err.message); }
-    return new Response("ok");
+    return "ok";
   }
-  if (formName === "mockup-request") {
-    if (clean(data["company-site"])) return new Response("bot");
-    try { await mockupToGhl(data, token, locationId); } catch (err) { console.log("GHL mockup copy failed: " + err.message); }
-    return new Response("ok");
-  }
-
   try {
     const id = await saveClient(token, locationId, buildContact(data, locationId), buildTags(data), buildNote(data));
     if (id) await saveNote(token, id, startNote(startLink(startSecret(), id)));
@@ -382,5 +390,5 @@ export default async (req) => {
     // The form itself still saved and emailed Chris. This only logs the GHL problem.
     console.log("GHL copy failed: " + err.message);
   }
-  return new Response("ok");
-};
+  return "ok";
+}
