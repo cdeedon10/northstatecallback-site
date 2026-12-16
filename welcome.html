@@ -103,6 +103,28 @@ main.lg .upfile:focus-visible+.upbtn{outline:3px solid #5eead4;outline-offset:2p
 main.lg label .upnames{display:block;margin-top:6px;color:#86efac;font-size:.97rem;font-weight:600}
 main.lg .startbtn{display:flex;align-items:center;justify-content:center;min-height:60px;font-size:1.12rem;font-weight:700;width:100%;margin-top:6px}
 main.lg .startbtn[aria-disabled="true"]{opacity:.55;pointer-events:none}
+
+main.lg .wz-off{display:none!important}
+main.lg .wz-top{margin:0 0 14px}
+main.lg .wz-count{font:600 .9rem var(--font);color:var(--muted);margin-bottom:6px}
+main.lg .wz-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+main.lg .wz-bar span{display:block;height:100%;width:0;background:#2dd4bf;border-radius:99px;transition:width .25s}
+main.lg .wz-nav{display:flex;gap:10px;justify-content:space-between;margin-top:6px}
+main.lg .wz-nav .btn{min-height:50px;flex:1}
+main.lg .gsearch{display:flex;gap:8px}
+main.lg .gsearch input{flex:1;min-width:0;font-size:16px;padding:12px}
+main.lg .gsearch .btn{flex:none;width:auto;min-width:96px}
+main.lg .wz-top{scroll-margin-top:96px}
+main.lg .gq-list{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+main.lg .gq-item{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid #364241;background:#0b0e0f;color:#f3f6f5;font:inherit;cursor:pointer}
+main.lg .gq-item b{display:block}
+main.lg .gq-item small{color:var(--muted)}
+main.lg .gq-item.on{border-color:#2dd4bf;background:rgba(45,212,191,.08)}
+main.lg .gq-btns{display:flex;gap:8px;flex-wrap:wrap}
+main.lg .chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 6px}
+main.lg .chip{font:600 .85rem var(--font);padding:7px 11px;border-radius:99px;border:1px solid #364241;background:transparent;color:#f3f6f5;cursor:pointer}
+main.lg .chip.on{border-color:#2dd4bf;background:rgba(45,212,191,.12)}
+main.lg .filled{outline:2px solid rgba(45,212,191,.35)}
 </style>
 
 
@@ -205,9 +227,21 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
     <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers. Now pick a time for your call in step 2.<span id="google-thanks"> Also watch your email for a message from Google. Just tap Approve.</span></div>
     <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="form-name" value="setup-info">
+      <div class="wz-top hidden" id="wz-top"><div class="wz-count" id="wz-count" aria-live="polite"></div><div class="wz-bar"><span id="wz-fill"></span></div></div>
       <input type="hidden" name="plan" id="plan-field" value="">
       <input type="hidden" name="paid-ref" id="paid-ref" value="">
       <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+
+      <div class="group" id="g-google">
+        <h3>Find your business on Google</h3>
+        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">Search for it and we fill in your name, address, phone, website and hours from Google. You just check them. We'll also ask Google to make us a manager on your listing, so we can put your new number on it and help you get reviews. Google will email you. Just tap Approve. You stay the owner.</p>
+        <div class="gsearch"><input id="gq" type="search" placeholder="Business name and town" autocomplete="off" enterkeyhint="search" aria-label="Business name and town"><button type="button" class="btn" id="gq-go">Search</button></div>
+        <div class="gq-list" id="gq-list"></div>
+        <p class="note hidden" id="gq-msg" role="status"></p>
+        <label>Your business on Google <span class="req">*</span> <span>Filled in when you pick it above. Or paste the link from Google Maps. Not on Google yet? Type "none."</span><input name="google-listing" id="google-listing" required></label>
+        <div class="gq-btns"><button type="button" class="btn ghost" id="gq-none">I'm not on Google</button><button type="button" class="btn ghost hidden" id="gfind">Open Google Maps</button></div>
+        <p class="note hidden" id="gfind-help">Find your business on the map. Tap <b>Share</b>, then <b>Copy link</b>, then come back and paste it in the box above.</p>
+      </div>
 
       <div class="group">
         <h3>About you</h3>
@@ -265,14 +299,6 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         <label>Anyone else who should get alerts? <span>Optional. Like a spouse or office help. Name, cell and email. They get their own login and the app.</span><textarea name="other-alerts" style="min-height:64px"></textarea></label>
       </div>
 
-      <div class="group">
-        <h3>Your Google listing</h3>
-        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">We'll ask Google to make us a manager on your listing, so we can put your new business number on it and help you get reviews. Google will email you. Just tap Approve. You stay the owner.</p>
-        <label>Your business on Google <span>Paste the link, or type the name and town just like it shows on Google Maps. No Google listing yet? Type "none."</span><input name="google-listing" id="google-listing" required></label>
-        <button type="button" class="btn ghost" id="gfind">Find my business on Google</button>
-        <p class="note hidden" id="gfind-help">Find your business on the map. Tap <b>Share</b>, then <b>Copy link</b>, then come back and paste it in the box above.</p>
-      </div>
-
       <div class="group hidden" id="radiant-group">
         <h3>Your AI receptionist</h3>
         <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">An automated assistant can answer calls to your business number. It tells callers it's automated and the call is recorded, takes their name, number, town and what they need, and sends you a summary. You can change this later.</p>
@@ -283,9 +309,12 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
             <label class="choice"><input type="radio" name="ai-answer" value="AI answers every call right away"> The AI answers every call right away.</label>
           </div>
         </fieldset>
-        <label>What can the AI say about prices? <span>Optional. Like "Free estimates" or "$95 trip charge." The AI never quotes a price for a job.</span><input name="ai-prices"></label>
-        <label>Jobs you don't take? <span>Optional. Like "No commercial work." The AI tells those callers kindly.</span><input name="ai-no-jobs"></label>
-        <label>What counts as an emergency for you? <span>Optional. Like "Sewage coming up in the house." The AI marks those urgent so you see them first.</span><input name="ai-emergency"></label>
+        <label>What can the AI say about prices? <span>Optional. Tap one to add it, then change it if you need to. The AI never quotes a price for a job.</span><input name="ai-prices" id="ai-prices"></label>
+        <div class="chips" data-for="ai-prices"><button type="button" class="chip">Free estimates</button><button type="button" class="chip">Free estimates on most jobs</button><button type="button" class="chip">We give a price after we see the job</button><button type="button" class="chip">Trip charge: $</button></div>
+        <label>Jobs you don't take? <span>Optional. Tap to add. The AI tells those callers kindly.</span><input name="ai-no-jobs" id="ai-no-jobs"></label>
+        <div class="chips" data-for="ai-no-jobs"><button type="button" class="chip">No commercial work</button><button type="button" class="chip">Nothing outside our service area</button><button type="button" class="chip">No mobile homes</button><button type="button" class="chip">No small handyman jobs</button></div>
+        <label>What counts as an emergency for you? <span>Optional. Tap to add. The AI marks those urgent so you see them first.</span><input name="ai-emergency" id="ai-emergency"></label>
+        <div class="chips" data-for="ai-emergency"><button type="button" class="chip">Water leaking or flooding</button><button type="button" class="chip">Sewage backing up</button><button type="button" class="chip">No heat or no AC</button><button type="button" class="chip">No power or sparks</button><button type="button" class="chip">Can't use the toilet or sink</button></div>
         <label>Name to sign your Google review replies <span>Optional. Your first name, or something like "The Smith Plumbing team."</span><input name="review-name" id="review-name"></label>
       </div>
 
@@ -359,11 +388,12 @@ main.lg .btn:disabled{opacity:.6}
         <label class="check hidden" id="rights-wrap" style="align-items:flex-start"><input type="checkbox" name="photo-rights" id="photo-rights" value="Yes, owner says they took or own these and OK to use"> These are mine (I or my team took or made them). OK to use them on my website and Google.</label>
       </div>
 
-      <div class="group">
+      <div class="group wz-tail">
         <label>Anything else we should know? <span>Optional</span><textarea name="other-notes"></textarea></label>
       </div>
 
       <p class="err hidden" id="form-err" role="alert"></p>
+      <div class="wz-nav" id="wz-nav"><button type="button" class="btn ghost" id="wz-back">Back</button><button type="button" class="btn" id="wz-next">Next</button></div>
       <button class="btn" type="submit" id="send-btn">Send and pick a call time</button>
     </form>
   </section>
@@ -487,7 +517,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     var sid = q.get("session_id") || "";
     if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid) || !window.fetch) return;
     fetch("/api/checkout-info?session_id=" + encodeURIComponent(sid)).then(function(r){ return r.ok ? r.json() : {}; }).then(function(d){
-      function put(n, v){ var el = form.elements[n]; if (el && v && !el.value) { el.value = v; el.dispatchEvent(new Event("change")); } }
+      function put(n, v){ var el = form.elements[n]; if (el && v && !el.value) { el.value = v; el.dataset.auto = "1"; el.dispatchEvent(new Event("change")); } }
       var ph = (d.phone || "").replace(/^\+1(?=\d{10}$)/, "");
       put("owner-name", d.name); put("email", d.email); put("cell", ph); put("business-name", d.business);
     }).catch(function(){});
@@ -592,6 +622,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
   if (q.get("sent") === "1" || sentBefore) { markDone(); showBooking(null); var sl = ""; try { sl = localStorage.getItem("ardeon-start-link") || ""; } catch(e) {} if (sl) showStart(sl); }
 
   function fail(msg, el){
+    var si = el ? stepOf(el) : -1; if (si >= 0 && si !== cur) show(si);
     var err = $("form-err"); err.textContent = msg; err.classList.remove("hidden");
     var box = el && el.closest("label, fieldset");
     if (box) box.parentNode.insertBefore(err, box); else $("send-btn").parentNode.insertBefore(err, $("send-btn"));
@@ -628,23 +659,128 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
         if (!STAFF) try { if (l) localStorage.setItem(LINK_KEY, l); } catch(e) {}
         showStart(l); });
   }
-  form.addEventListener("submit", function(ev){
-    ev.preventDefault();
-    $("form-err").classList.add("hidden");
+  // Checks the answers on one screen (scope), or the whole form (null). Shows the first problem.
+  function check(scope){
     ringPick(); // the second phone box is only needed for "a different cell" / "landline"
-    var bad = Array.prototype.find.call(form.elements, function(el){ return el.willValidate && !el.checkValidity(); });
+    var bad = Array.prototype.find.call(form.elements, function(el){ return (!scope || scope.contains(el)) && el.willValidate && !el.checkValidity(); });
     if (bad) {
       var name = bad.type === "radio" ? bad.closest("fieldset") : bad.closest("label, fieldset");
       var label = name ? (name.querySelector("legend") || name).firstChild.textContent.trim() : "a question";
       if (!label && name) label = name.textContent.replace(/\s*\*\s*$/, "").trim();
-      return fail('Please answer this one: "' + label + '"', bad);
+      fail('Please answer this one: "' + label + '"', bad); return false;
     }
     var ein = $("ein");
-    if (!ein.disabled) {
+    if (!ein.disabled && (!scope || scope.contains(ein))) {
       var v = ein.value.trim();
-      if (/^\d{3}-\d{2}-\d{4}$/.test(v)) return fail("That looks like a Social Security number. We only need the EIN (written like 12-3456789). No EIN? Tick \"I don't have an EIN.\"", ein);
-      if (v.replace(/\D/g, "").length !== 9) return fail("The EIN should be 9 digits, like 12-3456789. No EIN? Tick \"I don't have an EIN.\"", ein);
+      if (/^\d{3}-\d{2}-\d{4}$/.test(v)) { fail("That looks like a Social Security number. We only need the EIN (written like 12-3456789). No EIN? Tick \"I don't have an EIN.\"", ein); return false; }
+      if (v.replace(/\D/g, "").length !== 9) { fail("The EIN should be 9 digits, like 12-3456789. No EIN? Tick \"I don't have an EIN.\"", ein); return false; }
     }
+    return true;
+  }
+
+  // One screen at a time with "Step X of Y" (Chris, Dec 16). Same questions, same form, one send at the end.
+  var STEPS = Array.prototype.filter.call(form.children, function(g){ return g.classList.contains("group") && !g.classList.contains("hidden") && !g.classList.contains("wz-tail"); });
+  var TAIL = form.querySelector(".group.wz-tail"), cur = 0;
+  function stepOf(el){
+    for (var i = 0; i < STEPS.length; i++) if (STEPS[i].contains(el)) return i;
+    return TAIL && TAIL.contains(el) ? STEPS.length - 1 : -1;
+  }
+  function show(i, scroll){
+    cur = Math.max(0, Math.min(i, STEPS.length - 1));
+    var last = cur === STEPS.length - 1;
+    STEPS.forEach(function(g, j){ g.classList.toggle("wz-off", j !== cur); });
+    if (TAIL) TAIL.classList.toggle("wz-off", !last);
+    $("send-btn").classList.toggle("wz-off", !last); $("wz-next").classList.toggle("wz-off", last);
+    $("wz-back").style.visibility = cur ? "visible" : "hidden";
+    $("wz-count").textContent = "Step " + (cur + 1) + " of " + STEPS.length;
+    $("wz-fill").style.width = Math.round((cur + 1) / STEPS.length * 100) + "%";
+    $("form-err").classList.add("hidden");
+    if (scroll) $("wz-top").scrollIntoView({block:"start", behavior:"smooth"});
+  }
+  function next(){ if (check(STEPS[cur])) show(cur + 1, true); }
+  $("wz-next").addEventListener("click", next);
+  $("wz-back").addEventListener("click", function(){ show(cur - 1, true); });
+  $("wz-top").classList.remove("hidden");
+  show(0);
+  // Came back to a half-done form: open the first screen that still needs an answer.
+  window.addEventListener("load", function(){
+    if (!window.ardeonDraftRestored) return;
+    for (var i = 0; i < STEPS.length; i++) {
+      var miss = Array.prototype.some.call(form.elements, function(el){ return STEPS[i].contains(el) && el.willValidate && !el.checkValidity(); });
+      if (miss) return show(i);
+    }
+    show(STEPS.length - 1);
+  });
+
+  // "Find your business on Google": fills what's on their listing. Never replaces what they typed.
+  (function(){
+    var go = $("gq-go"), q = $("gq"), list = $("gq-list"), msg = $("gq-msg");
+    function say(t, maps){ msg.textContent = t; msg.classList.toggle("hidden", !t); if (maps) $("gfind").classList.remove("hidden"); }
+    function setField(n, v, force){
+      var el = form.elements[n]; if (!el || !v) return false;
+      if (el.value && !force && el.dataset.auto !== "1") return false;
+      el.value = v; el.dataset.auto = "1"; el.classList.add("filled");
+      el.dispatchEvent(new Event("input", {bubbles:true})); el.dispatchEvent(new Event("change", {bubbles:true}));
+      return true;
+    }
+    function getJson(u){ return fetch(u).then(function(r){ return r.json(); }).catch(function(){ return {fail:1}; }); }
+    function search(){
+      var v = q.value.trim();
+      if (v.length < 3) return say('Type your business name and town, like "Smith Plumbing Redding."');
+      go.disabled = true; go.textContent = "Searching..."; list.innerHTML = ""; say("");
+      getJson("/api/place-fill?q=" + encodeURIComponent(v)).then(function(j){
+        go.disabled = false; go.textContent = "Search";
+        if (!j || j.off || j.busy || j.fail || j.error) return say("Search isn't working right now. Tap Open Google Maps, find your business, then copy its link into the box below.", true);
+        if (!j.matches || !j.matches.length) return say('No match on Google. Try the name customers know, plus your town. Or tap "I\'m not on Google."', true);
+        say("Tap your business:");
+        j.matches.forEach(function(m){
+          var b = document.createElement("button"); b.type = "button"; b.className = "gq-item";
+          b.appendChild(document.createElement("b")).textContent = m.name;
+          b.appendChild(document.createElement("small")).textContent = m.address;
+          b.addEventListener("click", function(){ pick(m, b); });
+          list.appendChild(b);
+        });
+      });
+    }
+    function pick(m, b){
+      Array.prototype.forEach.call(list.querySelectorAll(".gq-item"), function(x){ x.classList.toggle("on", x === b); });
+      say("Filling in from Google...");
+      getJson("/api/place-fill?id=" + encodeURIComponent(m.id)).then(function(d){
+        if (window.ardeonDraftTouch) window.ardeonDraftTouch();
+        if (!d || d.off || d.busy || d.fail || d.error) { setField("google-listing", m.name + ", " + m.address, true); return say("Got it. We couldn't get the rest from Google right now, so you'll type it on the next screens."); }
+        setField("google-listing", d.maps || (m.name + ", " + m.address), true);
+        var got = [];
+        [["business-name", d.name, "name"], ["address", d.address, "address"], ["main-number", d.phone, "phone"], ["website", d.website, "website"], ["hours", d.hours, "hours"]]
+          .forEach(function(f){ if (setField(f[0], f[1])) got.push(f[2]); });
+        say(got.length ? "Filled in from Google: " + got.join(", ") + ". Check them on the next screens." : "Got it.");
+      });
+    }
+    go.addEventListener("click", search);
+    q.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); search(); } });
+    $("gq-none").addEventListener("click", function(){ setField("google-listing", "none", true); list.innerHTML = ""; say("No problem. We'll help you set one up on your call."); if (window.ardeonDraftTouch) window.ardeonDraftTouch(); });
+    // Typed by them = theirs: Google won't replace it.
+    form.addEventListener("input", function(e){ if (e.isTrusted && e.target.dataset) { delete e.target.dataset.auto; e.target.classList.remove("filled"); } });
+    form.addEventListener("change", function(e){ if (e.isTrusted) $("form-err").classList.add("hidden"); }); // fixed it: the old warning goes away
+  })();
+
+  // Pro AI questions: tap a ready answer to add it (they can change it after).
+  Array.prototype.forEach.call(form.querySelectorAll(".chips"), function(c){
+    var inp = $(c.getAttribute("data-for"));
+    c.addEventListener("click", function(e){
+      var b = e.target.closest(".chip"); if (!b) return;
+      var v = b.textContent, now = inp.value.trim();
+      if (now.indexOf(v) < 0) inp.value = now ? now.replace(/[,.]\s*$/, "") + ", " + v : v;
+      b.classList.add("on"); inp.dispatchEvent(new Event("input", {bubbles:true}));
+      if (window.ardeonDraftTouch) window.ardeonDraftTouch();
+      if (/\$$/.test(v)) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+  });
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    $("form-err").classList.add("hidden");
+    if (cur < STEPS.length - 1) { next(); return; } // Enter key on an earlier screen = Next
+    if (!check(null)) return;
     var ringOther = !$("ring-number").required ? "" : $("ring-number").value.trim();
     $("alert-cell").value = ringOther || form.elements["cell"].value.trim();
     var btn = $("send-btn"); btn.disabled = true; btn.textContent = "Sending...";
@@ -665,6 +801,6 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
 </script>
 <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
 <script src="js/domain-help.js?v=2"></script>
-<script src="js/form-draft.js?v=2"></script>
+<script src="js/form-draft.js?v=3"></script>
 </body>
 </html>
