@@ -39,6 +39,21 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
 .nav a[aria-current=page]{border-color:var(--ink)}
 .top .acts{display:flex;gap:10px;align-items:center}
+.dd{position:relative}
+.dd-b{display:inline-flex;align-items:center;gap:5px;font:inherit;font-size:15px;color:var(--ink2);background:none;border:0;border-bottom:1px solid transparent;padding:6px 0;cursor:pointer}
+.dd-b svg{width:12px;height:12px;transition:transform .2s}
+.dd-b:hover,.dd-b.on,.dd:focus-within .dd-b,.dd.open .dd-b{color:var(--ink)}
+.dd-b.on{border-color:var(--ink)}
+.dd-m{position:absolute;left:-14px;top:calc(100% + 10px);min-width:240px;display:none;flex-direction:column;padding:8px;background:#121819;border:1px solid var(--line2);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.dd-m::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.dd:hover .dd-m,.dd:focus-within .dd-m,.dd.open .dd-m{display:flex}
+.dd:hover .dd-b svg,.dd.open .dd-b svg{transform:rotate(180deg)}
+.nav .dd-m a{padding:10px 12px;border-radius:10px;border:0;font-size:14.5px}
+.nav .dd-m a:hover{background:#1a2223}
+.nav{align-items:center}
+.mob .mh{display:none;padding:10px 14px 4px;font:600 .68rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.mob hr.nl{display:none}
+@media (max-width:1180px){.nav{display:none}.top .acts{margin-left:auto}.mob .nl{display:block}.mob hr.nl{display:block}}
 .menu-btn{display:inline-flex;width:42px;height:42px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--ink);align-items:center;justify-content:center;cursor:pointer}
 .menu-btn svg{width:18px;height:18px}
 .top{--h:68px}
@@ -56,7 +71,7 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .mob .nl{display:none}
 .mob hr{border:0;border-top:1px solid var(--line);margin:6px 8px}
 .mob .nl+hr{display:none}
-@media (max-width:1060px){.nav{display:none}.top .acts{margin-left:auto}.mob .nl{display:block}.mob .nl+hr{display:block}}
+@media (max-width:1180px){.nav{display:none}.top .acts{margin-left:auto}.mob .nl{display:block}.mob .nl+hr{display:block}}
 @media (max-width:520px){.mob{width:min(320px,calc(100vw - 24px));right:0}}
 @media (max-width:520px){.top .acts .btn-g{display:none}}
 /* sections */
