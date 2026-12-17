@@ -136,6 +136,63 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .plan .start{display:block;text-align:center;margin-top:12px;font-size:.9rem;color:var(--ink3);text-decoration:none}
 .plan .start:hover{color:var(--ink)}
 @media (max-width:980px){.plans{gap:34px}}
+/* package cards v3 (Dec 17, Chris): each plan its own color, richer as you go up. Starter plain, Growth bold teal, Pro black + gold */
+.plans .plan{background:#11171a;border-color:var(--line2)}
+.plans .plan .for,.plans .plan .yr{color:var(--ink3)}
+.plans .plan.best{background:linear-gradient(180deg,#0f766e,#0b5a54 70%,#0a4f4a);border:1.5px solid #2dd4bf;color:#fff}
+.plans .plan.best .pname,.plans .plan.best .amt b,.plans .plan.best li{color:#fff}
+.plans .plan.best .for,.plans .plan.best .yr,.plans .plan.best .amt span{color:rgba(255,255,255,.78)}
+.plans .plan.best ul,.plans .plan.best .yr{border-color:rgba(255,255,255,.2)}
+.plans .plan.best li::before{background-color:rgba(255,255,255,.18);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.plans .plan.best .badge{background:#f4f7f6;color:#0b3f3b;border-color:#f4f7f6}
+.plans .plan.best .ico{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35)}
+.plans .plan.best .ico svg{stroke:#fff}
+.plans .plan.best .start{color:rgba(255,255,255,.75)}.plans .plan.best .start:hover{color:#fff}
+.plans .plan.top{background:#020303;border:1.5px solid rgba(245,185,66,.55)}
+.plans .plan.top .badge{background:#f5b942;color:#1a1204;border-color:#f5b942}
+.plans .plan.top .ico{background:rgba(245,185,66,.12);border-color:rgba(245,185,66,.45)}
+.plans .plan.top .ico svg{stroke:#f5b942}
+.plans .plan.top li{font-weight:500}
+.plans .plan.top li::before{background-color:rgba(245,185,66,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23f5b942' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.plans .plan.top:hover{border-color:#f5b942}
+.btn-gold{background:#f5b942;color:#1a1204;border-color:#f5b942}.btn-gold:hover{background:#ffc95c}
+/* package cards v6 (Dec 17, Chris picked the box look of option 3, as normal side-by-side cards): Starter dark, Growth light, Pro black + gold */
+div.plans{padding-top:0;gap:22px;align-items:stretch}
+.plans .plan{padding:34px 32px 30px;border-radius:26px;background:#141b1d;border:1px solid #243033;box-shadow:none;color:#f4f7f6;transform:none}
+.plans .plan:hover{transform:translateY(-3px);border-color:#34464a}
+.plans .plan .badge{position:static;transform:none;align-self:flex-start;font:700 .68rem/1 var(--mono);letter-spacing:.14em;padding:8px 13px;border-radius:999px;border:0;box-shadow:none;background:#1f292b;color:#cdd5d3}
+.plans .plan .ico{display:none}
+.plans .plan .pname{font-weight:700;font-size:2rem;margin-top:14px;color:#fff}
+.plans .plan .amt{margin-top:10px}
+.plans .plan .amt b{font-weight:800;letter-spacing:-.045em;color:#fff}
+.plans .plan .amt span{color:#9aa6a3}
+.plans .plan .for{color:#b4bfbc}
+.plans .plan li{color:#eef2f1;font-weight:450;grid-template-columns:22px 1fr}
+.plans .plan li::before{width:20px;height:20px;margin-top:0;background:rgba(45,212,191,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%232dd4bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.plans .plan ul,.plans .plan .yr{border-color:#243033}
+.plans .plan .yr{color:#87938f}
+.plans .plan .start{color:#9aa6a3}.plans .plan .start:hover{color:#fff}
+.plans .plan .btn{min-height:54px;border-radius:999px;font-weight:700;box-shadow:none;transition:transform .15s,filter .15s}
+.plans .plan .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.plans .plan .btn-p{background:transparent;color:#fff;border:1.5px solid #4a5759}
+.plans .plan .btn-p:hover{border-color:#cdd5d3}
+/* Growth: same dark card as Starter, highlighted with a bright brand border (Chris Dec 17) */
+.plans .plan.best{background:#141b1d;border:2px solid #2dd4bf;color:#fff;box-shadow:0 0 0 4px rgba(45,212,191,.12);transform:none}
+.plans .plan.best:hover{transform:translateY(-3px);border-color:#5eead4}
+.plans .plan.best .badge{background:#2dd4bf;color:#062b27}
+.plans .plan.best .btn-w{background:#2dd4bf;color:#062b27;border:0}
+.plans .plan.best li::before{background:rgba(45,212,191,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%232dd4bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.plans .plan.best .for{color:#b4bfbc}.plans .plan.best .yr,.plans .plan.best .amt span{color:#87938f}.plans .plan.best .start{color:#9aa6a3}.plans .plan.best .start:hover{color:#fff}
+.plans .plan.best ul,.plans .plan.best .yr{border-color:#243033}
+/* Pro: black + gold */
+.plans .plan.top{background:linear-gradient(160deg,#000 55%,#2a1f08);border:1.5px solid #f5b942}
+.plans .plan.top:hover{border-color:#ffc95c}
+.plans .plan.top .badge{background:#f5b942;color:#1a1204}
+.plans .plan.top .amt b{color:#f5b942}
+.plans .plan.top ul,.plans .plan.top .yr{border-color:rgba(245,185,66,.18)}
+.plans .plan.top li::before{background:rgba(245,185,66,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23f5b942' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.plans .plan.top .btn-gold{background:#f5b942;color:#1a1204;border:0}
+@media (max-width:980px){.plans .plan.best,.plans .plan.best:hover{transform:none}}
 /* demo booking page */
 .demo-cal{border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:#fff;max-width:760px}
 .demo-cal iframe{display:block;width:100%;min-height:760px;border:0}
