@@ -89,7 +89,7 @@ export function buildTags(data) {
   const tags = ["client", "welcome-form"];
   // Yearly links send "starter-yearly" / "growth-yearly". Pro's code key is "pro".
   const base = plan.replace(/-yearly$/, "");
-  const names = { starter: "plan-starter", growth: "plan-growth", pro: "plan-radiant", radiant: "plan-radiant" };
+  const names = { starter: "plan-starter", growth: "plan-growth", pro: "plan-pro", radiant: "plan-pro" };
   if (names[base]) tags.push(names[base]);
   if (/-yearly$/.test(plan)) tags.push("billing-yearly");
   // Starter, Growth and Pro: Claude requests Manager access to their Google listing.
@@ -171,12 +171,12 @@ async function findContact(token, locationId, email, phones) {
   return null;
 }
 
-// What to change on a contact we already have. Email and phone are only filled in when
-// empty: a different one stays in the note, so we never clash with another contact.
+// What to change on a contact we already have. The email they just typed is their login
+// email, so it replaces an older one (saveClient retries without it if GHL refuses, e.g.
+// another contact has it). A different phone is only kept in the note.
 export function updateFields(contact, existing) {
   const out = { ...contact };
   delete out.locationId;
-  if (existing.email && out.email && existing.email.toLowerCase() !== out.email.toLowerCase()) delete out.email;
   if (existing.phone && out.phone && existing.phone !== out.phone) delete out.phone;
   if (existing.source) delete out.source;
   return out;
@@ -221,7 +221,15 @@ export async function saveClient(token, locationId, contact, tags, note) {
   let id, how;
   if (found) {
     id = found.id; how = "updated";
-    await ghl("/contacts/" + id, token, updateFields(contact, found), "PUT");
+    const fields = updateFields(contact, found);
+    try {
+      await ghl("/contacts/" + id, token, fields, "PUT");
+    } catch (e) {
+      if (!fields.email) throw e;
+      console.log("update with new email failed, keeping the old email: " + e.message);
+      delete fields.email;
+      await ghl("/contacts/" + id, token, fields, "PUT");
+    }
   } else {
     const up = await ghl("/contacts/upsert", token, contact);
     id = up.contact && up.contact.id; how = up.new ? "created" : "updated";
