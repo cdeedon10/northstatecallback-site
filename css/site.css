@@ -117,6 +117,11 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .plan.top::before{content:"";position:absolute;left:30px;right:30px;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
 .plan .yr{font-size:.86rem;color:var(--ink3);margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
 .plan .btn{margin-top:16px;width:100%}
+.plan .btn-d{margin-top:10px;min-height:42px;border-color:var(--line);color:var(--ink2);font-size:14px}
+.plan .btn-d:hover{color:var(--ink);border-color:var(--line2)}
+/* demo booking page */
+.demo-cal{border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:#fff;max-width:760px}
+.demo-cal iframe{display:block;width:100%;min-height:760px;border:0}
 /* Growth stands out: a little bigger and raised, like it's being hovered */
 .plans{padding-block:14px}
 .plan{transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .45s}
