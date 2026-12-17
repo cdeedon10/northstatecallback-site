@@ -495,7 +495,7 @@ addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(u);}},{pas
 (function(){var a=document.getElementById('ask'),n=0,CL=0,want=0;
 function cw(){return window.leadConnector&&window.leadConnector.chatWidget;}
 function open(){want=0;cw().openWidget();a.classList.add('off');}
-function load(){if(CL)return;CL=1;var s=document.createElement('script');s.src='https://widgets.leadconnectorhq.com/loader.js';s.setAttribute('data-resources-url','https://widgets.leadconnectorhq.com/chat-widget/loader.js');s.setAttribute('data-widget-id','6b14704c0c9878b7d031b906');document.body.appendChild(s);hook();}
+function load(){if(CL)return;CL=1;var s=document.createElement('script');s.src='https://widgets.leadconnectorhq.com/loader.js';s.setAttribute('data-resources-url','https://widgets.leadconnectorhq.com/chat-widget/loader.js');s.setAttribute('data-widget-id','6b235cc218060cdfd5416de0');document.body.appendChild(s);hook();}
 function hook(){var el=document.querySelector('chat-widget');
 if(!el||!el.shadowRoot||!cw()){if(++n<80)setTimeout(hook,250);return;}
 if(!el.shadowRoot.getElementById('ard-hide')){var st=document.createElement('style');st.id='ard-hide';st.textContent='.lc_text-widget--prompt,.lc_text-widget--bubble{display:none!important}';el.shadowRoot.appendChild(st);}
