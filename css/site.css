@@ -156,46 +156,45 @@ a.arrow:hover{text-decoration:underline;text-underline-offset:4px}
 .plans .plan.top li::before{background-color:rgba(245,185,66,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23f5b942' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .plans .plan.top:hover{border-color:#f5b942}
 .btn-gold{background:#f5b942;color:#1a1204;border-color:#f5b942}.btn-gold:hover{background:#ffc95c}
-/* package cards v5 (Dec 17, Chris: no light panel, dark page, the cards themselves pop; no blue/teal Growth) */
-.plans .plan{background:#151c1e;border:2px solid #cdd5d3;box-shadow:7px 7px 0 #2dd4bf;color:#f4f7f6}
-.plans .plan:hover{transform:translateY(-4px)}
-.plans .plan .pname{font-weight:700;font-size:1.6rem;color:#fff}
-.plans .plan .amt b{font-weight:800;letter-spacing:-.04em;color:#fff}
-.plans .plan .amt span,.plans .plan .yr,.plans .plan .start{color:#aab5b2}
-.plans .plan .for{color:#cdd5d3}
-.plans .plan li{color:#eef2f1;font-weight:500}
-.plans .plan ul,.plans .plan .yr{border-color:rgba(255,255,255,.14)}
-.plans .plan .start:hover{color:#fff}
-.plans .plan .ico{background:rgba(45,212,191,.12);border:2px solid #2dd4bf}
-.plans .plan .ico svg{stroke:#2dd4bf}
-.plans .plan .badge{font-weight:800;font-size:.72rem;padding:10px 16px;border:2px solid #0b0e0f;box-shadow:3px 3px 0 #0b0e0f;background:#2dd4bf;color:#0b0e0f}
-.plans .plan .btn{border:2px solid #0b0e0f;box-shadow:4px 4px 0 #0b0e0f;font-weight:700;min-height:56px;transition:transform .15s,box-shadow .15s}
-.plans .plan .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #0b0e0f}
-.plans .plan .btn-p{background:#2dd4bf;color:#0b0e0f;border-color:#cdd5d3;box-shadow:4px 4px 0 #cdd5d3}
-.plans .plan .btn-p:hover{box-shadow:2px 2px 0 #cdd5d3}
-.plans .plan li::before{background-color:rgba(45,212,191,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%232dd4bf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-/* Growth = bright white card, raised, thick dark edge + teal hard shadow */
-.plans .plan.best{background:#fff;border:3px solid #0b0e0f;box-shadow:10px 10px 0 #2dd4bf;color:#0b0e0f;transform:scale(1.05) translateY(-8px)}
-.plans .plan.best:hover{transform:scale(1.05) translateY(-12px)}
+/* package cards v6 (Dec 17, Chris picked the box look of option 3, as normal side-by-side cards): Starter dark, Growth light, Pro black + gold */
+div.plans{padding-top:0;gap:22px;align-items:stretch}
+.plans .plan{padding:34px 32px 30px;border-radius:26px;background:#141b1d;border:1px solid #243033;box-shadow:none;color:#f4f7f6;transform:none}
+.plans .plan:hover{transform:translateY(-3px);border-color:#34464a}
+.plans .plan .badge{position:static;transform:none;align-self:flex-start;font:700 .68rem/1 var(--mono);letter-spacing:.14em;padding:8px 13px;border-radius:999px;border:0;box-shadow:none;background:#1f292b;color:#cdd5d3}
+.plans .plan .ico{display:none}
+.plans .plan .pname{font-weight:700;font-size:2rem;margin-top:14px;color:#fff}
+.plans .plan .amt{margin-top:10px}
+.plans .plan .amt b{font-weight:800;letter-spacing:-.045em;color:#fff}
+.plans .plan .amt span{color:#9aa6a3}
+.plans .plan .for{color:#b4bfbc}
+.plans .plan li{color:#eef2f1;font-weight:450;grid-template-columns:22px 1fr}
+.plans .plan li::before{width:20px;height:20px;margin-top:0;background:rgba(45,212,191,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%232dd4bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.plans .plan ul,.plans .plan .yr{border-color:#243033}
+.plans .plan .yr{color:#87938f}
+.plans .plan .start{color:#9aa6a3}.plans .plan .start:hover{color:#fff}
+.plans .plan .btn{min-height:54px;border-radius:999px;font-weight:700;box-shadow:none;transition:transform .15s,filter .15s}
+.plans .plan .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.plans .plan .btn-p{background:transparent;color:#fff;border:1.5px solid #4a5759}
+.plans .plan .btn-p:hover{border-color:#cdd5d3}
+/* Growth: light card */
+.plans .plan.best{background:#f4f7f6;border:0;color:#0b0e0f;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:translateY(-10px)}
+.plans .plan.best:hover{transform:translateY(-13px)}
+.plans .plan.best .badge{background:#0b0e0f;color:#2dd4bf}
 .plans .plan.best .pname,.plans .plan.best .amt b,.plans .plan.best li{color:#0b0e0f}
-.plans .plan.best .for{color:#2b3533}
-.plans .plan.best .yr,.plans .plan.best .amt span,.plans .plan.best .start{color:#55605d}
+.plans .plan.best .for{color:#3d4744}
+.plans .plan.best .amt span,.plans .plan.best .yr,.plans .plan.best .start{color:#5d6866}
 .plans .plan.best .start:hover{color:#0b0e0f}
 .plans .plan.best ul,.plans .plan.best .yr{border-color:#d5dedb}
-.plans .plan.best li::before{background-color:rgba(15,118,110,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%230f766e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
-.plans .plan.best .ico{background:#0b0e0f;border-color:#0b0e0f}
-.plans .plan.best .ico svg{stroke:#2dd4bf}
-.plans .plan.best .badge{background:#0b0e0f;color:#fff;border-color:#0b0e0f;box-shadow:3px 3px 0 #2dd4bf}
-.plans .plan.best .btn-w{background:#0b0e0f;color:#fff;border-color:#0b0e0f;box-shadow:4px 4px 0 #2dd4bf}
-.plans .plan.best .btn-w:hover{box-shadow:2px 2px 0 #2dd4bf}
-/* Pro = black + gold edge + gold hard shadow */
-.plans .plan.top{background:#000;border:2px solid #f5b942;box-shadow:7px 7px 0 #f5b942}
-.plans .plan.top .ico{background:rgba(245,185,66,.14);border-color:#f5b942}
-.plans .plan.top .ico svg{stroke:#f5b942}
-.plans .plan.top li::before{background-color:rgba(245,185,66,.18);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23f5b942' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.plans .plan.best li::before{background:#0b0e0f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%232dd4bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.plans .plan.best .btn-w{background:#0b0e0f;color:#fff;border:0}
+/* Pro: black + gold */
+.plans .plan.top{background:linear-gradient(160deg,#000 55%,#2a1f08);border:1.5px solid #f5b942}
+.plans .plan.top:hover{border-color:#ffc95c}
 .plans .plan.top .badge{background:#f5b942;color:#1a1204}
-.plans .plan.top .btn-gold{background:#f5b942;color:#1a1204;border-color:#0b0e0f}
-.plans .plan.top:hover{border-color:#f5b942}
+.plans .plan.top .amt b{color:#f5b942}
+.plans .plan.top ul,.plans .plan.top .yr{border-color:rgba(245,185,66,.18)}
+.plans .plan.top li::before{background:rgba(245,185,66,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%23f5b942' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.plans .plan.top .btn-gold{background:#f5b942;color:#1a1204;border:0}
 @media (max-width:980px){.plans .plan.best,.plans .plan.best:hover{transform:none}}
 /* demo booking page */
 .demo-cal{border:1px solid var(--line2);border-radius:22px;overflow:hidden;background:#fff;max-width:760px}
