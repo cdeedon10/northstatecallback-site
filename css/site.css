@@ -176,17 +176,18 @@ div.plans{padding-top:0;gap:22px;align-items:stretch}
 .plans .plan .btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .plans .plan .btn-p{background:transparent;color:#fff;border:1.5px solid #4a5759}
 .plans .plan .btn-p:hover{border-color:#cdd5d3}
-/* Growth: light card */
-.plans .plan.best{background:#f4f7f6;border:0;color:#0b0e0f;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:translateY(-10px)}
-.plans .plan.best:hover{transform:translateY(-13px)}
-.plans .plan.best .badge{background:#0b0e0f;color:#2dd4bf}
-.plans .plan.best .pname,.plans .plan.best .amt b,.plans .plan.best li{color:#0b0e0f}
-.plans .plan.best .for{color:#3d4744}
-.plans .plan.best .amt span,.plans .plan.best .yr,.plans .plan.best .start{color:#5d6866}
-.plans .plan.best .start:hover{color:#0b0e0f}
-.plans .plan.best ul,.plans .plan.best .yr{border-color:#d5dedb}
-.plans .plan.best li::before{background:#0b0e0f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%232dd4bf' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.plans .plan.best .btn-w{background:#0b0e0f;color:#fff;border:0}
+/* Growth: deep green card, bold green edge, same size as the others (Chris: no white, no teal/blue, not bigger) */
+.plans .plan.best{background:linear-gradient(160deg,#0d3b24 40%,#06200f);border:1.5px solid #22c55e;color:#fff;box-shadow:none;transform:none}
+.plans .plan.best:hover{transform:translateY(-3px);border-color:#4ade80}
+.plans .plan.best .badge{background:#22c55e;color:#052e16}
+.plans .plan.best .pname,.plans .plan.best li{color:#fff}
+.plans .plan.best .amt b{color:#4ade80}
+.plans .plan.best .for{color:#cfe9d8}
+.plans .plan.best .amt span,.plans .plan.best .yr,.plans .plan.best .start{color:#9cc5ab}
+.plans .plan.best .start:hover{color:#fff}
+.plans .plan.best ul,.plans .plan.best .yr{border-color:rgba(74,222,128,.2)}
+.plans .plan.best li::before{background:rgba(74,222,128,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%234ade80' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.plans .plan.best .btn-w{background:#22c55e;color:#052e16;border:0}
 /* Pro: black + gold */
 .plans .plan.top{background:linear-gradient(160deg,#000 55%,#2a1f08);border:1.5px solid #f5b942}
 .plans .plan.top:hover{border-color:#ffc95c}
