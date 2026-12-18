@@ -102,8 +102,8 @@ export function toShop(p, rec = {}) {
     return { src: "/mockup-img?n=" + encodeURIComponent(ph.name), author: a.displayName || "", authorUri: a.uri || "" };
   });
   const tr = rec.trade || pickTrade(p);
-  // Few or no Google photos: fill up to 6 with labeled example photos for the trade.
-  const photos = own.length >= 6 ? own : [...own, ...stockPhotos(tr).slice(0, 6 - own.length)];
+  // Few or no Google photos: fill up to 8 with labeled example photos for the trade.
+  const photos = own.length >= 8 ? own : [...own, ...stockPhotos(tr).slice(0, 8 - own.length)];
   // Chris can change the town and phone shown (our own saved values, not Google's).
   const townShown = String(rec.townShown || "").trim(), phoneShown = String(rec.phoneShown || "").replace(/\D/g, "").slice(-10);
   const ph = phoneShown.length === 10 ? { phone: `(${phoneShown.slice(0, 3)}) ${phoneShown.slice(3, 6)}-${phoneShown.slice(6)}`, tel: "+1" + phoneShown } : null;
