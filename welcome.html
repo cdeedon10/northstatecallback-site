@@ -825,7 +825,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     if (cur < STEPS.length - 1) { next(); return; } // Enter key on an earlier screen = Next
     if (!check(null)) return;
     einPick();
-    $("review-name").value = form.elements["owner-name"].value.trim().split(/\s+/)[0] || ""; // Pro: sign Google review replies with their first name
+    $("review-name").value = /^pro/.test(plan) ? (form.elements["owner-name"].value.trim().split(/\s+/)[0] || "") : ""; // Pro only: sign Google review replies with their first name
     if ($("no-ein").value === "yes") $("legal-name").value = form.elements["owner-name"].value.trim(); // sole owner: texting signup uses their own name
     var ringOther = !$("ring-number").required ? "" : $("ring-number").value.trim();
     $("alert-cell").value = ringOther || form.elements["cell"].value.trim();
