@@ -258,14 +258,14 @@ export function render(d, page = "") {
   const rating = d.rating && d.count ? `<div class="chip"><b>${stars(d.rating)}</b> ${esc(d.rating.toFixed(1))} · ${d.count} Google review${d.count === 1 ? "" : "s"}</div>` : "";
   const call = d.phone ? `<a class="btn p" href="tel:${esc(d.tel)}">${ICON.phone} Call ${esc(d.phone)}</a>` : "";
   const svcCards = (skip) => t.services.filter((s) => s[0] !== skip).map((s, i) => {
-    const p = photo(d, i + 2);
+    const p = photo(d, i + 4);
     return `<a class="sc2 rv0" href="/mockup/${esc(d.slug)}/${s[0]}"><div class="im">${img(p, "", s[1], 800)}</div><h3><span>${esc(s[1])}</span> ${ICON.arrow}</h3><p>${esc(s[2])}</p></a>`;
   }).join("");
   const SI = [ICON.phone, ICON.clip, ICON.cal, ICON.ok];
   const steps = `<section class="hw solid" id="how"><div class="w"><div class="eb rv0">How it works</div><h2 class="rv0">From your call to a <mark>finished job</mark></h2><div class="st">${STEPS.map((s, i) => `<div class="rv0"><div class="ic">${SI[i].replace(/width="\d+" height="\d+"/, 'width="22" height="22"')}</div><div class="k">STEP 0${i + 1}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="gh" aria-hidden="true">0${i + 1}</div></div>`).join("")}</div></div></section>`;
 
   if (svc) {
-    const p = photo(d, t.services.indexOf(svc) + 2);
+    const p = photo(d, t.services.indexOf(svc) + 4);
     return head(d, t, `${svc[1]} in ${town} | ${d.name}`, `${svc[1]} from ${d.name} in ${town}. ${svc[2]}`) + top(d, t, false, p) +
       `<section class="hero sp"><div class="w hg"><div><h1>${esc(svc[1])}</h1><div class="tg">${esc(d.name)} · ${esc(town)}</div>
 <p class="lead">${esc(svc[2])} ${esc(d.name)} works in ${esc(town)} and the towns around it.</p>${rating}<div class="ctas">${call}<a class="btn" href="#quote">Get a quote</a></div></div>${form(d, t, svc[0])}</div></section>
@@ -286,7 +286,7 @@ export function render(d, page = "") {
 <div class="rv0"><div class="eb">Your ${esc(town)} ${esc(t.noun)}</div><h2>Good work starts with a <mark>call</mark></h2>
 <p class="say">We're ${esc(d.name)}, ${esc(an(t.noun))} working in ${esc(town)} and the towns around it. Call, or send a request, and we'll get back to you.</p>
 ${top1 ? `<blockquote>"${esc(top1.text)}"<cite>${esc(top1.name)}, Google review</cite></blockquote>` : ""}
-${d.count ? `<div class="stats"><div><b>${esc(d.rating.toFixed(1))}</b><span>Star rating</span></div><div><b>${d.count}</b><span>Google reviews</span></div></div>` : ""}</div></div></section>
+${d.count >= 5 ? `<div class="stats"><div><b>${esc(d.rating.toFixed(1))}</b><span>Star rating</span></div><div><b>${d.count}</b><span>Google reviews</span></div></div>` : ""}</div></div></section>
 <section id="services" style="padding-top:30px"><div class="w"><div class="sh rv0"><div><div class="eb">What we do</div><h2>${esc(t.label)} services</h2></div><p>${esc(t.pitch.replace("{town}", town))}</p></div><div class="sv">${svcCards("")}</div></div></section></div>` +
     steps + reviewsBlock(d) +
     `<section id="faq" class="lt"><div class="w fq"><div class="rv0"><div class="eb">Questions</div><h2 style="margin:16px 0 22px">Good to <mark style="background:rgba(13,16,20,.08)">know</mark></h2>${faq}</div>
