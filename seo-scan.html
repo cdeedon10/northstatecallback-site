@@ -215,7 +215,7 @@ f.addEventListener('submit',function(e){e.preventDefault();
  function secsHtml(j){var fx={};(j.fixes||[]).forEach(function(id,i){fx[id]=i+1});
   var h=j.sections.map(function(s){var rows=s.checks.map(function(k){var st=k.pass?'ok':k.half?'half':'bad';return '<li class="'+st+'"><i aria-hidden="true"></i><div><b>'+esc(k.label)+(fx[k.id]?' <em>Fix #'+fx[k.id]+'</em>':'')+'</b><span>'+esc(k.detail)+'</span></div></li>'}).join('');
    return '<div class="ss"><div class="ss-h"><h3>'+esc(s.label)+'</h3><span class="mono">'+s.got+' / '+s.max+'</span></div><div class="ss-bar"><i style="--w:'+Math.round(100*s.got/s.max)+'%"></i></div><ul class="scan-list">'+rows+'</ul></div>'}).join('');
-  if(j.speedWait)h+='<div class="ss" id="ss-speed"><div class="ss-h"><h3>'+SPD+'</h3><span class="mono">checking…</span></div><div class="scan-wait"><span class="dot"></span><span class="dot"></span><span class="dot"></span><p>Google is testing your site on a phone. This part takes about 15 more seconds. Your score updates when it\'s done.</p></div></div>';
+  if(j.speedWait)h+='<div class="ss" id="ss-speed"><div class="ss-h"><h3>'+SPD+'</h3><span class="mono">checking…</span></div><div class="scan-wait"><span class="dot"></span><span class="dot"></span><span class="dot"></span><p>Google is testing your site on a phone. This part can take up to a minute. Your score updates when it\'s done.</p></div></div>';
   return h;}
  var C=2*Math.PI*52,shown=0,anim=0;
  function setScore(j,ms){var bar=out.querySelector('.bar'),b=out.querySelector('.num b'),from=+b.textContent||0;shown=j.score;out.querySelector('.scan-sum h2').textContent=grade(j.score);
@@ -237,7 +237,9 @@ f.addEventListener('submit',function(e){e.preventDefault();
   requestAnimationFrame(function(){out.classList.add('in')});
   document.getElementById('scan-again').addEventListener('click',function(){runs++;f.reset();out.hidden=true;window.scrollTo({top:0,behavior:'smooth'});});
   out.scrollIntoView({behavior:'smooth',block:'start'});
-  if(j.speedWait)fetch('/api/seo-scan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({speed:j.speedUrl})}).then(function(r){return r.json()}).then(function(x){speedDone(j,x&&x.ok?x.psi:null)}).catch(function(){speedDone(j,null)});
+  if(j.speedWait){var sid=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now()).replace(/[^a-z0-9]/g,'').slice(0,32),t0=Date.now();
+   fetch('/.netlify/functions/seo-speed-background',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:sid,url:j.speedUrl})}).then(function(){(function poll(){if(run!==runs)return;if(Date.now()-t0>100000){speedDone(j,null);return;}
+    setTimeout(function(){fetch('/api/seo-scan?speed='+sid,{cache:'no-store'}).then(function(r){return r.json()}).then(function(x){if(x&&x.done)speedDone(j,x.psi);else poll();}).catch(poll);},4000);})();}).catch(function(){speedDone(j,null)});}
   else log(j);
  }).catch(function(){if(run===runs)out.innerHTML='<div class="scan-err"><p>We couldn\'t run the scan just now. Please try again in a minute.</p></div>';}).finally(function(){btn.disabled=false;btn.textContent='Scan my business';});});
 var q=new URLSearchParams(location.search).get('site');if(q){u.value=q;}})();

@@ -2,7 +2,8 @@
 // The visitor types their business name and city (or pastes a Google Maps link, or just a website).
 // We look the business up on Google (Places API), check its star rating, reviews and profile,
 // see where it ranks for "<trade> in <town>" next to the top 3, load the website and run real
-// checks on it, get Google's phone speed score, and look for social page links.
+// checks on it, and look for social page links. Google's phone speed score runs separately in
+// seo-speed-background.mjs (it can take a minute) and the page fills it in when ready.
 // Nothing is made up: a part that can't be checked is left out of the score and said so.
 // Keys live in Netlify env vars only (this repo is public): PLACES_KEY (Places API New) and
 // PSI_KEY (PageSpeed Insights), or one GOOGLE_KEY for both. No key = that part is skipped.
@@ -101,17 +102,6 @@ function metaByName(html, name) {
   return null;
 }
 
-async function pageSpeed(u, key, ms = 17000) {
-  const api = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&url=${encodeURIComponent(u)}&key=${encodeURIComponent(key)}`;
-  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), Math.max(1000, ms));
-  try {
-    const r = await fetch(api, { signal: ctl.signal });
-    if (!r.ok) return null;
-    const j = await r.json();
-    const s = j?.lighthouseResult?.categories?.performance?.score;
-    return typeof s === "number" ? Math.round(s * 100) : null;
-  } catch { return null; } finally { clearTimeout(t); }
-}
 
 
 // ---------- website checks (the same real checks as before; weights are relative) ----------
@@ -246,18 +236,18 @@ function section(id, checks) {
 export default async (req) => {
   const PK = process.env.PLACES_KEY || process.env.GOOGLE_KEY || "";
   const SK = process.env.PSI_KEY || process.env.GOOGLE_KEY || "";
-  if (req.method === "GET") return json({ google: !!PK });
-  const DEADLINE = Date.now() + 26500;            // Netlify stops a function at 30 s
+  if (req.method === "GET") {
+    // the page checks here for the phone speed result saved by seo-speed-background
+    const id = new URL(req.url).searchParams.get("speed");
+    if (id) {
+      if (!/^[a-z0-9]{16,40}$/.test(id)) return json({ done: true, psi: null });
+      try { const r = await getStore({ name: "seo-speed", consistency: "strong" }).get(id, { type: "json" }); return json(r || { done: false }); }
+      catch { return json({ done: false }); }
+    }
+    return json({ google: !!PK, speed: !!SK });
+  }
   if (req.method !== "POST") return json({ error: "Use POST" }, 405);
   let body; try { body = await req.json(); } catch { body = {}; }
-  // Phone speed runs as its own call so people see the rest of the scan in a few seconds instead of waiting ~25 s for Google's speed test.
-  if (body.speed) {
-    if (!SK) return json({ ok: false });
-    const s0 = await safeUrl(String(body.speed).slice(0, 300));
-    if (!s0) return json({ ok: false });
-    const psi = await pageSpeed(s0.href, SK, DEADLINE - Date.now());
-    return json({ ok: psi != null, psi });
-  }
   const name = String(body.name || "").trim().slice(0, 120);
   const city = String(body.city || "").trim().slice(0, 80);
   const maps = String(body.maps || "").trim().slice(0, 600);
@@ -339,7 +329,7 @@ export default async (req) => {
       const soc = socialLinks(page.text);
       sections.push(section("social", [{ id: "social", label: "Social pages linked from your site", weight: 1, pass: soc.length >= 2, partial: soc.length === 1 ? 0.5 : 0, detail: soc.length ? `Your site links to ${soc.join(", ")}.` : "Your site doesn't link to any social pages (like Facebook or Instagram)." }]));
     }
-    if (page && page.res.status < 400 && SK) speedUrl = finalUrl;   // the page asks for phone speed next (body.speed)
+    if (page && page.res.status < 400 && SK) speedUrl = finalUrl;   // the page then asks seo-speed-background for phone speed
   } else if (biz) {
     sections.push(section("site", [{ id: "site_none", label: "Has a website", weight: 1, pass: false, detail: "We couldn't find a website for your business. People often check a website before they call." }]));
   }
