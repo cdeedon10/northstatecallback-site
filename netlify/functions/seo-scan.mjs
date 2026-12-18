@@ -2,7 +2,8 @@
 // The visitor types their business name and city (or pastes a Google Maps link, or just a website).
 // We look the business up on Google (Places API), check its star rating, reviews and profile,
 // see where it ranks for "<trade> in <town>" next to the top 3, load the website and run real
-// checks on it, get Google's phone speed score, and look for social page links.
+// checks on it, and look for social page links. Google's phone speed score runs separately in
+// seo-speed-background.mjs (it can take a minute) and the page fills it in when ready.
 // Nothing is made up: a part that can't be checked is left out of the score and said so.
 // Keys live in Netlify env vars only (this repo is public): PLACES_KEY (Places API New) and
 // PSI_KEY (PageSpeed Insights), or one GOOGLE_KEY for both. No key = that part is skipped.
@@ -101,17 +102,6 @@ function metaByName(html, name) {
   return null;
 }
 
-async function pageSpeed(u, key, ms = 17000) {
-  const api = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&url=${encodeURIComponent(u)}&key=${encodeURIComponent(key)}`;
-  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), Math.max(1000, ms));
-  try {
-    const r = await fetch(api, { signal: ctl.signal });
-    if (!r.ok) return null;
-    const j = await r.json();
-    const s = j?.lighthouseResult?.categories?.performance?.score;
-    return typeof s === "number" ? Math.round(s * 100) : null;
-  } catch { return null; } finally { clearTimeout(t); }
-}
 
 
 // ---------- website checks (the same real checks as before; weights are relative) ----------
@@ -246,10 +236,16 @@ function section(id, checks) {
 export default async (req) => {
   const PK = process.env.PLACES_KEY || process.env.GOOGLE_KEY || "";
   const SK = process.env.PSI_KEY || process.env.GOOGLE_KEY || "";
-  if (req.method === "GET") return json({ google: !!PK });
-  const DEADLINE = Date.now() + 26500;            // Netlify stops a function at 30 s
-  let psiEarly = null;
-  const startPsi = (raw) => SK ? (async () => { const s0 = await safeUrl(/^https?:\/\//i.test(raw) ? raw : "https://" + raw); return s0 ? pageSpeed(s0.href, SK, DEADLINE - Date.now()) : null; })() : null;
+  if (req.method === "GET") {
+    // the page checks here for the phone speed result saved by seo-speed-background
+    const id = new URL(req.url).searchParams.get("speed");
+    if (id) {
+      if (!/^[a-z0-9]{16,40}$/.test(id)) return json({ done: true, psi: null });
+      try { const r = await getStore({ name: "seo-speed", consistency: "strong" }).get(id, { type: "json" }); return json(r || { done: false }); }
+      catch { return json({ done: false }); }
+    }
+    return json({ google: !!PK, speed: !!SK });
+  }
   if (req.method !== "POST") return json({ error: "Use POST" }, 405);
   let body; try { body = await req.json(); } catch { body = {}; }
   const name = String(body.name || "").trim().slice(0, 120);
@@ -287,7 +283,6 @@ export default async (req) => {
 
   if (biz) {
     if (!site && biz.websiteUri) site = biz.websiteUri;
-    if (site) psiEarly = startPsi(site);           // Google's speed test is the slow part: start it first
     const bcity = city || cityOf(biz); const trade = typeOf(biz);
     // 2. ranking vs the top 3, run alongside the website checks
     const rankP = trade && bcity ? placesSearch(PK, { textQuery: `${trade} in ${bcity}`, pageSize: 20, ...(biz.location ? { locationBias: { circle: { center: biz.location, radius: 25000 } } } : {}) }, F_RANK) : Promise.resolve(null);
@@ -317,12 +312,11 @@ export default async (req) => {
   }
 
   // 3. the website, its phone speed and its social links
-  let host = null, finalUrl = null;
+  let host = null, finalUrl = null, speedUrl = null;
   if (site) {
     if (!/^https?:\/\//i.test(site)) site = "https://" + site;
     const start = await safeUrl(site);
     if (!start) return json({ error: "That doesn't look like a website address we can check. Try something like yourbusiness.com" }, 400);
-    const psiP = psiEarly || (SK ? pageSpeed(start.href, SK, DEADLINE - Date.now()) : Promise.resolve(null));
     let page;
     try { page = await getPage(start, 9000); }
     catch { try { const h = new URL(start.href); h.protocol = "http:"; page = await getPage(h, 7000); } catch { page = null; } }
@@ -335,9 +329,7 @@ export default async (req) => {
       const soc = socialLinks(page.text);
       sections.push(section("social", [{ id: "social", label: "Social pages linked from your site", weight: 1, pass: soc.length >= 2, partial: soc.length === 1 ? 0.5 : 0, detail: soc.length ? `Your site links to ${soc.join(", ")}.` : "Your site doesn't link to any social pages (like Facebook or Instagram)." }]));
     }
-    const psi = await psiP;
-    if (psi != null) sections.push(section("speed", [{ id: "psi", label: "Google's phone speed score", weight: 1, pass: psi >= 70, partial: psi >= 40 ? 0.5 : 0, detail: `Google scores your site ${psi} out of 100 for speed on phones.${psi >= 70 ? " Good." : " A slow site can lose people before they call."}` }]));
-    else if (SK) notes.push("Google's speed test didn't finish in time, so speed isn't counted.");
+    if (page && page.res.status < 400 && SK) speedUrl = finalUrl;   // the page then asks seo-speed-background for phone speed
   } else if (biz) {
     sections.push(section("site", [{ id: "site_none", label: "Has a website", weight: 1, pass: false, detail: "We couldn't find a website for your business. People often check a website before they call." }]));
   }
@@ -348,10 +340,10 @@ export default async (req) => {
   const got = sections.reduce((a, s) => a + s.checks.reduce((x, c) => x + (c.of - c.lost), 0), 0);
   const score = Math.round((got / max) * 100);
   const fixes = sections.flatMap((s) => s.checks).filter((c) => !c.pass).sort((a, b) => b.lost - a.lost).slice(0, 3).map((c) => c.id);
-  for (const s of sections) for (const c of s.checks) delete c.lost;
+  for (const s of sections) for (const c of s.checks) c.lost = Math.round(c.lost * 1000) / 1000;   // kept so the page can re-score when speed comes in
   return json({
     ok: true, score, sections, fixes, notes, top3, rank: rankInfo,
     name: biz?.displayName?.text || name || host, site: host, url: finalUrl, maps: biz?.googleMapsUri || null,
-    checked: sections.map((s) => s.label), at: new Date().toISOString(),
+    checked: sections.map((s) => s.label), at: new Date().toISOString(), speedUrl,
   });
 };
