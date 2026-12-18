@@ -51,7 +51,12 @@ export function planFromTags(tags = []) {
 export const STEPS = [
   { id: "google", when: (p) => p !== "website" && p !== "" },
   { id: "domain", when: (p, t) => t.includes("domain-access-todo") || t.includes("start-domain") || t.includes("start-domain-ok") },
-  { id: "app", when: (p) => p !== "website" },
+  // Flip phone on the welcome form (tag "no-app"): no app to install, so no app step.
+  { id: "app", when: (p, t) => p !== "website" && !t.includes("no-app") },
+  // ID check (Dec 18): the phone company's one-time selfie + photo ID check for their account. Owner does it alone,
+  // logged in, before we buy their number. Covers texting approval's ID check too. Claude turns on the owner's
+  // Settings access for it and back off once the page shows "Verified" (hourly check adds "start-idcheck-ok").
+  { id: "idcheck", when: (p) => p !== "website" },
   { id: "line", when: () => true },
   // Customer list: done on the setup call (Chris, Dec 16), not on this page. Old "start-list" tags stay harmless.
   { id: "photos", when: (p) => p === "pro" },
@@ -60,7 +65,7 @@ export const STEPS = [
 // Steps that need their own HighLevel login. Locked ("ready once your account is built") until
 // the build is done: tag "account-built" on their contact (the build adds it once their login
 // email has gone out), or a link that already has their sub-account id (l).
-export const LOGIN_STEPS = ["app", "stripe"];
+export const LOGIN_STEPS = ["app", "idcheck", "stripe"];
 export const BUILT_TAG = "account-built";
 export const isBuilt = (tags = [], l = "") => tags.includes(BUILT_TAG) || !!clean(l) || tags.includes(okTag("app"));
 // The build also leaves a note "Sub-account id: <id>" so old links (made before the build) get the Stripe button.
@@ -95,6 +100,7 @@ export function pageInfo(contact, l = "", extra = {}) {
     ok: steps.filter((id) => tags.includes(okTag(id))),
     built: isBuilt(tags, l),
     l,
+    idUrl: l && steps.includes("idcheck") ? "https://app.ardeonsystems.com/v2/location/" + l + "/settings/phone_system?tab=advanced-settings&childtab=kyc-verification" : "",
     stripeUrl: l && steps.includes("stripe") ? "https://app.ardeonsystems.com/v2/location/" + l + "/payments/integrations" : "",
     domain: steps.includes("domain") ? clean(extra.domain) : "",
     where: steps.includes("domain") ? clean(extra.where) : "",

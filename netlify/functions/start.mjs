@@ -1,5 +1,5 @@
 // /api/start: backs the owner "start here" page (start.html). See ../lib/start-page.mjs.
-//   GET  ?c=&l=&k=                      -> { first, business, plan, steps, done, ok, built, l, stripeUrl, domain, where, email }
+//   GET  ?c=&l=&k=                      -> { first, business, plan, steps, done, ok, built, l, idUrl, stripeUrl, domain, where, email }
 //   POST {c, l, k, step, done:true|false} -> ticks or unticks a step (GHL tag "start-<step>")
 // The link itself is made when the welcome form comes in (submission-created.mjs adds it as a note
 // on the GHL contact, and the Hub picks it up). Netlify secrets (never in this repo): GHL_TOKEN (also signs the links unless START_SECRET is set).

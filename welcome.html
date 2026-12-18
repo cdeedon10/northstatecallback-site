@@ -211,7 +211,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
   <div class="hero">
     <span class="pill"><span class="dot"></span><span id="plan-pill">Payment received</span></span>
     <h1>You're in. Thanks for signing up!</h1>
-    <p class="sub">Two quick steps. First answer a few questions. Then pick a time for your setup call. Stripe is emailing you a receipt.</p>
+    <p class="sub">Two quick steps. First answer a few short questions, one at a time. Then pick a time for your setup call. Stripe is emailing you a receipt.</p>
   </div>
 
   <section class="card line" aria-labelledby="s0">
@@ -223,7 +223,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
 
   <section class="card" aria-labelledby="s1">
     <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
-    <p class="note">About 5 minutes. Questions with a <span class="req">*</span> are needed before your call. Not sure about one? Type "not sure." Please never enter a Social Security number.</p>
+    <p class="note">About 2 minutes. Not sure about one? Type "not sure" and we'll text you about it.</p>
     <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers. Now pick a time for your call in step 2.<span id="google-thanks"> Also watch your email for a message from Google. Just tap Approve.</span></div>
     <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="form-name" value="setup-info">
@@ -234,53 +234,65 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
 
       <div class="group" id="g-google">
         <h3>Find your business on Google</h3>
-        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">Search for it and we fill in your name, address, phone, website and hours from Google. You just check them. We'll also ask Google to make us a manager on your listing, so we can put your new number on it and help you get reviews. Google will email you. Just tap Approve. You stay the owner.</p>
+        <p class="note" style="margin:.2rem 0 .8rem">Search for it and we fill in your business name and address for you. Google will also email you asking to make us a manager on your listing. Just tap Approve. You stay the owner.</p>
         <div class="gsearch"><input id="gq" type="search" placeholder="Business name and town" autocomplete="off" enterkeyhint="search" aria-label="Business name and town"><button type="button" class="btn" id="gq-go">Search</button></div>
         <div class="gq-list" id="gq-list"></div>
         <p class="note hidden" id="gq-msg" role="status"></p>
         <label>Your business on Google <span class="req">*</span> <span>Filled in when you pick it above. Or paste the link from Google Maps. Not on Google yet? Type "none."</span><input name="google-listing" id="google-listing" required></label>
         <div class="gq-btns"><button type="button" class="btn ghost" id="gq-none">I'm not on Google</button><button type="button" class="btn ghost hidden" id="gfind">Open Google Maps</button></div>
         <p class="note hidden" id="gfind-help">Find your business on the map. Tap <b>Share</b>, then <b>Copy link</b>, then come back and paste it in the box above.</p>
+        <!-- Filled in from Google when they pick their listing. Never asked. -->
+        <div class="hidden"><input name="website" aria-hidden="true" tabindex="-1"><input name="hours" aria-hidden="true" tabindex="-1"><input name="main-number" id="main-number" aria-hidden="true" tabindex="-1"></div>
       </div>
 
       <div class="group">
         <h3>About you</h3>
-        <div class="two">
-          <label>Your name <span class="req">*</span><input name="owner-name" autocomplete="name" required></label>
-          <label>Your cell phone <span class="req">*</span> <span>We call you here for your setup call. The app goes on it.</span><input name="cell" type="tel" autocomplete="tel" required></label>
-        </div>
-        <label>Email you'll use to log in <span class="req">*</span> <span>We send your login to this email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label>Your name <span class="req">*</span><input name="owner-name" autocomplete="name" required></label>
+        <label>Your cell phone <span class="req">*</span> <span>We call you here for your setup call.</span><input name="cell" type="tel" autocomplete="tel" required></label>
+        <label>Your email <span class="req">*</span> <span>We send your login here.</span><input name="email" type="email" autocomplete="email" required></label>
       </div>
 
       <div class="group">
-        <h3>Your business</h3>
+        <h3>What's your business called?</h3>
         <label>Business name customers know <span class="req">*</span><input name="business-name" autocomplete="organization" required></label>
-        <label>Legal business name <span class="req">*</span> <span>Exactly as on your IRS letter or tax return. Include "LLC" or "Inc." if you have it. No company? Put your own full name.</span><input name="legal-name" required></label>
-        <label>EIN (business tax number) <span class="req" id="ein-star">*</span> <span>9 digits, from your IRS letter. Phone companies need it to approve your texts. Never a Social Security number.</span><input name="ein" id="ein" inputmode="numeric" autocomplete="off" placeholder="12-3456789" required></label>
-        <label class="check"><input type="checkbox" name="no-ein" id="no-ein" value="yes"> I don't have an EIN</label>
-        <label>Business address <span class="req">*</span> <span>The one on your IRS papers. No P.O. box.</span><input name="address" autocomplete="street-address" required></label>
+      </div>
+
+      <div class="group">
+        <h3>Do you have an EIN?</h3>
+        <p class="note" style="margin:.2rem 0 .4rem">That's a business tax number from the IRS. Phone companies ask for it before your business can send texts. No EIN is fine too.</p>
         <fieldset>
-          <legend>Show your address on Google and your website? <span class="req">*</span> <span style="display:block;margin-top:2px">Work from home? Most people hide it and only show the towns they serve.</span></legend>
+          <legend>Pick one <span class="req">*</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="ein-q" value="Yes" required> Yes</label>
+            <label class="choice"><input type="radio" name="ein-q" value="No"> No</label>
+          </div>
+        </fieldset>
+        <div class="hidden" id="ein-yes" style="display:flex;flex-direction:column;gap:14px">
+          <label>Legal business name <span class="req">*</span> <span>Exactly as on your IRS letter. Include "LLC" or "Inc." if you have it.</span><input name="legal-name" id="legal-name"></label>
+          <label>EIN <span class="req">*</span> <span>9 digits, like 12-3456789. Never a Social Security number.</span><input name="ein" id="ein" inputmode="numeric" autocomplete="off" placeholder="12-3456789"></label>
+          <label>Photo of your IRS letter <span>Optional. The letter that gave you your EIN. It helps the phone company approve you faster.</span><input type="file" name="ein-letter" id="ein-letter" accept="image/*,application/pdf" class="upfile"><span class="upbtn">Upload a photo</span><span class="upnames"></span></label>
+        </div>
+        <p class="note hidden" id="ein-no">No problem. We sign you up under your own name. Nothing else to do here.</p>
+        <input type="hidden" name="no-ein" id="no-ein" value="">
+      </div>
+
+      <div class="group">
+        <h3>Your business address</h3>
+        <label>Business address <span class="req">*</span> <span>No P.O. box.</span><input name="address" autocomplete="street-address" required></label>
+        <fieldset>
+          <legend>Show it on Google and your website? <span class="req">*</span> <span style="display:block;margin-top:2px">Work from home? Most people hide it and only show the towns they serve.</span></legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="show-address" value="Show it" required> Show it</label>
             <label class="choice"><input type="radio" name="show-address" value="Hide it, only show the towns I serve"> Hide it, only show the towns I serve</label>
           </div>
         </fieldset>
-        <div class="two">
-          <label>Website <span>Optional. No website? Leave it blank.</span><input name="website"></label>
-          <label>Business hours <span>Optional if it's right on your Google listing. We'll copy it from there.</span><input name="hours" placeholder="e.g. Mon to Fri 7 to 5"></label>
-        </div>
-        <label>Towns you serve <span>Optional if it's right on your Google listing. We'll copy it from there.</span><input name="towns" placeholder="e.g. the towns or areas you cover"></label>
-        <label>Main services you offer <span>Optional if it's right on your Google listing. We'll copy it from there.</span><textarea name="services"></textarea></label>
-        <label>Facebook page <span>Optional</span><input name="facebook"></label>
       </div>
 
       <div class="group">
-        <h3>Your phones</h3>
-        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">We give you a new business number. It goes on your website, Google and Facebook. Calls to it ring the phone you pick below. If you miss one, the caller gets a text right away. Your old number keeps working like before.</p>
-        <label>Number customers call you on now <span class="req">*</span> <span>So we can swap it for the new one on your website, Google and Facebook.</span><input name="main-number" id="main-number" type="tel" required></label>
+        <h3>Which phone should ring for work calls?</h3>
+        <p class="note" style="margin:.2rem 0 .4rem">We give you a new business number. Calls to it ring the phone you pick. Your old number keeps working.</p>
         <fieldset>
-          <legend>Which number do you want to ring for work? <span class="req">*</span></legend>
+          <legend>Ring this phone <span class="req">*</span></legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="ring-on" value="My cell" id="ring-cell" checked required> My cell</label>
             <label class="choice"><input type="radio" name="ring-on" value="A different cell"> A different cell</label>
@@ -289,38 +301,54 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         </fieldset>
         <label class="hidden" id="ring-wrap">Number it should ring <span class="req">*</span> <span id="ring-hint"></span><input name="ring-number" id="ring-number" type="tel"></label>
         <input type="hidden" name="alert-cell" id="alert-cell">
+      </div>
+
+      <div class="group">
+        <h3>What kind of cell phone do you have?</h3>
         <fieldset>
-          <legend>Is your cell an iPhone? <span class="req">*</span> <span style="display:block;margin-top:2px">The app goes on your cell, so you see texts and missed calls.</span></legend>
+          <legend>My cell is <span class="req">*</span> <span style="display:block;margin-top:2px">Our app goes on it, so you see texts and missed calls.</span></legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="iphone" value="iPhone" required> iPhone</label>
             <label class="choice"><input type="radio" name="iphone" value="Android"> Android</label>
+            <label class="choice"><input type="radio" name="iphone" value="Flip phone (no app)"> Flip phone</label>
           </div>
         </fieldset>
-        <label>Anyone else who should get alerts? <span>Optional. Like a spouse or office help. Name, cell and email. They get their own login and the app.</span><textarea name="other-alerts" style="min-height:64px"></textarea></label>
       </div>
 
-      <div class="group hidden" id="radiant-group">
+      <div class="group web-only" id="g-work">
+        <h3>Tell us about your work</h3>
+        <p class="note" style="margin:.2rem 0 .4rem">Optional. For your new website. Tap any that fit.</p>
+        <label>Towns you serve <span>Optional.</span><input name="towns" id="towns" placeholder="e.g. Redding, Anderson, Shasta Lake"></label>
+        <label>What makes you different? <span>Optional. Tap to add, then change it if you like.</span><input name="different" id="different"></label>
+        <div class="chips" data-for="different"><button type="button" class="chip">Family owned</button><button type="button" class="chip">Fast response</button><button type="button" class="chip">Fair, upfront prices</button><button type="button" class="chip">Licensed and insured</button><button type="button" class="chip">Years in business: </button></div>
+      </div>
+
+      <div class="group pro-only hidden" id="g-ai">
         <h3>Your AI receptionist</h3>
-        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">An automated assistant can answer calls to your business number. It tells callers it's automated and the call is recorded, takes their name, number, town and what they need, and sends you a summary. You can change this later.</p>
+        <p class="note" style="margin:.2rem 0 .4rem">It answers calls to your business number, says it's automated, takes the caller's name, number and what they need, and sends you a summary. You can change this later.</p>
         <fieldset>
           <legend>When should the AI answer? <span class="req">*</span></legend>
           <div class="choices">
-            <label class="choice"><input type="radio" name="ai-answer" value="Ring my phone first (about 10 seconds, press 1 to answer), then AI" id="ai-answer-1"> Ring my phone first (about 10 seconds). I press 1 to answer. If I don't, the AI answers.</label>
+            <label class="choice"><input type="radio" name="ai-answer" value="Ring my phone first (about 10 seconds, press 1 to answer), then AI" id="ai-answer-1"> Ring my phone first (about 10 seconds). If I don't answer, the AI does.</label>
             <label class="choice"><input type="radio" name="ai-answer" value="AI answers every call right away"> The AI answers every call right away.</label>
           </div>
         </fieldset>
-        <label>What can the AI say about prices? <span>Optional. Tap one to add it, then change it if you need to. The AI never quotes a price for a job.</span><input name="ai-prices" id="ai-prices"></label>
-        <div class="chips" data-for="ai-prices"><button type="button" class="chip">Free estimates</button><button type="button" class="chip">Free estimates on most jobs</button><button type="button" class="chip">We give a price after we see the job</button><button type="button" class="chip">Trip charge: $</button></div>
-        <label>Jobs you don't take? <span>Optional. Tap to add. The AI tells those callers kindly.</span><input name="ai-no-jobs" id="ai-no-jobs"></label>
-        <div class="chips" data-for="ai-no-jobs"><button type="button" class="chip">No commercial work</button><button type="button" class="chip">Nothing outside our service area</button><button type="button" class="chip">No mobile homes</button><button type="button" class="chip">No small handyman jobs</button></div>
-        <label>What counts as an emergency for you? <span>Optional. Tap to add. The AI marks those urgent so you see them first.</span><input name="ai-emergency" id="ai-emergency"></label>
-        <div class="chips" data-for="ai-emergency"><button type="button" class="chip">Water leaking or flooding</button><button type="button" class="chip">Sewage backing up</button><button type="button" class="chip">No heat or no AC</button><button type="button" class="chip">No power or sparks</button><button type="button" class="chip">Can't use the toilet or sink</button></div>
-        <label>Name to sign your Google review replies <span>Optional. Your first name, or something like "The Smith Plumbing team."</span><input name="review-name" id="review-name"></label>
       </div>
 
-      <div class="group" id="growth-group">
-        <h3>Your new website <span id="growth-note" style="font-weight:400;color:var(--muted);font-size:.88rem">(Growth and Pro plans only. On Starter? Skip this part.)</span></h3>
-        <label>What makes you different? <span>A sentence or two. Family owned? Fast? Fair prices? Years in business?</span><textarea name="different" id="different"></textarea></label>
+      <div class="group pro-only hidden" id="g-ai2">
+        <h3>What should your AI know?</h3>
+        <p class="note" style="margin:.2rem 0 .4rem">Optional. Tap to add. The AI never quotes a price for a job.</p>
+        <label>Prices <input name="ai-prices" id="ai-prices"></label>
+        <div class="chips" data-for="ai-prices"><button type="button" class="chip">Free estimates</button><button type="button" class="chip">Free estimates on most jobs</button><button type="button" class="chip">We give a price after we see the job</button><button type="button" class="chip">Trip charge: $</button></div>
+        <label>Jobs you don't take <input name="ai-no-jobs" id="ai-no-jobs"></label>
+        <div class="chips" data-for="ai-no-jobs"><button type="button" class="chip">No commercial work</button><button type="button" class="chip">Nothing outside our service area</button><button type="button" class="chip">No mobile homes</button><button type="button" class="chip">No small handyman jobs</button></div>
+        <label>Emergencies <span>The AI marks these urgent so you see them first.</span><input name="ai-emergency" id="ai-emergency"></label>
+        <div class="chips" data-for="ai-emergency"><button type="button" class="chip">Water leaking or flooding</button><button type="button" class="chip">Sewage backing up</button><button type="button" class="chip">No heat or no AC</button><button type="button" class="chip">No power or sparks</button><button type="button" class="chip">Can't use the toilet or sink</button></div>
+        <input type="hidden" name="review-name" id="review-name">
+      </div>
+
+      <div class="group web-only" id="g-domain">
+        <h3>Do you own a web address?</h3>
 <style>
 main.lg .dsteps{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--brand-soft);display:flex;flex-direction:column;gap:10px;color:var(--ink)}
 main.lg .dsteps .dt{font-weight:700}
@@ -372,24 +400,23 @@ main.lg .btn:disabled{opacity:.6}
           <input type="hidden" name="domain-lookup" id="domain-lookup">
         </div>
         <p class="note hidden" id="domain-unsure">No problem. We'll check for you on the setup call.</p>
-        <div class="hidden" id="domain-no" style="display:flex;flex-direction:column;gap:14px">
-          <p class="note">No problem. You'll buy one in your own name at Namecheap on your setup call, and we walk you through it. It's usually about $12 a year, paid to Namecheap, and it's yours to keep.</p>
-          <label>Any names you'd like? <span>Optional. Give us 1 or 2 ideas, like smithplumbing.com. We'll check which ones are free.</span><input name="domain-ideas" id="domain-ideas" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+        <div class="hidden" id="domain-no"><p class="note">No problem. You'll buy one in your own name on your setup call, and we walk you through it. It's usually about $12 a year, and it's yours to keep.</p></div>
         </div>
-        </div>
-        <h3 style="margin-top:8px">Jobs and your calendar</h3>
-        <p class="note" style="margin:.2rem 0 .8rem;color:var(--muted);font-size:.9rem">Customers can't book into your calendar. Your website gets a "Request a time" form. You confirm by text or call, then add the job to your calendar in the app, and the customer gets a reminder text. Want customers to book online instead? Just tell us on the setup call.</p>
-        <label>About how long does a typical job take? <span>Optional. Like "about 2 hours" or "half a day." Not sure? We'll ask on the call.</span><input name="job-length" id="job-length"></label>
-        <h3 style="margin-top:8px">Logo and photos</h3>
-        <label>Your logo <span>Optional. No logo? Leave it blank and we'll use your business name.</span><input type="file" name="logo" id="logo" accept="image/*" class="upfile"><span class="upbtn">Upload your logo</span><span class="upnames"></span></label>
-        <label>Photos of your work <span>Optional. Up to 8. Job photos, your truck, your team. Phone photos are fine. Or text them to (530) 999-7593 later.</span><input type="file" id="photos" accept="image/*" multiple class="upfile"><span class="upbtn">Upload photos</span><span class="upnames"></span></label>
+      </div>
+
+      <div class="group web-only" id="g-photos">
+        <h3>Your logo and photos</h3>
+        <p class="note" style="margin:.2rem 0 .4rem">Optional. For your new website. Skip it and text them to (530) 999-7593 later if that's easier.</p>
+        <label>Your logo <span>No logo? Skip it and we'll use your business name.</span><input type="file" name="logo" id="logo" accept="image/*" class="upfile"><span class="upbtn">Upload your logo</span><span class="upnames"></span></label>
+        <label>Photos of your work <span>Up to 8. Job photos, your truck, your team. Phone photos are fine.</span><input type="file" id="photos" accept="image/*" multiple class="upfile"><span class="upbtn">Upload photos</span><span class="upnames"></span></label>
         <div class="thumbs" id="thumbs"></div>
         <div class="hidden"><input type="file" name="photo-1"><input type="file" name="photo-2"><input type="file" name="photo-3"><input type="file" name="photo-4"><input type="file" name="photo-5"><input type="file" name="photo-6"><input type="file" name="photo-7"><input type="file" name="photo-8"></div>
         <label class="check hidden" id="rights-wrap" style="align-items:flex-start"><input type="checkbox" name="photo-rights" id="photo-rights" value="Yes, owner says they took or own these and OK to use"> These are mine (I or my team took or made them). OK to use them on my website and Google.</label>
       </div>
 
-      <div class="group wz-tail">
-        <label>Anything else we should know? <span>Optional</span><textarea name="other-notes"></textarea></label>
+      <div class="group">
+        <h3>Anything else we should know?</h3>
+        <label>Anything else? <span>Optional. Then tap Send.</span><textarea name="other-notes"></textarea></label>
       </div>
 
       <p class="err hidden" id="form-err" role="alert"></p>
@@ -545,15 +572,22 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
   })();
   form.action = "/welcome.html?sent=1" + (plan ? "&plan=" + encodeURIComponent(plan) : "");
 
-  // Website + booking questions: Growth and Pro (key "pro"). Unknown plan: show them, marked optional.
+  // Web address + logo/photos screens: Growth and Pro (key "pro") only. Unknown plan: show them, optional.
   var isGrowth = /^(growth|pro)/.test(plan);
-  if (plan && !isGrowth) $("growth-group").classList.add("hidden");
-  if (isGrowth) {
-    $("growth-note").textContent = "";
-    $("different").required = true;
-    form.querySelector('input[name="has-domain"]').required = true;
-    ["different"].forEach(function(id){ var l=$(id).parentNode; l.firstChild.after(Object.assign(document.createElement("span"),{className:"req",textContent:"*"})); l.firstChild.textContent=l.firstChild.textContent.replace(/\s*$/," "); });
+  if (plan && !isGrowth) Array.prototype.forEach.call(form.querySelectorAll(".web-only"), function(g){ g.classList.add("hidden"); });
+  if (isGrowth) form.querySelector('input[name="has-domain"]').required = true;
+
+  // EIN yes/no (short form, Dec 18): Yes shows legal name + EIN + optional IRS letter. No = sole owner, nothing to type.
+  function einPick(){
+    var v = (form.querySelector('input[name="ein-q"]:checked') || {}).value || "", yes = v === "Yes";
+    $("ein-yes").classList.toggle("hidden", !yes); $("ein-no").classList.toggle("hidden", v !== "No");
+    $("legal-name").required = yes; $("ein").required = yes; $("ein").disabled = !yes;
+    if (!yes) $("ein").value = "";
+    $("no-ein").value = v === "No" ? "yes" : "";
   }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="ein-q"]'), function(el){ el.addEventListener("change", einPick); });
+  window.addEventListener("load", einPick); // after a restored half-done form
+  einPick();
 
   // Which phone the new number rings. "My cell" = the cell above (no second box).
   function ringPick(){
@@ -566,8 +600,8 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
   Array.prototype.forEach.call(form.querySelectorAll('input[name="ring-on"]'), function(el){ el.addEventListener("change", ringPick); });
   window.addEventListener("load", ringPick); // after a restored half-done form
 
-  // AI receptionist question: Pro only (key "pro").
-  if (/^pro/.test(plan)) { $("radiant-group").classList.remove("hidden"); $("ai-answer-1").required = true; }
+  // AI receptionist screens: Pro only (key "pro").
+  if (/^pro/.test(plan)) { Array.prototype.forEach.call(form.querySelectorAll(".pro-only"), function(g){ g.classList.remove("hidden"); }); $("ai-answer-1").required = true; }
 
   // Logo and photos (Growth/Pro). Shrunk in the phone first so 8 photos fit Netlify's 8 MB form limit.
   var MAX = 8, photos = [];
@@ -599,18 +633,6 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
       out.forEach(function(f){ var i = document.createElement("img"); i.alt = ""; i.src = URL.createObjectURL(f); t.appendChild(i); });
       rights();
     });
-  });
-  // Review reply name starts as their first name.
-  form.elements["owner-name"].addEventListener("change", function(){
-    var r = $("review-name"), n = this.value.trim().split(/\s+/)[0];
-    if (n && (!r.value || r.dataset.auto === "1")) { r.value = n; r.dataset.auto = "1"; }
-  });
-  $("review-name").addEventListener("input", function(){ this.dataset.auto = ""; });
-
-  $("no-ein").addEventListener("change", function(){
-    var e = $("ein"); e.disabled = this.checked; e.required = !this.checked;
-    if (this.checked) e.value = "";
-    $("ein-star").style.visibility = this.checked ? "hidden" : "visible";
   });
 
   function showBooking(data){
@@ -662,7 +684,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
       n.textContent = !k ? "" : i.multiple ? "✓ " + Math.min(k, 8) + (k === 1 ? " photo" : " photos") + " picked" : "✓ " + i.files[0].name; }
     i.addEventListener("change", show); show();
   }
-  upLabel("logo", "Upload your logo", "Change logo"); upLabel("photos", "Upload photos", "Pick different photos");
+  upLabel("logo", "Upload your logo", "Change logo"); upLabel("photos", "Upload photos", "Pick different photos"); upLabel("ein-letter", "Upload a photo", "Change photo");
   // One flow (Chris, Dec 16): after the form, take them straight to their start page.
   var LINK_KEY = "ardeon-start-link";
   function showStart(link){
@@ -693,8 +715,8 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     var ein = $("ein");
     if (!ein.disabled && (!scope || scope.contains(ein))) {
       var v = ein.value.trim();
-      if (/^\d{3}-\d{2}-\d{4}$/.test(v)) { fail("That looks like a Social Security number. We only need the EIN (written like 12-3456789). No EIN? Tick \"I don't have an EIN.\"", ein); return false; }
-      if (v.replace(/\D/g, "").length !== 9) { fail("The EIN should be 9 digits, like 12-3456789. No EIN? Tick \"I don't have an EIN.\"", ein); return false; }
+      if (/^\d{3}-\d{2}-\d{4}$/.test(v)) { fail("That looks like a Social Security number. We only need the EIN (written like 12-3456789). No EIN? Go back and pick No.", ein); return false; }
+      if (v.replace(/\D/g, "").length !== 9) { fail("The EIN should be 9 digits, like 12-3456789. No EIN? Pick No above.", ein); return false; }
     }
     return true;
   }
@@ -781,7 +803,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     $("gq-none").addEventListener("click", function(){ setField("google-listing", "none", true); list.innerHTML = ""; say("No problem. We'll help you set one up on your call."); if (window.ardeonDraftTouch) window.ardeonDraftTouch(); });
     // Typed by them = theirs: Google won't replace it.
     form.addEventListener("input", function(e){ if (e.isTrusted && e.target.dataset) { delete e.target.dataset.auto; e.target.classList.remove("filled"); } });
-    form.addEventListener("change", function(e){ if (e.isTrusted) $("form-err").classList.add("hidden"); }); // fixed it: the old warning goes away
+    form.addEventListener("input", function(e){ if (e.isTrusted) $("form-err").classList.add("hidden"); }); // fixed it: the old warning goes away while they type (not on blur, which moved the Next button under their finger)
   })();
 
   // Pro AI questions: tap a ready answer to add it (they can change it after).
@@ -793,7 +815,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
       if (now.indexOf(v) < 0) inp.value = now ? now.replace(/[,.]\s*$/, "") + ", " + v : v;
       b.classList.add("on"); inp.dispatchEvent(new Event("input", {bubbles:true}));
       if (window.ardeonDraftTouch) window.ardeonDraftTouch();
-      if (/\$$/.test(v)) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+      if (/(\$|: )$/.test(v)) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
     });
   });
 
@@ -802,13 +824,18 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     $("form-err").classList.add("hidden");
     if (cur < STEPS.length - 1) { next(); return; } // Enter key on an earlier screen = Next
     if (!check(null)) return;
+    einPick();
+    $("review-name").value = form.elements["owner-name"].value.trim().split(/\s+/)[0] || ""; // Pro: sign Google review replies with their first name
+    if ($("no-ein").value === "yes") $("legal-name").value = form.elements["owner-name"].value.trim(); // sole owner: texting signup uses their own name
     var ringOther = !$("ring-number").required ? "" : $("ring-number").value.trim();
     $("alert-cell").value = ringOther || form.elements["cell"].value.trim();
     var btn = $("send-btn"); btn.disabled = true; btn.textContent = "Sending...";
-    var data, logo = $("logo").files[0];
-    (logo ? shrink(logo, 1200) : Promise.resolve(null)).then(function(lg){
+    var data, logo = $("logo").files[0], letter = $("ein-yes").classList.contains("hidden") ? null : $("ein-letter").files[0];
+    Promise.all([logo ? shrink(logo, 1200) : null, letter ? shrink(letter, 1800) : null]).then(function(got){
+      var lg = got[0], el = got[1];
       data = new FormData(form);
       data.delete("logo"); if (lg) data.append("logo", lg);
+      data.delete("ein-letter"); if (el) data.append("ein-letter", el);
       for (var i = 1; i <= MAX; i++) data.delete("photo-" + i);
       photos.forEach(function(f, i){ data.append("photo-" + (i + 1), f); });
       return fetch("/", {method:"POST", body:data});
