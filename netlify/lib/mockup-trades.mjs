@@ -6,7 +6,7 @@
 const T = {
   plumbing: {
     label: "Plumbing", noun: "plumber", accent: "#3b82f6",
-    pitch: "Leaks, clogs, water heaters and repipes for homes and businesses in {town}.",
+    pitch: "Leaks, clogs, water heaters and repipes in {town}.",
     services: [
       ["drains", "Drain cleaning", "Slow sinks, backed-up toilets and main line clogs, cleared and checked."],
       ["water-heaters", "Water heaters", "Repair and replacement for tank and tankless water heaters."],
@@ -18,7 +18,7 @@ const T = {
   },
   electrical: {
     label: "Electrical", noun: "electrician", accent: "#f5b301",
-    pitch: "Wiring, panels, lighting and repairs for homes and businesses in {town}.",
+    pitch: "Wiring, panels, lighting and repairs in {town}.",
     services: [
       ["panels", "Panel upgrades", "Older or overloaded panels upgraded to handle what you run today."],
       ["wiring", "Wiring and rewiring", "New circuits, rewires and remodel wiring, done clean and neat."],
@@ -30,7 +30,7 @@ const T = {
   },
   hvac: {
     label: "Heating & Air", noun: "heating and air company", accent: "#ef6c35",
-    pitch: "Heating, cooling and air quality for homes and businesses in {town}.",
+    pitch: "Heating, cooling and air quality in {town}.",
     services: [
       ["ac", "AC repair", "Warm air, strange noises or no air at all, found and fixed."],
       ["heating", "Heating repair", "Furnaces and heat pumps brought back to a steady, even heat."],
@@ -114,7 +114,7 @@ const T = {
   },
   general: {
     label: "Construction", noun: "contractor", accent: "#2dd4bf",
-    pitch: "Remodels, additions and repairs for homes and businesses in {town}.",
+    pitch: "Remodels, additions and repairs in {town}.",
     services: [
       ["remodels", "Remodels", "Kitchens, baths and whole rooms rebuilt the way you want them."],
       ["additions", "Additions", "More room for your family, built to match your home."],
@@ -151,7 +151,7 @@ export const STEPS = [
   ["Call or send a request", "Tell us what's going on and where you are. A photo helps."],
   ["We talk it through", "We ask a few questions and go over your options."],
   ["Pick a time", "We set a day and time that works for you."],
-  ["We do the work", "We get it done and walk you through what we did."],
+  ["We do the work", "We show up at the set time and get it done."],
 ];
 
 export function faqs(t, town) {

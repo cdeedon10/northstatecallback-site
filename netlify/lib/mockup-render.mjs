@@ -138,7 +138,7 @@ footer .cr a{color:var(--mu)}
 }
 
 const JS = `(()=>{const h=document.querySelector("header");const f=()=>h.classList.toggle("sc",scrollY>8);f();addEventListener("scroll",f,{passive:true});
-document.querySelectorAll("form[data-s]").forEach(x=>x.addEventListener("submit",e=>{e.preventDefault();x.querySelector(".fmsg").textContent="This is a sample. On your real site, this request goes straight to your phone."}));
+document.querySelectorAll("form[data-s]").forEach(x=>x.addEventListener("submit",e=>{e.preventDefault();x.querySelector(".fmsg").textContent="This is a sample. On your real site, this request lands in your phone app and your email."}));
 if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver"in window)){document.querySelectorAll(".rv0").forEach(e=>e.classList.add("in"));return}
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".rv0").forEach(e=>o.observe(e))})()`;
@@ -172,7 +172,7 @@ function head(d, t, title, desc) {
 function top(d, t, home) {
   const base = "/mockup/" + d.slug;
   const L = (h) => (home ? h : base + "/" + h);
-  return `<div class="sbar">Free sample website for ${esc(d.name)}, made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a>. Not live yet.</div>
+  return `<div class="sbar">Free sample website for ${esc(d.name)}, made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a>. Not live yet. Services and wording are examples until you tell us yours.</div>
 <header><div class="w hd"><a class="logo" href="${base}">${esc(d.name)}</a>
 <nav class="m" aria-label="Main"><a href="${L("#services")}">Services</a><a href="${L("#how")}">How it works</a>${d.reviews.length ? `<a href="${L("#reviews")}">Reviews</a>` : ""}<a href="${L("#faq")}">FAQ</a><a href="${L("#area")}">Service area</a></nav>
 <div class="hr">${d.phone ? `<a class="tel" href="tel:${esc(d.tel)}">${ICON.phone}<span>${esc(d.phone)}</span></a>` : ""}<a class="btn p" href="#quote">Get a quote</a></div></div></header>`;
@@ -223,7 +223,7 @@ export function render(d, page = "") {
       `<section class="hero">${img(p, "bg", "", 1600, true)}<div class="w hg"><div><div class="eb">${esc(t.label)} · ${esc(town)}</div><h1>${esc(svc[1])}</h1>
 <p class="lead">${esc(svc[2])} ${esc(d.name)} works in ${esc(town)} and the towns around it.</p>${rating}<div class="ctas">${call}<a class="btn" href="#quote">Get a quote</a></div></div>${form(d, t, svc[0])}</div></section>
 <section><div class="w ab"><div class="rv0"><div class="eb">${esc(svc[1])}</div><h2 style="margin:12px 0 18px">What to expect</h2>
-<p class="mu">Tell us what's going on with a quick call or the request form. We'll ask a few questions, go over your options with you, and set a time that works. When the job's done, we walk you through what we did.</p>
+<p class="mu">Tell us what's going on with a quick call or the request form. We'll ask a few questions, go over your options with you, and set a time that works.</p>
 <div class="ol">${t.services.filter((s) => s !== svc).map((s) => `<a href="/mockup/${esc(d.slug)}/${s[0]}">${esc(s[1])}</a>`).join("")}</div></div>
 <div class="col rv0">${img(photo(d, 0), "a1", "", 900)}${img(photo(d, 1), "a2", "", 600)}</div></div></section>` +
       steps + reviewsBlock(d) + ctaFoot(d, t);
