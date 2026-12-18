@@ -159,7 +159,7 @@ fetch('https://services.leadconnectorhq.com/conversations/providers/live-chat/me
 if(!j||!j.messages)return;var txt=dtext(el.shadowRoot),seen={};try{seen=JSON.parse(sessionStorage.getItem('ard-chat-seen')||'{}');}catch(x){}
 for(var i=0;i<j.messages.length;i++){var m=j.messages[i],b=(m.body||'').replace(/\s+/g,' ').trim().slice(0,40);
 if(!/^out/.test(m.direction||'')||!b||!m.id||seen[m.id]||Date.parse(m.dateAdded)<LT-60000)continue;
-if(txt.indexOf(b)<0){seen[m.id]=1;try{sessionStorage.setItem('ard-chat-seen',JSON.stringify(seen));sessionStorage.setItem('ard-chat-reopen',String(Math.round(scrollY)));}catch(x){}location.reload();return;}}}).catch(function(){});},15000);
+if(txt.indexOf(b)<0){seen[m.id]=1;try{sessionStorage.setItem('ard-chat-seen',JSON.stringify(seen));sessionStorage.setItem('ard-chat-reopen',String(Math.round(scrollY)));}catch(x){}location.reload();return;}}}).catch(function(){});},5000);
 try{var RY=sessionStorage.getItem('ard-chat-reopen');if(RY!==null){sessionStorage.removeItem('ard-chat-reopen');if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,+RY||0);want=1;load();}}catch(x){}
 if('IntersectionObserver' in window){var on=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on.add(e.target);else on.delete(e.target);});a.classList.toggle('hide',on.size>0);},{rootMargin:'0px 0px -0px 0px'});
 document.querySelectorAll('.hero .row, .plans, .plan .btn, form.mf .btn, .cmp, .phero .row').forEach(function(el){io.observe(el);});}})();
