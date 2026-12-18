@@ -248,10 +248,16 @@ export default async (req) => {
   const SK = process.env.PSI_KEY || process.env.GOOGLE_KEY || "";
   if (req.method === "GET") return json({ google: !!PK });
   const DEADLINE = Date.now() + 26500;            // Netlify stops a function at 30 s
-  let psiEarly = null;
-  const startPsi = (raw) => SK ? (async () => { const s0 = await safeUrl(/^https?:\/\//i.test(raw) ? raw : "https://" + raw); return s0 ? pageSpeed(s0.href, SK, DEADLINE - Date.now()) : null; })() : null;
   if (req.method !== "POST") return json({ error: "Use POST" }, 405);
   let body; try { body = await req.json(); } catch { body = {}; }
+  // Phone speed runs as its own call so people see the rest of the scan in a few seconds instead of waiting ~25 s for Google's speed test.
+  if (body.speed) {
+    if (!SK) return json({ ok: false });
+    const s0 = await safeUrl(String(body.speed).slice(0, 300));
+    if (!s0) return json({ ok: false });
+    const psi = await pageSpeed(s0.href, SK, DEADLINE - Date.now());
+    return json({ ok: psi != null, psi });
+  }
   const name = String(body.name || "").trim().slice(0, 120);
   const city = String(body.city || "").trim().slice(0, 80);
   const maps = String(body.maps || "").trim().slice(0, 600);
@@ -287,7 +293,6 @@ export default async (req) => {
 
   if (biz) {
     if (!site && biz.websiteUri) site = biz.websiteUri;
-    if (site) psiEarly = startPsi(site);           // Google's speed test is the slow part: start it first
     const bcity = city || cityOf(biz); const trade = typeOf(biz);
     // 2. ranking vs the top 3, run alongside the website checks
     const rankP = trade && bcity ? placesSearch(PK, { textQuery: `${trade} in ${bcity}`, pageSize: 20, ...(biz.location ? { locationBias: { circle: { center: biz.location, radius: 25000 } } } : {}) }, F_RANK) : Promise.resolve(null);
@@ -317,12 +322,11 @@ export default async (req) => {
   }
 
   // 3. the website, its phone speed and its social links
-  let host = null, finalUrl = null;
+  let host = null, finalUrl = null, speedUrl = null;
   if (site) {
     if (!/^https?:\/\//i.test(site)) site = "https://" + site;
     const start = await safeUrl(site);
     if (!start) return json({ error: "That doesn't look like a website address we can check. Try something like yourbusiness.com" }, 400);
-    const psiP = psiEarly || (SK ? pageSpeed(start.href, SK, DEADLINE - Date.now()) : Promise.resolve(null));
     let page;
     try { page = await getPage(start, 9000); }
     catch { try { const h = new URL(start.href); h.protocol = "http:"; page = await getPage(h, 7000); } catch { page = null; } }
@@ -335,9 +339,7 @@ export default async (req) => {
       const soc = socialLinks(page.text);
       sections.push(section("social", [{ id: "social", label: "Social pages linked from your site", weight: 1, pass: soc.length >= 2, partial: soc.length === 1 ? 0.5 : 0, detail: soc.length ? `Your site links to ${soc.join(", ")}.` : "Your site doesn't link to any social pages (like Facebook or Instagram)." }]));
     }
-    const psi = await psiP;
-    if (psi != null) sections.push(section("speed", [{ id: "psi", label: "Google's phone speed score", weight: 1, pass: psi >= 70, partial: psi >= 40 ? 0.5 : 0, detail: `Google scores your site ${psi} out of 100 for speed on phones.${psi >= 70 ? " Good." : " A slow site can lose people before they call."}` }]));
-    else if (SK) notes.push("Google's speed test didn't finish in time, so speed isn't counted.");
+    if (page && page.res.status < 400 && SK) speedUrl = finalUrl;   // the page asks for phone speed next (body.speed)
   } else if (biz) {
     sections.push(section("site", [{ id: "site_none", label: "Has a website", weight: 1, pass: false, detail: "We couldn't find a website for your business. People often check a website before they call." }]));
   }
@@ -348,10 +350,10 @@ export default async (req) => {
   const got = sections.reduce((a, s) => a + s.checks.reduce((x, c) => x + (c.of - c.lost), 0), 0);
   const score = Math.round((got / max) * 100);
   const fixes = sections.flatMap((s) => s.checks).filter((c) => !c.pass).sort((a, b) => b.lost - a.lost).slice(0, 3).map((c) => c.id);
-  for (const s of sections) for (const c of s.checks) delete c.lost;
+  for (const s of sections) for (const c of s.checks) c.lost = Math.round(c.lost * 1000) / 1000;   // kept so the page can re-score when speed comes in
   return json({
     ok: true, score, sections, fixes, notes, top3, rank: rankInfo,
     name: biz?.displayName?.text || name || host, site: host, url: finalUrl, maps: biz?.googleMapsUri || null,
-    checked: sections.map((s) => s.label), at: new Date().toISOString(),
+    checked: sections.map((s) => s.label), at: new Date().toISOString(), speedUrl,
   });
 };

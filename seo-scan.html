@@ -41,7 +41,7 @@
 <section class="phero scan-hero" data-glow><div class="wrap">
   <span class="pill"><i></i>Free SEO scan</span>
   <h1>How do you show up on Google?</h1>
-  <p class="lead" id="scan-lead">Type your business name and town. In about 20 seconds you get a score out of 100 and your 3 biggest fixes. Free, no sign-up.</p>
+  <p class="lead" id="scan-lead">Type your business name and town. In a few seconds you get a score out of 100 and your 3 biggest fixes. Free, no sign-up.</p>
   <form class="sf" id="scan-form" novalidate>
     <div class="sf-box">
       <div class="sf-row" id="sf-name">
@@ -199,32 +199,47 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
  }).catch(function(){btn.disabled=false;btn.textContent='Get my free mockup';bad('That didn\'t send. Please try again, or text (530) 248-6884.');});});})();
 </script>
 <script>
-(function(){var f=document.getElementById('scan-form'),out=document.getElementById('scan-out'),btn=f.querySelector('.btn'),tg=document.getElementById('sf-toggle'),rn=document.getElementById('sf-name'),rm=document.getElementById('sf-maps'),n=document.getElementById('sf-n'),c=document.getElementById('sf-c'),m=document.getElementById('sf-m'),u=document.getElementById('sf-u'),ul=document.getElementById('sf-u-l'),google=true,useMaps=false;
+(function(){var f=document.getElementById('scan-form'),out=document.getElementById('scan-out'),btn=f.querySelector('.btn'),tg=document.getElementById('sf-toggle'),rn=document.getElementById('sf-name'),rm=document.getElementById('sf-maps'),n=document.getElementById('sf-n'),c=document.getElementById('sf-c'),m=document.getElementById('sf-m'),u=document.getElementById('sf-u'),ul=document.getElementById('sf-u-l'),google=true,useMaps=false,runs=0;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function grade(x){return x>=80?'Looking good':x>=50?'Getting there':'Needs work'}
-function siteOnly(){google=false;rn.hidden=true;rm.hidden=true;tg.hidden=true;ul.textContent='Your website';u.placeholder='yourbusiness.com';document.getElementById('scan-lead').textContent='Type your website. In about 20 seconds you get a score out of 100 and your 3 biggest fixes. Free, no sign-up.';var ch=document.getElementById('scan-chips');ch.innerHTML='<li>Your website</li><li>Website speed on phones</li><li>Social pages</li>';}
+function siteOnly(){google=false;rn.hidden=true;rm.hidden=true;tg.hidden=true;ul.textContent='Your website';u.placeholder='yourbusiness.com';document.getElementById('scan-lead').textContent='Type your website. In a few seconds you get a score out of 100 and your 3 biggest fixes. Free, no sign-up.';var ch=document.getElementById('scan-chips');ch.innerHTML='<li>Your website</li><li>Website speed on phones</li><li>Social pages</li>';}
 fetch('/api/seo-scan').then(function(r){return r.json()}).then(function(j){if(!j.google)siteOnly()}).catch(function(){});
 tg.addEventListener('click',function(){useMaps=!useMaps;rn.hidden=useMaps;rm.hidden=!useMaps;tg.textContent=useMaps?'Use your business name and city instead':'Use your Google Maps link instead';(useMaps?m:n).focus();});
 f.addEventListener('submit',function(e){e.preventDefault();
  var body={url:u.value.trim()};
  if(google){if(useMaps){body.maps=m.value.trim();if(!body.maps){m.focus();return;}}else{body.name=n.value.trim();body.city=c.value.trim();if(!body.name){n.focus();return;}if(!body.city){c.focus();return;}}}
  else if(!body.url){u.focus();return;}
- btn.disabled=true;btn.textContent='Scanning…';out.hidden=false;out.innerHTML='<div class="scan-wait"><span class="dot"></span><span class="dot"></span><span class="dot"></span><p>Looking you up on Google and checking your website. This takes about 20 seconds.</p></div>';
- fetch('/api/seo-scan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
-  if(!j.ok){out.innerHTML='<div class="scan-err"><p>'+esc(j.error||'Something went wrong. Try again.')+'</p></div>';return;}
-  var C=2*Math.PI*52,fx={};(j.fixes||[]).forEach(function(id,i){fx[id]=i+1});
-  var secs=j.sections.map(function(s){var rows=s.checks.map(function(k){var st=k.pass?'ok':k.half?'half':'bad';return '<li class="'+st+'"><i aria-hidden="true"></i><div><b>'+esc(k.label)+(fx[k.id]?' <em>Fix #'+fx[k.id]+'</em>':'')+'</b><span>'+esc(k.detail)+'</span></div></li>'}).join('');
+ btn.disabled=true;btn.textContent='Scanning…';out.hidden=false;out.innerHTML='<div class="scan-wait"><span class="dot"></span><span class="dot"></span><span class="dot"></span><p>Looking you up on Google and checking your website. This takes a few seconds.</p></div>';
+ var SPD='Website speed on phones',run=++runs;
+ function score(j){var mx=0,got=0;j.sections.forEach(function(s){mx+=s.max;s.checks.forEach(function(k){got+=k.of-(k.lost||0)})});j.score=mx?Math.round(got/mx*100):0;j.fixes=[].concat.apply([],j.sections.map(function(s){return s.checks})).filter(function(k){return !k.pass}).sort(function(x,y){return (y.lost||0)-(x.lost||0)}).slice(0,3).map(function(k){return k.id});}
+ function secsHtml(j){var fx={};(j.fixes||[]).forEach(function(id,i){fx[id]=i+1});
+  var h=j.sections.map(function(s){var rows=s.checks.map(function(k){var st=k.pass?'ok':k.half?'half':'bad';return '<li class="'+st+'"><i aria-hidden="true"></i><div><b>'+esc(k.label)+(fx[k.id]?' <em>Fix #'+fx[k.id]+'</em>':'')+'</b><span>'+esc(k.detail)+'</span></div></li>'}).join('');
    return '<div class="ss"><div class="ss-h"><h3>'+esc(s.label)+'</h3><span class="mono">'+s.got+' / '+s.max+'</span></div><div class="ss-bar"><i style="--w:'+Math.round(100*s.got/s.max)+'%"></i></div><ul class="scan-list">'+rows+'</ul></div>'}).join('');
+  if(j.speedWait)h+='<div class="ss" id="ss-speed"><div class="ss-h"><h3>'+SPD+'</h3><span class="mono">checking…</span></div><div class="scan-wait"><span class="dot"></span><span class="dot"></span><span class="dot"></span><p>Google is testing your site on a phone. This part takes about 15 more seconds. Your score updates when it\'s done.</p></div></div>';
+  return h;}
+ var C=2*Math.PI*52,shown=0,anim=0;
+ function setScore(j,ms){var bar=out.querySelector('.bar'),b=out.querySelector('.num b'),from=+b.textContent||0;shown=j.score;out.querySelector('.scan-sum h2').textContent=grade(j.score);
+  requestAnimationFrame(function(){bar.style.transition='stroke-dashoffset '+ms+'ms cubic-bezier(.22,1,.36,1)';bar.style.strokeDashoffset=C*(1-j.score/100);});
+  var t0=performance.now(),me=++anim;(function tick(t){if(me!==anim)return;var p=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-Math.pow(1-p,3);b.textContent=Math.round(from+(j.score-from)*e);if(p<1)requestAnimationFrame(tick)})(t0);}
+ function log(j){try{var d=new URLSearchParams({'form-name':'seo-scan-log',name:j.name||'',city:body.city||'',site:j.url||j.site||'',score:String(j.score)});fetch('/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:d.toString()});}catch(_){}}
+ function speedDone(j,psi){if(run!==runs)return;j.speedWait=false;
+  if(psi!=null){var pass=psi>=70,part=psi>=40?0.5:0,got=pass?10:10*part;j.sections.push({id:'speed',label:SPD,max:10,got:Math.round(got),checks:[{id:'psi',label:'Google\'s phone speed score',pass:pass,half:!pass&&part>0,detail:'Google scores your site '+psi+' out of 100 for speed on phones.'+(pass?' Good.':' A slow site can lose people before they call.'),pts:got,of:10,lost:10-got}]});var ord=['google','rank','site','speed','social'];j.sections.sort(function(x,y){return ord.indexOf(x.id)-ord.indexOf(y.id)});score(j);}
+  else{var n=out.querySelector('#scan-notes');if(n)n.insertAdjacentHTML('beforeend','<p class="note">Google\'s speed test didn\'t finish in time, so speed isn\'t counted.</p>');}
+  out.querySelector('.sss').innerHTML=secsHtml(j);out.querySelector('#scan-sub').textContent='Your 3 biggest fixes are marked below.';setScore(j,900);log(j);}
+ fetch('/api/seo-scan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){
+  if(run!==runs)return;
+  if(!j.ok){out.innerHTML='<div class="scan-err"><p>'+esc(j.error||'Something went wrong. Try again.')+'</p></div>';return;}
+  j.speedWait=!!j.speedUrl;
   var t3='';if(j.top3&&j.top3.length){t3='<div class="t3"><span class="mono">Top 3 on Google for “'+esc(j.rank.query)+'”</span><ol>'+j.top3.map(function(p){return '<li'+(p.you?' class="you"':'')+'><b>'+esc(p.name)+(p.you?' (you)':'')+'</b><span>'+(p.rating?'★ '+p.rating.toFixed(1)+' · ':'')+p.reviews+' reviews</span></li>'}).join('')+'</ol><p>'+(j.rank.pos?(j.rank.pos<=3?'You\'re in the top 3.':'You\'re #'+j.rank.pos+'.'):'You\'re not in the top 20 yet.')+'</p></div>';}
   var notes=(j.notes||[]).map(function(x){return '<p class="note">'+esc(x)+'</p>'}).join('');
-  out.innerHTML='<div class="scan-res"><div class="scan-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="bar" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'"/></svg><div class="num"><b>0</b><span>out of 100</span></div></div><div class="scan-sum"><span class="mono">'+esc(j.name)+(j.site&&j.site!==j.name?' · '+esc(j.site):'')+'</span><h2>'+grade(j.score)+'</h2><p class="muted">Your 3 biggest fixes are marked below.</p><div class="row"><a class="btn btn-p" href="#contact">Get these fixed: free mockup</a><button class="btn btn-g" type="button" id="scan-again">Scan another business</button></div></div></div>'+notes+t3+'<div class="sss">'+secs+'</div>';
-  var bar=out.querySelector('.bar'),b=out.querySelector('.num b');requestAnimationFrame(function(){bar.style.transition='stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)';bar.style.strokeDashoffset=C*(1-j.score/100);});
-  var t0=performance.now();(function tick(t){var p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);b.textContent=Math.round(j.score*e);if(p<1)requestAnimationFrame(tick)})(t0);
+  out.innerHTML='<div class="scan-res"><div class="scan-score"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="bar" style="stroke-dasharray:'+C+';stroke-dashoffset:'+C+'"/></svg><div class="num"><b>0</b><span>out of 100</span></div></div><div class="scan-sum"><span class="mono">'+esc(j.name)+(j.site&&j.site!==j.name?' · '+esc(j.site):'')+'</span><h2>'+grade(j.score)+'</h2><p class="muted" id="scan-sub">'+(j.speedWait?'Still checking phone speed. Your score may move a little.':'Your 3 biggest fixes are marked below.')+'</p><div class="row"><a class="btn btn-p" href="#contact">Get these fixed: free mockup</a><button class="btn btn-g" type="button" id="scan-again">Scan another business</button></div></div></div><div id="scan-notes">'+notes+'</div>'+t3+'<div class="sss">'+secsHtml(j)+'</div>';
+  setScore(j,1400);
   requestAnimationFrame(function(){out.classList.add('in')});
-  document.getElementById('scan-again').addEventListener('click',function(){f.reset();out.hidden=true;window.scrollTo({top:0,behavior:'smooth'});});
+  document.getElementById('scan-again').addEventListener('click',function(){runs++;f.reset();out.hidden=true;window.scrollTo({top:0,behavior:'smooth'});});
   out.scrollIntoView({behavior:'smooth',block:'start'});
-  try{var d=new URLSearchParams({'form-name':'seo-scan-log',name:j.name||'',city:body.city||'',site:j.url||j.site||'',score:String(j.score)});fetch('/',{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:d.toString()});}catch(_){}
- }).catch(function(){out.innerHTML='<div class="scan-err"><p>We couldn\'t run the scan just now. Please try again in a minute.</p></div>';}).finally(function(){btn.disabled=false;btn.textContent='Scan my business';});});
+  if(j.speedWait)fetch('/api/seo-scan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({speed:j.speedUrl})}).then(function(r){return r.json()}).then(function(x){speedDone(j,x&&x.ok?x.psi:null)}).catch(function(){speedDone(j,null)});
+  else log(j);
+ }).catch(function(){if(run===runs)out.innerHTML='<div class="scan-err"><p>We couldn\'t run the scan just now. Please try again in a minute.</p></div>';}).finally(function(){btn.disabled=false;btn.textContent='Scan my business';});});
 var q=new URLSearchParams(location.search).get('site');if(q){u.value=q;}})();
 </script>
 </body>
