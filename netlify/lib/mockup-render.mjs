@@ -153,7 +153,7 @@ document.querySelectorAll(".rv0").forEach(e=>o.observe(e))})()`;
 function photo(d, i) { const p = d.photos || []; return p.length ? p[i % p.length] : null; }
 function img(p, cls, alt, w, eager) {
   if (!p) return "";
-  return `<img class="${cls}" src="${esc(p.src)}${p.src.includes("?") ? "&" : "?"}w=${w}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  return `<img class="${cls}" src="${esc(p.src)}${p.src.includes("?") ? "&" : "?"}w=${w}" alt="${esc(p.stock && alt ? "Example photo" : alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 }
 
 function form(d, t, pick) {
@@ -171,7 +171,7 @@ function head(d, t, title, desc) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0d10">
-<link rel="preconnect" href="https://lh3.googleusercontent.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://lh3.googleusercontent.com">${d.stock ? '<link rel="preconnect" href="https://images.unsplash.com">' : ""}<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>${css(t.accent)}</style></head><body>`;
 }
@@ -179,7 +179,7 @@ function head(d, t, title, desc) {
 function top(d, t, home) {
   const base = "/mockup/" + d.slug;
   const L = (h) => (home ? h : base + "/" + h);
-  return `<div class="sbar">Free sample website for ${esc(d.name)}, made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a>. Not live yet. Services and wording are examples until you tell us yours. <a class="wv" href="#ardeon">See how to make it live &darr;</a></div>
+  return `<div class="sbar">Free sample website for ${esc(d.name)}, made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a>. Not live yet. Services and wording are examples until you tell us yours${d.stock ? ((d.photos || []).some((x) => !x.stock) ? ", and some photos are" : ", and the photos are") + " stock examples until we have yours" : ""}. <a class="wv" href="#ardeon">See how to make it live &darr;</a></div>
 <header><div class="w hd"><a class="logo" href="${base}">${esc(d.name)}</a>
 <nav class="m" aria-label="Main"><a href="${L("#services")}">Services</a><a href="${L("#how")}">How it works</a>${d.reviews.length ? `<a href="${L("#reviews")}">Reviews</a>` : ""}<a href="${L("#faq")}">FAQ</a><a href="${L("#area")}">Service area</a></nav>
 <div class="hr">${d.phone ? `<a class="tel" href="tel:${esc(d.tel)}">${ICON.phone}<span>${esc(d.phone)}</span></a>` : ""}<a class="btn p" href="#quote">Get a quote</a></div></div></header>`;
@@ -217,7 +217,7 @@ function ctaFoot(d, t) {
 ${d.phone ? `<p style="margin:0"><a href="tel:${esc(d.tel)}">${esc(d.phone)}</a></p>` : ""}</div>
 <div><h3>Services</h3><ul>${t.services.map((s) => `<li><a href="/mockup/${esc(d.slug)}/${s[0]}">${esc(s[1])}</a></li>`).join("")}</ul></div>
 <div><h3>Hours</h3><ul>${hours || "<li>Call for hours</li>"}</ul></div></div>
-<div class="cr">Business info, photos and reviews from Google Maps.${credits ? " Photos by " + credits + "." : ""}<br>Sample website made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a> for ${esc(d.name)}. Not the business's live website.</div></div></footer>
+<div class="cr">Business info${(d.photos || []).some((x) => !x.stock) ? ", photos" : ""} and reviews from Google Maps.${credits ? " Photos by " + credits + "." : ""}${d.stock ? ' Example photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, not this business\'s work.' : ""}<br>Sample website made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a> for ${esc(d.name)}. Not the business's live website.</div></div></footer>
 ${ownerPanel(d)}
 <div class="mb">${d.phone ? `<a class="btn" href="tel:${esc(d.tel)}">${ICON.phone} Call</a>` : ""}<a class="btn p" href="#quote"${d.phone ? "" : ' style="grid-column:1/-1"'}>Get a quote</a></div>
 <script>${JS}</script></body></html>`;
@@ -250,7 +250,7 @@ export function render(d, page = "") {
 
   const top1 = d.reviews.find((r) => r.rating >= 5 && r.text && r.text.length > 40 && r.text.length < 320);
   const faq = faqs(t, town).map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
-  const mapQ = encodeURIComponent(d.address || [d.name, d.town, d.state].filter(Boolean).join(", "));
+  const mapQ = encodeURIComponent(d.address || [d.town, d.state].filter(Boolean).join(", "));
   return head(d, t, `${d.name} | ${t.label} in ${town}${d.state ? ", " + d.state : ""}`, `${d.name}: ${t.pitch.replace("{town}", town)}`) + top(d, t, true) +
     `<section class="hero">${img(photo(d, 0), "bg", "", 1600, true)}<div class="w hg"><div><div class="eb">${esc(t.label)} · ${esc(town)}${d.state ? ", " + esc(d.state) : ""}</div><h1${d.name.length > 26 ? ' style="font-size:clamp(34px,4.8vw,64px)"' : ""}>${esc(d.name)}</h1>
 <p class="lead">${esc(t.pitch.replace("{town}", town))}</p>${rating}<div class="ctas">${call}<a class="btn" href="#services">Our services</a></div></div>${form(d, t, "")}</div></section>

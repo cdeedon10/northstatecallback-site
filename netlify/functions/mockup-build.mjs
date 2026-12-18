@@ -29,11 +29,21 @@ export default async (req) => {
     const slug = String(b.remove); if (!/^[a-z0-9-]{1,70}$/.test(slug)) return json({ error: "bad" }, 400);
     await st.delete("site/" + slug); return json({ ok: true });
   }
-  if (b.trade && b.slug) {
-    const slug = String(b.slug), t = String(b.trade);
-    if (!/^[a-z0-9-]{1,70}$/.test(slug) || !TRADE_KEYS.includes(t)) return json({ error: "bad" }, 400);
+  if (b.slug && (b.trade || "townShown" in b || "phoneShown" in b)) {
+    const slug = String(b.slug);
+    if (!/^[a-z0-9-]{1,70}$/.test(slug)) return json({ error: "bad" }, 400);
     const rec = await st.get("site/" + slug, { type: "json" }); if (!rec) return json({ error: "Not found" }, 404);
-    rec.trade = t; await st.setJSON("site/" + slug, rec); return json({ ok: true, site: rec });
+    if (b.trade) { const t = String(b.trade); if (!TRADE_KEYS.includes(t)) return json({ error: "bad" }, 400); rec.trade = t; }
+    if ("townShown" in b) {
+      const tw = String(b.townShown || "").replace(/[<>"]/g, "").trim().slice(0, 40);
+      if (tw) rec.townShown = tw; else delete rec.townShown;
+    }
+    if ("phoneShown" in b) {
+      const d = String(b.phoneShown || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+      if (d && d.length !== 10) return json({ error: "Phone needs 10 digits." }, 400);
+      if (d) rec.phoneShown = d; else delete rec.phoneShown;
+    }
+    await st.setJSON("site/" + slug, rec); return json({ ok: true, site: rec });
   }
 
   const q = String(b.q || "").trim();

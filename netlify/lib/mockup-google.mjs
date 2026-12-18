@@ -2,7 +2,7 @@
 // Google's rules: we may keep only the place ID. Everything else (name, phone, photos, reviews)
 // is fetched fresh each time a sample page is opened, and shown with credit to Google and authors.
 // Cost guard ($0 rule): every Google call takes one from a daily count in Netlify Blobs (fails closed).
-import { pickTrade } from "./mockup-trades.mjs";
+import { pickTrade, stockPhotos } from "./mockup-trades.mjs";
 
 const API = "https://places.googleapis.com/v1/";
 export const LIMITS = { build: 25, view: 60, photo: 400 }; // per Pacific day
@@ -97,18 +97,25 @@ export function toShop(p, rec = {}) {
     .filter((r) => (r.rating || 0) >= 4 && r.text && r.text.text)
     .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.text.text.length > 60) - (a.text.text.length > 60))
     .map((r) => ({ name: (r.authorAttribution && r.authorAttribution.displayName) || "Google user", uri: (r.authorAttribution && r.authorAttribution.uri) || "", rating: r.rating, text: r.text.text.trim(), when: r.relativePublishTimeDescription || "" }));
-  const photos = (p.photos || []).slice(0, 10).map((ph) => {
+  const own = (p.photos || []).slice(0, 10).map((ph) => {
     const a = (ph.authorAttributions || [])[0] || {};
     return { src: "/mockup-img?n=" + encodeURIComponent(ph.name), author: a.displayName || "", authorUri: a.uri || "" };
   });
+  const tr = rec.trade || pickTrade(p);
+  // Few or no Google photos: fill up to 6 with labeled example photos for the trade.
+  const photos = own.length >= 6 ? own : [...own, ...stockPhotos(tr).slice(0, 6 - own.length)];
+  // Chris can change the town and phone shown (our own saved values, not Google's).
+  const townShown = String(rec.townShown || "").trim(), phoneShown = String(rec.phoneShown || "").replace(/\D/g, "").slice(-10);
+  const ph = phoneShown.length === 10 ? { phone: `(${phoneShown.slice(0, 3)}) ${phoneShown.slice(3, 6)}-${phoneShown.slice(6)}`, tel: "+1" + phoneShown } : null;
+  const tw = townShown || town;
   return {
     slug: rec.slug || "", name: (p.displayName && p.displayName.text) || rec.name || "",
-    phone: p.nationalPhoneNumber || "", tel, town, state: STATES[state] || state,
-    address: p.pureServiceAreaBusiness ? "" : String(p.formattedAddress || "").replace(/, USA$/, ""),
-    area: town ? town + (state ? ", " + state : "") : "",
+    phone: ph ? ph.phone : p.nationalPhoneNumber || "", tel: ph ? ph.tel : tel, town: tw, state: STATES[state] || state,
+    address: p.pureServiceAreaBusiness || townShown ? "" : String(p.formattedAddress || "").replace(/, USA$/, ""),
+    area: tw ? tw + (state ? ", " + state : "") : "",
     rating: typeof p.rating === "number" ? p.rating : 0, count: p.userRatingCount || 0,
     hours: ((p.regularOpeningHours && p.regularOpeningHours.weekdayDescriptions) || []).map((h) => String(h).replace(/[  ]/g, " ")),
-    reviews, photos, mapsUri: p.googleMapsUri || "", trade: rec.trade || pickTrade(p),
+    reviews, photos, stock: photos.some((x) => x.stock), mapsUri: p.googleMapsUri || "", trade: tr,
   };
 }
 

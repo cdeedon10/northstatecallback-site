@@ -163,3 +163,22 @@ export function faqs(t, town) {
     ["Do you work on homes and businesses?", "Tell us about your job when you reach out and we'll let you know if it's a fit."],
   ];
 }
+
+// Fallback photos when a Google listing has few or none. Free Unsplash license (hotlinked from
+// Unsplash's own image host, as their guidelines ask). Every one was looked at by hand for its trade.
+// Pages label these as example photos, never as the shop's own work.
+const DIG = ["1628645419184-26a1f2757340", "1580901369227-308f6f40bdeb", "1768085091650-e8e89ef57b76", "1630288214173-a119cf823388", "1780054984791-ef3f58ca753e"];
+const STOCK = {
+  septic: DIG, well: DIG,
+  plumbing: ["1676210134188-4c05dd172f89", "1749532125405-70950966b0e5", "1676210134190-3f2c0d5cf58d", "1650551182991-b07558247564", "1620653713380-7a34b773fef8"],
+  electrical: ["1621905251189-08b45d6a269e", "1758101755915-462eddc23f57", "1660330589693-99889d60181e", "1635335874521-7987db781153", "1682345262055-8f95f3c513ea"],
+  hvac: ["1776860155275-eee24bfb1dee", "1776860150250-757406c52438", "1667983453881-4992fe86ab1b", "1642749776312-aa42ce20c9f5"],
+  roofing: ["1635424824849-1b09bdcc55b1", "1635424709845-3a85ad5e1f5e", "1643225523483-e2c434191bba", "1633759593085-1eaeb724fc88", "1763665814538-8ba04597286c"],
+  concrete: ["1774931363306-5a896cd4dd02", "1531834685032-c34bf0d84c77", "1712711649566-16c7cfcf341c", "1694521787162-5373b598945c"],
+  garage: ["1770756051811-1612ac8bedfa", "1786550860403-4a58f184643e", "1605276374104-dee2a0ed3cd6", "1605146768851-eda79da39897", "1635108199445-ab9f516646e2"],
+  fencing: ["1769831190663-95fe8454d8c9", "1537407034356-b8f5f1ac2aa8", "1785013925852-98039a305ebc", "1601042860368-debed90085e0"],
+  general: ["1505798577917-a65157d3320a", "1517581177682-a085bb7ffb15", "1618832515490-e181c4794a45", "1786053538161-501fbdd89629"],
+};
+export function stockPhotos(key) {
+  return (STOCK[key] || STOCK.general).map((id) => ({ src: "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&q=70", author: "", authorUri: "", stock: true }));
+}

@@ -75,8 +75,16 @@ function draw(){const f=$("#find").value.trim().toLowerCase();const L=$("#list")
     sel.onchange=async()=>{const j=await api({slug:s.slug,trade:sel.value});if(j.ok)s.trade=sel.value};
     const rm=el("button",{class:"sm",type:"button",text:"Take down"});let sure=false;
     rm.onclick=async()=>{if(!sure){sure=true;rm.textContent="Tap again to take down";setTimeout(()=>{sure=false;rm.textContent="Take down"},3000);return}const j=await api({remove:s.slug});if(j.ok){sites=sites.filter(x=>x!==s);draw()}};
-    L.append(el("li",{},[el("b",{text:s.name}),el("div",{class:"mu",text:[s.town,new Date(s.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})].filter(Boolean).join(" · ")}),
-      el("a",{class:"u",href:url(s),target:"_blank",rel:"noopener",text:url(s)}),el("div",{class:"row"},[copyBtn(url(s)),el("a",{class:"b sm",href:url(s),target:"_blank",rel:"noopener",text:"Open"}),sel,rm])]))}}
+    const tw=el("input",{"aria-label":"Town shown",placeholder:"Town shown (Google: "+(s.town||"none")+")",value:s.townShown||""});
+    const ph=el("input",{"aria-label":"Phone shown",type:"tel",placeholder:"Phone shown (blank = Google's)",value:s.phoneShown||""});
+    const em=el("span",{class:"mu",role:"status"});
+    const sv=el("button",{class:"sm",type:"button",text:"Save"});
+    sv.onclick=async()=>{sv.disabled=true;const j=await api({slug:s.slug,townShown:tw.value,phoneShown:ph.value});sv.disabled=false;if(j.ok){Object.assign(s,{townShown:j.site.townShown,phoneShown:j.site.phoneShown});em.textContent="Saved. Open the site to see it.";draw()}else em.textContent=j.error||"Didn't save. Try again."};
+    const ed=el("div",{class:"row",hidden:""},[tw,ph,sv,em]);
+    const eb=el("button",{class:"sm",type:"button",text:"Change town or phone"});eb.onclick=()=>{ed.hidden=!ed.hidden};
+    const shown=[s.townShown&&"shows "+s.townShown,s.phoneShown&&"phone "+s.phoneShown.replace(/(\d{3})(\d{3})(\d{4})/,"($1) $2-$3")].filter(Boolean).join(", ");
+    L.append(el("li",{},[el("b",{text:s.name}),el("div",{class:"mu",text:[s.town,shown,new Date(s.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})].filter(Boolean).join(" · ")}),
+      el("a",{class:"u",href:url(s),target:"_blank",rel:"noopener",text:url(s)}),el("div",{class:"row"},[copyBtn(url(s)),el("a",{class:"b sm",href:url(s),target:"_blank",rel:"noopener",text:"Open"}),sel,eb,rm]),ed]))}}
 async function load(){const j=await api({list:1});if(j.sites){unlock(true);sites=j.sites;draw()}else if(j.error&&!$("#app").hidden){$("#list").replaceChildren(el("li",{class:"msg err",text:j.error}))}}
 $("#pf").onsubmit=e=>{e.preventDefault();key=$("#pw").value;localStorage.setItem("ard-mk",key);load()};
 $("#lo").onclick=()=>{localStorage.removeItem("ard-mk");key="";unlock(false,"")};
