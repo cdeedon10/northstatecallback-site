@@ -152,6 +152,26 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       </div>
     </section>
 
+    <!-- ===== ID check (before we buy their number) ===== -->
+    <section class="card step hide" data-step="idcheck">
+      <div class="stepno"></div>
+      <h2>Do your 2-minute ID check</h2>
+      <p class="wait locked">🔒 Ready once your account is built. We'll email you when it is, and this step opens here by itself.</p>
+      <div class="unlocked">
+      <p>The phone company needs to know a real person owns your new business number. You only do this once. Only you can do it, because it's your face and your ID.</p>
+      <ol class="how">
+        <li>Have your driver's license (or other photo ID) with you.</li>
+        <li>Tap the button and log in with <b class="id-email">your email</b> and your password. No password yet? Find the email <b>“Activate Your Account | Ardeon Systems”</b> and make one first.</li>
+        <li>Tap <b>Complete verification</b>, then <b>Begin verifying</b>. Take a photo of your ID and a quick selfie.</li>
+      </ol>
+      <div class="btns">
+        <a class="btn" id="idbtn" href="https://app.ardeonsystems.com/" target="_blank" rel="noopener">Start my ID check</a>
+        <button class="btn next" data-next>Done</button>
+      </div>
+      <p class="small">Works on a smartphone or a computer with a camera. When it says "Verified," we get your new number ready. Stuck? Text us at (530) 999-7593.</p>
+      </div>
+    </section>
+
     <!-- ===== Client line ===== -->
     <section class="card step hide" data-step="line">
       <div class="stepno"></div>
@@ -230,7 +250,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
   var q = new URLSearchParams(location.search), c = q.get("c")||"", l = q.get("l")||"", k = q.get("k")||"";
   var $ = function(s, r){ return (r||document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
   var EMAIL = "ardeonsystems@gmail.com";
-  var NAMES = { google: "Google manager", domain: "Web address", app: "Password and app", line: "Our number", list: "Customer list", photos: "Job photos", stripe: "Stripe" };
+  var NAMES = { google: "Google manager", domain: "Web address", app: "Password and app", idcheck: "ID check", line: "Our number", list: "Customer list", photos: "Job photos", stripe: "Stripe" };
   // Invite steps per domain company (checked against each company's help pages, Dec 14 2026; same as js/domain-help.js).
   var DM = {
     godaddy: { name: "GoDaddy", url: "https://account.godaddy.com/access", steps: ["Tap <b>Open GoDaddy</b> and sign in.", "Tap <b>Invite to Access</b>.", "Name: <b>Ardeon Systems</b>. Email: paste ours (below).", "Pick <b>Domains Only</b>. If it asks, pick <b>Management</b> (not Transfer).", "Tap <b>Invite</b>, then come back and tap <b>Done</b>."] },
@@ -243,7 +263,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
   function show(id){ ["loading","bad","page"].forEach(function(x){ $("#"+x).classList.toggle("hide", x !== id); }); }
   function isDone(id){ return state.done.indexOf(id) >= 0; }
   function isOk(id){ return state.ok.indexOf(id) >= 0; }
-  var LOGIN = ["app", "stripe"];
+  var LOGIN = ["app", "idcheck", "stripe"];
   function isLocked(id){ return !state.built && LOGIN.indexOf(id) >= 0 && !isDone(id); }
   function open_(id){ return !isDone(id) && !skipped[id] && !isLocked(id); }
   function firstOpen(){ for (var i = 0; i < state.steps.length; i++){ if (open_(state.steps[i])) return i; } return state.steps.length; }
@@ -352,6 +372,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       // Link made before the build: use the sub-account id the server found, for the Stripe button.
       if (!l && j.l) { l = j.l; $$('input[name="l"]').forEach(function(i){ i.value = l; }); }
       if (j.stripeUrl) $("#stripebtn").href = j.stripeUrl;
+      if (j.idUrl) $("#idbtn").href = j.idUrl;
       // Just got built while the page is open: if they were on the end card, take them to the step that opened.
       if (!first && j.built && !wasBuilt && cur >= state.steps.length) cur = firstOpen();
       else if (!first && curId && state.steps.indexOf(curId) >= 0) cur = state.steps.indexOf(curId); // order can change once built: stay on the same step
@@ -360,6 +381,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       if (first) {
         $("#hello").textContent = "Hi " + (j.first || "there") + ", let's get " + (j.business || "you") + " set up.";
         if (j.email) $("#app-email").textContent = j.email;
+        if (j.email) $$(".id-email").forEach(function(e){ e.textContent = j.email; });
         $("#mail-find").href = "https://mail.google.com/mail/u/0/#search/" + encodeURIComponent("\"Activate Your Account\"");
         $$('input[name="c"]').forEach(function(i){ i.value = c; });
         $$('input[name="l"]').forEach(function(i){ i.value = l; });
