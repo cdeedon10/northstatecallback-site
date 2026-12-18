@@ -123,6 +123,12 @@ footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer .cr{margin-top:36px;padding-top:20px;border-top:1px solid var(--ln);font-size:12px;line-height:1.7}
 footer .cr a{color:var(--mu)}
 .mb{display:none}
+.own{background:#05070a;border-top:3px solid #2dd4bf;padding:72px 0 120px;text-align:center}
+.own .eb{color:#2dd4bf}.own h2{margin:12px auto 14px;max-width:720px}.own p{color:var(--mu);max-width:620px;margin:0 auto}
+.own video{display:block;width:min(820px,100%);aspect-ratio:16/9;margin:30px auto 26px;border-radius:var(--r);border:1px solid var(--ln);background:#000}
+.own .ctas{justify-content:center}.own .btn.go{background:#2dd4bf;border-color:#2dd4bf;color:#05070a}
+.own small{display:block;margin-top:18px;color:var(--mu);font-size:13px}
+.sbar .wv{margin-left:6px;white-space:nowrap}
 .rv0{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
 .rv0.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv0{opacity:1;transform:none;transition:none}.hero .bg{animation:none;transform:none}html{scroll-behavior:auto}}
@@ -137,7 +143,8 @@ footer .cr a{color:var(--mu)}
 .mb .btn{justify-content:center;padding:12px}}`;
 }
 
-const JS = `(()=>{const h=document.querySelector("header");const f=()=>h.classList.toggle("sc",scrollY>8);f();addEventListener("scroll",f,{passive:true});
+const JS = `(()=>{const ow=document.getElementById("ardeon"),mb=document.querySelector(".mb");if(ow&&mb&&"IntersectionObserver"in window)new IntersectionObserver(es=>{mb.style.display=es[0].isIntersecting?"none":""}).observe(ow);
+const h=document.querySelector("header");const f=()=>h.classList.toggle("sc",scrollY>8);f();addEventListener("scroll",f,{passive:true});
 document.querySelectorAll("form[data-s]").forEach(x=>x.addEventListener("submit",e=>{e.preventDefault();x.querySelector(".fmsg").textContent="This is a sample. On your real site, this request lands in your phone app and your email."}));
 if(matchMedia("(prefers-reduced-motion:reduce)").matches||!("IntersectionObserver"in window)){document.querySelectorAll(".rv0").forEach(e=>e.classList.add("in"));return}
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
@@ -172,7 +179,7 @@ function head(d, t, title, desc) {
 function top(d, t, home) {
   const base = "/mockup/" + d.slug;
   const L = (h) => (home ? h : base + "/" + h);
-  return `<div class="sbar">Free sample website for ${esc(d.name)}, made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a>. Not live yet. Services and wording are examples until you tell us yours.</div>
+  return `<div class="sbar">Free sample website for ${esc(d.name)}, made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a>. Not live yet. Services and wording are examples until you tell us yours. <a class="wv" href="#ardeon">See how to make it live &darr;</a></div>
 <header><div class="w hd"><a class="logo" href="${base}">${esc(d.name)}</a>
 <nav class="m" aria-label="Main"><a href="${L("#services")}">Services</a><a href="${L("#how")}">How it works</a>${d.reviews.length ? `<a href="${L("#reviews")}">Reviews</a>` : ""}<a href="${L("#faq")}">FAQ</a><a href="${L("#area")}">Service area</a></nav>
 <div class="hr">${d.phone ? `<a class="tel" href="tel:${esc(d.tel)}">${ICON.phone}<span>${esc(d.phone)}</span></a>` : ""}<a class="btn p" href="#quote">Get a quote</a></div></div></header>`;
@@ -185,6 +192,17 @@ function reviewsBlock(d) {
   return `<section id="reviews"><div class="w"><div class="sh rv0"><div><div class="eb">Reviews</div><h2 style="margin-top:12px">What customers say</h2></div>
 ${d.count ? `<p class="mu">${esc(d.rating ? d.rating.toFixed(1) : "")} stars from ${d.count} review${d.count === 1 ? "" : "s"} on Google.</p>` : ""}</div>
 <div class="rv">${cards}</div>${okUrl(d.mapsUri) ? `<a class="more" href="${esc(d.mapsUri)}" target="_blank" rel="noopener">See all reviews on Google Maps ${ICON.arrow}</a>` : ""}</div></section>`;
+}
+
+// Ardeon's part of the sample, below the shop's footer: the Growth video and the Start button.
+// Only the owner who asked for the sample sees this page, so this is the sales step (Alex Smiles' "VSL" idea).
+function ownerPanel(d) {
+  return `<section class="own" id="ardeon"><div class="w"><div class="eb">For the owner of ${esc(d.name)}</div>
+<h2>Want this site live and bringing you more qualified jobs?</h2>
+<p>Watch this 2-minute video. It shows what you get with the Growth plan: this website, more Google reviews, and all your customers in one app on your phone.</p>
+<video controls playsinline preload="none" poster="/media/growth-poster.jpg"><source src="/media/growth.mp4" type="video/mp4"><track kind="captions" src="/media/growth-captions.vtt" srclang="en" label="English">Your browser can't play this video. <a href="/media/growth.mp4">Open the video</a>.</video>
+<div class="ctas"><a class="btn go" href="/agreement.html?plan=growth">Start my website ${ICON.arrow}</a><a class="btn" href="sms:+15302486884">Text Chris a question</a></div>
+<small>Growth plan: $297 a month, website included. No setup fee. Cancel with 30 days' notice.</small></div></section>`;
 }
 
 function ctaFoot(d, t) {
@@ -200,6 +218,7 @@ ${d.phone ? `<p style="margin:0"><a href="tel:${esc(d.tel)}">${esc(d.phone)}</a>
 <div><h3>Services</h3><ul>${t.services.map((s) => `<li><a href="/mockup/${esc(d.slug)}/${s[0]}">${esc(s[1])}</a></li>`).join("")}</ul></div>
 <div><h3>Hours</h3><ul>${hours || "<li>Call for hours</li>"}</ul></div></div>
 <div class="cr">Business info, photos and reviews from Google Maps.${credits ? " Photos by " + credits + "." : ""}<br>Sample website made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a> for ${esc(d.name)}. Not the business's live website.</div></div></footer>
+${ownerPanel(d)}
 <div class="mb">${d.phone ? `<a class="btn" href="tel:${esc(d.tel)}">${ICON.phone} Call</a>` : ""}<a class="btn p" href="#quote"${d.phone ? "" : ' style="grid-column:1/-1"'}>Get a quote</a></div>
 <script>${JS}</script></body></html>`;
 }
