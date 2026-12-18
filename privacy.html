@@ -422,21 +422,23 @@ function started(){try{return !!(JSON.parse(localStorage.getItem(CK)||'{}').cont
 document.addEventListener('visibilitychange',function(){var el=document.querySelector('chat-widget');
 if(document.hidden){HID=(el&&el.getAttribute('data-active')==='true'&&started())?Date.now():0;return;}
 if(HID&&Date.now()-HID>5000){try{sessionStorage.setItem('ard-chat-reopen',String(Math.round(scrollY)));}catch(x){}location.reload();}HID=0;});
-/* some phones (iPhone Safari) miss the live update. After the visitor sends a message (Enter or a tap in the chat), ask HighLevel twice (12 s and 30 s later); if an answer is not on screen, reload + reopen (once per answer). HighLevel allows only ~5 of these calls a minute per chat (more = "Too many requests" in the chat box) and the widget uses 1 per load, so: max 3 calls a minute (reloads counted), 60 s pause after a 429. */
-var LT=Date.now(),PT=[];
+/* some phones (iPhone Safari) miss the live update. After the visitor sends a message, wait 15 s (and 40 s): if new text showed up in the chat, do nothing (no call). Only if nothing new is on screen, ask HighLevel once; if an answer is missing, reload + reopen (once per answer). HighLevel allows only ~5 live-chat calls a minute per chat, and the visitor's own sends count, so: max 2 of our calls a minute (reloads counted), 60 s pause after a 429. */
+var LT=Date.now(),PT=[],BASE=0;
 function dtext(n){var s='';(function w(r){for(var c=r.firstChild;c;c=c.nextSibling){if(c.nodeType===3)s+=c.data;else if(c.nodeType===1){if(c.shadowRoot)w(c.shadowRoot);w(c);}}})(n);return s.replace(/\s+/g,' ');}
 function spend(){var now=Date.now(),a=[];try{a=JSON.parse(sessionStorage.getItem('ard-chat-calls')||'[]');}catch(x){}a=a.filter(function(t){return now-t<60000;});
-if(now-(+(sessionStorage.getItem('ard-chat-429')||0))<60000||a.length>=3)return false;a.push(now);try{sessionStorage.setItem('ard-chat-calls',JSON.stringify(a));}catch(x){}return true;}
+if(now-(+(sessionStorage.getItem('ard-chat-429')||0))<60000||a.length>=2)return false;a.push(now);try{sessionStorage.setItem('ard-chat-calls',JSON.stringify(a));}catch(x){}return true;}
 function chk(){var el=document.querySelector('chat-widget'),d;try{d=JSON.parse(localStorage.getItem(CK)||'{}');}catch(x){return;}
-if(document.hidden||!el||!el.shadowRoot||el.getAttribute('data-active')!=='true'||!d.contactId||!d.token||!d.conversationId||!spend())return;
+if(document.hidden||!el||!el.shadowRoot||el.getAttribute('data-active')!=='true'||!d.contactId||!d.token||!d.conversationId)return;
+if(dtext(el.shadowRoot).length>BASE+15||!spend())return;
 fetch('https://services.leadconnectorhq.com/conversations/providers/live-chat/messages/search?conversationId='+encodeURIComponent(d.conversationId)+'&locationId='+encodeURIComponent(d.locationId||'')+'&lastMessageId=&pageLimit=5',{headers:{Authorization:'Bearer '+d.token}}).then(function(r){if(r.status===429){try{sessionStorage.setItem('ard-chat-429',String(Date.now()));}catch(x){}return null;}return r.ok?r.json():null;}).then(function(j){
 if(!j||!j.messages)return;var txt=dtext(el.shadowRoot),seen={};try{seen=JSON.parse(sessionStorage.getItem('ard-chat-seen')||'{}');}catch(x){}
 for(var i=0;i<j.messages.length;i++){var m=j.messages[i],b=(m.body||'').replace(/\s+/g,' ').trim().slice(0,40);
 if(!/^out/.test(m.direction||'')||!b||!m.id||seen[m.id]||Date.parse(m.dateAdded)<LT-60000)continue;
 if(txt.indexOf(b)<0){if(!spend())return;seen[m.id]=1;try{sessionStorage.setItem('ard-chat-seen',JSON.stringify(seen));sessionStorage.setItem('ard-chat-reopen',String(Math.round(scrollY)));}catch(x){}location.reload();return;}}}).catch(function(){});}
-function arm(){for(var i=0;i<PT.length;i++)clearTimeout(PT[i]);PT=[setTimeout(chk,12000),setTimeout(chk,30000)];}
-document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.tagName==='CHAT-WIDGET')arm();},true);
-document.addEventListener('click',function(e){if(e.target&&e.target.tagName==='CHAT-WIDGET')arm();},true);
+function arm(){for(var i=0;i<PT.length;i++)clearTimeout(PT[i]);PT=[setTimeout(function(){var el=document.querySelector('chat-widget');BASE=el&&el.shadowRoot?dtext(el.shadowRoot).length:0;},2000),setTimeout(chk,15000),setTimeout(chk,40000)];}
+function onSend(e,k){var p=e.composedPath?e.composedPath():[];for(var i=0;i<p.length&&i<12;i++){var c=p[i];if(!c||!c.tagName)continue;if(k?c.tagName==='TEXTAREA':String(c.className||'').indexOf('live-chat-send-button')>=0){arm();return;}}}
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey)onSend(e,1);},true);
+document.addEventListener('click',function(e){onSend(e,0);},true);
 try{var RY=sessionStorage.getItem('ard-chat-reopen');if(RY!==null){sessionStorage.removeItem('ard-chat-reopen');if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,+RY||0);want=1;load();}}catch(x){}
 if('IntersectionObserver' in window){var on=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on.add(e.target);else on.delete(e.target);});a.classList.toggle('hide',on.size>0);},{rootMargin:'0px 0px -0px 0px'});
 document.querySelectorAll('.hero .row, .plans, .plan .btn, form.mf .btn, .cmp, .phero .row').forEach(function(el){io.observe(el);});}})();
