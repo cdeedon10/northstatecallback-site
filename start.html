@@ -136,20 +136,20 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       <p class="wait locked">🔒 Ready once your account is built. We'll email you when it is, and this step opens here by itself.</p>
       <div class="unlocked">
       <ol class="how">
-        <li>Tap <b>Make my password</b> below. On the login page, tap <b>Forgot password?</b> and type <b class="id-email">your email</b>.</li>
-        <li>Open the email it sends you and make your password.</li>
+        <li>Find the email <b>“Activate Your Account | Ardeon Systems”</b> (it comes once your account is built). Tap <b>Click Here To Login</b> and make your password. Give it a few seconds: the make-a-password box comes up after a short sign-in page.</li>
+        <li>Only see a sign-in page? Tap <b>Forgot password?</b>, type <b class="id-email">your email</b>, and use the link it emails you.</li>
         <li>Get the <b>LeadConnector</b> app and log in with <b id="app-email">your email</b> and that password.</li>
         <li>When it asks about notifications, tap <b>Allow</b>. That's how you hear about new customers.</li>
       </ol>
       <div class="btns">
-        <a class="btn ghost" id="mail-find" href="https://app.ardeonsystems.com/" target="_blank" rel="noopener">Make my password</a>
+        <a class="btn ghost" id="mail-find" target="_blank" rel="noopener">Find the email in Gmail</a>
         <div class="row2">
           <a class="btn" href="https://apps.apple.com/us/app/lead-connector/id1564302502" target="_blank" rel="noopener">iPhone app</a>
           <a class="btn" href="https://play.google.com/store/apps/details?id=com.LeadConnector" target="_blank" rel="noopener">Android app</a>
         </div>
         <button class="btn next" data-next>Done</button>
       </div>
-      <p class="small">No reset email after 2 minutes? Check spam, or skip this for now and text us.</p>
+      <p class="small">No email yet? Skip this for now. We'll tell you when your account is ready.</p>
       </div>
     </section>
 
@@ -162,7 +162,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       <p>The phone company needs to know a real person owns your new business number. You only do this once. Only you can do it, because it's your face and your ID.</p>
       <ol class="how">
         <li>Have your driver's license (or other photo ID) with you.</li>
-        <li>Tap the button and log in with <b class="id-email">your email</b> and your password. No password yet? Tap <b>Forgot password?</b> on the login page and make one first.</li>
+        <li>Tap the button and log in with <b class="id-email">your email</b> and your password. No password yet? Use the email <b>“Activate Your Account | Ardeon Systems”</b>, or tap <b>Forgot password?</b> on the login page.</li>
         <li>Tap <b>Complete verification</b>, then <b>Begin verifying</b>. Take a photo of your ID and a quick selfie.</li>
       </ol>
       <div class="btns">
@@ -383,6 +383,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
         $("#hello").textContent = "Hi " + (j.first || "there") + ", let's get " + (j.business || "you") + " set up.";
         if (j.email) $("#app-email").textContent = j.email;
         if (j.email) $$(".id-email").forEach(function(e){ e.textContent = j.email; });
+        $("#mail-find").href = "https://mail.google.com/mail/u/0/#search/" + encodeURIComponent("\"Activate Your Account\"");
         $$('input[name="c"]').forEach(function(i){ i.value = c; });
         $$('input[name="l"]').forEach(function(i){ i.value = l; });
         $$('input[name="k"]').forEach(function(i){ i.value = k; });
