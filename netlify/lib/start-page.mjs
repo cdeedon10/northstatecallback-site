@@ -51,7 +51,8 @@ export function planFromTags(tags = []) {
 export const STEPS = [
   { id: "google", when: (p) => p !== "website" && p !== "" },
   { id: "domain", when: (p, t) => t.includes("domain-access-todo") || t.includes("start-domain") || t.includes("start-domain-ok") },
-  { id: "app", when: (p) => p !== "website" },
+  // Flip phone on the welcome form (tag "no-app"): no app to install, so no app step.
+  { id: "app", when: (p, t) => p !== "website" && !t.includes("no-app") },
   { id: "line", when: () => true },
   // Customer list: done on the setup call (Chris, Dec 16), not on this page. Old "start-list" tags stay harmless.
   { id: "photos", when: (p) => p === "pro" },

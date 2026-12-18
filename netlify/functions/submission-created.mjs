@@ -30,7 +30,7 @@ const FIELDS = [
   ["job-tracking", "How they track jobs"],
   ["facebook", "Facebook"],
   ["main-number", "Number customers call now"],
-  ["iphone", "iPhone or Android"],
+  ["iphone", "Cell phone type (iPhone / Android / flip phone)"],
   ["ring-on", "New number rings"],
   ["alert-cell", "Number to ring (External Phone Number)"],
   ["other-alerts", "Others who get alerts (make each a GHL user + app)"],
@@ -97,12 +97,14 @@ export function buildTags(data) {
   if (clean(data["has-domain"]) === "Yes") tags.push("domain-access-todo");
   // New number rings an office landline (not a cell): set it up + test it on the setup call.
   if (/landline/i.test(clean(data["ring-on"]))) tags.push("rings-landline");
+  // Flip phone (no app): start page skips the app step; alerts go another way (see no-app-owner notes).
+  if (/flip/i.test(clean(data.iphone))) tags.push("no-app");
   // Pro: job photos already sent on this form, so the start page doesn't ask for them again.
-  if (base === "pro" && FILE_KEYS.some((k) => k !== "logo" && fileUrl(data[k]))) tags.push(doneTag("photos"));
+  if (base === "pro" && FILE_KEYS.some((k) => k.startsWith("photo-") && fileUrl(data[k]))) tags.push(doneTag("photos"));
   return tags;
 }
 
-const FILE_KEYS = ["logo", "photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6", "photo-7", "photo-8"];
+const FILE_KEYS = ["ein-letter", "logo", "photo-1", "photo-2", "photo-3", "photo-4", "photo-5", "photo-6", "photo-7", "photo-8"];
 // Netlify sends an uploaded file as {url, filename, ...}. The url only works for a short time,
 // so the note just lists which files came in; the files stay in Netlify > Forms.
 const fileUrl = (v) => (v && typeof v === "object" ? v.url || "" : clean(v));
