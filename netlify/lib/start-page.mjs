@@ -49,7 +49,9 @@ export function planFromTags(tags = []) {
 
 // Every step the page can show. "when" says which clients see it.
 export const STEPS = [
-  { id: "google", when: (p) => p !== "website" && p !== "" },
+  // Google: only when the welcome form gave a Google listing (submission-created tags "google-access-todo";
+  // "I'm not on Google" / "none" gets no tag, Dec 18 rehearsal). Any start-google tick keeps it showing.
+  { id: "google", when: (p, t) => p !== "website" && p !== "" && (t.includes("google-access-todo") || t.includes("start-google") || t.includes("start-google-ok")) },
   { id: "domain", when: (p, t) => t.includes("domain-access-todo") || t.includes("start-domain") || t.includes("start-domain-ok") },
   // Flip phone on the welcome form (tag "no-app"): no app to install, so no app step.
   { id: "app", when: (p, t) => p !== "website" && !t.includes("no-app") },
