@@ -1,2 +1,5 @@
 /ardeon-client-line.vcf
   Content-Type: text/vcard; charset=utf-8
+
+/builder*
+  X-Robots-Tag: noindex, nofollow

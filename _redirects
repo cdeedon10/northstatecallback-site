@@ -14,3 +14,6 @@ http://www.northstatecallback.com/*   https://ardeonsystems.com/:splat  301!
 # Checklist page removed (Dec 13 2026): send old links to the free SEO scan
 /checklist.html  /seo-scan.html  301!
 /checklist       /seo-scan.html  301!
+
+# Instant sample websites (Dec 18 2026): private builder page
+/builder  /builder.html  200
