@@ -40,7 +40,7 @@ h2{font-size:clamp(32px,4.6vw,58px)}
 .sbar{position:relative;z-index:21;background:#000;color:#cfd4da;font-size:13px;text-align:center;padding:7px 12px}
 .sbar a{color:var(--a)}
 .bd{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0b0e12}
-.bd img{width:100%;height:100%;object-fit:cover;object-position:50% var(--fy,62%);transform:scale(1.04);animation:kb 16s ease-out forwards}
+.bd img{width:100%;height:100%;object-fit:cover;object-position:50% var(--fy,82%);transform:scale(1.04);animation:kb 16s ease-out forwards}
 .bd::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 40%,rgba(14,18,23,0),rgba(14,18,23,.4) 80%),linear-gradient(90deg,rgba(14,18,23,.94) 0,rgba(14,18,23,.9) 34%,rgba(14,18,23,.55) 58%,rgba(14,18,23,.12) 100%)}
 @keyframes kb{to{transform:scale(1)}}
 header{position:sticky;top:0;z-index:20;background:#0e1217;border-bottom:1px solid var(--ln)}

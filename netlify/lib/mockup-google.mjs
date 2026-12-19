@@ -106,7 +106,7 @@ export function toShop(p, rec = {}) {
   const want = Number(rec.heroPhoto) || 0;
   let hi = want >= 1 && want <= own.length ? want - 1 : own.findIndex((x) => x.w >= 1000 && x.w / (x.h || 1) >= 1.3);
   if (hi > 0) own.unshift(...own.splice(hi, 1));
-  const heroFocus = Math.min(100, Math.max(0, Number.isFinite(Number(rec.heroFocus)) && rec.heroFocus !== undefined && rec.heroFocus !== "" ? Number(rec.heroFocus) : 62));
+  const heroFocus = Math.min(100, Math.max(0, Number.isFinite(Number(rec.heroFocus)) && rec.heroFocus !== undefined && rec.heroFocus !== "" ? Number(rec.heroFocus) : 82));
   const tr = rec.trade || pickTrade(p);
   // Fewer than 6 Google photos: fill up to 8 with labeled example photos for the trade.
   const photos = own.length >= 6 ? own : [...own, ...stockPhotos(tr).slice(0, 8 - own.length)];
