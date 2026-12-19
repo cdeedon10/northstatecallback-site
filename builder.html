@@ -80,8 +80,13 @@ function draw(){const f=$("#find").value.trim().toLowerCase();const L=$("#list")
     const em=el("span",{class:"mu",role:"status"});
     const sv=el("button",{class:"sm",type:"button",text:"Save"});
     sv.onclick=async()=>{sv.disabled=true;const j=await api({slug:s.slug,townShown:tw.value,phoneShown:ph.value});sv.disabled=false;if(j.ok){Object.assign(s,{townShown:j.site.townShown,phoneShown:j.site.phoneShown});em.textContent="Saved. Open the site to see it.";draw()}else em.textContent=j.error||"Didn't save. Try again."};
-    const ed=el("div",{class:"row",hidden:""},[tw,ph,sv,em]);
-    const eb=el("button",{class:"sm",type:"button",text:"Change town or phone"});eb.onclick=()=>{ed.hidden=!ed.hidden};
+    const hp=el("select",{"aria-label":"Hero photo"},[el("option",{value:"0",text:"Hero photo: auto"}),...Array.from({length:10},(_,i)=>el("option",{value:String(i+1),text:"Hero photo: Google #"+(i+1)}))]);hp.value=String(s.heroPhoto||0);
+    const FO=[["","Crop: auto (low)"],["10","Crop: top"],["38","Crop: upper middle"],["62","Crop: lower middle"],["82","Crop: low"],["90","Crop: bottom"]];
+    const hf=el("select",{"aria-label":"Hero crop"},FO.map(([v,t])=>el("option",{value:v,text:t})));hf.value=s.heroFocus==null?"":String(s.heroFocus);
+    const hs=el("button",{class:"sm",type:"button",text:"Save photo"});
+    hs.onclick=async()=>{hs.disabled=true;const j=await api({slug:s.slug,heroPhoto:Number(hp.value),heroFocus:hf.value});hs.disabled=false;if(j.ok){s.heroPhoto=j.site.heroPhoto;s.heroFocus=j.site.heroFocus;em.textContent="Saved. Open the site to see it."}else em.textContent=j.error||"Didn't save. Try again."};
+    const ed=el("div",{class:"row",hidden:""},[tw,ph,sv,hp,hf,hs,em]);
+    const eb=el("button",{class:"sm",type:"button",text:"Change town, phone or photo"});eb.onclick=()=>{ed.hidden=!ed.hidden};
     const shown=[s.townShown&&"shows "+s.townShown,s.phoneShown&&"phone "+s.phoneShown.replace(/(\d{3})(\d{3})(\d{4})/,"($1) $2-$3")].filter(Boolean).join(", ");
     L.append(el("li",{},[el("b",{text:s.name}),el("div",{class:"mu",text:[s.town,shown,new Date(s.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})].filter(Boolean).join(" · ")}),
       el("a",{class:"u",href:url(s),target:"_blank",rel:"noopener",text:url(s)}),el("div",{class:"row"},[copyBtn(url(s)),el("a",{class:"b sm",href:url(s),target:"_blank",rel:"noopener",text:"Open"}),sel,eb,rm]),ed]))}}

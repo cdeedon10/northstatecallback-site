@@ -39,9 +39,9 @@ h2{font-size:clamp(32px,4.6vw,58px)}
 .up{text-transform:uppercase;letter-spacing:.08em;font-size:13px}
 .sbar{position:relative;z-index:21;background:#000;color:#cfd4da;font-size:13px;text-align:center;padding:7px 12px}
 .sbar a{color:var(--a)}
-.bd{position:fixed;inset:0;z-index:-3;background:#0b0e12}
-.bd img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:kb 16s ease-out forwards}
-.bd::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 30%,rgba(14,18,23,.05),rgba(14,18,23,.6) 75%),linear-gradient(90deg,rgba(14,18,23,.94) 0,rgba(14,18,23,.9) 34%,rgba(14,18,23,.55) 58%,rgba(14,18,23,.12) 100%)}
+.bd{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#0b0e12}
+.bd img{width:100%;height:100%;object-fit:cover;object-position:50% var(--fy,82%);transform:scale(1.04);animation:kb 16s ease-out forwards}
+.bd::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 40%,rgba(14,18,23,0),rgba(14,18,23,.4) 80%),linear-gradient(90deg,rgba(14,18,23,.94) 0,rgba(14,18,23,.9) 34%,rgba(14,18,23,.55) 58%,rgba(14,18,23,.12) 100%)}
 @keyframes kb{to{transform:scale(1)}}
 header{position:sticky;top:0;z-index:20;background:#0e1217;border-bottom:1px solid var(--ln)}
 header.sc{box-shadow:0 8px 24px -12px rgba(0,0,0,.7)}
@@ -53,7 +53,7 @@ nav.m a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2p
 nav.m a:hover::after{transform:scaleX(1)}
 .hr{display:flex;gap:18px;align-items:center}
 .hr .tel{text-decoration:none;font-weight:600;display:flex;gap:7px;align-items:center;white-space:nowrap}
-.hero{position:relative;display:flex;flex-direction:column;justify-content:center;padding-block:0 8px}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-block:0 8px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .pills a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;background:#1c222b;border:1px solid rgba(255,255,255,.28);transition:background .2s}
 .pills a:hover{background:#2a323d}
@@ -232,10 +232,11 @@ function head(d, t, title, desc) {
 <style>${css(t.accent)}</style></head><body>`;
 }
 
-function top(d, t, home, bg) {
+function heroBg(d, p) { return `<div class="bd" style="--fy:${Number(d.heroFocus) || 0}%">${img(p, "", "", 1800, true)}</div>`; }
+function top(d, t, home) {
   const base = "/mockup/" + d.slug;
   const L = (h) => (home ? h : base + "/" + h);
-  return `<div class="bd">${img(bg, "", "", 1800, true)}</div><div class="sbar">Free sample website for ${esc(d.name)}, made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a>. Not live yet. Services and wording are examples until you tell us yours${d.stock ? ((d.photos || []).some((x) => !x.stock) ? ", and some photos are" : ", and the photos are") + " stock examples until we have yours" : ""}. <a class="wv" href="#ardeon">See how to make it live &darr;</a></div>
+  return `<div class="sbar">Free sample website for ${esc(d.name)}, made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a>. Not live yet. Services and wording are examples until you tell us yours${d.stock ? ((d.photos || []).some((x) => !x.stock) ? ", and some photos are" : ", and the photos are") + " stock examples until we have yours" : ""}. <a class="wv" href="#ardeon">See how to make it live &darr;</a></div>
 <header><div class="w hd"><a class="logo" href="${base}">${esc(d.name)}</a>
 <nav class="m" aria-label="Main"><a href="${L("#services")}">Services</a><a href="${L("#how")}">How it works</a>${d.reviews.length ? `<a href="${L("#reviews")}">Reviews</a>` : ""}<a href="${L("#faq")}">FAQ</a><a href="${L("#area")}">Service area</a></nav>
 <div class="hr">${d.phone ? `<a class="tel" href="tel:${esc(d.tel)}">${ICON.phone}<span>${esc(d.phone)}</span></a>` : ""}<a class="btn p up" href="#quote">Get a quote</a></div></div></header>`;
@@ -295,8 +296,8 @@ export function render(d, page = "") {
 
   if (svc) {
     const p = photo(d, t.services.indexOf(svc) + 4);
-    return head(d, t, `${svc[1]} in ${town} | ${d.name}`, `${svc[1]} from ${d.name} in ${town}. ${svc[2]}`) + top(d, t, false, p) +
-      `<section class="hero sp"><div class="w hg"><div><h1>${esc(svc[1])}</h1><div class="tg">${esc(d.name)} · ${esc(town)}</div>
+    return head(d, t, `${svc[1]} in ${town} | ${d.name}`, `${svc[1]} from ${d.name} in ${town}. ${svc[2]}`) + top(d, t, false) +
+      `<section class="hero sp">${heroBg(d, p)}<div class="w hg"><div><h1>${esc(svc[1])}</h1><div class="tg">${esc(d.name)} · ${esc(town)}</div>
 <p class="lead">${esc(svc[2])} ${esc(d.name)} works in ${esc(town)} and the towns around it.</p>${rating}<div class="ctas">${call}<a class="btn" href="#quote">Get a quote</a></div></div>${form(d, t, svc[0])}</div></section>
 <section class="dim"><div class="w ab"><div class="rv0"><div class="eb">${esc(svc[1])}</div><h2>What to expect</h2>
 <p class="mu">Tell us what's going on with a quick call or the request form. We'll ask a few questions, go over your options with you, and set a time that works.</p>
@@ -308,8 +309,8 @@ export function render(d, page = "") {
   const top1 = d.reviews.find((r) => r.rating >= 5 && r.text && r.text.length > 40 && r.text.length < 320);
   const faq = faqs(t, town).map((q) => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
   const mapQ = encodeURIComponent(d.address || [d.town, d.state].filter(Boolean).join(", "));
-  return head(d, t, `${d.name} | ${t.label} in ${town}${d.state ? ", " + d.state : ""}`, `${d.name}: ${t.pitch.replace("{town}", town)}`) + top(d, t, true, photo(d, 0)) +
-    `<section class="hero"><div class="w hg"><div><h1${d.name.length > 26 ? ' style="font-size:clamp(38px,5.4vw,76px)"' : ""}>${esc(d.name)}</h1><div class="tg">${esc(t.label)} in ${esc(town)}${d.state ? ", " + esc(d.state) : ""}</div>
+  return head(d, t, `${d.name} | ${t.label} in ${town}${d.state ? ", " + d.state : ""}`, `${d.name}: ${t.pitch.replace("{town}", town)}`) + top(d, t, true) +
+    `<section class="hero">${heroBg(d, photo(d, 0))}<div class="w hg"><div><h1${d.name.length > 26 ? ' style="font-size:clamp(38px,5.4vw,76px)"' : ""}>${esc(d.name)}</h1><div class="tg">${esc(t.label)} in ${esc(town)}${d.state ? ", " + esc(d.state) : ""}</div>
 <p class="lead">${esc(t.pitch.replace("{town}", town))}</p><div class="pills">${t.services.map((s) => `<a href="/mockup/${esc(d.slug)}/${s[0]}">${esc(s[1])}</a>`).join("")}</div>${rating}<div class="ctas">${call}<a class="btn" href="#services">Our services</a></div></div>${form(d, t, "")}</div>${facts(d, town)}</section>
 <div class="dim"><section id="about"><div class="w ab"><div class="col rv0">${img(photo(d, 1), "a1", "Our work", 1000)}${img(photo(d, 2), "a2", "Our work", 500)}${img(photo(d, 3), "a3", "Our work", 500)}</div>
 <div class="rv0"><div class="eb">Your ${esc(town)} ${esc(t.noun)}</div><h2>Good work starts with a call</h2>

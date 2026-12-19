@@ -29,7 +29,7 @@ export default async (req) => {
     const slug = String(b.remove); if (!/^[a-z0-9-]{1,70}$/.test(slug)) return json({ error: "bad" }, 400);
     await st.delete("site/" + slug); return json({ ok: true });
   }
-  if (b.slug && (b.trade || "townShown" in b || "phoneShown" in b)) {
+  if (b.slug && (b.trade || "townShown" in b || "phoneShown" in b || "heroPhoto" in b || "heroFocus" in b)) {
     const slug = String(b.slug);
     if (!/^[a-z0-9-]{1,70}$/.test(slug)) return json({ error: "bad" }, 400);
     const rec = await st.get("site/" + slug, { type: "json" }); if (!rec) return json({ error: "Not found" }, 404);
@@ -38,6 +38,8 @@ export default async (req) => {
       const tw = String(b.townShown || "").replace(/[<>"]/g, "").trim().slice(0, 40);
       if (tw) rec.townShown = tw; else delete rec.townShown;
     }
+    if ("heroPhoto" in b) { const n = Math.round(Number(b.heroPhoto) || 0); if (n < 0 || n > 10) return json({ error: "bad" }, 400); if (n) rec.heroPhoto = n; else delete rec.heroPhoto; }
+    if ("heroFocus" in b) { const f = b.heroFocus === "" || b.heroFocus === null ? null : Math.round(Number(b.heroFocus)); if (f === null) delete rec.heroFocus; else if (!(f >= 0 && f <= 100)) return json({ error: "bad" }, 400); else rec.heroFocus = f; }
     if ("phoneShown" in b) {
       const d = String(b.phoneShown || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
       if (d && d.length !== 10) return json({ error: "Phone needs 10 digits." }, 400);
