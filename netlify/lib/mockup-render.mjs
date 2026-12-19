@@ -27,7 +27,6 @@ img{display:block;max-width:100%}a{color:inherit}
 .w{width:min(1240px,100% - 48px);margin-inline:auto}
 h1,h2,h3{font-weight:700;line-height:1.02;letter-spacing:-.035em;margin:0}
 h2{font-size:clamp(32px,4.6vw,58px)}
-mark{background:rgba(255,255,255,.13);color:inherit;padding:0 .14em;border-radius:3px}
 .eb{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--tx);opacity:.78}
 .eb::before{content:"[ ";color:var(--a)}.eb::after{content:" ]";color:var(--a)}
 .mu{color:var(--mu)}
@@ -216,7 +215,7 @@ function reviewsBlock(d) {
   if (!d.reviews.length) return "";
   const cards = d.reviews.slice(0, 3).map((r) => `<div class="rc rv0"><div class="s" aria-label="${r.rating} out of 5 stars">${stars(r.rating)}</div><p>${esc(r.text)}</p>
 <div class="who">${okUrl(r.uri) ? `<a href="${esc(r.uri)}" target="_blank" rel="noopener">${esc(r.name)}</a>` : esc(r.name)}<span>${esc(r.when)} on Google</span></div></div>`).join("");
-  return `<section id="reviews" class="solid"><div class="w"><div class="sh rv0"><div><div class="eb">Reviews</div><h2>What customers <mark>say</mark></h2></div>
+  return `<section id="reviews" class="solid"><div class="w"><div class="sh rv0"><div><div class="eb">Reviews</div><h2>What customers say</h2></div>
 ${d.count ? `<p>${esc(d.rating ? d.rating.toFixed(1) : "")} stars from ${d.count} review${d.count === 1 ? "" : "s"} on Google.</p>` : ""}</div>
 <div class="rv">${cards}</div>${okUrl(d.mapsUri) ? `<a class="more" href="${esc(d.mapsUri)}" target="_blank" rel="noopener">See all reviews on Google Maps ${ICON.arrow}</a>` : ""}</div></section>`;
 }
@@ -262,14 +261,14 @@ export function render(d, page = "") {
     return `<a class="sc2 rv0" href="/mockup/${esc(d.slug)}/${s[0]}"><div class="im">${img(p, "", s[1], 800)}</div><h3><span>${esc(s[1])}</span> ${ICON.arrow}</h3><p>${esc(s[2])}</p></a>`;
   }).join("");
   const SI = [ICON.phone, ICON.clip, ICON.cal, ICON.ok];
-  const steps = `<section class="hw solid" id="how"><div class="w"><div class="eb rv0">How it works</div><h2 class="rv0">From your call to a <mark>finished job</mark></h2><div class="st">${STEPS.map((s, i) => `<div class="rv0"><div class="ic">${SI[i].replace(/width="\d+" height="\d+"/, 'width="22" height="22"')}</div><div class="k">STEP 0${i + 1}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="gh" aria-hidden="true">0${i + 1}</div></div>`).join("")}</div></div></section>`;
+  const steps = `<section class="hw solid" id="how"><div class="w"><div class="eb rv0">How it works</div><h2 class="rv0">From your call to a finished job</h2><div class="st">${STEPS.map((s, i) => `<div class="rv0"><div class="ic">${SI[i].replace(/width="\d+" height="\d+"/, 'width="22" height="22"')}</div><div class="k">STEP 0${i + 1}</div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><div class="gh" aria-hidden="true">0${i + 1}</div></div>`).join("")}</div></div></section>`;
 
   if (svc) {
     const p = photo(d, t.services.indexOf(svc) + 4);
     return head(d, t, `${svc[1]} in ${town} | ${d.name}`, `${svc[1]} from ${d.name} in ${town}. ${svc[2]}`) + top(d, t, false, p) +
       `<section class="hero sp"><div class="w hg"><div><h1>${esc(svc[1])}</h1><div class="tg">${esc(d.name)} · ${esc(town)}</div>
 <p class="lead">${esc(svc[2])} ${esc(d.name)} works in ${esc(town)} and the towns around it.</p>${rating}<div class="ctas">${call}<a class="btn" href="#quote">Get a quote</a></div></div>${form(d, t, svc[0])}</div></section>
-<section class="dim"><div class="w ab"><div class="rv0"><div class="eb">${esc(svc[1])}</div><h2>What to <mark>expect</mark></h2>
+<section class="dim"><div class="w ab"><div class="rv0"><div class="eb">${esc(svc[1])}</div><h2>What to expect</h2>
 <p class="mu">Tell us what's going on with a quick call or the request form. We'll ask a few questions, go over your options with you, and set a time that works.</p>
 <div class="ol">${t.services.filter((s) => s !== svc).map((s) => `<a href="/mockup/${esc(d.slug)}/${s[0]}">${esc(s[1])}</a>`).join("")}</div></div>
 <div class="col rv0">${img(photo(d, 0), "a1", "", 1000)}${img(photo(d, 1), "a2", "", 500)}${img(photo(d, 3), "a3", "", 500)}</div></div></section>` +
@@ -283,13 +282,13 @@ export function render(d, page = "") {
     `<section class="hero"><div class="w hg"><div><h1${d.name.length > 26 ? ' style="font-size:clamp(38px,5.4vw,76px)"' : ""}>${esc(d.name)}</h1><div class="tg">${esc(t.label)} in ${esc(town)}${d.state ? ", " + esc(d.state) : ""}</div>
 <p class="lead">${esc(t.pitch.replace("{town}", town))}</p>${rating}<div class="ctas">${call}<a class="btn" href="#services">Our services</a></div></div>${form(d, t, "")}</div></section>
 <div class="dim"><section id="about"><div class="w ab"><div class="col rv0">${img(photo(d, 1), "a1", "Our work", 1000)}${img(photo(d, 2), "a2", "Our work", 500)}${img(photo(d, 3), "a3", "Our work", 500)}</div>
-<div class="rv0"><div class="eb">Your ${esc(town)} ${esc(t.noun)}</div><h2>Good work starts with a <mark>call</mark></h2>
+<div class="rv0"><div class="eb">Your ${esc(town)} ${esc(t.noun)}</div><h2>Good work starts with a call</h2>
 <p class="say">We're ${esc(d.name)}, ${esc(an(t.noun))} working in ${esc(town)} and the towns around it. Call, or send a request, and we'll get back to you.</p>
 ${top1 ? `<blockquote>"${esc(top1.text)}"<cite>${esc(top1.name)}, Google review</cite></blockquote>` : ""}
 ${d.count >= 5 ? `<div class="stats"><div><b>${esc(d.rating.toFixed(1))}</b><span>Star rating</span></div><div><b>${d.count}</b><span>Google reviews</span></div></div>` : ""}</div></div></section>
 <section id="services" style="padding-top:30px"><div class="w"><div class="sh rv0"><div><div class="eb">What we do</div><h2>${esc(t.label)} services</h2></div><p>${esc(t.pitch.replace("{town}", town))}</p></div><div class="sv">${svcCards("")}</div></div></section></div>` +
     steps + reviewsBlock(d) +
-    `<section id="faq" class="lt"><div class="w fq"><div class="rv0"><div class="eb">Questions</div><h2 style="margin:16px 0 22px">Good to <mark style="background:rgba(13,16,20,.08)">know</mark></h2>${faq}</div>
+    `<section id="faq" class="lt"><div class="w fq"><div class="rv0"><div class="eb">Questions</div><h2 style="margin:16px 0 22px">Good to know</h2>${faq}</div>
 <div class="rv0" id="area"><div class="eb">Service area</div><h2 style="margin:16px 0 22px">${esc(town)} and nearby</h2><div class="map"><iframe title="Map of ${esc(town)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=${mapQ}&z=11&output=embed"></iframe>
 <div class="mt"><span style="display:flex;gap:8px;align-items:center">${ICON.pin} ${esc(d.area || town)}</span>${okUrl(d.mapsUri) ? `<a class="btn" href="${esc(d.mapsUri)}" target="_blank" rel="noopener">Open in Google Maps</a>` : ""}</div></div></div></div></section>` +
     ctaFoot(d, t);
