@@ -67,6 +67,8 @@ const url=s=>location.origin+"/mockup/"+s.slug;
 const el=(t,a={},k=[])=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(v==null)continue;if(n==="text")e.textContent=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v)}for(const c of[].concat(k))if(c!=null)e.append(c);return e};
 async function api(body){const r=await fetch("/api/mockup-build",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key,...body})});let j={};try{j=await r.json()}catch{}if(r.status===401){unlock(false,j.error||"Wrong password.")}return j}
 function copyBtn(text){const b=el("button",{class:"sm",type:"button",text:"Copy"});b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent="Copied"}catch{b.textContent="Press and hold the link"}setTimeout(()=>b.textContent="Copy",1600)};return b}
+function msgText(s){return "Hi, this is Chris with Ardeon Systems. Here is the sample website I made for "+s.name+":\n"+url(s)+"\n\nIt is built to bring you more qualified jobs. The wording is just an example for now, and it looks good on a phone or a computer.\n\nHere is a 2-minute video about what we do:\n"+location.origin+"/video\n\nIf you like it, reply here and tell me what you want changed. No pressure either way."}
+function msgBtn(s){const b=el("button",{class:"sm",type:"button",text:"Copy message"});b.onclick=async()=>{try{await navigator.clipboard.writeText(msgText(s));b.textContent="Copied. Paste it in email or Facebook"}catch{b.textContent="Could not copy"}setTimeout(()=>b.textContent="Copy message",2400)};return b}
 function unlock(on,why){$("#lock").hidden=on;$("#app").hidden=!on;if(!on){$("#pm").textContent=why||"";$("#pm").className="msg err"}}
 function draw(){const f=$("#find").value.trim().toLowerCase();const L=$("#list");L.replaceChildren();
   const show=sites.filter(s=>!f||(s.name+" "+(s.town||"")).toLowerCase().includes(f));
@@ -89,7 +91,7 @@ function draw(){const f=$("#find").value.trim().toLowerCase();const L=$("#list")
     const eb=el("button",{class:"sm",type:"button",text:"Change town, phone or photo"});eb.onclick=()=>{ed.hidden=!ed.hidden};
     const shown=[s.townShown&&"shows "+s.townShown,s.phoneShown&&"phone "+s.phoneShown.replace(/(\d{3})(\d{3})(\d{4})/,"($1) $2-$3")].filter(Boolean).join(", ");
     L.append(el("li",{},[el("b",{text:s.name}),el("div",{class:"mu",text:[s.town,shown,new Date(s.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})].filter(Boolean).join(" · ")}),
-      el("a",{class:"u",href:url(s),target:"_blank",rel:"noopener",text:url(s)}),el("div",{class:"row"},[copyBtn(url(s)),el("a",{class:"b sm",href:url(s),target:"_blank",rel:"noopener",text:"Open"}),sel,eb,rm]),ed]))}}
+      el("a",{class:"u",href:url(s),target:"_blank",rel:"noopener",text:url(s)}),el("div",{class:"row"},[copyBtn(url(s)),msgBtn(s),el("a",{class:"b sm",href:url(s),target:"_blank",rel:"noopener",text:"Open"}),sel,eb,rm]),ed]))}}
 async function load(){const j=await api({list:1});if(j.sites){unlock(true);sites=j.sites;draw()}else if(j.error&&!$("#app").hidden){$("#list").replaceChildren(el("li",{class:"msg err",text:j.error}))}}
 $("#pf").onsubmit=e=>{e.preventDefault();key=$("#pw").value;localStorage.setItem("ard-mk",key);load()};
 $("#lo").onclick=()=>{localStorage.removeItem("ard-mk");key="";unlock(false,"")};
@@ -100,7 +102,7 @@ $("#bf").onsubmit=async e=>{e.preventDefault();const q=$("#q").value.trim();if(!
     const s=j.site;const secs=((Date.now()-t0)/1000).toFixed(1);
     $("#bm").textContent=(j.again?"You already built this one. ":"Done in "+secs+" seconds. ");$("#bm").className="msg ok";
     const warn=[];if(j.website)warn.push("Heads up: Google shows they already have a website ("+j.website+").");if(j.closed)warn.push("Heads up: Google shows this business as "+j.closed.toLowerCase().replace(/_/g," ")+".");
-    $("#res").replaceChildren(el("div",{class:"res"},[el("b",{text:s.name}),el("a",{class:"u",href:url(s),target:"_blank",rel:"noopener",text:url(s)}),el("div",{class:"row"},[copyBtn(url(s)),el("a",{class:"b sm",href:url(s),target:"_blank",rel:"noopener",text:"Open"})]),...warn.map(w=>el("div",{class:"msg warn",text:w}))]));
+    $("#res").replaceChildren(el("div",{class:"res"},[el("b",{text:s.name}),el("a",{class:"u",href:url(s),target:"_blank",rel:"noopener",text:url(s)}),el("div",{class:"row"},[copyBtn(url(s)),msgBtn(s),el("a",{class:"b sm",href:url(s),target:"_blank",rel:"noopener",text:"Open"})]),...warn.map(w=>el("div",{class:"msg warn",text:w}))]));
     $("#q").value="";if(!j.again){sites.unshift(s);draw()}
   }catch(err){$("#bm").textContent="Something went wrong. Try again.";$("#bm").className="msg err"}finally{go.disabled=false;go.textContent="Build site"}};
 if(key)load();
