@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sample builder | Ardeon Systems</title>
+<link rel="icon" href="/favicon.ico">
+<style>
+:root{--bg:#0b0e0f;--s1:#131819;--ln:rgba(255,255,255,.1);--tx:#eef2f1;--mu:#a3adab;--a:#2dd4bf;--bad:#fca5a5;--warn:#fcd34d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 80px}
+main{max-width:640px;margin:0 auto;display:grid;gap:16px}
+h1{font-size:26px;margin:0}h1 span{color:var(--a)}
+.mu{color:var(--mu);font-size:14px}
+.box{background:var(--s1);border:1px solid var(--ln);border-radius:14px;padding:18px;display:grid;gap:12px}
+.box h2{font-size:16px;margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{font:inherit;color:var(--tx);background:#0b0e0f;border:1px solid var(--ln);border-radius:10px;padding:11px 12px;flex:1 1 220px;min-width:0}
+input:focus,select:focus{outline:2px solid var(--a);border-color:transparent}
+button,.b{font:inherit;font-weight:700;font-size:15px;border-radius:10px;padding:11px 16px;border:1px solid var(--ln);background:rgba(255,255,255,.05);color:var(--tx);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.p{background:var(--a);border-color:var(--a);color:#042f2e}
+button[disabled]{opacity:.5;cursor:wait}
+.sm{padding:7px 11px;font-size:13px}
+.msg{font-size:14px;min-height:1.2em}.msg.err{color:var(--bad)}.msg.ok{color:var(--a)}.msg.warn{color:var(--warn)}
+.res{border:1px solid var(--a);border-radius:12px;padding:14px;display:grid;gap:8px}
+.res a.u{color:var(--a);word-break:break-all}
+ul{list-style:none;margin:0;padding:0;display:grid}
+li{border-top:1px solid var(--ln);padding:12px 0;display:grid;gap:6px}
+li:first-child{border-top:0}
+li b{font-size:15px}li a.u{color:var(--a);font-size:13px;word-break:break-all}
+li select{flex:0 1 auto;padding:6px 8px;font-size:13px}
+.rule{border-left:3px solid var(--warn);padding:4px 0 4px 12px;font-size:14px;color:var(--mu)}
+</style>
+</head>
+<body>
+<main>
+  <div><h1>Sample <span>builder</span></h1><div class="mu">Only for you. Paste a business's Google link, get a sample website link back in a few seconds.</div></div>
+
+  <div class="box" id="lock">
+    <h2>Password</h2>
+    <form class="row" id="pf"><input id="pw" type="password" autocomplete="current-password" placeholder="Builder password" required><button class="p" type="submit">Open</button></form>
+    <div class="msg" id="pm"></div>
+  </div>
+
+  <div id="app" hidden style="display:grid;gap:16px">
+    <div class="box">
+      <h2>Build a website</h2>
+      <div class="rule">Only for shops that said yes to seeing a free sample. Send it by call, Facebook or email, not a cold text.</div>
+      <form class="row" id="bf"><input id="q" placeholder="Google Maps link, place ID or phone number" required autocomplete="off"><button class="p" id="go" type="submit">Build site</button></form>
+      <div class="msg" id="bm"></div>
+      <div id="res"></div>
+    </div>
+    <div class="box">
+      <div class="row" style="justify-content:space-between"><h2>Your websites</h2><button class="sm" id="lo" type="button">Lock</button></div>
+      <input id="find" type="search" placeholder="Search by name or town">
+      <ul id="list"><li class="mu">Loading…</li></ul>
+    </div>
+  </div>
+</main>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);
+const TR={plumbing:"Plumbing",electrical:"Electrical",hvac:"Heating & Air",roofing:"Roofing",septic:"Septic & Excavation",well:"Well & Pump",concrete:"Concrete",garage:"Garage Doors",fencing:"Fencing",general:"Construction / other"};
+let key=localStorage.getItem("ard-mk")||"",sites=[];
+const url=s=>location.origin+"/mockup/"+s.slug;
+const el=(t,a={},k=[])=>{const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(v==null)continue;if(n==="text")e.textContent=v;else if(n.startsWith("on"))e.addEventListener(n.slice(2),v);else e.setAttribute(n,v)}for(const c of[].concat(k))if(c!=null)e.append(c);return e};
+async function api(body){const r=await fetch("/api/mockup-build",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({key,...body})});let j={};try{j=await r.json()}catch{}if(r.status===401){unlock(false,j.error||"Wrong password.")}return j}
+function copyBtn(text){const b=el("button",{class:"sm",type:"button",text:"Copy"});b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent="Copied"}catch{b.textContent="Press and hold the link"}setTimeout(()=>b.textContent="Copy",1600)};return b}
+function unlock(on,why){$("#lock").hidden=on;$("#app").hidden=!on;if(!on){$("#pm").textContent=why||"";$("#pm").className="msg err"}}
+function draw(){const f=$("#find").value.trim().toLowerCase();const L=$("#list");L.replaceChildren();
+  const show=sites.filter(s=>!f||(s.name+" "+(s.town||"")).toLowerCase().includes(f));
+  if(!show.length){L.append(el("li",{class:"mu",text:sites.length?"No match.":"No websites yet. Build your first one above."}));return}
+  for(const s of show){const sel=el("select",{"aria-label":"Trade"},Object.entries(TR).map(([k,v])=>{const o=el("option",{value:k,text:v});if(k===s.trade)o.selected=true;return o}));
+    sel.onchange=async()=>{const j=await api({slug:s.slug,trade:sel.value});if(j.ok)s.trade=sel.value};
+    const rm=el("button",{class:"sm",type:"button",text:"Take down"});let sure=false;
+    rm.onclick=async()=>{if(!sure){sure=true;rm.textContent="Tap again to take down";setTimeout(()=>{sure=false;rm.textContent="Take down"},3000);return}const j=await api({remove:s.slug});if(j.ok){sites=sites.filter(x=>x!==s);draw()}};
+    const tw=el("input",{"aria-label":"Town shown",placeholder:"Town shown (Google: "+(s.town||"none")+")",value:s.townShown||""});
+    const ph=el("input",{"aria-label":"Phone shown",type:"tel",placeholder:"Phone shown (blank = Google's)",value:s.phoneShown||""});
+    const em=el("span",{class:"mu",role:"status"});
+    const sv=el("button",{class:"sm",type:"button",text:"Save"});
+    sv.onclick=async()=>{sv.disabled=true;const j=await api({slug:s.slug,townShown:tw.value,phoneShown:ph.value});sv.disabled=false;if(j.ok){Object.assign(s,{townShown:j.site.townShown,phoneShown:j.site.phoneShown});em.textContent="Saved. Open the site to see it.";draw()}else em.textContent=j.error||"Didn't save. Try again."};
+    const ed=el("div",{class:"row",hidden:""},[tw,ph,sv,em]);
+    const eb=el("button",{class:"sm",type:"button",text:"Change town or phone"});eb.onclick=()=>{ed.hidden=!ed.hidden};
+    const shown=[s.townShown&&"shows "+s.townShown,s.phoneShown&&"phone "+s.phoneShown.replace(/(\d{3})(\d{3})(\d{4})/,"($1) $2-$3")].filter(Boolean).join(", ");
+    L.append(el("li",{},[el("b",{text:s.name}),el("div",{class:"mu",text:[s.town,shown,new Date(s.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})].filter(Boolean).join(" · ")}),
+      el("a",{class:"u",href:url(s),target:"_blank",rel:"noopener",text:url(s)}),el("div",{class:"row"},[copyBtn(url(s)),el("a",{class:"b sm",href:url(s),target:"_blank",rel:"noopener",text:"Open"}),sel,eb,rm]),ed]))}}
+async function load(){const j=await api({list:1});if(j.sites){unlock(true);sites=j.sites;draw()}else if(j.error&&!$("#app").hidden){$("#list").replaceChildren(el("li",{class:"msg err",text:j.error}))}}
+$("#pf").onsubmit=e=>{e.preventDefault();key=$("#pw").value;localStorage.setItem("ard-mk",key);load()};
+$("#lo").onclick=()=>{localStorage.removeItem("ard-mk");key="";unlock(false,"")};
+$("#find").oninput=draw;
+$("#bf").onsubmit=async e=>{e.preventDefault();const q=$("#q").value.trim();if(!q)return;const go=$("#go");go.disabled=true;go.textContent="Building…";$("#bm").textContent="";$("#res").replaceChildren();const t0=Date.now();
+  try{const j=await api({q});
+    if(j.error){$("#bm").textContent=j.error;$("#bm").className="msg err";return}
+    const s=j.site;const secs=((Date.now()-t0)/1000).toFixed(1);
+    $("#bm").textContent=(j.again?"You already built this one. ":"Done in "+secs+" seconds. ");$("#bm").className="msg ok";
+    const warn=[];if(j.website)warn.push("Heads up: Google shows they already have a website ("+j.website+").");if(j.closed)warn.push("Heads up: Google shows this business as "+j.closed.toLowerCase().replace(/_/g," ")+".");
+    $("#res").replaceChildren(el("div",{class:"res"},[el("b",{text:s.name}),el("a",{class:"u",href:url(s),target:"_blank",rel:"noopener",text:url(s)}),el("div",{class:"row"},[copyBtn(url(s)),el("a",{class:"b sm",href:url(s),target:"_blank",rel:"noopener",text:"Open"})]),...warn.map(w=>el("div",{class:"msg warn",text:w}))]));
+    $("#q").value="";if(!j.again){sites.unshift(s);draw()}
+  }catch(err){$("#bm").textContent="Something went wrong. Try again.";$("#bm").className="msg err"}finally{go.disabled=false;go.textContent="Build site"}};
+if(key)load();
+})();
+</script>
+</body>
+</html>
