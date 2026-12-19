@@ -43,8 +43,8 @@ h2{font-size:clamp(32px,4.6vw,58px)}
 .bd img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:kb 16s ease-out forwards}
 .bd::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 30%,rgba(14,18,23,.05),rgba(14,18,23,.6) 75%),linear-gradient(90deg,rgba(14,18,23,.94) 0,rgba(14,18,23,.9) 34%,rgba(14,18,23,.55) 58%,rgba(14,18,23,.12) 100%)}
 @keyframes kb{to{transform:scale(1)}}
-header{position:sticky;top:0;z-index:20;background:linear-gradient(rgba(9,11,14,.7),rgba(9,11,14,0));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.sc{background:#0e1217;border-bottom-color:var(--ln)}
+header{position:sticky;top:0;z-index:20;background:#0e1217;border-bottom:1px solid var(--ln)}
+header.sc{box-shadow:0 8px 24px -12px rgba(0,0,0,.7)}
 .hd{display:flex;align-items:center;gap:24px;height:78px}
 .logo{font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
 nav.m{display:flex;gap:34px;margin-inline:auto;font-size:15.5px;font-weight:600}
@@ -56,7 +56,7 @@ nav.m a:hover::after{transform:scaleX(1)}
 .hero{position:relative;display:flex;flex-direction:column;justify-content:center;padding-block:0 8px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
 .pills a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;background:#1c222b;border:1px solid rgba(255,255,255,.28);transition:background .2s}
-.pills a:hover{background:rgba(255,255,255,.18)}
+.pills a:hover{background:#2a323d}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;margin-bottom:40px}
 .facts>*{display:flex;gap:14px;align-items:center;padding:18px 20px;background:#161b22;text-decoration:none}
 .facts .fi{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--a);color:#0a0c0f}
