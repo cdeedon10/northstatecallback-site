@@ -32,7 +32,7 @@ h2{font-size:clamp(32px,4.6vw,58px)}
 .eb{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--tx);opacity:.78}
 .eb::before{content:"[ ";color:var(--a)}.eb::after{content:" ]";color:var(--a)}
 .mu{color:var(--mu)}
-.btn{display:inline-flex;align-items:center;gap:9px;border-radius:var(--r);padding:14px 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:var(--tx);cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:var(--r);padding:14px 22px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid rgba(255,255,255,.3);background:rgba(14,18,23,.7);color:var(--tx);cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
 .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.4)}
 .btn.p{background:var(--a);border-color:var(--a);color:#0a0c0f}
 .btn.p:hover{filter:brightness(1.08)}
@@ -41,7 +41,7 @@ h2{font-size:clamp(32px,4.6vw,58px)}
 .sbar a{color:var(--a)}
 .bd{position:fixed;inset:0;z-index:-3;background:#0b0e12}
 .bd img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:kb 16s ease-out forwards}
-.bd::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 30%,rgba(14,18,23,.05),rgba(14,18,23,.6) 75%),linear-gradient(90deg,rgba(14,18,23,.78),rgba(14,18,23,.12))}
+.bd::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 30%,rgba(14,18,23,.05),rgba(14,18,23,.6) 75%),linear-gradient(90deg,rgba(14,18,23,.94) 0,rgba(14,18,23,.9) 34%,rgba(14,18,23,.55) 58%,rgba(14,18,23,.12) 100%)}
 @keyframes kb{to{transform:scale(1)}}
 header{position:sticky;top:0;z-index:20;background:linear-gradient(rgba(9,11,14,.7),rgba(9,11,14,0));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
 header.sc{background:rgba(9,11,14,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--ln)}
@@ -55,7 +55,7 @@ nav.m a:hover::after{transform:scaleX(1)}
 .hr .tel{text-decoration:none;font-weight:600;display:flex;gap:7px;align-items:center;white-space:nowrap}
 .hero{position:relative;display:flex;flex-direction:column;justify-content:center;padding-block:0 8px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
-.pills a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);transition:background .2s}
+.pills a{font-size:14px;font-weight:600;text-decoration:none;padding:8px 14px;border-radius:999px;background:rgba(14,18,23,.8);border:1px solid rgba(255,255,255,.28);transition:background .2s}
 .pills a:hover{background:rgba(255,255,255,.18)}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:12px;overflow:hidden;margin-bottom:40px}
 .facts>*{display:flex;gap:14px;align-items:center;padding:18px 20px;background:rgba(14,18,23,.78);text-decoration:none}
@@ -64,9 +64,10 @@ nav.m a:hover::after{transform:scaleX(1)}
 .facts b{display:block;font-size:16px;font-weight:700;line-height:1.3}
 .hero.sp{min-height:0}
 .hg{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center;padding-block:40px 32px}
+.hero h1,.hero .tg,.hero .lead,.chip{text-shadow:0 2px 18px rgba(0,0,0,.65),0 1px 3px rgba(0,0,0,.6)}
 .hero h1{font-size:clamp(44px,6vw,88px);line-height:.94;letter-spacing:-.045em;font-weight:700}
-.hero .tg{margin:16px 0 16px;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#e9ecef}
-.hero .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#e2e6ea;max-width:560px;margin:0 0 20px}
+.hero .tg{margin:16px 0 16px;font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#fff}
+.hero .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.5;font-weight:500;color:#fff;max-width:560px;margin:0 0 20px}
 .chip{display:inline-flex;gap:10px;align-items:center;font-size:14px;font-weight:600;margin-bottom:22px;color:#e6e9ed}
 .chip b{color:#f8c84a;letter-spacing:2px;font-size:15px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
