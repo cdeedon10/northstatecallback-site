@@ -40,7 +40,7 @@ h2{font-size:clamp(32px,4.6vw,58px)}
 .sbar{position:relative;z-index:21;background:#000;color:#cfd4da;font-size:13px;text-align:center;padding:7px 12px}
 .sbar a{color:var(--a)}
 .bd{position:fixed;inset:0;z-index:-3;background:#0b0e12}
-.bd img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:kb 16s ease-out forwards}
+.bd img{width:100%;height:100%;object-fit:cover;object-position:50% var(--fy,62%);transform:scale(1.06);animation:kb 16s ease-out forwards}
 .bd::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 70% 30%,rgba(14,18,23,.05),rgba(14,18,23,.6) 75%),linear-gradient(90deg,rgba(14,18,23,.94) 0,rgba(14,18,23,.9) 34%,rgba(14,18,23,.55) 58%,rgba(14,18,23,.12) 100%)}
 @keyframes kb{to{transform:scale(1)}}
 header{position:sticky;top:0;z-index:20;background:#0e1217;border-bottom:1px solid var(--ln)}
@@ -235,7 +235,7 @@ function head(d, t, title, desc) {
 function top(d, t, home, bg) {
   const base = "/mockup/" + d.slug;
   const L = (h) => (home ? h : base + "/" + h);
-  return `<div class="bd">${img(bg, "", "", 1800, true)}</div><div class="sbar">Free sample website for ${esc(d.name)}, made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a>. Not live yet. Services and wording are examples until you tell us yours${d.stock ? ((d.photos || []).some((x) => !x.stock) ? ", and some photos are" : ", and the photos are") + " stock examples until we have yours" : ""}. <a class="wv" href="#ardeon">See how to make it live &darr;</a></div>
+  return `<div class="bd" style="--fy:${Number(d.heroFocus) || 0}%">${img(bg, "", "", 1800, true)}</div><div class="sbar">Free sample website for ${esc(d.name)}, made by <a href="https://ardeonsystems.com" target="_blank" rel="noopener">Ardeon Systems</a>. Not live yet. Services and wording are examples until you tell us yours${d.stock ? ((d.photos || []).some((x) => !x.stock) ? ", and some photos are" : ", and the photos are") + " stock examples until we have yours" : ""}. <a class="wv" href="#ardeon">See how to make it live &darr;</a></div>
 <header><div class="w hd"><a class="logo" href="${base}">${esc(d.name)}</a>
 <nav class="m" aria-label="Main"><a href="${L("#services")}">Services</a><a href="${L("#how")}">How it works</a>${d.reviews.length ? `<a href="${L("#reviews")}">Reviews</a>` : ""}<a href="${L("#faq")}">FAQ</a><a href="${L("#area")}">Service area</a></nav>
 <div class="hr">${d.phone ? `<a class="tel" href="tel:${esc(d.tel)}">${ICON.phone}<span>${esc(d.phone)}</span></a>` : ""}<a class="btn p up" href="#quote">Get a quote</a></div></div></header>`;

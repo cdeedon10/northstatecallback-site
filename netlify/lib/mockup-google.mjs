@@ -99,8 +99,14 @@ export function toShop(p, rec = {}) {
     .map((r) => ({ name: (r.authorAttribution && r.authorAttribution.displayName) || "Google user", uri: (r.authorAttribution && r.authorAttribution.uri) || "", rating: r.rating, text: r.text.text.trim(), when: r.relativePublishTimeDescription || "" }));
   const own = (p.photos || []).slice(0, 10).map((ph) => {
     const a = (ph.authorAttributions || [])[0] || {};
-    return { src: "/mockup-img?n=" + encodeURIComponent(ph.name), author: a.displayName || "", authorUri: a.uri || "" };
+    return { src: "/mockup-img?n=" + encodeURIComponent(ph.name), author: a.displayName || "", authorUri: a.uri || "", w: ph.widthPx || 0, h: ph.heightPx || 0 };
   });
+  // Hero photo: Chris can pick one by number (rec.heroPhoto, 1 = Google's first). Otherwise the first big
+  // landscape photo (a wide hero crops portrait photos badly). It moves to the front; the rest keep their order.
+  const want = Number(rec.heroPhoto) || 0;
+  let hi = want >= 1 && want <= own.length ? want - 1 : own.findIndex((x) => x.w >= 1000 && x.w / (x.h || 1) >= 1.3);
+  if (hi > 0) own.unshift(...own.splice(hi, 1));
+  const heroFocus = Math.min(100, Math.max(0, Number.isFinite(Number(rec.heroFocus)) && rec.heroFocus !== undefined && rec.heroFocus !== "" ? Number(rec.heroFocus) : 62));
   const tr = rec.trade || pickTrade(p);
   // Fewer than 6 Google photos: fill up to 8 with labeled example photos for the trade.
   const photos = own.length >= 6 ? own : [...own, ...stockPhotos(tr).slice(0, 8 - own.length)];
@@ -115,7 +121,7 @@ export function toShop(p, rec = {}) {
     area: tw ? tw + (state ? ", " + state : "") : "",
     rating: typeof p.rating === "number" ? p.rating : 0, count: p.userRatingCount || 0,
     hours: ((p.regularOpeningHours && p.regularOpeningHours.weekdayDescriptions) || []).map((h) => String(h).replace(/[  ]/g, " ")),
-    reviews, photos, stock: photos.some((x) => x.stock), mapsUri: p.googleMapsUri || "", trade: tr,
+    heroFocus, reviews, photos, stock: photos.some((x) => x.stock), mapsUri: p.googleMapsUri || "", trade: tr,
   };
 }
 
