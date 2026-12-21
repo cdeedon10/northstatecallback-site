@@ -68,14 +68,15 @@ async function getSubs() {
 async function getYear(year) {
   const since = Math.floor(Date.UTC(year, 0, 1) / 1000);
   const ch = await stripeAll("/v1/charges?limit=100&created[gte]=" + since + "&expand[]=data.balance_transaction");
-  let gross = 0, refunded = 0, fees = 0, n = 0;
+  let gross = 0, refunded = 0, fees = 0, n = 0; const byMonth = {};
   for (const c of ch) {
     if (!c.paid || c.status !== "succeeded") continue;
     n++; gross += c.amount; refunded += c.amount_refunded || 0; fees += c.balance_transaction?.fee || 0;
+    const k = new Date(c.created * 1000 - 8 * 3600 * 1000).toISOString().slice(0, 7); const bm = (byMonth[k] ||= { in: 0, fee: 0 }); bm.in += (c.amount - (c.amount_refunded || 0)) / 100; bm.fee += (c.balance_transaction?.fee || 0) / 100;
   }
   // newest first: keep the first seen per email
   const seen = {}; for (const c of ch) { const e = String(c.billing_details?.email || c.receipt_email || "").toLowerCase(); if (e && !seen[e] && c.balance_transaction) seen[e] = (c.balance_transaction.fee || 0) / 100; }
-  return { net: (gross - refunded) / 100, gross: gross / 100, refunded: refunded / 100, fees: fees / 100, charges: n, lastFee: seen };
+  return { net: (gross - refunded) / 100, gross: gross / 100, refunded: refunded / 100, fees: fees / 100, charges: n, lastFee: seen, byMonth };
 }
 async function getClients() {
   const r = await ghl("/contacts/search", undefined, { locationId: LOCATION(), pageLimit: 100, filters: [{ field: "tags", operator: "eq", value: "client" }] });
@@ -157,5 +158,5 @@ export default async (req) => {
   for (const r of rows) if (r.usage && r.usage.amount >= 100) needs.push({ kind: "usage", text: (r.business || r.name) + ": $" + r.usage.amount.toFixed(2) + " spent in GHL this month. Check the AI limit ($" + AI_LIMIT + ")." });
   const dates = upcomingDates(today, book.done, 14);
   const allDates = upcomingDates(today, book.done, 400).slice(0, 14);
-  return json({ today, ym, clients: clients.error ? clients : rows, subs: subs.error ? subs : undefined, stripe: yr.error ? yr : { net: yr.net, fees: yr.fees, charges: yr.charges }, sales, meetings, usage: usage.error ? usage : usage.off ? { off: true } : { ok: true, accounts: locs.map((l) => ({ id: l.locationId, name: l.locationName, amount: usageNow(l, ym).amount, last: usageNow(l, ym).count })) }, needs, dates, allDates, money, usageByMonth: usage.error || usage.off ? {} : usageByMonth, book: { costs: [...book.costs].sort((a, b) => b.date.localeCompare(a.date)), billList: book.bills, billCharges: bills, income: book.income, pays: book.pays, pct: book.pct, done: book.done, ghlMap: book.ghlMap }, cats: CATS, aiLimit: AI_LIMIT });
+  return json({ today, ym, clients: clients.error ? clients : rows, subs: subs.error ? subs : undefined, stripe: yr.error ? yr : { net: yr.net, fees: yr.fees, charges: yr.charges, byMonth: Object.fromEntries(Object.entries(yr.byMonth || {}).map(([k, v]) => [k, { in: Math.round(v.in * 100) / 100, fee: Math.round(v.fee * 100) / 100 }])) }, sales, meetings, usage: usage.error ? usage : usage.off ? { off: true } : { ok: true, accounts: locs.map((l) => ({ id: l.locationId, name: l.locationName, amount: usageNow(l, ym).amount, last: usageNow(l, ym).count })) }, needs, dates, allDates, money, usageByMonth: usage.error || usage.off ? {} : usageByMonth, book: { costs: [...book.costs].sort((a, b) => b.date.localeCompare(a.date)), billList: book.bills, billCharges: bills, income: book.income, pays: book.pays, pct: book.pct, done: book.done, ghlMap: book.ghlMap }, cats: CATS, aiLimit: AI_LIMIT });
 };

@@ -76,7 +76,7 @@ svg.i.s{width:16px;height:16px}
 .kpi-line{font:700 1.8rem var(--sans);color:var(--ink)}.row .av{width:40px;height:40px;font-size:16px;border-radius:12px}
 .empty{display:flex;align-items:center;gap:12px;color:var(--ink3);padding:10px 0}
 .empty .ic{background:var(--goodbg);color:var(--good)}
-.spent{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--tealfill);border-radius:12px;padding:14px 18px;margin:0 0 14px}.spent .lab{font-weight:600;color:var(--ink);font-size:18px}.spent b{font:700 1.8rem var(--sans);color:var(--ink)}.spent .how{color:var(--ink3);font-size:15px}
+.mnav{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.mnav b{font-size:20px;color:var(--ink);min-width:170px;text-align:center}.spent{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--tealfill);border-radius:12px;padding:14px 18px;margin:0 0 14px}.spent .lab{font-weight:600;color:var(--ink);font-size:18px}.spent b{font:700 1.8rem var(--sans);color:var(--ink)}.spent .how{color:var(--ink3);font-size:15px}
 .total.top{border-top:0;margin:6px 0 10px;padding:12px 14px;background:var(--panel2);border-radius:12px;font-size:18px}
 .total{display:flex;justify-content:space-between;border-top:1px solid var(--line2);margin-top:6px;padding-top:12px;color:var(--ink);font-weight:600}
 
@@ -319,11 +319,23 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     var p=$("#p-money");p.innerHTML="";var m=D.money;
     add(p,header("Finances, "+m.year,"Finances","Tracking only, not tax advice. Show your tax person before you rely on it."));
     if(D.stripe.error)add(p,errCard(D.stripe));
-    var cmo=D.today.slice(0,7),spOne=0,spBills=0;D.book.costs.forEach(function(x){if(String(x.date).slice(0,7)===cmo&&x.cat!=="wallet")spOne+=Number(x.amount)});var spHL=Number((D.usageByMonth||{})[cmo]||0);spOne+=spHL;D.book.billCharges.forEach(function(x){if(String(x.date).slice(0,7)===cmo)spBills+=Number(x.amount)});
-    var sp=el("div","spent");add(sp,el("span","lab","Spent in "+new Date(cmo+"-15T12:00:00").toLocaleDateString(undefined,{month:"long"})),el("b","",usd(spOne+spBills)),el("span","how","= one-time costs and HighLevel usage "+usd(spOne)+" + monthly bills that have hit their due date "+usd(spBills)));p.appendChild(sp);
+    var tm=D.today.slice(0,7),cmo=costMonth||tm,mname=new Date(cmo+"-15T12:00:00").toLocaleDateString(undefined,{month:"long",year:"numeric"});
+    var sm=(D.stripe&&D.stripe.byMonth&&D.stripe.byMonth[cmo])||{in:0,fee:0},inM=Number(sm.in)+0,oneM=0,billM=0,hlM=Number((D.usageByMonth||{})[cmo]||0);
+    D.book.income.forEach(function(x){if(String(x.date).slice(0,7)===cmo)inM+=Number(x.amount)});
+    D.book.costs.forEach(function(x){if(String(x.date).slice(0,7)===cmo&&x.cat!=="wallet")oneM+=Number(x.amount)});
+    D.book.billCharges.forEach(function(x){if(String(x.date).slice(0,7)===cmo)billM+=Number(x.amount)});
+    var outM=oneM+billM+hlM+Number(sm.fee),profM=inM-outM,setM=Math.max(0,profM*m.pct/100);
+    var navT=el("div","mnav"),pvT=btn("◀","sm"),nxT=btn("▶","sm"),mlT=el("b","",mname);
+    pvT.setAttribute("aria-label","Previous month");nxT.setAttribute("aria-label","Next month");
+    function shiftT(n){var d=new Date(cmo+"-15T12:00:00");d.setMonth(d.getMonth()+n);costMonth=d.toISOString().slice(0,7);money()}
+    pvT.addEventListener("click",function(){shiftT(-1)});nxT.addEventListener("click",function(){shiftT(1)});add(navT,pvT,mlT,nxT);p.appendChild(navT);
     var g=el("div","kpis");
-    add(g,kpi("Money in",usd(m.moneyIn),"Stripe "+usd(m.stripeIn)+(m.otherIn?" + other "+usd(m.otherIn):"")),kpi("Write-offs",usd(m.writeOffs),"costs "+usd(m.logged+m.bills)+(m.usage?" (incl. HighLevel usage "+usd(m.usage)+")":"")+" + Stripe fees "+usd(m.fees)),kpi("Profit",usd(m.profit),"money in minus write-offs",m.profit<0?"warn":""),kpi("Set aside",usd(m.stillToSave),m.pct+"% = "+usd(m.setAside)+", paid "+usd(m.paid)));
+    add(g,kpi("Money in",usd(inM),"Customer payments (Stripe, automatic)"+(inM-Number(sm.in)>0?" + other money you added":"")),
+      kpi("Money out",usd(outM),"Bills "+usd(billM)+" · HighLevel usage "+usd(hlM)+" · costs you added "+usd(oneM)+" · card fees "+usd(sm.fee)),
+      kpi("Profit",usd(profM),"money in minus money out",profM<0?"warn":""),
+      kpi("Set aside for taxes",usd(setM),m.pct+"% of this month's profit. Don't spend this."));
     p.appendChild(g);
+    var yl=el("p","note");yl.textContent="All of "+m.year+" so far: money in "+usd(m.moneyIn)+", money out "+usd(m.writeOffs)+", profit "+usd(m.profit)+", set aside "+usd(m.setAside)+" (you have paid "+usd(m.paid)+" in taxes, so "+usd(m.stillToSave)+" is still to save).";p.appendChild(yl);
     var mz=el("div","mas");
 
     /* recurring */
@@ -352,13 +364,53 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     Object.keys(D.cats).forEach(function(k){ca.appendChild(new Option(D.cats[k],k))});
     var mi=field("Miles (optional)","number"),rcl=field("Receipt link (optional)"),sv=btn("Save cost","p");add(f,dt,wh,am,ca,mi,rcl,sv);d2.appendChild(f);c.appendChild(d2);
     sv.addEventListener("click",function(){save({action:"addCost",date:dt.value,what:wh.value,amount:am.value,cat:ca.value,miles:mi.value,receipt:rcl.value},sv,"Check the date, what it was and the amount.")});
+    /* statement upload: read in the browser, only the ticked rows are saved */
+    var up=el("div");up.style.marginTop="8px";var fi=el("input");fi.type="file";fi.accept=".csv,text/csv";fi.style.display="none";fi.setAttribute("aria-label","Statement CSV file");
+    var ub=btn("Upload a bank or card statement (CSV)","","card"),pv=el("div");
+    ub.addEventListener("click",function(){fi.click()});add(up,ub,fi,el("p","note","Download the month from your bank or card site as CSV, then pick it here. Nothing is saved until you tap Add. Untick anything personal."),pv);
+    function pad2(x){x=String(x);return x.length<2?"0"+x:x}
+    function pDate(t){t=String(t).trim();var q=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);if(q)return q[1]+"-"+pad2(q[2])+"-"+pad2(q[3]);q=t.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);if(q)return (q[3].length===2?"20"+q[3]:q[3])+"-"+pad2(q[1])+"-"+pad2(q[2]);return ""}
+    function pNum(t){t=String(t||"").trim();if(!t)return null;var ng=/^\(.*\)$/.test(t)||t.indexOf("-")>-1,n=parseFloat(t.replace(/[^0-9.]/g,""));return isNaN(n)?null:(ng?-n:n)}
+    function parseCSV(t){var rows=[],r=[],f="",q=false,i,ch;function end(){r.push(f);f="";if(r.some(function(x){return x.trim()}))rows.push(r);r=[]}
+      for(i=0;i<t.length;i++){ch=t.charAt(i);if(q){if(ch==='"'){if(t.charAt(i+1)==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===","){r.push(f);f=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t.charAt(i+1)==="\n")i++;end()}else f+=ch}
+      if(f||r.length)end();return rows}
+    function readStmt(rows){
+      var hi=-1;rows.forEach(function(r,i){if(hi<0&&r.some(function(x){return /date/i.test(x)})&&r.length>2)hi=i});
+      var H=hi>=0?rows[hi].map(function(x){return x.trim()}):[],data=rows.slice(hi+1),dc=0,nc=1,ac=-1,db=-1,cr=-1;
+      if(hi>=0){var fd=-1;H.forEach(function(h,i){if(/date/i.test(h)&&(fd<0||/^trans/i.test(h)))fd=i;
+        if(/desc|memo|payee|merchant|name|detail/i.test(h))nc=i;if(/^amount|^amt/i.test(h))ac=i;if(/debit|withdraw/i.test(h))db=i;if(/credit|deposit/i.test(h))cr=i});
+        if(fd>=0)dc=fd;if(ac<0&&db<0)ac=H.length-1}
+      else{ac=rows[0].length-1}
+      var out=[],neg=0,pos=0;
+      data.forEach(function(r){var d=pDate(r[dc]||"");if(!d)return;var w=String(r[nc]||"").replace(/\s+/g," ").trim(),a=null,o=true;
+        if(db>=0||cr>=0){var x=db>=0?pNum(r[db]):null,y=cr>=0?pNum(r[cr]):null;if(x&&Math.abs(x)>0)a=Math.abs(x);else if(y)return}
+        else{a=pNum(r[ac]);if(a==null||a===0)return;if(a<0)neg++;else pos++}
+        out.push({date:d,what:w||"Statement item",raw:a,fromCols:db>=0||cr>=0})});
+      return {rows:out,negOut:neg>=pos}}
+    function showStmt(res,flip){pv.innerHTML="";if(!res.rows.length){add(pv,el("p","note","I couldn't find any rows with a date and an amount. Make sure it's the CSV download."));return}
+      var neg=flip==null?res.negOut:flip,list=[];
+      res.rows.forEach(function(x){var amtv=x.fromCols?x.raw:(neg?(x.raw<0?-x.raw:null):(x.raw>0?x.raw:null));if(amtv==null)return;
+        var why="",on=true,mo=x.date.slice(0,7);
+        if(/highlevel|gohighlevel|leadconnector|\bghl\b/i.test(x.what)){on=false;why="HighLevel (counted from usage and your monthly bills)"}
+        else if(/transfer|autopay|payment thank|credit card payment|e-?payment|online payment|zelle|venmo/i.test(x.what)){on=false;why="Looks like a transfer or payment, not a cost"}
+        if(on&&D.book.costs.some(function(c){return c.date===x.date&&Math.abs(Number(c.amount)-amtv)<0.005})){on=false;why="Already in your costs"}
+        if(on&&D.book.billCharges.some(function(c){return String(c.date).slice(0,7)===mo&&Math.abs(Number(c.amount)-amtv)<0.005})){on=false;why="Already a monthly bill"}
+        list.push({date:x.date,what:x.what,amount:Math.round(amtv*100)/100,on:on,why:why})});
+      if(!list.length){add(pv,el("p","note","No money-out rows found. Try flipping the sign below."))}
+      var sg=el("select");sg.setAttribute("aria-label","How charges show");sg.appendChild(new Option("Charges show as negative numbers","n"));sg.appendChild(new Option("Charges show as positive numbers","p"));sg.value=neg?"n":"p";
+      if(!res.rows[0].fromCols){sg.addEventListener("change",function(){showStmt(res,sg.value==="n")});pv.appendChild(sg)}
+      var cnt=el("div","total top"),cl=el("span"),cv=el("span");add(cnt,cl,cv);
+      var rowsEl=el("div"),boxes=[];
+      list.forEach(function(x){var r=el("label","row"),cb=el("input");cb.type="checkbox";cb.checked=x.on;cb.style.cssText="width:20px;height:20px;flex:none";cb.setAttribute("aria-label","Count "+x.what);boxes.push(cb);
+        var gr=el("div","grow");add(gr,el("div","tt",x.what),el("div","mm",fmtDate(x.date)+(x.why?" · "+x.why:"")));add(r,cb,gr,el("span","amt",usd(x.amount)));cb.addEventListener("change",sum);rowsEl.appendChild(r)});
+      function sum(){var n=0,t=0;boxes.forEach(function(b,i){if(b.checked){n++;t+=list[i].amount}});cl.textContent=n+" ticked to add";cv.textContent=usd(t);go.disabled=!n}
+      var go=btn("Add the ticked costs","p");go.addEventListener("click",function(){var rs=[];boxes.forEach(function(b,i){if(b.checked)rs.push({date:list[i].date,what:list[i].what,amount:list[i].amount})});if(!rs.length)return;costMonth=rs[0].date.slice(0,7);save({action:"addCosts",rows:rs},go,"That didn't save. Try again.")});
+      add(pv,cnt,rowsEl,go);sum()}
+    fi.addEventListener("change",function(){var f=fi.files&&fi.files[0];if(!f)return;if(f.size>2e6){toast("That file is too big. Pick one month.");return}
+      var rd=new FileReader();rd.onload=function(){try{showStmt(readStmt(parseCSV(String(rd.result||""))))}catch(e){pv.innerHTML="";add(pv,el("p","note","I couldn't read that file. Download it as CSV and try again."))}};rd.readAsText(f);fi.value=""});
+    c.appendChild(up);
     var cm=costMonth||D.today.slice(0,7),mc=D.book.costs.filter(function(x){return String(x.date).slice(0,7)===cm}).concat(D.book.billCharges.filter(function(x){return String(x.date).slice(0,7)===cm}).map(function(x){return {date:x.date,what:x.what,amount:x.amount,recurring:true}})).sort(function(a,b){return String(b.date).localeCompare(String(a.date))});var hlm=Number((D.usageByMonth||{})[cm]||0);if(hlm>0)mc.unshift({date:cm===D.today.slice(0,7)?D.today:cm+"-28",what:"HighLevel usage"+(cm===D.today.slice(0,7)?" so far":""),amount:hlm,usageRow:true});
-    var nav2=el("div","row");nav2.style.cssText="justify-content:space-between;flex-wrap:nowrap";
-    var pv=btn("◀","sm"),nx=btn("▶","sm"),ml=el("b","",new Date(cm+"-15T12:00:00").toLocaleDateString(undefined,{month:"long",year:"numeric"}));ml.style.cssText="color:var(--ink);font-size:17px";
-    pv.setAttribute("aria-label","Previous month");nx.setAttribute("aria-label","Next month");
-    function shift(n){var d=new Date(cm+"-15T12:00:00");d.setMonth(d.getMonth()+n);costMonth=d.toISOString().slice(0,7);money()}
-    pv.addEventListener("click",function(){shift(-1)});nx.addEventListener("click",function(){shift(1)});
-    add(nav2,pv,ml,nx);c.insertBefore(nav2,d2);
+    var ml=el("b","",mname);
     if(!mc.length)add(c,el("div","empty","No costs in "+ml.textContent+"."));
     var pt=0;mc.forEach(function(x){if(x.cat!=="wallet")pt+=Number(x.amount)});
     var more=el("details"),mh=el("summary");mh.appendChild(document.createTextNode("Show the "+mc.length+(mc.length===1?" item":" items")+" this month"));more.appendChild(mh);

@@ -141,6 +141,10 @@ export function applyAction(book, a) {
     case "done": { const k = text(a.key, 40); if (!k) throw new Error("bad"); if (a.on === false) delete b.done[k]; else b.done[k] = clean(a.date) || "yes"; break; }
     case "mapClient": { const c = text(a.client, 40), l = text(a.location, 40); if (!/^[A-Za-z0-9]{6,40}$/.test(c)) throw new Error("bad"); if (l) b.ghlMap[c] = l; else delete b.ghlMap[c]; break; }
     case "aiNow": { const l = text(a.location, 40); if (!/^[A-Za-z0-9]{6,40}$/.test(l)) throw new Error("bad"); if (a.amount === "" || a.amount == null) delete b.aiNow[l]; else b.aiNow[l] = { amount: amt(a.amount), at: clean(a.date) || "" }; break; }
+    case "addCosts": { // rows from a bank/card statement the person ticked: [{date,what,amount}], skips repeats
+      let n = 0; const seen = new Set(b.costs.map((c) => c.date + "|" + num(c.amount).toFixed(2) + "|" + clean(c.what).toLowerCase()));
+      for (const c of (a.rows || []).slice(0, 300)) { try { const row = { id: id(), date: date(c.date), what: text(c.what), amount: amt(c.amount), cat: "other", vendor: "", note: "From statement", receipt: "", miles: 0 }; if (!row.what) continue; const k = row.date + "|" + row.amount.toFixed(2) + "|" + row.what.toLowerCase(); if (seen.has(k)) continue; seen.add(k); b.costs.push(row); n++; } catch {} }
+      void n; break; }
     case "import": { // one-time copy of old Hub rows: { costs: [...], bills: [...], done: {...} }
       if (b.costs.length || b.bills.length) throw new Error("already has data");
       for (const c of a.costs || []) { try { b.costs.push({ id: id(), date: date(c.date), what: text(c.what), amount: amt(c.amount), cat: CATS[c.cat] ? c.cat : "other", vendor: text(c.vendor, 60), note: text(c.note, 300), receipt: /^https:\/\//.test(clean(c.receipt)) ? clean(c.receipt).slice(0, 300) : "", miles: 0 }); } catch {} }
