@@ -1,6 +1,7 @@
 // /api/owner: backs owner.html (Chris only). Header x-staff-key = Netlify env STAFF_KEY (same key as the staff page).
 //   GET            -> every section at once; a section that fails comes back as { error } so the rest still show
 //   POST {action}  -> save a cost, bill, tax payment, "done" tick, client-to-GHL-account pick (see lib/owner.mjs applyAction)
+// Env: STAFF_KEY, GHL_TOKEN, STRIPE_KEY, GHL_AGENCY_TOKEN (read-only wallet.readonly key from agency Private Integrations, for per-client usage).
 // Reads only: GHL (contacts, calendars, opportunities, wallet usage) and Stripe (subscriptions, charges). Nothing is sent or changed there.
 import { checkStaff, rowFor } from "../lib/staff.mjs";
 import { pageInfo } from "../lib/start-page.mjs";
