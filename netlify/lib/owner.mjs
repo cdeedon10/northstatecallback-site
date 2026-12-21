@@ -1,7 +1,7 @@
 // Owner page logic (Chris only). Pure functions, no network: /api/owner (netlify/functions/owner.mjs) feeds them.
 // Money here is TRACKING for Chris and his tax person. It is not tax advice.
 
-export const CATS = { soft: "Software and web", client: "Client costs", gear: "Equipment", ads: "Advertising", pro: "Legal and fees", phone: "Phone", car: "Car and miles", other: "Other" };
+export const CATS = { soft: "Software and web", client: "Client costs", gear: "Equipment", ads: "Advertising", pro: "Legal and fees", phone: "Phone", wallet: "HighLevel wallet top-up (not counted)", car: "Car and miles", other: "Other" };
 export const MILE_RATE = { 2026: 0.725 }; // IRS cents per business mile. Add each year when the IRS sets it.
 export const AI_LIMIT = 150; // GHL AI Suite monthly spending limit per account (AI only). Chris checked Dec 19.
 export const SALES_PIPELINE = "BGtIgOeRvvaexbYDF2lI";
@@ -66,13 +66,14 @@ export function billCharges(bills, today, year) {
 }
 
 // The 4 numbers on the Money tab for one year.
-export function yearMoney(book, stripe, today, year) {
+export function yearMoney(book, stripe, today, year, usageByMonth = {}) {
   const inc = (book.income || []).filter((i) => clean(i.date).startsWith(String(year))).reduce((s, i) => s + num(i.amount), 0);
   const costs = (book.costs || []).filter((c) => clean(c.date).startsWith(String(year)));
   const bills = billCharges(book.bills, today, year);
   const rate = MILE_RATE[year] || 0;
   const miles = costs.reduce((s, c) => s + num(c.miles), 0) * rate;
-  const logged = costs.reduce((s, c) => s + num(c.amount), 0);
+  const hl = Object.keys(usageByMonth || {}).filter((k) => k.startsWith(String(year))).reduce((s, k) => s + num(usageByMonth[k]), 0);
+  const logged = costs.filter((c) => c.cat !== "wallet").reduce((s, c) => s + num(c.amount), 0) + hl;
   const billTotal = bills.reduce((s, c) => s + c.amount, 0);
   const stripeIn = stripe && !stripe.error ? num(stripe.net) : 0;
   const fees = stripe && !stripe.error ? num(stripe.fees) : 0;
@@ -82,7 +83,7 @@ export function yearMoney(book, stripe, today, year) {
   const pct = Math.max(0, Math.min(60, num(book.pct) || 25));
   const paid = (book.pays || []).filter((p) => clean(p.date).startsWith(String(year))).reduce((s, p) => s + num(p.amt), 0);
   const gross = Math.max(0, profit * pct / 100);
-  return { year, moneyIn: r2(moneyIn), stripeIn: r2(stripeIn), otherIn: r2(inc), writeOffs: r2(writeOffs), logged: r2(logged), bills: r2(billTotal), miles: r2(miles), fees: r2(fees), profit: r2(profit), pct, setAside: r2(gross), paid: r2(paid), stillToSave: r2(Math.max(0, gross - paid)) };
+  return { year, moneyIn: r2(moneyIn), stripeIn: r2(stripeIn), usage: r2(hl), otherIn: r2(inc), writeOffs: r2(writeOffs), logged: r2(logged), bills: r2(billTotal), miles: r2(miles), fees: r2(fees), profit: r2(profit), pct, setAside: r2(gross), paid: r2(paid), stillToSave: r2(Math.max(0, gross - paid)) };
 }
 
 // Match a Stripe subscription row to a client by email (lowercase).

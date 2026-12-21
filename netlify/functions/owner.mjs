@@ -144,7 +144,9 @@ export default async (req) => {
   const share = ghlBill && paying.length ? Number(ghlBill.amount) / paying.length : 0;
   for (const r of paying) if (r.profit) { r.profit.ghlShare = Math.round(share * 100) / 100; r.profit.profit = Math.round((r.profit.profit - share) * 100) / 100; }
 
-  const money = yearMoney(book, yr, today, year);
+  const usageByMonth = {};
+  for (const l of locs) for (const k of Object.keys(l.months || {})) usageByMonth[k] = Math.round(((usageByMonth[k] || 0) + Number(l.months[k].amount || 0)) * 100) / 100;
+  const money = yearMoney(book, yr, today, year, usage.error || usage.off ? {} : usageByMonth);
   const bills = billCharges(book.bills, today, year);
   const needs = [];
   if (!subs.error) for (const s of subs) {
@@ -155,5 +157,5 @@ export default async (req) => {
   for (const r of rows) if (r.usage && r.usage.amount >= 100) needs.push({ kind: "usage", text: (r.business || r.name) + ": $" + r.usage.amount.toFixed(2) + " spent in GHL this month. Check the AI limit ($" + AI_LIMIT + ")." });
   const dates = upcomingDates(today, book.done, 14);
   const allDates = upcomingDates(today, book.done, 400).slice(0, 14);
-  return json({ today, ym, clients: clients.error ? clients : rows, subs: subs.error ? subs : undefined, stripe: yr.error ? yr : { net: yr.net, fees: yr.fees, charges: yr.charges }, sales, meetings, usage: usage.error ? usage : usage.off ? { off: true } : { ok: true, accounts: locs.map((l) => ({ id: l.locationId, name: l.locationName, amount: usageNow(l, ym).amount, last: usageNow(l, ym).count })) }, needs, dates, allDates, money, book: { costs: [...book.costs].sort((a, b) => b.date.localeCompare(a.date)), billList: book.bills, billCharges: bills, income: book.income, pays: book.pays, pct: book.pct, done: book.done, ghlMap: book.ghlMap }, cats: CATS, aiLimit: AI_LIMIT });
+  return json({ today, ym, clients: clients.error ? clients : rows, subs: subs.error ? subs : undefined, stripe: yr.error ? yr : { net: yr.net, fees: yr.fees, charges: yr.charges }, sales, meetings, usage: usage.error ? usage : usage.off ? { off: true } : { ok: true, accounts: locs.map((l) => ({ id: l.locationId, name: l.locationName, amount: usageNow(l, ym).amount, last: usageNow(l, ym).count })) }, needs, dates, allDates, money, usageByMonth: usage.error || usage.off ? {} : usageByMonth, book: { costs: [...book.costs].sort((a, b) => b.date.localeCompare(a.date)), billList: book.bills, billCharges: bills, income: book.income, pays: book.pays, pct: book.pct, done: book.done, ghlMap: book.ghlMap }, cats: CATS, aiLimit: AI_LIMIT });
 };
