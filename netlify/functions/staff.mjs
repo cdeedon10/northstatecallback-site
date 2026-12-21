@@ -62,6 +62,6 @@ export default async (req) => {
       await ghl("/contacts/" + c + "/tags", { tags: [tag] }, b.done === false ? "DELETE" : "POST");
       return json({ ok: true });
     }
-  } catch (e) { console.log("staff: " + e.message); return json({ error: "try again" }, 502); }
+  } catch (e) { console.log("staff: " + e.message); return json({ error: "try again", detail: String(e.message).slice(0, 300) }, 502); }
   return json({ error: "bad" }, 405);
 };
