@@ -76,6 +76,7 @@ svg.i.s{width:16px;height:16px}
 .kpi-line{font:700 1.8rem var(--sans);color:var(--ink)}.row .av{width:40px;height:40px;font-size:16px;border-radius:12px}
 .empty{display:flex;align-items:center;gap:12px;color:var(--ink3);padding:10px 0}
 .empty .ic{background:var(--goodbg);color:var(--good)}
+.total.top{border-top:0;margin:6px 0 10px;padding:12px 14px;background:var(--panel2);border-radius:12px;font-size:18px}
 .total{display:flex;justify-content:space-between;border-top:1px solid var(--line2);margin-top:6px;padding-top:12px;color:var(--ink);font-weight:600}
 
 /* buttons, forms */
@@ -334,7 +335,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
       var ed=btn("Edit","sm");ed.addEventListener("click",function(){box.classList.toggle("hide")});
       var st=btn(b.to?"Remove":"Stop today","sm g");tap2(st,function(){save(b.to?{action:"delBill",id:b.id}:{action:"stopBill",id:b.id,to:D.today})},b.to?"Remove":"Stop today");
       add(r,ed,st,box);rc.appendChild(r)});
-    var t=el("div","total");add(t,el("span","","Total each month"),el("span","",usd(mt)));rc.appendChild(t);
+    var t=el("div","total top");add(t,el("span","","Total each month"),el("span","",usd(mt)));rc.insertBefore(t,rc.children[2]||null);
     var d1=el("details");add(d1,add(el("summary"),document.createTextNode("+ Add a recurring cost")));
     var bf=el("div","form"),bw=field("Name (like Netlify)"),ba=field("$ a month","number"),bd=field("Starts","date",D.today),bs=btn("Add","p");add(bf,bw,ba,bd,bs);d1.appendChild(bf);
     bs.addEventListener("click",function(){save({action:"addBill",what:bw.value,amount:ba.value,from:bd.value},bs,"Check the name, amount and date.")});
@@ -363,7 +364,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
       if(x.receipt&&/^https:/.test(x.receipt))r.appendChild(link("Receipt",x.receipt,"sm","out"));
       var d=btn("Remove","sm g");tap2(d,function(){save({action:"delCost",id:x.id})},"Remove");r.appendChild(d);(ix<6?c:more).appendChild(r)});
     if(mc.length>6)c.appendChild(more);
-    var t3=el("div","total");add(t3,el("span","","Costs in "+ml.textContent),el("span","",usd(pt)));c.appendChild(t3);
+    var t3=el("div","total top");add(t3,el("span","","Costs in "+ml.textContent),el("span","",usd(pt)));c.insertBefore(t3,d2);
     var bm=0;D.book.billCharges.forEach(function(x){if(String(x.date).slice(0,7)===cm)bm+=Number(x.amount)});
     if(cm===D.today.slice(0,7)&&D.usage&&D.usage.ok){var ur=D.usage.accounts.filter(function(a){return a.amount>0}),ut=0;
       if(ur.length){ur.forEach(function(a){ut+=a.amount});
