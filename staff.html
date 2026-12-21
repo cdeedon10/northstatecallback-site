@@ -39,6 +39,7 @@ a.back{color:#60a5fa;cursor:pointer;text-decoration:underline;background:none;bo
 <div class="wrap">
   <div id="off" class="hide"><h1>Not available</h1><p class="lead">This page needs the staff link.</p></div>
   <div id="list" class="hide">
+    <p class="small"><a href="/owner" style="color:#60a5fa">← Owner page</a></p>
     <h1>Client progress</h1>
     <p class="lead">Tap a client to see what's done, what's missing, and to finish it with them.</p>
     <div id="clients"></div>
@@ -62,7 +63,7 @@ a.back{color:#60a5fa;cursor:pointer;text-decoration:underline;background:none;bo
 (function(){
   var NAMES = { google: "Google manager invite", domain: "Web address access", app: "Password + app", idcheck: "ID check", line: "Saved our number", photos: "Job photos", stripe: "Stripe" };
   var $ = function(s){ return document.querySelector(s); };
-  var key = (location.hash.match(/k=([^&]+)/) || [])[1] || ""; try { if (key) sessionStorage.setItem("ard-staff", key); else key = sessionStorage.getItem("ard-staff") || ""; } catch(e){}
+  var key = (location.hash.match(/k=([^&]+)/) || [])[1] || ""; try { if (key) sessionStorage.setItem("ard-staff", key); else key = sessionStorage.getItem("ard-staff") || localStorage.getItem("ard-owner") || ""; } catch(e){}
   if (location.hash) history.replaceState(null, "", location.pathname);
   var cur = "";
   function view(id){ ["off","list","detail","loading"].forEach(function(x){ $("#"+x).classList.toggle("hide", x !== id); }); }
@@ -131,7 +132,8 @@ a.back{color:#60a5fa;cursor:pointer;text-decoration:underline;background:none;bo
   }
   $("#back").addEventListener("click", loadList);
   $("#d-copy").addEventListener("click", function(){ var b = this, l = b.dataset.link; (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy their link"; }, 1500); }).catch(function(){ prompt("Copy this:", l); }); });
-  if (!key) view("off"); else loadList();
+  var want = (location.search.match(/[?&]c=([A-Za-z0-9]+)/) || [])[1];
+  if (!key) view("off"); else if (want) openClient(want); else loadList();
 })();
 </script>
 </body>

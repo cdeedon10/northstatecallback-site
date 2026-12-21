@@ -5,6 +5,7 @@
 // A sample keeps only {slug, placeId, name, town, trade, at} (name/town for the list).
 import { store, take, google, findPlaceId, toShop, slugify, placesKey, LIMITS } from "../lib/mockup-google.mjs";
 import { TRADE_KEYS } from "../lib/mockup-trades.mjs";
+import { checkStaff } from "../lib/staff.mjs";
 
 export const config = { path: "/api/mockup-build" };
 const json = (o, s = 200) => Response.json(o, { status: s, headers: { "cache-control": "no-store" } });
@@ -15,9 +16,10 @@ function same(a, b) { const x = String(a || ""), y = String(b || ""); if (x.leng
 export default async (req) => {
   if (req.method !== "POST") return json({ error: "Use POST" }, 405);
   const pass = process.env.MOCKUP_KEY || "";
+  // The owner page signs in with the staff key, so one key opens both pages.
   let b; try { b = await req.json(); } catch { b = {}; }
-  if (!pass) return json({ error: "The builder isn't turned on yet (no password set)." }, 503);
-  if (!same(b.key, pass)) { await new Promise((r) => setTimeout(r, 800)); return json({ error: "Wrong password." }, 401); }
+  if (!pass && !process.env.STAFF_KEY) return json({ error: "The builder isn't turned on yet (no password set)." }, 503);
+  if (!(pass && same(b.key, pass)) && !checkStaff(b.key)) { await new Promise((r) => setTimeout(r, 800)); return json({ error: "Wrong password." }, 401); }
   let st; try { st = await store(); } catch { return json({ error: "Storage isn't available. Try again." }, 503); }
 
   if (b.list) {

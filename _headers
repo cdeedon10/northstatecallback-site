@@ -3,3 +3,7 @@
 
 /builder*
   X-Robots-Tag: noindex, nofollow
+
+/owner*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
