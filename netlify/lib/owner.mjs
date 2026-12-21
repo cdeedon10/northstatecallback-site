@@ -133,6 +133,7 @@ export function applyAction(book, a) {
     case "delPay": b.pays = b.pays.filter((c) => c.id !== a.id); break;
     case "addBill": b.bills.push({ id: id(), what: text(a.what), amount: amt(a.amount), from: date(a.from), cat: CATS[a.cat] ? a.cat : "soft" }); if (!b.bills.at(-1).what) throw new Error("bad what"); break;
     case "stopBill": { const x = b.bills.find((c) => c.id === a.id); if (x) x.to = date(a.to); break; }
+    case "editBill": { const x = b.bills.find((c) => c.id === a.id); if (!x) throw new Error("bad"); const w = text(a.what); if (!w) throw new Error("bad what"); x.what = w; x.amount = amt(a.amount); x.from = date(a.from); if (a.to) x.to = date(a.to); else delete x.to; break; }
     case "delBill": b.bills = b.bills.filter((c) => c.id !== a.id); break;
     case "setPct": { const n = Number(a.pct); if (!(n >= 0 && n <= 60)) throw new Error("bad pct"); b.pct = n; break; }
     case "done": { const k = text(a.key, 40); if (!k) throw new Error("bad"); if (a.on === false) delete b.done[k]; else b.done[k] = clean(a.date) || "yes"; break; }

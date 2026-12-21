@@ -72,6 +72,7 @@ a{color:#60a5fa}
   var TABS=[["today","Today"],["clients","Clients"],["sales","Sales"],["sites","Websites"],["money","Money"],["links","Links"]];
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)p.appendChild(arguments[i]);return p}
+  function ph(p){var d=String(p||"").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");return d.length===10?"("+d.slice(0,3)+") "+d.slice(3,6)+"-"+d.slice(6):p}
   function usd(n,d){n=Number(n)||0;return (n<0?"-":"")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})}
   function api(opt){opt=opt||{};opt.headers=Object.assign({"x-staff-key":key},opt.headers||{});return fetch("/api/owner",opt).then(function(r){if(!r.ok)throw r.status;return r.json()})}
   function post(o){return api({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)})}
@@ -111,49 +112,58 @@ a{color:#60a5fa}
   }
 
   /* CLIENTS */
+  function isPaying(c){return c.sub&&["active","trialing","past_due"].indexOf(c.sub.status)>-1}
+  function clientCard(c){
+    var card=el("div","card"),top=el("div","top");
+    add(top,el("h2","",c.business||c.name),el("span","pill "+(c.sub?(c.sub.status==="active"&&!c.sub.cancelling?"g":"r"):"w"),c.sub?(c.sub.cancelling?"cancelling":c.sub.status==="active"?"paying":c.sub.status):"not paid yet"));
+    card.appendChild(top);
+    var info=el("div","small");
+    add(info,el("div","","Plan: "+c.plan+(c.sub?" · "+usd(c.sub.price,0)+" a "+(c.sub.interval==="year"?"month (billed yearly)":"month"):"")));
+    add(info,el("div","","Owner: "+c.name+(c.added?" · signed up "+fmtDate(c.added.slice(0,10)):"")));
+    if(c.sub&&c.sub.next)add(info,el("div","","Next charge: "+fmtDate(new Date(c.sub.next*1000).toISOString().slice(0,10))));
+    card.appendChild(info);
+    var row=el("div","row");
+    if(c.phone)add(row,link("Call "+ph(c.phone),"tel:"+c.phone));
+    if(c.phone)add(row,link("Text","sms:"+c.phone));
+    if(c.email)add(row,link(c.email,"mailto:"+c.email));
+    if(row.children.length)card.appendChild(row);
+    var d=el("div","dots");c.steps.forEach(function(s){d.appendChild(el("i",s.done?"d":s.locked?"l":""))});card.appendChild(d);
+    var left=c.steps.filter(function(s){return !s.done&&!s.locked}).length;
+    add(card,el("div","small "+(left?"no":"ok"),left?left+" setup steps still open":"Setup steps all done"));
+    if(c.usage){var pct=Math.min(100,c.usage.amount/D.aiLimit*100),box=el("div");box.style.margin="8px 0";
+      add(box,el("div","small","HighLevel money spent this month: "+usd(c.usage.amount)+" · bar line "+usd(D.aiLimit,0)+" (the AI-only limit)"));
+      var bar=el("div","bar"),i=el("i",pct>=90?"r":pct>=70?"w":"");i.style.width=Math.max(2,pct)+"%";bar.appendChild(i);box.appendChild(bar);card.appendChild(box)}
+    else if(D.usage&&D.usage.ok)add(card,el("div","small no","No HighLevel account matched yet. Pick it below."));
+    if(c.profit){var pr=c.profit;add(card,el("div","small","Profit this month: "+usd(pr.profit)+" = price "+usd(pr.price)+" − Stripe "+usd(pr.stripeFee)+" − HighLevel usage "+(pr.usage==null?"(not measured)":usd(pr.usage))+" − share of plan "+usd(pr.ghlShare)))}
+    if(D.usage&&D.usage.ok){var sel=el("select");sel.appendChild(new Option("HighLevel account: pick",""));D.usage.accounts.forEach(function(a){var o=new Option(a.name+" ("+usd(a.amount)+")",a.id);if(c.loc&&c.loc.id===a.id)o.selected=true;sel.appendChild(o)});
+      sel.addEventListener("change",function(){post({action:"mapClient",client:c.id,location:sel.value}).then(refresh)});card.appendChild(sel)}
+    var r2=el("div","row");var b=el("button","btn sm","Open setup");b.addEventListener("click",function(){location.href="/staff.html?c="+encodeURIComponent(c.id)});r2.appendChild(b);card.appendChild(r2);
+    return card;
+  }
   function clients(){
     var p=$("#p-clients");p.innerHTML="";
-    add(p,el("h1","","Clients"),el("p","lead","Money numbers come from Stripe and HighLevel. Open setup to finish a client with them."));
+    add(p,el("h1","","Clients"));
     if(D.clients.error){p.appendChild(errBox(D.clients));return}
-    if(!D.clients.length)add(p,el("div","card small","No clients yet. They show up here by themselves after they pay."));
-    D.clients.forEach(function(c){
-      var card=el("div","card"),top=el("div","top");
-      add(top,el("h2","",c.business||c.name),el("span","pill "+(c.sub?(c.sub.status==="active"?"g":"r"):"w"),c.sub?(c.sub.cancelling?"cancelling":c.sub.status):"no Stripe plan found"));
-      add(card,top,el("div","small",c.name+" · "+c.plan+" plan"+(c.sub?" · "+usd(c.sub.price,0)+"/mo"+(c.sub.next?" · next charge "+fmtDate(new Date(c.sub.next*1000).toISOString().slice(0,10)):""):"")));
-      var d=el("div","dots");c.steps.forEach(function(s){d.appendChild(el("i",s.done?"d":s.locked?"l":""))});card.appendChild(d);
-      var left=c.steps.filter(function(s){return !s.done&&!s.locked}).length;
-      add(card,el("div","small "+(left?"no":"ok"),left?left+" setup steps still open":"Setup steps all done"));
-      var u=el("div","row");
-      if(c.usage){var pct=Math.min(100,c.usage.amount/D.aiLimit*100);
-        var box=el("div","t");box.style.flex="1 1 100%";
-        add(box,el("div","small","HighLevel money spent this month: "+usd(c.usage.amount)+" · line at "+usd(D.aiLimit,0)+" (the AI-only limit)"));
-        var bar=el("div","bar"),i=el("i",pct>=90?"r":pct>=70?"w":"");i.style.width=Math.max(2,pct)+"%";bar.appendChild(i);box.appendChild(bar);
-        if(c.aiNow)add(box,el("div","small","AI spend you typed: "+usd(c.aiNow.amount)+(c.aiNow.at?" ("+c.aiNow.at+")":"")));
-        u.appendChild(box)}
-      else if(D.usage&&D.usage.ok)add(u,el("div","small no","No HighLevel account matched yet. Pick it below."));
-      else add(u,el("div","small no","HighLevel spend isn't connected yet."));
-      card.appendChild(u);
-      if(c.profit){var pr=c.profit;add(card,el("div","small","Profit this month: "+usd(pr.profit)+" = price "+usd(pr.price)+" − Stripe "+usd(pr.stripeFee)+" − HighLevel usage "+(pr.usage==null?"(not measured)":usd(pr.usage))+" − share of plan "+usd(pr.ghlShare)+(pr.usageIsReal?"":" · estimate, usage missing")))}
-      if(D.usage&&D.usage.ok){var sel=el("select");sel.appendChild(new Option("HighLevel account: pick",""));D.usage.accounts.forEach(function(a){var o=new Option(a.name+" ("+usd(a.amount)+")",a.id);if(c.loc&&c.loc.id===a.id)o.selected=true;sel.appendChild(o)});
-        sel.addEventListener("change",function(){post({action:"mapClient",client:c.id,location:sel.value}).then(refresh)});card.appendChild(sel)}
-      var row=el("div","row");var b=el("button","btn sm","Open setup");b.addEventListener("click",function(){location.href="/staff.html?c="+encodeURIComponent(c.id)});row.appendChild(b);
-      if(c.phone)row.appendChild(link("Call","tel:"+c.phone));if(c.phone)row.appendChild(link("Text","sms:"+c.phone));if(c.email)row.appendChild(link("Email","mailto:"+c.email));
-      card.appendChild(row);p.appendChild(card);
-    });
+    var paying=D.clients.filter(isPaying),other=D.clients.filter(function(c){return !isPaying(c)});
+    add(p,el("p","lead",paying.length+" paying "+(paying.length===1?"client":"clients")+". Paid by Stripe, so they show up here by themselves."));
+    if(!paying.length)add(p,el("div","card small","No paying clients yet."));
+    paying.forEach(function(c){p.appendChild(clientCard(c))});
+    if(other.length){var det=el("details");add(det,el("summary","","Signed up but not paying ("+other.length+")"));other.forEach(function(c){det.appendChild(clientCard(c))});p.appendChild(det)}
     var ud=el("div","card");add(ud,el("h2","","HighLevel spend, all accounts, this month"));
     if(!D.usage||D.usage.error)add(ud,el("p","small no",D.usage&&D.usage.error?"Couldn't read it: "+D.usage.error:""));
-    else if(D.usage.off)add(ud,el("p","small no","Not connected yet. I am adding the read-only key."));
-    else{D.usage.accounts.forEach(function(a){if(a.amount>0){var it=el("div","item");add(it,el("div","t",a.name),el("b","",usd(a.amount)));ud.appendChild(it)}});add(ud,el("p","small","Same numbers as HighLevel Billing > Usage. Texts, calls, phone numbers and AI calls. The $150 AI limit counts AI only: check it in AI Suite > Plans & Limits."),link("Open AI limits in HighLevel","https://app.ardeonsystems.com"))}
+    else if(D.usage.off)add(ud,el("p","small no","Not connected yet."));
+    else{D.usage.accounts.forEach(function(a){if(a.amount>0){var it=el("div","item");add(it,el("div","t",a.name),el("b","",usd(a.amount)));ud.appendChild(it)}});add(ud,el("p","small","Same numbers as HighLevel Billing > Usage. The $150 AI limit counts AI only: check it in AI Suite > Plans & Limits."),link("Open HighLevel","https://app.ardeonsystems.com"))}
     p.appendChild(ud);
   }
 
   /* SALES */
+  var SDESC={"To call":"Shops on the list you haven't called yet.","No answer":"Called, nobody picked up. Try again in 2 work days.","Call back":"Talked to them, or they asked for a call back.","Demo booked":"Booked a demo call with you.","Signed":"Paid and became a client.","Not interested":"Said no or bad fit. Never call again."};
   function sales(){
-    var p=$("#p-sales");p.innerHTML="";add(p,el("h1","","Sales"),el("p","lead","Your call board lives in HighLevel. These are the counts."));
+    var p=$("#p-sales");p.innerHTML="";add(p,el("h1","","Sales"),el("p","lead","This is your cold-call board, counted. It shows how many shops are at each step. You do the calling and the notes in HighLevel, not here."));
     if(D.sales.error){p.appendChild(errBox(D.sales))}
-    else{var g=el("div","grid");D.sales.stages.forEach(function(s){g.appendChild(num(s.name,String(s.n)))});p.appendChild(g)}
-    var r=el("div","row");r.appendChild(link("Open the Sales board","https://app.ardeonsystems.com/v2/location/jj9haAB2A5ORnpbfcrlv/opportunities/list","btn"));p.appendChild(r);
-    add(p,el("p","small","Rules: only contractors with a Google listing and no website. No cold texts. Calls 1:30 to 3:30 PM weekdays."));
+    else D.sales.stages.forEach(function(s){var it=el("div","card"),t=el("div","top");add(t,el("h2","",s.name),el("b","",String(s.n)));add(it,t,el("div","small",SDESC[s.name]||""));p.appendChild(it)});
+    var r=el("div","row");r.appendChild(link("Open the Sales board in HighLevel","https://app.ardeonsystems.com/v2/location/jj9haAB2A5ORnpbfcrlv/opportunities/list","btn"));p.appendChild(r);
+    add(p,el("p","small","Rules: contractors with a Google listing and no website. No cold texts. Calls 1:30 to 3:30 PM weekdays."));
   }
 
   /* WEBSITES */
@@ -168,28 +178,51 @@ a{color:#60a5fa}
     if(D.stripe.error)add(p,el("div","card bad","Stripe didn't load: "+D.stripe.error+". Money in is missing Stripe until this works."));
     var g=el("div","grid");add(g,num("Money in",usd(m.moneyIn),"Stripe "+usd(m.stripeIn)+(m.otherIn?" + other "+usd(m.otherIn):"")),num("Write-offs",usd(m.writeOffs),"your costs "+usd(m.logged+m.bills)+(m.miles?" + miles "+usd(m.miles):"")+" + Stripe fees "+usd(m.fees)),num("Profit",usd(m.profit)),num("Set aside",usd(m.stillToSave),m.pct+"% = "+usd(m.setAside)+", paid so far "+usd(m.paid)));p.appendChild(g);
 
-    var add1=el("details");add(add1,el("summary","","+ Add a cost"));
+    var rows=D.book.costs.concat(D.book.billCharges.map(function(b){return {date:b.date,what:b.what+" (monthly)",amount:b.amount}})).sort(function(a,b){return b.date.localeCompare(a.date)});
+
+    /* 1. Recurring costs (editable) */
+    var rc=el("div","card");add(rc,el("h2","","Recurring costs"),el("p","small","Charged every month. Tap Edit to change the name, amount or start date."));
+    var mt=0;D.book.billList.forEach(function(b){if(!b.to)mt+=Number(b.amount)});
+    D.book.billList.forEach(function(b){
+      var it=el("div","item"),t=el("div","t");add(t,el("b","",b.what),el("div","small",usd(b.amount)+" a month · from "+fmtDate(b.from)+(b.to?" · stopped "+fmtDate(b.to):"")));add(it,t);
+      var ed=el("button","btn ghost sm","Edit");var box=el("div","row hide");box.style.flex="1 1 100%";
+      var ew=field("Name","",b.what),ea=field("$ a month","number",String(b.amount)),ef=field("Starts","date",b.from),es=el("button","btn sm","Save");ea.step="0.01";ea.inputMode="decimal";
+      add(box,ew,ea,ef,es);
+      es.addEventListener("click",function(){es.disabled=true;post({action:"editBill",id:b.id,what:ew.value,amount:ea.value,from:ef.value,to:b.to||""}).then(refresh).catch(function(){es.disabled=false;es.textContent="Check the fields"})});
+      ed.addEventListener("click",function(){box.classList.toggle("hide")});
+      it.appendChild(ed);
+      var st=el("button","btn ghost sm",b.to?"Remove":"Stop today");st.addEventListener("click",function(){if(!st.dataset.s){st.dataset.s=1;st.textContent="Tap again";return}post(b.to?{action:"delBill",id:b.id}:{action:"stopBill",id:b.id,to:D.today}).then(refresh)});it.appendChild(st);
+      it.appendChild(box);rc.appendChild(it)});
+    if(!D.book.billList.length)add(rc,el("p","small","None yet."));
+    add(rc,el("div","small","Total each month: "+usd(mt)));
+    var bf=el("div","row"),bw=field("Name (like Netlify)"),ba=field("$ a month","number"),bd=field("Starts","date",D.today),bs=el("button","btn","Add recurring cost");ba.step="0.01";ba.inputMode="decimal";add(bf,bw,ba,bd,bs);rc.appendChild(bf);
+    bs.addEventListener("click",function(){post({action:"addBill",what:bw.value,amount:ba.value,from:bd.value}).then(refresh).catch(function(){bs.textContent="Check the fields"})});
+    add(rc,el("p","small","The HighLevel plan is split over paying clients in the profit numbers. My starting amounts are best guesses: check each one."));
+    p.appendChild(rc);
+
+    /* 2. Sub-account spend (live from HighLevel) */
+    var su=el("div","card");add(su,el("h2","","Sub-account spend (HighLevel, this month)"));
+    if(!D.usage||D.usage.error)add(su,el("p","small no","Couldn't read it: "+(D.usage&&D.usage.error||"")));
+    else if(D.usage.off)add(su,el("p","small no","Not connected yet."));
+    else{var tot=0;D.usage.accounts.forEach(function(a){tot+=a.amount;if(a.amount>0){var it=el("div","item");add(it,el("div","t",a.name),el("b","",usd(a.amount)));su.appendChild(it)}});add(su,el("div","small","All accounts: "+usd(tot)),el("p","small","Live from HighLevel (texts, calls, phone numbers, AI calls). This is shown for tracking. It is not added to your write-offs a second time: log each wallet top-up below instead."))}
+    p.appendChild(su);
+
+    /* 3. Business purchases (one-time) */
+    var c=el("div","card");add(c,el("h2","","Business purchases"),el("p","small","One-time costs: equipment, ads, filing fees, wallet top-ups, web addresses."));
+    var add1=el("details");add(add1,el("summary","","+ Add a purchase"));
     var f=el("div","row"),dt=field("Date","date",D.today),wh=field("What was it"),am=field("Amount $","number"),ca=el("select");
     Object.keys(D.cats).forEach(function(k){ca.appendChild(new Option(D.cats[k],k))});am.step="0.01";am.inputMode="decimal";
-    var mi=field("Miles (optional)","number"),rc=field("Receipt link (optional)"),sv=el("button","btn","Save cost");
-    add(f,dt,wh,am,ca,mi,rc,sv);add1.appendChild(f);p.appendChild(add1);
-    sv.addEventListener("click",function(){sv.disabled=true;post({action:"addCost",date:dt.value,what:wh.value,amount:am.value,cat:ca.value,miles:mi.value,receipt:rc.value}).then(refresh).catch(function(){sv.disabled=false;sv.textContent="Didn't save. Check date, what, amount."})});
-
-    var c=el("div","card");add(c,el("h2","","Your costs"));
-    var rows=D.book.costs.concat(D.book.billCharges.map(function(b){return {date:b.date,what:b.what+" (monthly bill)",amount:b.amount,bill:true}})).sort(function(a,b){return b.date.localeCompare(a.date)});
-    if(!rows.length)add(c,el("p","small","No costs yet."));
-    rows.slice(0,60).forEach(function(x){var it=el("div","item"),t=el("div","t");add(t,el("b","",x.what),el("div","small",fmtDate(x.date)+(x.cat&&D.cats[x.cat]?" · "+D.cats[x.cat]:"")+(x.vendor?" · "+x.vendor:"")));add(it,t,el("b","",usd(x.amount)));
+    var mi=field("Miles (optional)","number"),rcl=field("Receipt link (optional)"),sv=el("button","btn","Save purchase");
+    add(f,dt,wh,am,ca,mi,rcl,sv);add1.appendChild(f);c.appendChild(add1);
+    sv.addEventListener("click",function(){sv.disabled=true;post({action:"addCost",date:dt.value,what:wh.value,amount:am.value,cat:ca.value,miles:mi.value,receipt:rcl.value}).then(refresh).catch(function(){sv.disabled=false;sv.textContent="Didn't save. Check date, what, amount."})});
+    if(!D.book.costs.length)add(c,el("p","small","No purchases yet."));
+    var pt=0;D.book.costs.forEach(function(x){pt+=Number(x.amount)});
+    D.book.costs.slice(0,80).forEach(function(x){var it=el("div","item"),t=el("div","t");add(t,el("b","",x.what),el("div","small",fmtDate(x.date)+(x.cat&&D.cats[x.cat]?" · "+D.cats[x.cat]:"")+(x.vendor?" · "+x.vendor:"")));add(it,t,el("b","",usd(x.amount)));
       if(x.receipt&&/^https:/.test(x.receipt))it.appendChild(link("Receipt",x.receipt));
-      if(x.id){var d=el("button","btn ghost sm","Remove");d.addEventListener("click",function(){if(d.dataset.s){post({action:"delCost",id:x.id}).then(refresh)}else{d.dataset.s=1;d.textContent="Tap again"}});it.appendChild(d)}
+      var d=el("button","btn ghost sm","Remove");d.addEventListener("click",function(){if(d.dataset.s){post({action:"delCost",id:x.id}).then(refresh)}else{d.dataset.s=1;d.textContent="Tap again"}});it.appendChild(d);
       c.appendChild(it)});
+    add(c,el("div","small","Total purchases: "+usd(pt)));
     p.appendChild(c);
-
-    var bl=el("details");add(bl,el("summary","","Regular monthly bills"));
-    D.book.billList.forEach(function(b){var it=el("div","item");add(it,el("div","t",b.what+" · "+usd(b.amount)+"/mo from "+b.from+(b.to?" to "+b.to:"")));var s=el("button","btn ghost sm",b.to?"Remove":"Stop today");s.addEventListener("click",function(){post(b.to?{action:"delBill",id:b.id}:{action:"stopBill",id:b.id,to:D.today}).then(refresh)});it.appendChild(s);bl.appendChild(it)});
-    var bf=el("div","row"),bw=field("Bill name"),ba=field("$ a month","number"),bd=field("Starts","date",D.today),bs=el("button","btn","Add bill");add(bf,bw,ba,bd,bs);bl.appendChild(bf);
-    bs.addEventListener("click",function(){post({action:"addBill",what:bw.value,amount:ba.value,from:bd.value}).then(refresh).catch(function(){bs.textContent="Check the fields"})});
-    add(bl,el("p","small","The HighLevel plan bill is split over paying clients in the profit numbers. Starting amounts are my best guess: check each one."));
-    p.appendChild(bl);
 
     var tx=el("details");add(tx,el("summary","","Tax: due dates, payments, set-aside %"));
     var pf=el("div","row"),pc=field("Set aside %","number",String(D.book.pct));pc.step="1";var ps=el("button","btn sm ghost","Save %");add(pf,pc,ps);tx.appendChild(pf);
