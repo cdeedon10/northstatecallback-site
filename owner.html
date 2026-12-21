@@ -212,7 +212,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   function kpi(l,v,d,c){var k=el("div","kpi "+(c||""));add(k,el("div","l",l),el("span","v",v));if(d)add(k,el("div","d",d));return k}
   function errCard(x){var c=el("div","card");add(c,el("h2","","Couldn't load this part"),el("p","note",String(x.error)));return c}
 
-  var TABS=[["today","Today","home"],["clients","Clients","users"],["money","Money","money"],["sites","Websites","globe"],["links","Links","link"]];
+  var TABS=[["today","Today","home"],["clients","Clients","users"],["money","Finances","money"],["sites","Websites","globe"],["links","Links","link"]];
   function nav(){
     var n=$("#snav"),t=$("#tnav");n.innerHTML="";t.innerHTML="";
     var cnt=D.needs.length+D.dates.length;
@@ -306,7 +306,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   /* ---------- MONEY ---------- */
   function money(){
     var p=$("#p-money");p.innerHTML="";var m=D.money;
-    add(p,header("Money, "+m.year,"Money","Tracking only, not tax advice. Show your tax person before you rely on it."));
+    add(p,header("Finances, "+m.year,"Finances","Tracking only, not tax advice. Show your tax person before you rely on it."));
     if(D.stripe.error)add(p,errCard({error:"Stripe: "+D.stripe.error}));
     var g=el("div","kpis");
     add(g,kpi("Money in",usd(m.moneyIn),"Stripe "+usd(m.stripeIn)+(m.otherIn?" + other "+usd(m.otherIn):"")),kpi("Write-offs",usd(m.writeOffs),"costs "+usd(m.logged+m.bills)+" + Stripe fees "+usd(m.fees)),kpi("Profit",usd(m.profit),"money in minus write-offs",m.profit<0?"warn":""),kpi("Set aside",usd(m.stillToSave),m.pct+"% = "+usd(m.setAside)+", paid "+usd(m.paid)));
