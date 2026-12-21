@@ -76,6 +76,7 @@ svg.i.s{width:16px;height:16px}
 .kpi-line{font:700 1.8rem var(--sans);color:var(--ink)}.row .av{width:40px;height:40px;font-size:16px;border-radius:12px}
 .empty{display:flex;align-items:center;gap:12px;color:var(--ink3);padding:10px 0}
 .empty .ic{background:var(--goodbg);color:var(--good)}
+.spent{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--tealfill);border-radius:12px;padding:14px 18px;margin:0 0 14px}.spent .lab{font-weight:600;color:var(--ink);font-size:18px}.spent b{font:700 1.8rem var(--sans);color:var(--ink)}.spent .how{color:var(--ink3);font-size:15px}
 .total.top{border-top:0;margin:6px 0 10px;padding:12px 14px;background:var(--panel2);border-radius:12px;font-size:18px}
 .total{display:flex;justify-content:space-between;border-top:1px solid var(--line2);margin-top:6px;padding-top:12px;color:var(--ink);font-weight:600}
 
@@ -318,6 +319,8 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     var p=$("#p-money");p.innerHTML="";var m=D.money;
     add(p,header("Finances, "+m.year,"Finances","Tracking only, not tax advice. Show your tax person before you rely on it."));
     if(D.stripe.error)add(p,errCard(D.stripe));
+    var cmo=D.today.slice(0,7),spOne=0,spBills=0;D.book.costs.forEach(function(x){if(String(x.date).slice(0,7)===cmo)spOne+=Number(x.amount)});D.book.billCharges.forEach(function(x){if(String(x.date).slice(0,7)===cmo)spBills+=Number(x.amount)});
+    var sp=el("div","spent");add(sp,el("span","lab","Spent in "+new Date(cmo+"-15T12:00:00").toLocaleDateString(undefined,{month:"long"})),el("b","",usd(spOne+spBills)),el("span","how","= one-time costs "+usd(spOne)+" + monthly bills charged so far "+usd(spBills)));p.appendChild(sp);
     var g=el("div","kpis");
     add(g,kpi("Money in",usd(m.moneyIn),"Stripe "+usd(m.stripeIn)+(m.otherIn?" + other "+usd(m.otherIn):"")),kpi("Write-offs",usd(m.writeOffs),"costs "+usd(m.logged+m.bills)+" + Stripe fees "+usd(m.fees)),kpi("Profit",usd(m.profit),"money in minus write-offs",m.profit<0?"warn":""),kpi("Set aside",usd(m.stillToSave),m.pct+"% = "+usd(m.setAside)+", paid "+usd(m.paid)));
     p.appendChild(g);
@@ -335,7 +338,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
       var ed=btn("Edit","sm");ed.addEventListener("click",function(){box.classList.toggle("hide")});
       var st=btn(b.to?"Remove":"Stop today","sm g");tap2(st,function(){save(b.to?{action:"delBill",id:b.id}:{action:"stopBill",id:b.id,to:D.today})},b.to?"Remove":"Stop today");
       add(r,ed,st,box);rc.appendChild(r)});
-    var t=el("div","total top");add(t,el("span","","Total each month"),el("span","",usd(mt)));rc.insertBefore(t,rc.children[2]||null);
+    var t=el("div","total top");add(t,el("span","","Monthly bills (every month)"),el("span","",usd(mt)));rc.insertBefore(t,rc.children[2]||null);
     var d1=el("details");add(d1,add(el("summary"),document.createTextNode("+ Add a recurring cost")));
     var bf=el("div","form"),bw=field("Name (like Netlify)"),ba=field("$ a month","number"),bd=field("Starts","date",D.today),bs=btn("Add","p");add(bf,bw,ba,bd,bs);d1.appendChild(bf);
     bs.addEventListener("click",function(){save({action:"addBill",what:bw.value,amount:ba.value,from:bd.value},bs,"Check the name, amount and date.")});
@@ -364,8 +367,6 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
       if(x.receipt&&/^https:/.test(x.receipt))r.appendChild(link("Receipt",x.receipt,"sm","out"));
       var d=btn("Remove","sm g");tap2(d,function(){save({action:"delCost",id:x.id})},"Remove");r.appendChild(d);more.appendChild(r)});
     if(mc.length)c.appendChild(more);
-    var t3=el("div","total top");add(t3,el("span","","Costs in "+ml.textContent),el("span","",usd(pt)));c.insertBefore(t3,d2);
-    var bm=0;D.book.billCharges.forEach(function(x){if(String(x.date).slice(0,7)===cm)bm+=Number(x.amount)});
     if(cm===D.today.slice(0,7)&&D.usage&&D.usage.ok){var ur=D.usage.accounts.filter(function(a){return a.amount>0}),ut=0;
       if(ur.length){ur.forEach(function(a){ut+=a.amount});
         add(c,el("h3","grp","HighLevel usage this month (live)"));
@@ -374,7 +375,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
         ur.forEach(function(a){var r=el("div","row");add(r,add(el("div","grow"),el("div","tt",a.name)),el("span","amt",usd(a.amount)));dd.appendChild(r)});c.appendChild(dd);
         add(c,el("p","note","Shown for tracking only. It is not in your write-offs: log each wallet top-up as a cost above."))}}
     else if(cm===D.today.slice(0,7)&&D.usage&&D.usage.error)add(c,el("p","note","HighLevel usage couldn't load right now."));
-    if(bm){var t4=el("div","total");t4.style.cssText="border-top:0;margin-top:0;font-weight:500;color:var(--ink3)";add(t4,el("span","","Monthly bills that month"),el("span","",usd(bm)));c.appendChild(t4)}
+    var t3=el("div","total top");add(t3,el("span","","One-time costs in "+ml.textContent),el("span","",usd(pt)));c.insertBefore(t3,d2);
     two.appendChild(c);
 
     /* tax */
