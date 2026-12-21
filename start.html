@@ -61,6 +61,7 @@ ol.how li{margin:.4em 0}
 textarea{width:100%;min-height:90px;border-radius:10px;border:1px solid var(--line);background:#0b1328;color:var(--ink);font:inherit;padding:10px}
 label.chk{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:.95rem}
 .msg{margin-top:8px;font-size:.95rem}.msg.ok{color:#86efac}.msg.err{color:#fca5a5}
+#withbar{background:#3a3210;border-color:#facc15}
 .hide{display:none!important}
 .sum{list-style:none;padding:0;margin:10px 0}
 .sum li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -84,6 +85,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
 
   <div id="page" class="hide">
     <h1 id="hello"></h1>
+    <p class="wait hide" id="withbar" role="status"></p>
     <p class="lead">One step at a time. Each one takes a minute or two. Skip anything you're not sure about. We'll do it together on the call.</p>
     <div class="dots" id="dots"></div>
     <p class="msg err hide" id="saveerr" role="alert"></p>
@@ -260,7 +262,10 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     namecheap: { name: "Namecheap", url: "https://ap.www.namecheap.com/domains/list/", steps: ["Tap <b>Open Namecheap</b> and sign in.", "Tap <b>Manage</b> next to your web address.", "Tap <b>Sharing &amp; Transfer</b>. Under <b>Share Access</b>, paste our email (below) and tap <b>Add</b>.", "Tick only the DNS settings, confirm, then come back and tap <b>Done</b>."] }
   };
   var state = { steps: [], done: [], ok: [] }, cur = 0, skipped = {}, wasBuilt = false;
-  try { skipped = JSON.parse(localStorage.getItem("ard-skip-" + c) || "{}"); } catch (e) {}
+  // &with=1: Chris opens this from the staff page and does it with the owner. Skips on the owner's phone are ignored
+  // and nothing is remembered on this device.
+  var WITH = q.get("with") === "1";
+  if (!WITH) { try { skipped = JSON.parse(localStorage.getItem("ard-skip-" + c) || "{}"); } catch (e) {} }
   function show(id){ ["loading","bad","page"].forEach(function(x){ $("#"+x).classList.toggle("hide", x !== id); }); }
   function isDone(id){ return state.done.indexOf(id) >= 0; }
   function isOk(id){ return state.ok.indexOf(id) >= 0; }
@@ -303,7 +308,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     }
   }
   function go(j){ cur = Math.max(0, Math.min(j, state.steps.length)); draw(); window.scrollTo({ top: 0, behavior: "smooth" }); }
-  function saveSkip(){ try { localStorage.setItem("ard-skip-" + c, JSON.stringify(skipped)); } catch (e) {} }
+  function saveSkip(){ if (WITH) return; try { localStorage.setItem("ard-skip-" + c, JSON.stringify(skipped)); } catch (e) {} }
   function post(id){
     return fetch("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: c, l: l, k: k, step: id, done: true }) })
       .then(function(r){ if (!r.ok) throw 0; });
@@ -381,6 +386,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       keepDone.forEach(function(id){ if (state.done.indexOf(id) < 0 && state.steps.indexOf(id) >= 0) state.done.push(id); });
       if (first) {
         $("#hello").textContent = "Hi " + (j.first || "there") + ", let's get " + (j.business || "you") + " set up.";
+        if (WITH) { var wb = $("#withbar"); wb.classList.remove("hide"); wb.textContent = "Staff view: you're doing this with " + (j.first || "the owner") + ". Anything they skipped shows again. Nothing is saved on this device."; }
         if (j.email) $("#app-email").textContent = j.email;
         if (j.email) $$(".id-email").forEach(function(e){ e.textContent = j.email; });
         $("#mail-find").href = "https://mail.google.com/mail/u/0/#search/" + encodeURIComponent("\"Activate Your Account\"");

@@ -1,7 +1,7 @@
 /* Saves a half-done welcome form on this phone or computer (Chris, Dec 16), so an owner who
    closes the page can pick up where they left off. Text answers and ticks only: never the EIN,
    never files, never hidden fields. Kept 30 days, deleted the moment the form is sent
-   (the page calls window.ardeonDraftClear()). Nothing leaves the device. */
+   (the page calls window.ardeonDraftClear()). A copy of the text answers is also kept on our server (see below). */
 (function(){
   var form = document.querySelector('form[name="setup-info"], form[name="website-info"]');
   if (!form) return;
@@ -29,11 +29,29 @@
     });
     try { if (any) store.setItem(KEY, JSON.stringify({ at: Date.now(), d: d })); else store.removeItem(KEY); } catch (e) {}
   }
-  var t = null;
-  function later(){ clearTimeout(t); t = setTimeout(save, 400); }
+  // Dec 21: a copy of the text answers also goes to our server (never the EIN, never files), so Chris can open
+  // a half-done form and finish it with the owner. Only for a real paid checkout (paid-ref). Deleted when sent.
+  function ref(){ var r = form.elements["paid-ref"]; return r && /^cs_(live|test)_[A-Za-z0-9]+$/.test(r.value) ? r.value : ""; }
+  function body(){
+    var u = new URLSearchParams(); u.append("form-name", form.getAttribute("name")); u.append("paid-ref", ref());
+    fields().forEach(function(el){
+      if (el.type === "checkbox" || el.type === "radio") { if (el.checked) u.append(el.name, el.value); }
+      else if (el.value) u.append(el.name, el.value);
+    });
+    return u.toString();
+  }
+  var lastSent = "";
+  function sendUp(){
+    if (cleared || !touched || !ref()) return;
+    var b = body(); if (b === lastSent) return; lastSent = b;
+    try { fetch("/api/form-draft", { method: "POST", body: b, keepalive: true }).catch(function(){}); } catch (e) {}
+  }
+  var t = null, tu = null;
+  function later(){ clearTimeout(tu); tu = setTimeout(sendUp, 4000); clearTimeout(t); t = setTimeout(save, 400); }
   // A deliberate tap that fills a box (Google pick, ready answer) counts like typing.
   window.ardeonDraftTouch = function(){ touched = true; later(); };
-  window.ardeonDraftClear = function(){ cleared = true; clearTimeout(t); try { store.removeItem(KEY); } catch (e) {} };
+  window.ardeonDraftClear = function(){ var had = !!lastSent; cleared = true; clearTimeout(t); clearTimeout(tu);
+    if (ref() && (had || touched)) { try { fetch("/api/form-draft?clear=1", { method: "POST", body: "form-name=" + encodeURIComponent(form.getAttribute("name")) + "&paid-ref=" + encodeURIComponent(ref()), keepalive: true }).catch(function(){}); } catch (e) {} } try { store.removeItem(KEY); } catch (e) {} };
   // Restore (only when the form is still showing, i.e. not already sent).
   var raw = null; try { raw = JSON.parse(store.getItem(KEY) || "null"); } catch (e) {}
   if (raw && raw.d && Date.now() - raw.at > DAYS * 864e5) { store.removeItem(KEY); raw = null; }
@@ -62,5 +80,5 @@
   form.addEventListener("input", typed);
   form.addEventListener("change", typed);
   window.addEventListener("pagehide", save);
-  document.addEventListener("visibilitychange", function(){ if (document.hidden) save(); });
+  document.addEventListener("visibilitychange", function(){ if (document.hidden) { save(); sendUp(); } });
 })();

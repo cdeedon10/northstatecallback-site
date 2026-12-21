@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Client progress · Ardeon Systems</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
+<!-- Staff only (Chris + Claude). Link: /staff.html#k=<STAFF_KEY>. Data: /api/staff (netlify/functions/staff.mjs).
+     Solid colors only: no see-through boxes (Chris's rule). -->
+<style>
+:root{--bg:#0b1120;--card:#111a2e;--line:#243049;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--brand:#3b82f6;--good:#22c55e;--warn:#facc15;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+h1{color:var(--ink);font-size:1.5rem;margin:8px 0 2px}
+h2{color:var(--ink);font-size:1.2rem;margin:0 0 4px}
+.lead,.small{color:var(--muted)}.small{font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card.tap{cursor:pointer}.card.tap:hover{border-color:var(--brand)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pill{font-size:.8rem;font-weight:700;border-radius:99px;padding:2px 10px;background:#1e293b;color:var(--ink);text-transform:capitalize}
+.dots{display:flex;gap:5px;margin:10px 0 6px}.dots i{flex:1;height:8px;border-radius:99px;background:#243049}
+.dots i.d{background:var(--good)}.dots i.l{background:#475569}
+.btn{appearance:none;border:0;border-radius:10px;background:var(--brand);color:#fff;font:600 16px inherit;font-family:inherit;padding:12px 14px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:#1e293b;color:var(--ink)}.btn.go{background:var(--good);color:#052e16}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+ul.st{list-style:none;padding:0;margin:8px 0}
+ul.st li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ok{color:#86efac}.no{color:#fde68a}
+pre{white-space:pre-wrap;word-break:break-word;background:#0b1328;border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--body)}
+.hide{display:none!important}
+a.back{color:#60a5fa;cursor:pointer;text-decoration:underline;background:none;border:0;font:inherit;padding:0}
+.msg{margin:8px 0}.err{color:#fca5a5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="off" class="hide"><h1>Not available</h1><p class="lead">This page needs the staff link.</p></div>
+  <div id="list" class="hide">
+    <h1>Client progress</h1>
+    <p class="lead">Tap a client to see what's done, what's missing, and to finish it with them.</p>
+    <div id="clients"></div>
+    <div id="draftbox" class="hide"><h2 style="margin-top:22px">Started the form, not sent yet</h2><p class="small">Paid and began the welcome form, but haven't sent it. Their answers so far are saved here.</p><div id="drafts"></div></div>
+  </div>
+  <div id="detail" class="hide">
+    <button class="back" id="back" type="button">← All clients</button>
+    <h1 id="d-name"></h1>
+    <p class="lead" id="d-sub"></p>
+    <div class="row">
+      <a class="btn go" id="d-with" target="_blank" rel="noopener">Open with them</a>
+      <button class="btn ghost" id="d-copy" type="button">Copy their link</button>
+    </div>
+    <p class="small">"Open with them" is the client's own step page. Skips on their phone are ignored, so every open step shows.</p>
+    <div class="card"><h2>Steps</h2><ul class="st" id="d-steps"></ul><div class="msg err hide" id="d-err"></div></div>
+    <div class="card"><h2>Their welcome form answers</h2><pre id="d-ans"></pre></div>
+  </div>
+  <div id="loading"><h1>Loading…</h1></div>
+</div>
+<script>
+(function(){
+  var NAMES = { google: "Google manager invite", domain: "Web address access", app: "Password + app", idcheck: "ID check", line: "Saved our number", photos: "Job photos", stripe: "Stripe" };
+  var $ = function(s){ return document.querySelector(s); };
+  var key = (location.hash.match(/k=([^&]+)/) || [])[1] || ""; try { if (key) sessionStorage.setItem("ard-staff", key); else key = sessionStorage.getItem("ard-staff") || ""; } catch(e){}
+  if (location.hash) history.replaceState(null, "", location.pathname);
+  var cur = "";
+  function view(id){ ["off","list","detail","loading"].forEach(function(x){ $("#"+x).classList.toggle("hide", x !== id); }); }
+  function api(path, opt){ opt = opt || {}; opt.headers = Object.assign({ "x-staff-key": key }, opt.headers || {}); return fetch("/api/staff" + path, opt).then(function(r){ if (!r.ok) throw r.status; return r.json(); }); }
+  function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function dots(steps){ var d = el("div", "dots"); steps.forEach(function(s){ d.appendChild(el("i", s.done ? "d" : s.locked ? "l" : "")); }); return d; }
+  function ago(iso){ var d = Math.floor((Date.now() - Date.parse(iso)) / 864e5); return isNaN(d) ? "" : d <= 0 ? "today" : d + "d ago"; }
+  function loadList(){
+    view("loading");
+    api("").then(function(j){
+      var box = $("#clients"); box.innerHTML = "";
+      if (!j.clients.length) box.appendChild(el("p", "lead", "No clients yet."));
+      j.clients.forEach(function(c){
+        var card = el("div", "card tap"), top = el("div", "top");
+        top.appendChild(el("h2", "", c.business || c.name)); top.appendChild(el("span", "pill", c.plan));
+        card.appendChild(top);
+        card.appendChild(el("div", "small", c.name + (c.added ? " · added " + ago(c.added) : "")));
+        card.appendChild(dots(c.steps));
+        var got = c.steps.filter(function(s){ return s.done; }).length;
+        var miss = c.steps.filter(function(s){ return !s.done && !s.locked; }).map(function(s){ return NAMES[s.id] || s.id; });
+        var lk = c.steps.filter(function(s){ return s.locked; }).length;
+        card.appendChild(el("div", got === c.steps.length ? "ok" : "no", got === c.steps.length ? "All done" : got + " of " + c.steps.length + " done. Missing: " + (miss.join(", ") || "nothing yet") + (lk ? " (" + lk + " wait for the account build)" : "")));
+        card.addEventListener("click", function(){ openClient(c.id); });
+        box.appendChild(card);
+      });
+      var db = $("#drafts"); db.innerHTML = "";
+      (j.drafts || []).forEach(function(d){
+        var card = el("div", "card");
+        card.appendChild(el("h2", "", d.business || d.name || "(no name yet)"));
+        card.appendChild(el("div", "small", [d.name, d.cell, d.email].filter(Boolean).join(" · ") + " · saved " + ago(d.at)));
+        var pre = el("pre", "", Object.keys(d.answers).map(function(k){ return k + ": " + d.answers[k]; }).join("\n"));
+        var det = document.createElement("details"); var sm = el("summary", "small", "Show their answers so far"); det.appendChild(sm); det.appendChild(pre); card.appendChild(det);
+        db.appendChild(card);
+      });
+      $("#draftbox").classList.toggle("hide", !(j.drafts || []).length);
+      view("list");
+    }).catch(function(){ view("off"); });
+  }
+  function openClient(id){
+    cur = id; view("loading");
+    api("?c=" + encodeURIComponent(id)).then(function(j){
+      var r = j.row;
+      $("#d-name").textContent = r.business || r.name;
+      $("#d-sub").textContent = [r.name, r.plan + " plan", r.phone, r.email, r.built ? "account built" : "account not built yet"].filter(Boolean).join(" · ");
+      $("#d-with").href = j.withLink; $("#d-copy").dataset.link = j.startLink;
+      $("#d-ans").textContent = j.answers || "(no form answers saved yet)";
+      var ul = $("#d-steps"); ul.innerHTML = "";
+      r.steps.forEach(function(s){
+        var li = el("li"), left = el("div");
+        left.appendChild(el("b", "", NAMES[s.id] || s.id));
+        left.appendChild(el("div", "small " + (s.done ? "ok" : s.locked ? "" : "no"), s.done ? (s.ok ? "✓ Done, and we checked it" : "✓ They tapped Done (not checked yet)") : s.locked ? "Waits for the account build" : "Not done"));
+        li.appendChild(left);
+        var b = el("button", "btn ghost", s.done ? "Mark not done" : "Mark done");
+        b.addEventListener("click", function(){ tick(s.id, !s.done); });
+        li.appendChild(b); ul.appendChild(li);
+      });
+      var bl = el("li"), bt = el("div"); bt.appendChild(el("b", "", "Account built")); bt.appendChild(el("div", "small " + (r.built ? "ok" : "no"), r.built ? "✓ Opens their app, ID check and Stripe steps" : "Turn on once their sub-account + login email are ready"));
+      bl.appendChild(bt); var bb = el("button", "btn ghost", r.built ? "Turn off" : "Mark built"); bb.addEventListener("click", function(){ tick("built", !r.built); }); bl.appendChild(bb); ul.appendChild(bl);
+      view("detail");
+    }).catch(function(){ view("off"); });
+  }
+  function tick(step, done){
+    $("#d-err").classList.add("hide");
+    api("", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: cur, step: step, done: done }) })
+      .then(function(){ openClient(cur); }).catch(function(){ var e = $("#d-err"); e.textContent = "That didn't save. Try again."; e.classList.remove("hide"); });
+  }
+  $("#back").addEventListener("click", loadList);
+  $("#d-copy").addEventListener("click", function(){ var b = this, l = b.dataset.link; (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy their link"; }, 1500); }).catch(function(){ prompt("Copy this:", l); }); });
+  if (!key) view("off"); else loadList();
+})();
+</script>
+</body>
+</html>
