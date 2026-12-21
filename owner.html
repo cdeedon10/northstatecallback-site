@@ -358,12 +358,12 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     add(nav2,pv,ml,nx);c.insertBefore(nav2,d2);
     if(!mc.length)add(c,el("div","empty","No costs in "+ml.textContent+"."));
     var pt=0;mc.forEach(function(x){pt+=Number(x.amount)});
-    var more=el("details"),mh=el("summary");mh.appendChild(document.createTextNode("Show all "+mc.length+" costs this month"));more.appendChild(mh);
+    var more=el("details"),mh=el("summary");mh.appendChild(document.createTextNode("Show the "+mc.length+(mc.length===1?" cost":" costs")+" this month"));more.appendChild(mh);
     mc.forEach(function(x,ix){var r=el("div","row"),grow=el("div","grow");add(grow,el("div","tt",x.what),el("div","mm",fmtDate(x.date)+(x.cat&&D.cats[x.cat]?" · "+D.cats[x.cat]:"")+(x.vendor?" · "+x.vendor:"")));
       add(r,ico("card"),grow,el("span","amt",usd(x.amount)));
       if(x.receipt&&/^https:/.test(x.receipt))r.appendChild(link("Receipt",x.receipt,"sm","out"));
-      var d=btn("Remove","sm g");tap2(d,function(){save({action:"delCost",id:x.id})},"Remove");r.appendChild(d);(ix<6?c:more).appendChild(r)});
-    if(mc.length>6)c.appendChild(more);
+      var d=btn("Remove","sm g");tap2(d,function(){save({action:"delCost",id:x.id})},"Remove");r.appendChild(d);more.appendChild(r)});
+    if(mc.length)c.appendChild(more);
     var t3=el("div","total top");add(t3,el("span","","Costs in "+ml.textContent),el("span","",usd(pt)));c.insertBefore(t3,d2);
     var bm=0;D.book.billCharges.forEach(function(x){if(String(x.date).slice(0,7)===cm)bm+=Number(x.amount)});
     if(cm===D.today.slice(0,7)&&D.usage&&D.usage.ok){var ur=D.usage.accounts.filter(function(a){return a.amount>0}),ut=0;
@@ -378,9 +378,9 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     two.appendChild(c);
 
     /* tax */
-    var tx=el("div","card");add(tx,el("h2","","Taxes"),el("p","note","Estimated payments are due on these dates. Log what you pay so the set-aside number stays right."));
+    var tx=el("div","card");add(tx,el("h2","","Taxes and LLC dates"),el("p","note","Estimated tax payments and LLC fees due on these dates. Log what you pay so the set-aside number stays right."));
     var pf=el("div","form"),pc=field("Set aside %","number",String(D.book.pct)),ps=btn("Save %");pc.step="1";add(pf,pc,ps);ps.addEventListener("click",function(){save({action:"setPct",pct:pc.value},ps,"Use a number from 0 to 60.")});tx.appendChild(pf);
-    D.allDates.filter(function(d){return /^tax-/.test(d.key)}).forEach(function(d){var r=el("div","row");add(r,ico("cal","teal"),add(el("div","grow"),el("div","tt",d.what.replace("Estimated tax payment due","Tax payment due")),el("div","mm",fmtDay(d.date))));if(d.link)r.appendChild(link("Pay",d.link,"sm","out"));tx.appendChild(r)});
+    D.allDates.filter(function(d){return /^tax-/.test(d.key)}).sort(function(x,y){return x.date.localeCompare(y.date)}).forEach(function(d){var r=el("div","row");add(r,ico("cal","teal"),add(el("div","grow"),el("div","tt",d.what.replace("Estimated tax payment due","Tax payment due")),el("div","mm",fmtDay(d.date))));if(d.link)r.appendChild(link("Pay",d.link,"sm","out"));tx.appendChild(r)});
     var tx1=tx;tx=el("div","card");add(tx,el("h2","","Tax payments and other income"));add(tx,el("h3","grp","Payments I made"));
     if(!D.book.pays.length)add(tx,el("div","empty","None logged yet."));
     D.book.pays.forEach(function(x){var r=el("div","row");add(r,add(el("div","grow"),el("div","tt",x.who),el("div","mm",fmtDay(x.date))),el("span","amt",usd(x.amt)));var d=btn("Remove","sm g");tap2(d,function(){save({action:"delPay",id:x.id})},"Remove");r.appendChild(d);tx.appendChild(r)});

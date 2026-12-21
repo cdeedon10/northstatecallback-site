@@ -36,7 +36,8 @@ export const BIZ_DATES = [
   { key: "tax-2027-04-15", date: "2027-04-15", what: "Estimated tax payment due (federal and California)", link: "https://www.irs.gov/payments/direct-pay" },
   { key: "tax-2027-06-15", date: "2027-06-15", what: "Estimated tax payment due (federal and California)", link: "https://www.irs.gov/payments/direct-pay" },
   { key: "tax-2027-09-15", date: "2027-09-15", what: "Estimated tax payment due (federal only)", link: "https://www.irs.gov/payments/direct-pay" },
-  { key: "soi-2027", date: "2027-03-17", what: "California Statement of Information due for the LLC (within 90 days of filing Dec 17)", link: "https://bizfileonline.sos.ca.gov" },
+  { key: "tax-soi-2027", date: "2027-03-17", what: "LLC: California Statement of Information due, $20 (within 90 days of filing Dec 17)", link: "https://bizfileonline.sos.ca.gov" },
+  { key: "tax-llc-2027", date: "2027-04-15", what: "LLC: California annual LLC tax due, $800 (first one, from your notes)", link: "https://www.ftb.ca.gov/pay/index.asp" },
 ];
 
 // Dates inside the next `days` days that are not marked done.
