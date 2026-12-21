@@ -266,12 +266,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
       var b=btn("Done","sm");b.addEventListener("click",function(){save({action:"done",key:d.key,date:D.today},b)});r.appendChild(b);c2.appendChild(r)});
     if(!any)add(c2,el("div","empty",""),null),c2.lastChild.textContent="Nothing in the next 14 days.";
     if(D.meetings&&D.meetings.error)add(c2,el("p","note","Meetings didn't load right now."));
-    var c3=el("div","card");add(c3,el("h2","","Paying clients"));
-    var pl=D.clients.error?[]:D.clients.filter(isPaying);
-    if(!pl.length){var e3=el("div","empty");add(e3,ico("users","teal"),el("span","","None yet. New clients show up here after they pay."));c3.appendChild(e3)}
-    pl.forEach(function(c){var r=el("div","row");add(r,el("div","av",(c.business||c.name).trim().charAt(0).toUpperCase()),add(el("div","grow"),el("div","tt",c.business||c.name),el("div","mm",cap(c.plan)+" plan")),el("span","amt",usd(c.sub.price,0)+"/mo"));c3.appendChild(r)});
-    if(D.usage&&D.usage.ok){var tot=0;D.usage.accounts.forEach(function(a){tot+=a.amount});add(c3,el("h3","grp","HighLevel spend this month"),el("div","kpi-line",usd(tot)))}
-    add(cols,c1,c2,c3);p.appendChild(cols);
+    add(cols,c1,c2);p.appendChild(cols);
   }
 
   /* ---------- CLIENTS ---------- */
