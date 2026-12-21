@@ -312,7 +312,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     var ud=el("div","card");add(ud,el("h2","","HighLevel spend, all accounts"),el("p","note","This month, from HighLevel Billing > Usage. Texts, calls, phone numbers and AI calls. The $150 AI limit counts AI only: check it in AI Suite > Plans & Limits."));
     if(!D.usage||D.usage.error)add(ud,el("p","note","Couldn't read it right now."));
     else if(D.usage.off)add(ud,el("p","note","Not connected yet."));
-    else{var tot=0;D.usage.accounts.forEach(function(a){tot+=a.amount;if(a.amount>0){var r=el("div","row");add(r,add(el("div","grow"),el("div","tt",a.name)),el("span","amt",usd(a.amount)));ud.appendChild(r)}});var t=el("div","total");add(t,el("span","","All accounts"),el("span","",usd(tot)));ud.appendChild(t)}
+    else{var tot=0,dd2=el("details"),ds2=el("summary");ds2.appendChild(document.createTextNode("Show which account"));dd2.appendChild(ds2);D.usage.accounts.forEach(function(a){tot+=a.amount;if(a.amount>0){var r=el("div","row");add(r,add(el("div","grow"),el("div","tt",a.name)),el("span","amt",usd(a.amount)));dd2.appendChild(r)}});var t=el("div","total");t.style.cssText="border-top:0;margin-top:0";add(t,el("span","","Total this month"),el("span","",usd(tot)));ud.appendChild(t);ud.appendChild(dd2)}
     cm.appendChild(ud);
   }
 
@@ -370,8 +370,12 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     var t3=el("div","total");add(t3,el("span","","Costs in "+ml.textContent),el("span","",usd(pt)));c.appendChild(t3);
     var bm=0;D.book.billCharges.forEach(function(x){if(String(x.date).slice(0,7)===cm)bm+=Number(x.amount)});
     if(cm===D.today.slice(0,7)&&D.usage&&D.usage.ok){var ur=D.usage.accounts.filter(function(a){return a.amount>0}),ut=0;
-      if(ur.length){add(c,el("h3","grp","HighLevel usage this month (live)"));ur.forEach(function(a){ut+=a.amount;var r=el("div","row");add(r,ico("phone","teal"),add(el("div","grow"),el("div","tt",a.name),el("div","mm","texts, calls, AI")),el("span","amt",usd(a.amount)));c.appendChild(r)});
-        var t5=el("div","total");add(t5,el("span","","HighLevel usage so far"),el("span","",usd(ut)));c.appendChild(t5);add(c,el("p","note","Shown for tracking only. It is not in your write-offs: log each wallet top-up as a cost above."))}}
+      if(ur.length){ur.forEach(function(a){ut+=a.amount});
+        add(c,el("h3","grp","HighLevel usage this month (live)"));
+        var t5=el("div","total");t5.style.cssText="border-top:0;margin-top:0";add(t5,el("span","","HighLevel usage so far"),el("span","",usd(ut)));c.appendChild(t5);
+        var dd=el("details"),ds=el("summary");ds.appendChild(document.createTextNode("Show which account"));dd.appendChild(ds);
+        ur.forEach(function(a){var r=el("div","row");add(r,add(el("div","grow"),el("div","tt",a.name)),el("span","amt",usd(a.amount)));dd.appendChild(r)});c.appendChild(dd);
+        add(c,el("p","note","Shown for tracking only. It is not in your write-offs: log each wallet top-up as a cost above."))}}
     else if(cm===D.today.slice(0,7)&&D.usage&&D.usage.error)add(c,el("p","note","HighLevel usage couldn't load right now."));
     if(bm){var t4=el("div","total");t4.style.cssText="border-top:0;margin-top:0;font-weight:500;color:var(--ink3)";add(t4,el("span","","Monthly bills that month"),el("span","",usd(bm)));c.appendChild(t4)}
     two.appendChild(c);
