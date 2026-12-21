@@ -11,7 +11,7 @@ const API = "https://services.leadconnectorhq.com";
 const LOCATION = () => process.env.GHL_LOCATION_ID || "jj9haAB2A5ORnpbfcrlv";
 const json = (o, status = 200) => Response.json(o, { status, headers: { "Cache-Control": "no-store" } });
 
-async function ghl(path, body, method = "GET") {
+async function ghl(path, body, method = body === undefined ? "GET" : "POST") {
   const res = await fetch(API + path, {
     method,
     headers: { Authorization: "Bearer " + process.env.GHL_TOKEN, Version: "2021-07-28", "Content-Type": "application/json", Accept: "application/json" },
