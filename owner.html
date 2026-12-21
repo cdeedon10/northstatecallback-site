@@ -184,7 +184,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   var $=function(s){return document.querySelector(s)};
   var key=""; try{key=localStorage.getItem("ard-owner")||""}catch(e){}
   var hk=(location.hash.match(/k=([^&]+)/)||[])[1]; if(hk){key=hk;try{localStorage.setItem("ard-owner",key)}catch(e){} history.replaceState(null,"",location.pathname)}
-  var D=null, tab="today";
+  var D=null, tab="today", costMonth="";
   var ICON={
     home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
     users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.7a3.4 3.4 0 0 1 0 6.6"/><path d="M18.5 14.8c1.7.7 2.8 2.4 3 5.2"/>',
@@ -345,12 +345,6 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     rc.appendChild(d1);add(rc,el("p","note","The HighLevel plan is split over paying clients in the profit numbers. My starting amounts are best guesses: check each one."));
     var two=mz;add(two,rc);
 
-    /* sub-account spend */
-    var su=el("div","card");add(su,el("h2","","Sub-account spend"),el("p","note","HighLevel usage this month, live per account. Shown for tracking. It is not added to your write-offs again: log each wallet top-up under Costs instead."));
-    if(!D.usage||D.usage.error)add(su,el("p","note","Couldn't read it right now."));
-    else if(D.usage.off)add(su,el("p","note","Not connected yet."));
-    else{var tot=0;D.usage.accounts.forEach(function(a){tot+=a.amount;if(a.amount>0){var r=el("div","row");add(r,ico("phone","teal"),add(el("div","grow"),el("div","tt",a.name)),el("span","amt",usd(a.amount)));su.appendChild(r)}});var t2=el("div","total");add(t2,el("span","","All accounts"),el("span","",usd(tot)));su.appendChild(t2)}
-
     /* purchases */
     var c=el("div","card");add(c,el("h2","","Costs"),el("p","note","One-time costs: equipment, ads, filing fees, wallet top-ups, web addresses."));
     var d2=el("details");add(d2,add(el("summary"),document.createTextNode("+ Add a cost")));
@@ -358,16 +352,29 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     Object.keys(D.cats).forEach(function(k){ca.appendChild(new Option(D.cats[k],k))});
     var mi=field("Miles (optional)","number"),rcl=field("Receipt link (optional)"),sv=btn("Save cost","p");add(f,dt,wh,am,ca,mi,rcl,sv);d2.appendChild(f);c.appendChild(d2);
     sv.addEventListener("click",function(){save({action:"addCost",date:dt.value,what:wh.value,amount:am.value,cat:ca.value,miles:mi.value,receipt:rcl.value},sv,"Check the date, what it was and the amount.")});
-    if(!D.book.costs.length)add(c,el("div","empty","No costs yet."));
-    var pt=0;D.book.costs.forEach(function(x){pt+=Number(x.amount)});
-    var more=el("details"),mh=el("summary");mh.appendChild(document.createTextNode("Show all "+D.book.costs.length+" costs"));more.appendChild(mh);
-    D.book.costs.slice(0,200).forEach(function(x,ix){var r=el("div","row"),grow=el("div","grow");add(grow,el("div","tt",x.what),el("div","mm",fmtDate(x.date)+(x.cat&&D.cats[x.cat]?" · "+D.cats[x.cat]:"")+(x.vendor?" · "+x.vendor:"")));
+    var cm=costMonth||D.today.slice(0,7),mc=D.book.costs.filter(function(x){return String(x.date).slice(0,7)===cm});
+    var nav2=el("div","row");nav2.style.cssText="justify-content:space-between;flex-wrap:nowrap";
+    var pv=btn("◀","sm"),nx=btn("▶","sm"),ml=el("b","",new Date(cm+"-15T12:00:00").toLocaleDateString(undefined,{month:"long",year:"numeric"}));ml.style.cssText="color:var(--ink);font-size:17px";
+    pv.setAttribute("aria-label","Previous month");nx.setAttribute("aria-label","Next month");
+    function shift(n){var d=new Date(cm+"-15T12:00:00");d.setMonth(d.getMonth()+n);costMonth=d.toISOString().slice(0,7);money()}
+    pv.addEventListener("click",function(){shift(-1)});nx.addEventListener("click",function(){shift(1)});
+    add(nav2,pv,ml,nx);c.insertBefore(nav2,d2);
+    if(!mc.length)add(c,el("div","empty","No costs in "+ml.textContent+"."));
+    var pt=0;mc.forEach(function(x){pt+=Number(x.amount)});
+    var more=el("details"),mh=el("summary");mh.appendChild(document.createTextNode("Show all "+mc.length+" costs this month"));more.appendChild(mh);
+    mc.forEach(function(x,ix){var r=el("div","row"),grow=el("div","grow");add(grow,el("div","tt",x.what),el("div","mm",fmtDate(x.date)+(x.cat&&D.cats[x.cat]?" · "+D.cats[x.cat]:"")+(x.vendor?" · "+x.vendor:"")));
       add(r,ico("card"),grow,el("span","amt",usd(x.amount)));
       if(x.receipt&&/^https:/.test(x.receipt))r.appendChild(link("Receipt",x.receipt,"sm","out"));
       var d=btn("Remove","sm g");tap2(d,function(){save({action:"delCost",id:x.id})},"Remove");r.appendChild(d);(ix<6?c:more).appendChild(r)});
-    if(D.book.costs.length>6)c.appendChild(more);
-    var t3=el("div","total");add(t3,el("span","","Total costs"),el("span","",usd(pt)));c.appendChild(t3);
-    two.appendChild(c);two.appendChild(su);
+    if(mc.length>6)c.appendChild(more);
+    var t3=el("div","total");add(t3,el("span","","Costs in "+ml.textContent),el("span","",usd(pt)));c.appendChild(t3);
+    var bm=0;D.book.billCharges.forEach(function(x){if(String(x.date).slice(0,7)===cm)bm+=Number(x.amount)});
+    if(cm===D.today.slice(0,7)&&D.usage&&D.usage.ok){var ur=D.usage.accounts.filter(function(a){return a.amount>0}),ut=0;
+      if(ur.length){add(c,el("h3","grp","HighLevel usage this month (live)"));ur.forEach(function(a){ut+=a.amount;var r=el("div","row");add(r,ico("phone","teal"),add(el("div","grow"),el("div","tt",a.name),el("div","mm","texts, calls, AI")),el("span","amt",usd(a.amount)));c.appendChild(r)});
+        var t5=el("div","total");add(t5,el("span","","HighLevel usage so far"),el("span","",usd(ut)));c.appendChild(t5);add(c,el("p","note","Shown for tracking only. It is not in your write-offs: log each wallet top-up as a cost above."))}}
+    else if(cm===D.today.slice(0,7)&&D.usage&&D.usage.error)add(c,el("p","note","HighLevel usage couldn't load right now."));
+    if(bm){var t4=el("div","total");t4.style.cssText="border-top:0;margin-top:0;font-weight:500;color:var(--ink3)";add(t4,el("span","","Monthly bills that month"),el("span","",usd(bm)));c.appendChild(t4)}
+    two.appendChild(c);
 
     /* tax */
     var tx=el("div","card");add(tx,el("h2","","Taxes"),el("p","note","Estimated payments are due on these dates. Log what you pay so the set-aside number stays right."));
