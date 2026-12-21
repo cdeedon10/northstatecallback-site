@@ -76,7 +76,7 @@ svg.i.s{width:16px;height:16px}
 .kpi-line{font:700 1.8rem var(--sans);color:var(--ink)}.row .av{width:40px;height:40px;font-size:16px;border-radius:12px}
 .empty{display:flex;align-items:center;gap:12px;color:var(--ink3);padding:10px 0}
 .empty .ic{background:var(--goodbg);color:var(--good)}
-.mnav{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.mnav b{font-size:20px;color:var(--ink);min-width:170px;text-align:center}.spent{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--tealfill);border-radius:12px;padding:14px 18px;margin:0 0 14px}.spent .lab{font-weight:600;color:var(--ink);font-size:18px}.spent b{font:700 1.8rem var(--sans);color:var(--ink)}.spent .how{color:var(--ink3);font-size:15px}
+input[type=file]{flex:1 1 100%;min-width:0;font:inherit;color:var(--ink)}.fld{display:block;margin:12px 0 0}.fl{display:block;font-size:13px;color:var(--ink3);margin-bottom:5px}.fr{display:flex;gap:8px}.fr input{flex:1;min-width:0}.mask{-webkit-text-security:disc;text-security:disc}textarea{width:100%;min-height:80px;font:inherit;color:var(--ink);background:#fff;border:1px solid #b6bcc7;border-radius:10px;padding:10px 12px;resize:vertical}.mnav{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.mnav b{font-size:20px;color:var(--ink);min-width:170px;text-align:center}.spent{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--tealfill);border-radius:12px;padding:14px 18px;margin:0 0 14px}.spent .lab{font-weight:600;color:var(--ink);font-size:18px}.spent b{font:700 1.8rem var(--sans);color:var(--ink)}.spent .how{color:var(--ink3);font-size:15px}
 .total.top{border-top:0;margin:6px 0 10px;padding:12px 14px;background:var(--panel2);border-radius:12px;font-size:18px}
 .total{display:flex;justify-content:space-between;border-top:1px solid var(--line2);margin-top:6px;padding-top:12px;color:var(--ink);font-weight:600}
 
@@ -143,7 +143,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   .mbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:var(--side);border-bottom:1px solid var(--sideln);padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top))}
   .mbar img{height:22px}
   .main{padding:22px 16px 110px}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--side);border-top:1px solid var(--sideln);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--side);border-top:1px solid var(--sideln);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
   .tabbar button{appearance:none;border:0;background:none;color:var(--sidetx);display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12.5px var(--sans);padding:7px 2px;min-height:54px;border-radius:12px;position:relative}
   .tabbar button.on{color:var(--sideontx);background:var(--sideon)}
   .tabbar .bd{position:absolute;top:3px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:99px;font-size:10.5px;padding:0 6px;font-weight:700}
@@ -174,7 +174,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   <div>
     <div class="mbar"><img src="brand/ardeon-logo.svg" alt="Ardeon Systems"><button class="btn sm g" id="rf2" type="button" aria-label="Refresh"></button></div>
     <main class="main" id="main">
-      <section id="p-today"></section><section id="p-clients" class="hide"></section><section id="p-money" class="hide"></section><section id="p-sites" class="hide"></section><section id="p-links" class="hide"></section>
+      <section id="p-today"></section><section id="p-clients" class="hide"></section><section id="p-money" class="hide"></section><section id="p-biz" class="hide"></section><section id="p-sites" class="hide"></section><section id="p-links" class="hide"></section>
     </main>
   </div>
   <nav class="tabbar" id="tnav" aria-label="Sections"></nav>
@@ -202,6 +202,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/>',
     out:'<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',
+    brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/>',
     tool:'<path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.5-8.5"/>'
   };
   function svg(n,c){return '<svg class="i '+(c||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICON[n]||"")+'</svg>'}
@@ -227,7 +228,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   function kpi(l,v,d,c){var k=el("div","kpi "+(c||""));add(k,el("div","l",l),el("span","v",v));if(d)add(k,el("div","d",d));return k}
   function errCard(x){var c=el("div","card");add(c,el("h2","","Couldn't load this part"),el("p","note",String(x.error)));var b=btn("Try again","p","refresh");b.addEventListener("click",function(){b.disabled=true;refresh().catch(function(){})});c.appendChild(b);return c}
 
-  var TABS=[["today","Today","home"],["clients","Clients","users"],["money","Finances","money"],["sites","Websites","globe"],["links","Links","link"]];
+  var TABS=[["today","Today","home"],["clients","Clients","users"],["money","Finances","money"],["biz","Business","brief"],["sites","Websites","globe"],["links","Links","link"]];
   function nav(){
     var n=$("#snav"),t=$("#tnav");n.innerHTML="";t.innerHTML="";
     var cnt=D.needs.length+D.dates.length;
@@ -238,7 +239,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
         b.addEventListener("click",function(){show(x[0]);window.scrollTo(0,0)});host.appendChild(b)})});
     $("#rf1").innerHTML=svg("refresh","s")+" Refresh";$("#rf2").innerHTML=svg("refresh","s");
   }
-  function show(t){tab=t;TABS.forEach(function(x){$("#p-"+x[0]).classList.toggle("hide",x[0]!==t)});document.querySelectorAll("[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});if(t==="sites")loadSites()}
+  function show(t){tab=t;TABS.forEach(function(x){$("#p-"+x[0]).classList.toggle("hide",x[0]!==t)});document.querySelectorAll("[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});if(t==="sites")loadSites();if(t==="biz")loadBiz(false)}
 
   /* ---------- TODAY ---------- */
   function greet(){var h=Number(new Intl.DateTimeFormat("en-US",{hour:"numeric",hour12:false,timeZone:"America/Los_Angeles"}).format(new Date()))%24;return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
@@ -457,6 +458,51 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   var sitesLoaded=false;
   function sitesView(){var p=$("#p-sites");add(p,header("Websites","Sample website builder","Paste a Google Maps link and get a sample site for a shop that asked to see one."))}
   function loadSites(){if(sitesLoaded)return;sitesLoaded=true;try{localStorage.setItem("ard-mk",key)}catch(e){}var f=el("iframe");f.src="/builder?embed=1";f.title="Sample website builder";$("#p-sites").appendChild(f)}
+
+
+  /* ---------- BUSINESS (private info + documents) ---------- */
+  var BZ=null;
+  function bizApi(q,opt){opt=opt||{};opt.headers=Object.assign({"x-staff-key":key},opt.headers||{});return fetch("/api/owner-biz"+(q||""),opt).then(function(r){if(!r.ok)throw r.status;return r})}
+  function bizPost(o){return bizApi("",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(){return loadBiz(true)})}
+  function loadBiz(force){var p=$("#p-biz");if(BZ&&!force)return Promise.resolve();
+    if(!BZ){p.innerHTML="";add(p,header("Business","Business info","Loading…"))}
+    return bizApi().then(function(r){return r.json()}).then(function(j){BZ=j;bizView()}).catch(function(){p.innerHTML="";var c=el("div","card");add(c,el("h2","","Couldn't load this part"),el("p","note","Tap Try again."));var b=btn("Try again","p","refresh");b.addEventListener("click",function(){BZ=null;loadBiz(true)});c.appendChild(b);add(p,header("Business","Business info",""),c)})}
+  function fmtSize(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB"}
+  function bizView(){
+    var p=$("#p-biz");p.innerHTML="";add(p,header("Business","Business info","Your private business details and documents. Only you can see this. Never type passwords here."));
+    var grid=el("div","mas");p.appendChild(grid);
+    ["Company","Contact","Money","Insurance","Other"].forEach(function(g){
+      var c=el("div","card"),inputs={};add(c,el("h2","",g==="Other"?"Other info":g));
+      BZ.defs.filter(function(d){return d.g===g}).forEach(function(d){
+        var w=el("label","fld"),v=BZ.fields[d.k]||"";add(w,el("span","fl",d.l+(d.s?" (hidden until you tap Show)":"")));
+        var i;
+        if(d.k==="notes"){i=el("textarea");i.value=v;w.appendChild(i)}
+        else{i=el("input");i.type="text";i.value=v;i.autocomplete="off";i.setAttribute("autocapitalize","off");
+          if(d.s){i.classList.add("mask");var row=el("div","fr"),sh=btn("Show","sm");sh.addEventListener("click",function(e){e.preventDefault();var on=i.classList.toggle("mask");sh.lastChild.textContent=on?"Show":"Hide"});add(row,i,sh);w.appendChild(row)}
+          else w.appendChild(i)}
+        i.setAttribute("aria-label",d.l);inputs[d.k]=i;c.appendChild(w)});
+      var sv=btn("Save","p");sv.style.marginTop="14px";sv.addEventListener("click",function(){var o={};Object.keys(inputs).forEach(function(k){o[k]=inputs[k].value});sv.disabled=true;bizPost({action:"setFields",values:o}).then(function(){toast("Saved")}).catch(function(){sv.disabled=false;toast("That didn't save. Try again.")})});
+      c.appendChild(sv);grid.appendChild(c)});
+    /* where I log in */
+    var lc=el("div","card");add(lc,el("h2","","Where I log in"),el("p","note","Names and links only. Do not put passwords here: use your password manager for those."));
+    if(!BZ.links.length)add(lc,el("div","empty","Nothing yet."));
+    BZ.links.forEach(function(l){var r=el("div","row"),gr=el("div","grow");add(gr,el("div","tt",l.name));if(l.note)gr.appendChild(el("div","mm",l.note));add(r,gr);
+      if(l.url)r.appendChild(link("Open",l.url,"sm","out"));var d=btn("Remove","sm g");tap2(d,function(){bizPost({action:"delLink",id:l.id})},"Remove");r.appendChild(d);lc.appendChild(r)});
+    var ld=el("details");add(ld,add(el("summary"),document.createTextNode("+ Add a login link")));
+    var lf=el("div","form"),ln=field("Name (like Stripe)"),lu=field("Web address (https://…)"),lo=field("Note (like which email)"),la=btn("Add","p");add(lf,ln,lu,lo,la);ld.appendChild(lf);lc.appendChild(ld);
+    la.addEventListener("click",function(){la.disabled=true;bizPost({action:"addLink",name:ln.value,url:lu.value,note:lo.value}).catch(function(){la.disabled=false;toast("Check the name. The address must start with https://")})});
+    grid.appendChild(lc);
+    /* documents */
+    var dc=el("div","card");add(dc,el("h2","","Documents"),el("p","note","Articles, EIN letter, operating agreement, insurance and so on. Up to "+fmtSize(BZ.max)+" each. Stored privately, only reachable with your key."));
+    if(!BZ.docs.length)add(dc,el("div","empty","No documents yet."));
+    BZ.docs.forEach(function(d){var r=el("div","row"),gr=el("div","grow");add(gr,el("div","tt",d.name),el("div","mm",d.kind+" · "+fmtSize(d.size)+" · "+fmtDay(d.at.slice(0,10))));add(r,ico("card","teal"),gr);
+      var o=btn("Download","sm");o.addEventListener("click",function(){o.disabled=true;bizApi("?doc="+d.id).then(function(x){return x.blob()}).then(function(bl){var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=d.name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}).catch(function(){toast("Couldn't download that.")}).then(function(){o.disabled=false})});
+      var x=btn("Remove","sm g");tap2(x,function(){bizPost({action:"delDoc",id:d.id})},"Remove");add(r,o,x);dc.appendChild(r)});
+    var uf=el("div","form"),ks=el("select");ks.setAttribute("aria-label","What kind of document");BZ.kinds.forEach(function(k){ks.appendChild(new Option(k,k))});
+    var fi=el("input");fi.type="file";fi.setAttribute("aria-label","Choose a file");var ub=btn("Upload","p");add(uf,ks,fi,ub);
+    ub.addEventListener("click",function(){var f=fi.files&&fi.files[0];if(!f){toast("Choose a file first.");return}if(f.size>BZ.max){toast("That file is over "+fmtSize(BZ.max)+".");return}
+      ub.disabled=true;ub.lastChild.textContent="Uploading…";bizApi("?upload=1&name="+encodeURIComponent(f.name)+"&kind="+encodeURIComponent(ks.value),{method:"POST",headers:{"Content-Type":f.type||"application/octet-stream"},body:f}).then(function(){return loadBiz(true)}).then(function(){toast("Uploaded")}).catch(function(){ub.disabled=false;ub.lastChild.textContent="Upload";toast("Upload didn't work. Try again.")})});
+    var ud=el("div");ud.style.marginTop="12px";ud.appendChild(uf);dc.appendChild(ud);grid.appendChild(dc)}
 
   /* ---------- LINKS ---------- */
   function links(){
