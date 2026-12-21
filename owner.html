@@ -309,11 +309,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     if(!paying.length){var c=el("div","card"),e=el("div","empty");add(e,ico("users","teal"),el("span","","No paying clients yet. The first one will show up here with plan, contact info and setup progress."));c.appendChild(e);p.appendChild(c)}
     var cm=el("div","mas");paying.forEach(function(c){cm.appendChild(clientCard(c))});p.appendChild(cm);
     if(other.length){var det=el("details","fold");add(det,add(el("summary"),document.createTextNode("Signed up but not paying ("+other.length+")")));other.forEach(function(c){det.appendChild(clientCard(c))});p.appendChild(det)}
-    var ud=el("div","card");add(ud,el("h2","","HighLevel spend, all accounts"),el("p","note","This month, from HighLevel Billing > Usage. Texts, calls, phone numbers and AI calls. The $150 AI limit counts AI only: check it in AI Suite > Plans & Limits."));
-    if(!D.usage||D.usage.error)add(ud,el("p","note","Couldn't read it right now."));
-    else if(D.usage.off)add(ud,el("p","note","Not connected yet."));
-    else{var tot=0,dd2=el("details"),ds2=el("summary");ds2.appendChild(document.createTextNode("Show which account"));dd2.appendChild(ds2);D.usage.accounts.forEach(function(a){tot+=a.amount;if(a.amount>0){var r=el("div","row");add(r,add(el("div","grow"),el("div","tt",a.name)),el("span","amt",usd(a.amount)));dd2.appendChild(r)}});var t=el("div","total");t.style.cssText="border-top:0;margin-top:0";add(t,el("span","","Total this month"),el("span","",usd(tot)));ud.appendChild(t);ud.appendChild(dd2)}
-    cm.appendChild(ud);
+
   }
 
   /* ---------- MONEY ---------- */
