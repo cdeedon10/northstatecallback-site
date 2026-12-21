@@ -14,14 +14,37 @@ const LOCATION = () => process.env.GHL_LOCATION_ID || "jj9haAB2A5ORnpbfcrlv";
 const json = (o, status = 200) => Response.json(o, { status, headers: { "Cache-Control": "no-store" } });
 const mask = (e) => String((e && e.message) || e || "failed").replace(/Bearer\s+\S+/g, "").slice(0, 160);
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// retry on 429 / 5xx with a short backoff (HighLevel rate-limits bursts)
+async function retry(doFetch) {
+  let res;
+  for (let i = 0; i < 3; i++) {
+    res = await doFetch();
+    if (res.status !== 429 && res.status < 500) return res;
+    await sleep(400 * (i + 1) * (i + 1));
+  }
+  return res;
+}
+// Keep good answers for a few minutes so quick tab reloads don't hit HighLevel/Stripe again; if a call fails later, show the last good answer.
+const CACHE = new Map();
+async function cached(key, ttlMs, fn) {
+  const hit = CACHE.get(key);
+  if (hit && Date.now() - hit.at < ttlMs) return hit.v;
+  if (hit && hit.p) return hit.p;
+  const p = fn().then((v) => { CACHE.set(key, { at: Date.now(), v }); return v; }).catch((e) => { if (hit && hit.v) { CACHE.set(key, { at: Date.now() - ttlMs + 30000, v: hit.v }); return hit.v; } CACHE.delete(key); throw e; });
+  CACHE.set(key, { ...(hit || {}), p, at: hit ? hit.at : 0 });
+  return p.finally(() => { const c = CACHE.get(key); if (c) delete c.p; });
+}
+const friendly = (e, what) => { const m = String((e && e.message) || e || ""); return /429/.test(m) ? what + " is busy right now. Wait a minute and tap Refresh." : "Couldn't reach " + what + " right now. Tap Refresh to try again."; };
+
 async function ghl(path, token = process.env.GHL_TOKEN, body) {
-  const res = await fetch(GHL + path, { method: body ? "POST" : "GET", headers: { Authorization: "Bearer " + token, Version: "2021-07-28", Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const res = await retry(() => fetch(GHL + path, { method: body ? "POST" : "GET", headers: { Authorization: "Bearer " + token, Version: "2021-07-28", Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined }));
   const t = await res.text();
   if (!res.ok) throw new Error(path.split("?")[0] + " " + res.status + " " + t.slice(0, 120));
   return t ? JSON.parse(t) : {};
 }
 async function stripe(path) {
-  const res = await fetch("https://api.stripe.com" + path, { headers: { Authorization: "Bearer " + process.env.STRIPE_KEY } });
+  const res = await retry(() => fetch("https://api.stripe.com" + path, { headers: { Authorization: "Bearer " + process.env.STRIPE_KEY } }));
   const t = await res.text();
   if (!res.ok) throw new Error("Stripe " + path.split("?")[0] + " " + res.status + " " + (JSON.parse(t || "{}").error?.message || "").slice(0, 100));
   return JSON.parse(t);
@@ -96,8 +119,10 @@ export default async (req) => {
     catch (e) { return json({ error: String(e.message || "bad").slice(0, 60) }, 400); }
   }
   const today = todayPT(), year = Number(today.slice(0, 4)), ym = today.slice(0, 7);
-  const settle = async (p) => { try { return await p; } catch (e) { return { error: mask(e) }; } };
-  const [clients, subs, yr, sales, meetings, usage] = await Promise.all([settle(getClients()), settle(getSubs()), settle(getYear(year)), settle(getSales()), settle(getMeetings()), settle(getUsage())]);
+  const settle = (what) => async (p) => { try { return await p; } catch (e) { console.log("owner part failed:", what, mask(e)); return { error: friendly(e, what) }; } };
+  const T = 3 * 60 * 1000;
+  const [clients, subs, yr, meetings, usage] = await Promise.all([settle("HighLevel")(cached("clients", T, getClients)), settle("Stripe")(cached("subs", T, getSubs)), settle("Stripe")(cached("year" + year, T, () => getYear(year))), settle("HighLevel")(cached("meetings", 5 * 60 * 1000, getMeetings)), settle("HighLevel")(cached("usage", 5 * 60 * 1000, getUsage))]);
+  const sales = null; // the Sales tab was removed: no pipeline calls needed
 
   // Join: client row + Stripe sub (by email) + GHL account (pick or same name) + real usage
   const locs = usage.locations || [];

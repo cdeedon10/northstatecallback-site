@@ -60,7 +60,7 @@ svg.i.s{width:16px;height:16px}
 .kpi .l{font-size:15px;font-weight:550;color:var(--ink3)}
 .kpi .v{display:block;color:var(--ink);font:700 clamp(1.7rem,3vw,2.3rem)/1.15 var(--sans);letter-spacing:-.03em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
 .kpi .d{font-size:14.5px;color:var(--ink3)}
-.mas{column-width:460px;column-gap:16px}.mas>.card,.mas>.fold{break-inside:avoid;display:inline-block;width:100%;margin:0 0 16px;vertical-align:top}
+.mas{column-width:430px;column-gap:16px}.mas>.card,.mas>.fold{break-inside:avoid;display:inline-block;width:100%;margin:0 0 16px;vertical-align:top}
 .cols{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 .cols .card{margin:0}
 
@@ -223,7 +223,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   function vbars(rows){var w=el("div"),b=el("div","vb"),lb=el("div","vlab"),mx=Math.max.apply(null,rows.map(function(r){return r[1]}).concat([1]));rows.forEach(function(r){var c=el("div","col");c.title=r[0]+": "+usd(r[1]);var i=el("i");i.style.height=Math.max(2,r[1]/mx*100)+"%";add(c,el("span","",r[1]?usd(r[1],0):""),i);b.appendChild(c);lb.appendChild(el("span","",r[0]))});add(w,b,lb);return w}
   function header(eyebrow,title,sub){var h=el("div","ph");add(h,el("div","eyebrow",eyebrow),el("h1","",title));if(sub)add(h,el("p","sub",sub));return h}
   function kpi(l,v,d,c){var k=el("div","kpi "+(c||""));add(k,el("div","l",l),el("span","v",v));if(d)add(k,el("div","d",d));return k}
-  function errCard(x){var c=el("div","card");add(c,el("h2","","Couldn't load this part"),el("p","note",String(x.error)));return c}
+  function errCard(x){var c=el("div","card");add(c,el("h2","","Couldn't load this part"),el("p","note",String(x.error)));var b=btn("Try again","p","refresh");b.addEventListener("click",function(){b.disabled=true;refresh().catch(function(){})});c.appendChild(b);return c}
 
   var TABS=[["today","Today","home"],["clients","Clients","users"],["money","Finances","money"],["sites","Websites","globe"],["links","Links","link"]];
   function nav(){
@@ -320,15 +320,11 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   function money(){
     var p=$("#p-money");p.innerHTML="";var m=D.money;
     add(p,header("Finances, "+m.year,"Finances","Tracking only, not tax advice. Show your tax person before you rely on it."));
-    if(D.stripe.error)add(p,errCard({error:"Stripe: "+D.stripe.error}));
+    if(D.stripe.error)add(p,errCard(D.stripe));
     var g=el("div","kpis");
     add(g,kpi("Money in",usd(m.moneyIn),"Stripe "+usd(m.stripeIn)+(m.otherIn?" + other "+usd(m.otherIn):"")),kpi("Write-offs",usd(m.writeOffs),"costs "+usd(m.logged+m.bills)+" + Stripe fees "+usd(m.fees)),kpi("Profit",usd(m.profit),"money in minus write-offs",m.profit<0?"warn":""),kpi("Set aside",usd(m.stillToSave),m.pct+"% = "+usd(m.setAside)+", paid "+usd(m.paid)));
     p.appendChild(g);
-    var all=D.book.costs.concat(D.book.billCharges),byCat={},byMon={};
-    all.forEach(function(x){var k=D.cats[x.cat]||"Other";byCat[k]=(byCat[k]||0)+Number(x.amount);var mo=String(x.date).slice(0,7);byMon[mo]=(byMon[mo]||0)+Number(x.amount)});
-    var ca=Object.keys(byCat).map(function(k){return [k,byCat[k]]}).sort(function(a,b){return b[1]-a[1]}).slice(0,6);
-    var mk=Object.keys(byMon).sort().slice(-6).map(function(k){return [new Date(k+"-15T12:00:00").toLocaleDateString(undefined,{month:"short"}),byMon[k]]});
-    var mz=el("div","mas");if(ca.length){var cc=mz;var a1=el("div","card"),a2=el("div","card");add(a1,el("h2","","Where the money goes"),el("p","note","Costs so far this year, by type."),hbars(ca));add(a2,el("h2","","Spending by month"),el("p","note","Costs and monthly bills, last 6 months."),vbars(mk));add(cc,a1,a2)}
+    var mz=el("div","mas");
 
     /* recurring */
     var rc=el("div","card");add(rc,el("h2","","Recurring costs"),el("p","note","Charged every month. Tap Edit to change the name, amount or start date."));
@@ -376,8 +372,8 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     /* tax */
     var tx=el("div","card");add(tx,el("h2","","Taxes"),el("p","note","Estimated payments are due on these dates. Log what you pay so the set-aside number stays right."));
     var pf=el("div","form"),pc=field("Set aside %","number",String(D.book.pct)),ps=btn("Save %");pc.step="1";add(pf,pc,ps);ps.addEventListener("click",function(){save({action:"setPct",pct:pc.value},ps,"Use a number from 0 to 60.")});tx.appendChild(pf);
-    D.allDates.filter(function(d){return /^tax-/.test(d.key)}).forEach(function(d){var r=el("div","row");add(r,ico("cal","teal"),add(el("div","grow"),el("div","tt",d.what),el("div","mm",fmtDay(d.date))));if(d.link)r.appendChild(link("Pay",d.link,"sm","out"));tx.appendChild(r)});
-    add(tx,el("h3","grp","Payments I made"));
+    D.allDates.filter(function(d){return /^tax-/.test(d.key)}).forEach(function(d){var r=el("div","row");add(r,ico("cal","teal"),add(el("div","grow"),el("div","tt",d.what.replace("Estimated tax payment due","Tax payment due")),el("div","mm",fmtDay(d.date))));if(d.link)r.appendChild(link("Pay",d.link,"sm","out"));tx.appendChild(r)});
+    var tx1=tx;tx=el("div","card");add(tx,el("h2","","Tax payments and other income"));add(tx,el("h3","grp","Payments I made"));
     if(!D.book.pays.length)add(tx,el("div","empty","None logged yet."));
     D.book.pays.forEach(function(x){var r=el("div","row");add(r,add(el("div","grow"),el("div","tt",x.who),el("div","mm",fmtDay(x.date))),el("span","amt",usd(x.amt)));var d=btn("Remove","sm g");tap2(d,function(){save({action:"delPay",id:x.id})},"Remove");r.appendChild(d);tx.appendChild(r)});
     var d3=el("details");add(d3,add(el("summary"),document.createTextNode("+ Log a tax payment")));
@@ -392,7 +388,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     var rows=D.book.costs.concat(D.book.billCharges.map(function(b){return {date:b.date,what:b.what+" (monthly)",amount:b.amount}})).sort(function(a,b){return b.date.localeCompare(a.date)});
     var cp=btn("Copy summary for my tax person","","");cp.style.marginTop="14px";
     cp.addEventListener("click",function(){var s="Ardeon Systems, "+m.year+" (tracking numbers, not tax advice)\nMoney in: "+usd(m.moneyIn)+"\nWrite-offs: "+usd(m.writeOffs)+"\nProfit: "+usd(m.profit)+"\n\nCosts:\n"+rows.map(function(x){return x.date+"  "+x.what+"  "+usd(x.amount)}).join("\n");(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast("Copied")}).catch(function(){prompt("Copy this:",s)})});
-    tx.appendChild(cp);two.appendChild(tx);p.appendChild(mz);
+    tx.appendChild(cp);two.appendChild(tx1);two.appendChild(tx);p.appendChild(mz);
   }
 
   /* ---------- WEBSITES ---------- */
@@ -410,12 +406,12 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   }
 
   function render(){nav();today();clients();money();links();show(tab);$("#stamp").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}
-  function refresh(){return api().then(function(j){D=j;render();return j}).catch(function(s){if(s===404||s===401){try{localStorage.removeItem("ard-owner")}catch(e){}view("lock");$("#kerr").textContent="That key didn't work.";throw s}toast("Couldn't refresh. Try again.");throw s})}
+  var lastLoad=0;function refresh(){return api().then(function(j){D=j;lastLoad=Date.now();render();return j}).catch(function(s){if(s===404||s===401){try{localStorage.removeItem("ard-owner")}catch(e){}view("lock");$("#kerr").textContent="That key didn't work.";throw s}toast("Couldn't refresh. Try again.");throw s})}
   function view(v){["lock","app","load"].forEach(function(x){$("#"+x).classList.toggle("hide",x!==v)})}
   function start(){if(!key){view("lock");return}view("load");sitesView();refresh().then(function(){view("app");show(tab)}).catch(function(s){if(s!==404&&s!==401){view("load");$("#load").innerHTML='<div style="text-align:center"><div style="color:var(--ink)">Couldn\'t load. Check your connection.</div><div class="acts" style="justify-content:center"><button class="btn p" onclick="location.reload()">Try again</button></div></div>'}})}
   $("#kf").addEventListener("submit",function(e){e.preventDefault();key=$("#kin").value.trim();try{localStorage.setItem("ard-owner",key)}catch(x){}$("#kerr").textContent="";start()});
   ["#rf1","#rf2"].forEach(function(s){$(s).addEventListener("click",function(){refresh().then(function(){toast("Updated")}).catch(function(){})})});
-  document.addEventListener("visibilitychange",function(){if(!document.hidden&&D&&tab!=="money"&&tab!=="sites")refresh().catch(function(){})});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&D&&Date.now()-lastLoad>120000&&tab!=="money"&&tab!=="sites")refresh().catch(function(){})});
   start();
 })();
 </script>
