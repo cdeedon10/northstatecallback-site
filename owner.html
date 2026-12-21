@@ -3,258 +3,401 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Owner page · Ardeon Systems</title>
+<title>Owner dashboard · Ardeon Systems</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0e0f">
 <link rel="icon" href="brand/favicon-32.png" sizes="32x32" type="image/png">
-<!-- Owner page (Chris only). Link: /owner. Same key as /staff.html (Netlify env STAFF_KEY). Data: /api/owner (netlify/functions/owner.mjs).
-     Solid colors only: no see-through boxes (Chris's rule). -->
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Owner dashboard (Chris only). Link: /owner. Same key as /staff.html (Netlify env STAFF_KEY). Data: /api/owner (netlify/functions/owner.mjs).
+     Brand: Ardeon dark + teal, Geist. Solid colors only: no see-through boxes (Chris's rule). -->
 <style>
-:root{--bg:#0b1120;--card:#111a2e;--card2:#16213a;--line:#243049;--ink:#f1f5f9;--body:#cbd5e1;--muted:#94a3b8;--brand:#3b82f6;--good:#22c55e;--warn:#facc15;--bad:#f87171;color-scheme:dark}
+@font-face{font-family:'Geist';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-latin.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/geist-mono-latin.woff2) format('woff2')}
+:root{--bg:#0b0e0f;--side:#0e1213;--panel:#111718;--panel2:#161e1f;--line:#222a2b;--line2:#2f3b3c;--ink:#f3f6f5;--ink2:#cdd5d3;--ink3:#93a09e;--teal:#2dd4bf;--teal2:#5eead4;--teal-ink:#04201c;--tealbg:#0f2b29;--good:#34d399;--goodbg:#0e2a20;--warn:#fbbf24;--warnbg:#2d2410;--bad:#f87171;--badbg:#321818;--blue:#7dd3fc;--sans:'Geist',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--mono:'Geist Mono',ui-monospace,Menlo,Consolas,monospace;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--body);font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
-.wrap{max-width:980px;margin:0 auto;padding:14px 16px 80px}
-h1{color:var(--ink);font-size:1.5rem;margin:6px 0 2px}
-h2{color:var(--ink);font-size:1.15rem;margin:0 0 6px}
-h3{color:var(--ink);font-size:1rem;margin:14px 0 4px}
-.small,.lead{color:var(--muted)}.small{font-size:.9rem}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;margin:0 -2px;border-bottom:1px solid var(--line)}
-nav button{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:var(--card);color:var(--body);font:600 15px inherit;font-family:inherit;border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
-nav button.on{background:var(--brand);border-color:var(--brand);color:#fff}
-nav button i{font-style:normal;background:var(--bad);color:#fff;border-radius:99px;font-size:.75rem;padding:1px 7px;margin-left:6px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0}
-.num{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.num b{display:block;color:var(--ink);font-size:1.5rem;line-height:1.2}
-.num span{font-size:.85rem;color:var(--muted)}
-.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.pill{font-size:.8rem;font-weight:700;border-radius:99px;padding:2px 10px;background:#1e293b;color:var(--ink);text-transform:capitalize}
-.pill.g{background:#14532d;color:#bbf7d0}.pill.w{background:#713f12;color:#fef08a}.pill.r{background:#7f1d1d;color:#fecaca}
-.btn,button.b{appearance:none;border:0;border-radius:10px;background:var(--brand);color:#fff;font:600 16px inherit;font-family:inherit;padding:10px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn.ghost,button.ghost{background:#1e293b;color:var(--ink)}
-.btn.sm,button.sm{min-height:36px;padding:6px 12px;font-size:14px}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0;align-items:center}
-.item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.item:last-child{border-bottom:0}
-.item .t{flex:1 1 220px;min-width:0}
-.ok{color:#86efac}.no{color:#fde68a}.bad{color:#fca5a5}
-input,select{font:inherit;color:var(--ink);background:#0b1328;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;flex:1 1 150px;min-width:0}
-.bar{height:10px;border-radius:99px;background:#243049;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}.bar i.w{background:var(--warn)}.bar i.r{background:var(--bad)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink2);font:400 16px/1.5 var(--sans);letter-spacing:-.005em;-webkit-font-smoothing:antialiased;min-height:100vh}
+h1,h2,h3{color:var(--ink);margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(1.6rem,3.2vw,2.1rem);font-weight:650;line-height:1.15}
+h2{font-size:1.05rem;font-weight:620}
+a{color:var(--teal2)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:8px}
 .hide{display:none!important}
-details{margin:8px 0}summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:36px;display:flex;align-items:center}
-.dots{display:flex;gap:5px;margin:8px 0 4px}.dots i{flex:1;height:8px;border-radius:99px;background:#243049}.dots i.d{background:var(--good)}.dots i.l{background:#475569}
-iframe{width:100%;border:0;border-radius:14px;background:var(--bg);height:calc(100vh - 150px);min-height:520px}
-a{color:#60a5fa}
-.err{color:#fca5a5}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.i.s{width:16px;height:16px}
+
+/* shell */
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--side);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:6px}
+.brand{padding:4px 10px 20px}.brand img{height:26px;display:block}
+.nav-i{display:flex;align-items:center;gap:12px;width:100%;appearance:none;border:0;background:none;color:var(--ink3);font:550 15px var(--sans);padding:11px 12px;border-radius:12px;cursor:pointer;text-align:left;min-height:44px;position:relative}
+.nav-i:hover{background:var(--panel);color:var(--ink)}
+.nav-i.on{background:var(--tealbg);color:var(--teal2)}
+.nav-i .bd{margin-left:auto;background:var(--bad);color:#fff;border-radius:99px;font-size:12px;font-weight:700;padding:1px 8px;min-width:22px;text-align:center}
+.side .foot{margin-top:auto;padding:12px 10px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink3);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.main{min-width:0;padding:34px clamp(18px,4vw,48px) 60px;max-width:1180px;width:100%}
+.mbar{display:none}
+.tabbar{display:none}
+
+/* page header */
+.ph{margin-bottom:22px}
+.eyebrow{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.sub{color:var(--ink3);margin:6px 0 0;max-width:62ch}
+
+/* cards + tiles */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:0 0 16px}
+.card>h2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.card .note{color:var(--ink3);font-size:14px;margin:2px 0 12px}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal)}
+.kpi.warn::before{background:var(--warn)}.kpi.bad::before{background:var(--bad)}
+.kpi .l{font-size:13px;color:var(--ink3)}
+.kpi .v{display:block;color:var(--ink);font:650 clamp(1.5rem,2.6vw,1.95rem)/1.15 var(--sans);letter-spacing:-.03em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:13px;color:var(--ink3)}
+.cols{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.cols .card{margin:0}
+
+/* lists */
+.row{display:flex;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.row:first-of-type{border-top:0}
+.row .grow{flex:1 1 200px;min-width:0}
+.row .tt{color:var(--ink);font-weight:560;overflow-wrap:anywhere}
+.row .mm{font-size:13.5px;color:var(--ink3)}
+.amt{color:var(--ink);font:600 15px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--panel2);color:var(--ink2)}
+.ic.good{background:var(--goodbg);color:var(--good)}.ic.warn{background:var(--warnbg);color:var(--warn)}.ic.bad{background:var(--badbg);color:var(--bad)}.ic.teal{background:var(--tealbg);color:var(--teal2)}
+.empty{display:flex;align-items:center;gap:12px;color:var(--ink3);padding:10px 0}
+.empty .ic{background:var(--goodbg);color:var(--good)}
+.total{display:flex;justify-content:space-between;border-top:1px solid var(--line2);margin-top:6px;padding-top:12px;color:var(--ink);font-weight:600}
+
+/* buttons, forms */
+.btn{appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font:600 14.5px var(--sans);border-radius:12px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--teal);color:var(--teal2)}
+.btn.p{background:var(--teal);border-color:#14b8a6;color:var(--teal-ink)}
+.btn.p:hover{background:var(--teal2);color:var(--teal-ink)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13.5px;border-radius:10px}
+.btn.g{background:none}
+.btn[disabled]{opacity:.55;cursor:wait}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0 4px;width:100%}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line2);border-radius:12px;padding:0 14px;min-height:46px;min-width:0;width:100%}
+input::placeholder{color:#6b7a78}
+input:focus,select:focus{outline:2px solid var(--teal);border-color:transparent}
+details>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;color:var(--teal2);border-radius:10px}
+details>summary::-webkit-details-marker{display:none}
+details[open]>summary{color:var(--ink)}
+.fold{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:6px 20px;margin:0 0 16px}
+
+/* pills, progress */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;border-radius:99px;padding:3px 11px;background:var(--panel2);color:var(--ink2);white-space:nowrap}
+.pill.good{background:var(--goodbg);color:var(--good)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.teal{background:var(--tealbg);color:var(--teal2)}
+.segs{display:flex;gap:5px;margin:12px 0 6px}.segs i{flex:1;height:7px;border-radius:99px;background:#243031}.segs i.d{background:var(--teal)}.segs i.l{background:#3a4849}
+.bar{height:8px;border-radius:99px;background:#243031;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}.bar i.w{background:var(--warn)}.bar i.r{background:var(--bad)}
+
+/* clients */
+.cl{display:flex;gap:14px;align-items:flex-start}
+.av{width:48px;height:48px;border-radius:14px;background:var(--tealbg);color:var(--teal2);display:grid;place-items:center;font:650 19px var(--sans);flex:none}
+.facts{display:grid;gap:14px 20px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:16px 0 4px}
+.facts div span{display:block;font-size:12.5px;color:var(--ink3)}.facts div b{color:var(--ink);font-weight:560}
+.profit{background:var(--panel2);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:14px}
+.profit b{color:var(--ink)}
+
+/* links */
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.tile{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink);min-height:64px}
+.tile:hover{border-color:var(--teal)}
+.tile small{display:block;color:var(--ink3);font-size:12.5px}
+h3.grp{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin:26px 0 12px}
+iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var(--bg);height:calc(100vh - 190px);min-height:560px;display:block}
+
+/* login + loading */
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate .card{max-width:420px;width:100%;padding:28px}
+.gate img{height:28px;margin-bottom:22px}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--teal);animation:sp .8s linear infinite;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{color:var(--bad);font-size:14px;margin-top:10px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:12px 18px;border-radius:14px;font-weight:560;z-index:50;max-width:90vw}
+
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.cols .card{margin-bottom:16px}}
+@media (max-width:860px){
+  .app{display:block}
+  .side{display:none}
+  .mbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top))}
+  .mbar img{height:22px}
+  .main{padding:22px 16px 110px}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--side);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar button{appearance:none;border:0;background:none;color:var(--ink3);display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11.5px var(--sans);padding:7px 2px;min-height:54px;border-radius:12px;position:relative}
+  .tabbar button.on{color:var(--teal2);background:var(--tealbg)}
+  .tabbar .bd{position:absolute;top:3px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:99px;font-size:10.5px;padding:0 6px;font-weight:700}
+  iframe{height:calc(100vh - 230px)}
+  .kpi .v{font-size:1.5rem}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div id="lock" class="card hide">
-    <h1>Owner page</h1>
-    <p class="lead">Type your key once on this device. It stays saved here.</p>
-    <form class="row" id="kf"><input id="kin" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your key" required><button class="b" type="submit">Open</button></form>
+<div id="load" class="gate"><div style="text-align:center"><div class="spin"></div><div style="color:var(--ink3)">Loading your dashboard…</div></div></div>
+
+<div id="lock" class="gate hide">
+  <div class="card">
+    <img src="brand/ardeon-logo-dark.svg" alt="Ardeon Systems">
+    <h1 style="font-size:1.5rem">Owner dashboard</h1>
+    <p class="sub">Type your key once on this device. It stays saved here.</p>
+    <form id="kf" style="display:grid;gap:12px;margin-top:18px"><input id="kin" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Your key" required><button class="btn p" type="submit">Open dashboard</button></form>
     <div class="err" id="kerr"></div>
   </div>
-  <div id="main" class="hide">
-    <div class="top"><h1>Ardeon owner page</h1><span class="small" id="stamp"></span></div>
-    <nav id="nav"></nav>
-    <div id="p-today"></div><div id="p-clients" class="hide"></div><div id="p-sales" class="hide"></div><div id="p-sites" class="hide"></div><div id="p-money" class="hide"></div><div id="p-links" class="hide"></div>
-  </div>
-  <div id="load"><h1>Loading…</h1></div>
 </div>
+
+<div id="app" class="app hide">
+  <aside class="side">
+    <div class="brand"><img src="brand/ardeon-logo-dark.svg" alt="Ardeon Systems"></div>
+    <nav id="snav" style="display:grid;gap:4px"></nav>
+    <div class="foot"><span id="stamp">Updated</span><button class="btn sm g" id="rf1" type="button" aria-label="Refresh"></button></div>
+  </aside>
+  <div>
+    <div class="mbar"><img src="brand/ardeon-logo-dark.svg" alt="Ardeon Systems"><button class="btn sm g" id="rf2" type="button" aria-label="Refresh"></button></div>
+    <main class="main" id="main">
+      <section id="p-today"></section><section id="p-clients" class="hide"></section><section id="p-money" class="hide"></section><section id="p-sites" class="hide"></section><section id="p-links" class="hide"></section>
+    </main>
+  </div>
+  <nav class="tabbar" id="tnav" aria-label="Sections"></nav>
+</div>
+<div id="toast" class="toast hide" role="status"></div>
+
 <script>
 (function(){
   var $=function(s){return document.querySelector(s)};
   var key=""; try{key=localStorage.getItem("ard-owner")||""}catch(e){}
   var hk=(location.hash.match(/k=([^&]+)/)||[])[1]; if(hk){key=hk;try{localStorage.setItem("ard-owner",key)}catch(e){} history.replaceState(null,"",location.pathname)}
   var D=null, tab="today";
-  var TABS=[["today","Today"],["clients","Clients"],["sales","Sales"],["sites","Websites"],["money","Money"],["links","Links"]];
+  var ICON={
+    home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.7a3.4 3.4 0 0 1 0 6.6"/><path d="M18.5 14.8c1.7.7 2.8 2.4 3 5.2"/>',
+    money:'<rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v.01M17.5 14.5v.01"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3Z"/>',
+    link:'<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+    refresh:'<path d="M20 11a8 8 0 0 0-14.3-4.6L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.6L20 16"/><path d="M20 20v-4h-4"/>',
+    phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+    mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+    msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/>',
+    check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    alert:'<path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4.5"/><path d="M12 17.5v.01"/>',
+    cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/>',
+    out:'<path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/>',
+    tool:'<path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.5-8.5"/>'
+  };
+  function svg(n,c){return '<svg class="i '+(c||"")+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICON[n]||"")+'</svg>'}
+  function cap(s){s=String(s||"");return s.charAt(0).toUpperCase()+s.slice(1)}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
   function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)p.appendChild(arguments[i]);return p}
-  function ph(p){var d=String(p||"").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");return d.length===10?"("+d.slice(0,3)+") "+d.slice(3,6)+"-"+d.slice(6):p}
+  function ico(n,c,s){var d=el("span","ic "+(c||""));d.innerHTML=svg(n,s);return d}
   function usd(n,d){n=Number(n)||0;return (n<0?"-":"")+"$"+Math.abs(n).toLocaleString("en-US",{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})}
+  function ph(p){var d=String(p||"").replace(/\D/g,"").replace(/^1(?=\d{10}$)/,"");return d.length===10?"("+d.slice(0,3)+") "+d.slice(3,6)+"-"+d.slice(6):p}
+  function fmtDate(s){var d=new Date(s.length>10?s:s+"T12:00:00");return d.toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+  function fmtDay(s){var d=new Date(s.length>10?s:s+"T12:00:00");return d.toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})}
   function api(opt){opt=opt||{};opt.headers=Object.assign({"x-staff-key":key},opt.headers||{});return fetch("/api/owner",opt).then(function(r){if(!r.ok)throw r.status;return r.json()})}
   function post(o){return api({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)})}
-  function fmtDate(s){var d=new Date(s.length>10?s:s+"T12:00:00");return d.toLocaleDateString(undefined,{month:"short",day:"numeric",weekday:"short"})}
-  function link(t,h,c){var a=el("a",c||"btn ghost sm",t);a.href=h;a.target="_blank";a.rel="noopener";return a}
-  function num(label,val,sub){var d=el("div","num");add(d,el("span","",label),el("b","",val));if(sub)add(d,el("span","",sub));return d}
-  function errBox(x){return el("div","card bad","Couldn't load this part: "+x.error)}
+  function toast(t){var e=$("#toast");e.textContent=t;e.classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.add("hide")},2600)}
+  function save(o,btn,fail){if(btn)btn.disabled=true;return post(o).then(function(){return refresh()}).catch(function(){if(btn)btn.disabled=false;toast(fail||"That didn't save. Check the fields.")})}
+  function link(t,h,c,icon){var a=el("a","btn "+(c||"sm"));a.href=h;if(/^https?:/.test(h)){a.target="_blank";a.rel="noopener"}if(icon)a.innerHTML=svg(icon,"s");a.appendChild(document.createTextNode(t));return a}
+  function btn(t,c,icon){var b=el("button","btn "+(c||""));b.type="button";if(icon)b.innerHTML=svg(icon,"s");b.appendChild(document.createTextNode(t));return b}
+  function field(ph,type,val){var i=el("input");i.placeholder=ph;if(type)i.type=type;if(val!=null)i.value=val;i.setAttribute("aria-label",ph);if(type==="number"){i.step="0.01";i.inputMode="decimal"}return i}
+  function tap2(b,fn,label){var s=false,t=b.lastChild;b.addEventListener("click",function(){if(!s){s=true;t.textContent="Tap again to confirm";setTimeout(function(){s=false;t.textContent=label},3000);return}fn()})}
+  function header(eyebrow,title,sub){var h=el("div","ph");add(h,el("div","eyebrow",eyebrow),el("h1","",title));if(sub)add(h,el("p","sub",sub));return h}
+  function kpi(l,v,d,c){var k=el("div","kpi "+(c||""));add(k,el("div","l",l),el("span","v",v));if(d)add(k,el("div","d",d));return k}
+  function errCard(x){var c=el("div","card");add(c,el("h2","","Couldn't load this part"),el("p","note",String(x.error)));return c}
 
-  function show(t){tab=t;TABS.forEach(function(x){$("#p-"+x[0]).classList.toggle("hide",x[0]!==t)});Array.prototype.forEach.call($("#nav").children,function(b){b.classList.toggle("on",b.dataset.t===t)});if(t==="sites")loadSites()}
-  function nav(){var n=$("#nav");n.innerHTML="";TABS.forEach(function(x){var b=el("button","",x[1]);b.dataset.t=x[0];if(x[0]==="today"&&D.needs.length+D.dates.length)add(b,el("i","",String(D.needs.length+D.dates.length)));b.addEventListener("click",function(){show(x[0])});n.appendChild(b)})}
+  var TABS=[["today","Today","home"],["clients","Clients","users"],["money","Money","money"],["sites","Websites","globe"],["links","Links","link"]];
+  function nav(){
+    var n=$("#snav"),t=$("#tnav");n.innerHTML="";t.innerHTML="";
+    var cnt=D.needs.length+D.dates.length;
+    TABS.forEach(function(x){
+      [n,t].forEach(function(host,i){
+        var b=el("button",i?"":"nav-i");b.type="button";b.dataset.t=x[0];b.innerHTML=svg(x[2])+(i?"<span>"+x[1]+"</span>":"<span>"+x[1]+"</span>");
+        if(x[0]==="today"&&cnt){var bd=el("span","bd",String(cnt));b.appendChild(bd)}
+        b.addEventListener("click",function(){show(x[0]);window.scrollTo(0,0)});host.appendChild(b)})});
+    $("#rf1").innerHTML=svg("refresh","s")+" Refresh";$("#rf2").innerHTML=svg("refresh","s");
+  }
+  function show(t){tab=t;TABS.forEach(function(x){$("#p-"+x[0]).classList.toggle("hide",x[0]!==t)});document.querySelectorAll("[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});if(t==="sites")loadSites()}
 
-  /* TODAY */
+  /* ---------- TODAY ---------- */
+  function greet(){var h=Number(new Intl.DateTimeFormat("en-US",{hour:"numeric",hour12:false,timeZone:"America/Los_Angeles"}).format(new Date()))%24;return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
   function today(){
     var p=$("#p-today");p.innerHTML="";
-    var m=D.money, mrr=0, paying=0;
-    if(!D.clients.error)D.clients.forEach(function(c){if(c.sub&&["active","trialing","past_due"].indexOf(c.sub.status)>-1){mrr+=c.sub.price;paying++}});
-    var g=el("div","grid");
-    add(g,num("Paying clients",String(paying)),num("Monthly money in",usd(mrr,0),"from Stripe plans"),num("Profit this year",usd(m.profit,0),"so far"),num("Set aside for tax",usd(m.stillToSave,0),m.pct+"% of profit, minus paid"));
+    var m=D.money,mrr=0,paying=0;
+    if(!D.clients.error)D.clients.forEach(function(c){if(isPaying(c)){mrr+=c.sub.price;paying++}});
+    add(p,header(new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"}),greet()+", Chris","Here is what needs you and where the business stands."));
+    var g=el("div","kpis");
+    add(g,kpi("Paying clients",String(paying),paying?"on a Stripe plan":"none yet"),kpi("Monthly recurring",usd(mrr,0),"from client plans"),kpi("Profit this year",usd(m.profit,0),"after costs and fees",m.profit<0?"warn":""),kpi("Set aside for tax",usd(m.stillToSave,0),m.pct+"% of profit, minus payments"));
     p.appendChild(g);
-    var c=el("div","card");add(c,el("h2","","Needs you"));
-    if(!D.needs.length)add(c,el("p","small ok","Nothing waiting."));
-    D.needs.forEach(function(n){var it=el("div","item");add(it,el("div","t",n.text));
-      if(n.link)it.appendChild(link("Open",n.link));
-      if(n.id){var b=el("button","btn ghost sm","Open setup");b.addEventListener("click",function(){location.href="/staff.html?c="+encodeURIComponent(n.id)});it.appendChild(b)}
-      c.appendChild(it)});
-    p.appendChild(c);
-    var mt=el("div","card");add(mt,el("h2","","Coming up (14 days)"));
+    var cols=el("div","cols");
+    var c1=el("div","card");add(c1,el("h2","","Needs you"));
+    if(!D.needs.length){var e=el("div","empty");add(e,ico("check","good"),el("span","","All clear. Nothing is waiting on you."));c1.appendChild(e)}
+    D.needs.forEach(function(n){
+      var r=el("div","row"),tone=n.kind==="card"||n.kind==="cancel"?"bad":n.kind==="usage"?"warn":"teal";
+      add(r,ico(n.kind==="card"?"card":n.kind==="setup"?"tool":"alert",tone),add(el("div","grow"),el("div","tt",n.text)));
+      if(n.link)r.appendChild(link("Open",n.link,"sm","out"));
+      if(n.id){var b=btn("Open setup","sm p");b.addEventListener("click",function(){location.href="/staff.html?c="+encodeURIComponent(n.id)});r.appendChild(b)}
+      c1.appendChild(r)});
+    var c2=el("div","card");add(c2,el("h2","","Coming up"),el("p","note","Next 14 days. Meetings come from HighLevel calendars only, not Google Calendar."));
     var any=false;
-    if(D.meetings&&!D.meetings.error)D.meetings.forEach(function(e){any=true;var it=el("div","item");add(it,add(el("div","t"),el("b","",e.title||"Appointment"),el("div","small",fmtDate(e.start)+" "+new Date(e.start).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})+(e.cal?" · "+e.cal:""))));mt.appendChild(it)});
-    D.dates.forEach(function(d){any=true;var it=el("div","item"),t=el("div","t");add(t,el("b","",d.what),el("div","small",fmtDate(d.date)+" · "+(d.days<0?Math.abs(d.days)+" days late":d.days===0?"today":"in "+d.days+" days")));it.appendChild(t);
-      if(d.link)it.appendChild(link("Open",d.link));
-      var b=el("button","btn ghost sm","Done");b.addEventListener("click",function(){post({action:"done",key:d.key,date:D.today}).then(refresh)});it.appendChild(b);mt.appendChild(it)});
-    if(!any)add(mt,el("p","small","Nothing in the next 14 days."));
-    if(D.meetings&&D.meetings.error)add(mt,el("p","small no","Meetings didn't load ("+D.meetings.error+"). Only GHL calendars show here, not Google Calendar."));
-    else add(mt,el("p","small","Meetings show GHL calendars only, not Google Calendar."));
-    p.appendChild(mt);
+    if(D.meetings&&!D.meetings.error)D.meetings.forEach(function(e){any=true;var r=el("div","row");add(r,ico("cal","teal"),add(el("div","grow"),el("div","tt",e.title||"Appointment"),el("div","mm",fmtDay(e.start)+" · "+new Date(e.start).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})+(e.cal?" · "+e.cal:""))));c2.appendChild(r)});
+    D.dates.forEach(function(d){any=true;var r=el("div","row"),late=d.days<0;
+      add(r,ico("cal",late?"bad":d.days<=2?"warn":"teal"),add(el("div","grow"),el("div","tt",d.what),el("div","mm",fmtDay(d.date)+" · "+(late?Math.abs(d.days)+" days late":d.days===0?"today":d.days===1?"tomorrow":"in "+d.days+" days"))));
+      if(d.link)r.appendChild(link("Open",d.link,"sm","out"));
+      var b=btn("Done","sm");b.addEventListener("click",function(){save({action:"done",key:d.key,date:D.today},b)});r.appendChild(b);c2.appendChild(r)});
+    if(!any)add(c2,el("div","empty",""),null),c2.lastChild.textContent="Nothing in the next 14 days.";
+    if(D.meetings&&D.meetings.error)add(c2,el("p","note","Meetings didn't load right now."));
+    add(cols,c1,c2);p.appendChild(cols);
   }
 
-  /* CLIENTS */
+  /* ---------- CLIENTS ---------- */
   function isPaying(c){return c.sub&&["active","trialing","past_due"].indexOf(c.sub.status)>-1}
   function clientCard(c){
-    var card=el("div","card"),top=el("div","top");
-    add(top,el("h2","",c.business||c.name),el("span","pill "+(c.sub?(c.sub.status==="active"&&!c.sub.cancelling?"g":"r"):"w"),c.sub?(c.sub.cancelling?"cancelling":c.sub.status==="active"?"paying":c.sub.status):"not paid yet"));
-    card.appendChild(top);
-    var info=el("div","small");
-    add(info,el("div","","Plan: "+c.plan+(c.sub?" · "+usd(c.sub.price,0)+" a "+(c.sub.interval==="year"?"month (billed yearly)":"month"):"")));
-    add(info,el("div","","Owner: "+c.name+(c.added?" · signed up "+fmtDate(c.added.slice(0,10)):"")));
-    if(c.sub&&c.sub.next)add(info,el("div","","Next charge: "+fmtDate(new Date(c.sub.next*1000).toISOString().slice(0,10))));
-    card.appendChild(info);
-    var row=el("div","row");
-    if(c.phone)add(row,link("Call "+ph(c.phone),"tel:"+c.phone));
-    if(c.phone)add(row,link("Text","sms:"+c.phone));
-    if(c.email)add(row,link(c.email,"mailto:"+c.email));
-    if(row.children.length)card.appendChild(row);
-    var d=el("div","dots");c.steps.forEach(function(s){d.appendChild(el("i",s.done?"d":s.locked?"l":""))});card.appendChild(d);
-    var left=c.steps.filter(function(s){return !s.done&&!s.locked}).length;
-    add(card,el("div","small "+(left?"no":"ok"),left?left+" setup steps still open":"Setup steps all done"));
-    if(c.usage){var pct=Math.min(100,c.usage.amount/D.aiLimit*100),box=el("div");box.style.margin="8px 0";
-      add(box,el("div","small","HighLevel money spent this month: "+usd(c.usage.amount)+" · bar line "+usd(D.aiLimit,0)+" (the AI-only limit)"));
-      var bar=el("div","bar"),i=el("i",pct>=90?"r":pct>=70?"w":"");i.style.width=Math.max(2,pct)+"%";bar.appendChild(i);box.appendChild(bar);card.appendChild(box)}
-    else if(D.usage&&D.usage.ok)add(card,el("div","small no","No HighLevel account matched yet. Pick it below."));
-    if(c.profit){var pr=c.profit;add(card,el("div","small","Profit this month: "+usd(pr.profit)+" = price "+usd(pr.price)+" − Stripe "+usd(pr.stripeFee)+" − HighLevel usage "+(pr.usage==null?"(not measured)":usd(pr.usage))+" − share of plan "+usd(pr.ghlShare)))}
-    if(D.usage&&D.usage.ok){var sel=el("select");sel.appendChild(new Option("HighLevel account: pick",""));D.usage.accounts.forEach(function(a){var o=new Option(a.name+" ("+usd(a.amount)+")",a.id);if(c.loc&&c.loc.id===a.id)o.selected=true;sel.appendChild(o)});
-      sel.addEventListener("change",function(){post({action:"mapClient",client:c.id,location:sel.value}).then(refresh)});card.appendChild(sel)}
-    var r2=el("div","row");var b=el("button","btn sm","Open setup");b.addEventListener("click",function(){location.href="/staff.html?c="+encodeURIComponent(c.id)});r2.appendChild(b);card.appendChild(r2);
+    var card=el("div","card"),h=el("div","cl");
+    var name=c.business||c.name,tone=!c.sub?"warn":(c.sub.cancelling||c.sub.status==="past_due")?"bad":"good";
+    var lab=!c.sub?"Not paid yet":c.sub.cancelling?"Cancelling":c.sub.status==="past_due"?"Card failed":c.sub.status==="trialing"?"Trial":"Paying";
+    var info=el("div","grow"),top=el("div");top.style.cssText="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center";
+    add(top,el("h2","",name),el("span","pill "+tone,lab));
+    var sb=el("div","mm",c.name+" · "+cap(c.plan)+" plan");sb.style.cssText="font-size:13.5px;color:var(--ink3)";
+    add(info,top,sb);add(h,el("div","av",(name||"?").trim().charAt(0).toUpperCase()),info);
+    card.appendChild(h);
+    var f=el("div","facts");
+    function fact(l,v){var d=el("div");add(d,el("span","",l),el("b","",v));f.appendChild(d)}
+    fact("Plan",cap(c.plan)+(c.sub?" · "+usd(c.sub.price,0)+" a month":""));
+    fact("Signed up",c.added?fmtDate(c.added.slice(0,10)):"—");
+    fact("Next charge",c.sub&&c.sub.next?fmtDate(new Date(c.sub.next*1000).toISOString().slice(0,10)):"—");
+    fact("Phone",c.phone?ph(c.phone):"—");fact("Email",c.email||"—");
+    card.appendChild(f);
+    var left=c.steps.filter(function(s){return !s.done&&!s.locked}).length,segs=el("div","segs");c.steps.forEach(function(s){segs.appendChild(el("i",s.done?"d":s.locked?"l":""))});
+    add(card,segs,el("div","mm",left?left+" setup "+(left===1?"step":"steps")+" still open":"Setup is complete"));
+    card.lastChild.style.color=left?"var(--warn)":"var(--good)";card.lastChild.style.fontSize="13.5px";
+    if(c.usage){var pct=Math.min(100,c.usage.amount/D.aiLimit*100),bar=el("div","bar"),i=el("i",pct>=90?"r":pct>=70?"w":"");i.style.width=Math.max(2,pct)+"%";bar.appendChild(i);
+      add(card,el("div","mm","HighLevel money spent this month: "+usd(c.usage.amount)+" (bar line "+usd(D.aiLimit,0)+", the AI-only limit)"),bar);card.querySelector(".bar").previousSibling.style.cssText="font-size:13.5px;color:var(--ink3);margin-top:14px"}
+    else if(D.usage&&D.usage.ok)add(card,el("p","note","No HighLevel account matched yet. Pick it below."));
+    if(c.profit){var pr=c.profit,pf=el("div","profit");pf.innerHTML="Profit this month <b>"+usd(pr.profit)+"</b> = price "+usd(pr.price)+" − Stripe "+usd(pr.stripeFee)+" − HighLevel usage "+(pr.usage==null?"(not measured)":usd(pr.usage))+" − share of plan "+usd(pr.ghlShare);card.appendChild(pf)}
+    var a=el("div","acts"),o=btn("Open setup","p sm","tool");o.addEventListener("click",function(){location.href="/staff.html?c="+encodeURIComponent(c.id)});a.appendChild(o);
+    if(c.phone){a.appendChild(link("Call","tel:"+c.phone,"sm","phone"));a.appendChild(link("Text","sms:"+c.phone,"sm","msg"))}
+    if(c.email)a.appendChild(link("Email","mailto:"+c.email,"sm","mail"));
+    card.appendChild(a);
+    if(D.usage&&D.usage.ok){var sel=el("select");sel.style.marginTop="12px";sel.setAttribute("aria-label","HighLevel account for this client");sel.appendChild(new Option("HighLevel account: pick one",""));D.usage.accounts.forEach(function(x){var op=new Option(x.name+" ("+usd(x.amount)+")",x.id);if(c.loc&&c.loc.id===x.id)op.selected=true;sel.appendChild(op)});sel.addEventListener("change",function(){save({action:"mapClient",client:c.id,location:sel.value})});card.appendChild(sel)}
     return card;
   }
   function clients(){
     var p=$("#p-clients");p.innerHTML="";
-    add(p,el("h1","","Clients"));
-    if(D.clients.error){p.appendChild(errBox(D.clients));return}
+    if(D.clients.error){add(p,header("Clients","Clients"),errCard(D.clients));return}
     var paying=D.clients.filter(isPaying),other=D.clients.filter(function(c){return !isPaying(c)});
-    add(p,el("p","lead",paying.length+" paying "+(paying.length===1?"client":"clients")+". Paid by Stripe, so they show up here by themselves."));
-    if(!paying.length)add(p,el("div","card small","No paying clients yet."));
+    add(p,header("Clients",paying.length+" paying "+(paying.length===1?"client":"clients"),"Clients appear here by themselves after they pay through Stripe."));
+    if(!paying.length){var c=el("div","card"),e=el("div","empty");add(e,ico("users","teal"),el("span","","No paying clients yet. The first one will show up here with plan, contact info and setup progress."));c.appendChild(e);p.appendChild(c)}
     paying.forEach(function(c){p.appendChild(clientCard(c))});
-    if(other.length){var det=el("details");add(det,el("summary","","Signed up but not paying ("+other.length+")"));other.forEach(function(c){det.appendChild(clientCard(c))});p.appendChild(det)}
-    var ud=el("div","card");add(ud,el("h2","","HighLevel spend, all accounts, this month"));
-    if(!D.usage||D.usage.error)add(ud,el("p","small no",D.usage&&D.usage.error?"Couldn't read it: "+D.usage.error:""));
-    else if(D.usage.off)add(ud,el("p","small no","Not connected yet."));
-    else{D.usage.accounts.forEach(function(a){if(a.amount>0){var it=el("div","item");add(it,el("div","t",a.name),el("b","",usd(a.amount)));ud.appendChild(it)}});add(ud,el("p","small","Same numbers as HighLevel Billing > Usage. The $150 AI limit counts AI only: check it in AI Suite > Plans & Limits."),link("Open HighLevel","https://app.ardeonsystems.com"))}
+    if(other.length){var det=el("details","fold");add(det,add(el("summary"),document.createTextNode("Signed up but not paying ("+other.length+")")));other.forEach(function(c){det.appendChild(clientCard(c))});p.appendChild(det)}
+    var ud=el("div","card");add(ud,el("h2","","HighLevel spend, all accounts"),el("p","note","This month, from HighLevel Billing > Usage. Texts, calls, phone numbers and AI calls. The $150 AI limit counts AI only: check it in AI Suite > Plans & Limits."));
+    if(!D.usage||D.usage.error)add(ud,el("p","note","Couldn't read it right now."));
+    else if(D.usage.off)add(ud,el("p","note","Not connected yet."));
+    else{var tot=0;D.usage.accounts.forEach(function(a){tot+=a.amount;if(a.amount>0){var r=el("div","row");add(r,add(el("div","grow"),el("div","tt",a.name)),el("span","amt",usd(a.amount)));ud.appendChild(r)}});var t=el("div","total");add(t,el("span","","All accounts"),el("span","",usd(tot)));ud.appendChild(t)}
     p.appendChild(ud);
   }
 
-  /* SALES */
-  var SDESC={"To call":"Shops on the list you haven't called yet.","No answer":"Called, nobody picked up. Try again in 2 work days.","Call back":"Talked to them, or they asked for a call back.","Demo booked":"Booked a demo call with you.","Signed":"Paid and became a client.","Not interested":"Said no or bad fit. Never call again."};
-  function sales(){
-    var p=$("#p-sales");p.innerHTML="";add(p,el("h1","","Sales"),el("p","lead","This is your cold-call board, counted. It shows how many shops are at each step. You do the calling and the notes in HighLevel, not here."));
-    if(D.sales.error){p.appendChild(errBox(D.sales))}
-    else D.sales.stages.forEach(function(s){var it=el("div","card"),t=el("div","top");add(t,el("h2","",s.name),el("b","",String(s.n)));add(it,t,el("div","small",SDESC[s.name]||""));p.appendChild(it)});
-    var r=el("div","row");r.appendChild(link("Open the Sales board in HighLevel","https://app.ardeonsystems.com/v2/location/jj9haAB2A5ORnpbfcrlv/opportunities/list","btn"));p.appendChild(r);
-    add(p,el("p","small","Rules: contractors with a Google listing and no website. No cold texts. Calls 1:30 to 3:30 PM weekdays."));
-  }
-
-  /* WEBSITES */
-  var sitesLoaded=false;
-  function loadSites(){if(sitesLoaded)return;sitesLoaded=true;try{localStorage.setItem("ard-mk",key)}catch(e){}var f=el("iframe");f.src="/builder";f.title="Sample website builder";$("#p-sites").appendChild(f)}
-
-  /* MONEY */
-  function field(ph,type,val){var i=el("input");i.placeholder=ph;if(type)i.type=type;if(val)i.value=val;i.setAttribute("aria-label",ph);return i}
+  /* ---------- MONEY ---------- */
   function money(){
     var p=$("#p-money");p.innerHTML="";var m=D.money;
-    add(p,el("h1","","My money, "+m.year),el("p","lead","Tracking only. Not tax advice. Show your tax person before you rely on it."));
-    if(D.stripe.error)add(p,el("div","card bad","Stripe didn't load: "+D.stripe.error+". Money in is missing Stripe until this works."));
-    var g=el("div","grid");add(g,num("Money in",usd(m.moneyIn),"Stripe "+usd(m.stripeIn)+(m.otherIn?" + other "+usd(m.otherIn):"")),num("Write-offs",usd(m.writeOffs),"your costs "+usd(m.logged+m.bills)+(m.miles?" + miles "+usd(m.miles):"")+" + Stripe fees "+usd(m.fees)),num("Profit",usd(m.profit)),num("Set aside",usd(m.stillToSave),m.pct+"% = "+usd(m.setAside)+", paid so far "+usd(m.paid)));p.appendChild(g);
+    add(p,header("Money, "+m.year,"Money","Tracking only, not tax advice. Show your tax person before you rely on it."));
+    if(D.stripe.error)add(p,errCard({error:"Stripe: "+D.stripe.error}));
+    var g=el("div","kpis");
+    add(g,kpi("Money in",usd(m.moneyIn),"Stripe "+usd(m.stripeIn)+(m.otherIn?" + other "+usd(m.otherIn):"")),kpi("Write-offs",usd(m.writeOffs),"costs "+usd(m.logged+m.bills)+" + Stripe fees "+usd(m.fees)),kpi("Profit",usd(m.profit),"money in minus write-offs",m.profit<0?"warn":""),kpi("Set aside",usd(m.stillToSave),m.pct+"% = "+usd(m.setAside)+", paid "+usd(m.paid)));
+    p.appendChild(g);
 
-    var rows=D.book.costs.concat(D.book.billCharges.map(function(b){return {date:b.date,what:b.what+" (monthly)",amount:b.amount}})).sort(function(a,b){return b.date.localeCompare(a.date)});
-
-    /* 1. Recurring costs (editable) */
-    var rc=el("div","card");add(rc,el("h2","","Recurring costs"),el("p","small","Charged every month. Tap Edit to change the name, amount or start date."));
+    /* recurring */
+    var rc=el("div","card");add(rc,el("h2","","Recurring costs"),el("p","note","Charged every month. Tap Edit to change the name, amount or start date."));
     var mt=0;D.book.billList.forEach(function(b){if(!b.to)mt+=Number(b.amount)});
+    if(!D.book.billList.length)add(rc,el("div","empty","None yet."));
     D.book.billList.forEach(function(b){
-      var it=el("div","item"),t=el("div","t");add(t,el("b","",b.what),el("div","small",usd(b.amount)+" a month · from "+fmtDate(b.from)+(b.to?" · stopped "+fmtDate(b.to):"")));add(it,t);
-      var ed=el("button","btn ghost sm","Edit");var box=el("div","row hide");box.style.flex="1 1 100%";
-      var ew=field("Name","",b.what),ea=field("$ a month","number",String(b.amount)),ef=field("Starts","date",b.from),es=el("button","btn sm","Save");ea.step="0.01";ea.inputMode="decimal";
-      add(box,ew,ea,ef,es);
-      es.addEventListener("click",function(){es.disabled=true;post({action:"editBill",id:b.id,what:ew.value,amount:ea.value,from:ef.value,to:b.to||""}).then(refresh).catch(function(){es.disabled=false;es.textContent="Check the fields"})});
-      ed.addEventListener("click",function(){box.classList.toggle("hide")});
-      it.appendChild(ed);
-      var st=el("button","btn ghost sm",b.to?"Remove":"Stop today");st.addEventListener("click",function(){if(!st.dataset.s){st.dataset.s=1;st.textContent="Tap again";return}post(b.to?{action:"delBill",id:b.id}:{action:"stopBill",id:b.id,to:D.today}).then(refresh)});it.appendChild(st);
-      it.appendChild(box);rc.appendChild(it)});
-    if(!D.book.billList.length)add(rc,el("p","small","None yet."));
-    add(rc,el("div","small","Total each month: "+usd(mt)));
-    var bf=el("div","row"),bw=field("Name (like Netlify)"),ba=field("$ a month","number"),bd=field("Starts","date",D.today),bs=el("button","btn","Add recurring cost");ba.step="0.01";ba.inputMode="decimal";add(bf,bw,ba,bd,bs);rc.appendChild(bf);
-    bs.addEventListener("click",function(){post({action:"addBill",what:bw.value,amount:ba.value,from:bd.value}).then(refresh).catch(function(){bs.textContent="Check the fields"})});
-    add(rc,el("p","small","The HighLevel plan is split over paying clients in the profit numbers. My starting amounts are best guesses: check each one."));
-    p.appendChild(rc);
+      var r=el("div","row"),grow=el("div","grow");add(grow,el("div","tt",b.what),el("div","mm","from "+fmtDate(b.from)+(b.to?" · stopped "+fmtDate(b.to):"")));
+      add(r,ico("refresh",b.to?"":"teal"),grow,el("span","amt",usd(b.amount)+"/mo"));
+      var box=el("div","form hide"),ew=field("Name","",b.what),ea=field("$ a month","number",String(b.amount)),ef=field("Starts","date",b.from),es=btn("Save","p");add(box,ew,ea,ef,es);
+      es.addEventListener("click",function(){save({action:"editBill",id:b.id,what:ew.value,amount:ea.value,from:ef.value,to:b.to||""},es,"Check the name, amount and date.")});
+      var ed=btn("Edit","sm");ed.addEventListener("click",function(){box.classList.toggle("hide")});
+      var st=btn(b.to?"Remove":"Stop today","sm g");tap2(st,function(){save(b.to?{action:"delBill",id:b.id}:{action:"stopBill",id:b.id,to:D.today})},b.to?"Remove":"Stop today");
+      add(r,ed,st,box);rc.appendChild(r)});
+    var t=el("div","total");add(t,el("span","","Total each month"),el("span","",usd(mt)));rc.appendChild(t);
+    var d1=el("details");add(d1,add(el("summary"),document.createTextNode("+ Add a recurring cost")));
+    var bf=el("div","form"),bw=field("Name (like Netlify)"),ba=field("$ a month","number"),bd=field("Starts","date",D.today),bs=btn("Add","p");add(bf,bw,ba,bd,bs);d1.appendChild(bf);
+    bs.addEventListener("click",function(){save({action:"addBill",what:bw.value,amount:ba.value,from:bd.value},bs,"Check the name, amount and date.")});
+    rc.appendChild(d1);add(rc,el("p","note","The HighLevel plan is split over paying clients in the profit numbers. My starting amounts are best guesses: check each one."));
+    var two=el("div","cols");two.style.marginBottom="16px";add(two,rc);
 
-    /* 2. Sub-account spend (live from HighLevel) */
-    var su=el("div","card");add(su,el("h2","","Sub-account spend (HighLevel, this month)"));
-    if(!D.usage||D.usage.error)add(su,el("p","small no","Couldn't read it: "+(D.usage&&D.usage.error||"")));
-    else if(D.usage.off)add(su,el("p","small no","Not connected yet."));
-    else{var tot=0;D.usage.accounts.forEach(function(a){tot+=a.amount;if(a.amount>0){var it=el("div","item");add(it,el("div","t",a.name),el("b","",usd(a.amount)));su.appendChild(it)}});add(su,el("div","small","All accounts: "+usd(tot)),el("p","small","Live from HighLevel (texts, calls, phone numbers, AI calls). This is shown for tracking. It is not added to your write-offs a second time: log each wallet top-up below instead."))}
-    p.appendChild(su);
+    /* sub-account spend */
+    var su=el("div","card");add(su,el("h2","","Sub-account spend"),el("p","note","HighLevel usage this month, live per account. Shown for tracking. It is not added to your write-offs again: log each wallet top-up under Costs instead."));
+    if(!D.usage||D.usage.error)add(su,el("p","note","Couldn't read it right now."));
+    else if(D.usage.off)add(su,el("p","note","Not connected yet."));
+    else{var tot=0;D.usage.accounts.forEach(function(a){tot+=a.amount;if(a.amount>0){var r=el("div","row");add(r,ico("phone","teal"),add(el("div","grow"),el("div","tt",a.name)),el("span","amt",usd(a.amount)));su.appendChild(r)}});var t2=el("div","total");add(t2,el("span","","All accounts"),el("span","",usd(tot)));su.appendChild(t2)}
 
-    /* 3. Business purchases (one-time) */
-    var c=el("div","card");add(c,el("h2","","Business purchases"),el("p","small","One-time costs: equipment, ads, filing fees, wallet top-ups, web addresses."));
-    var add1=el("details");add(add1,el("summary","","+ Add a purchase"));
-    var f=el("div","row"),dt=field("Date","date",D.today),wh=field("What was it"),am=field("Amount $","number"),ca=el("select");
-    Object.keys(D.cats).forEach(function(k){ca.appendChild(new Option(D.cats[k],k))});am.step="0.01";am.inputMode="decimal";
-    var mi=field("Miles (optional)","number"),rcl=field("Receipt link (optional)"),sv=el("button","btn","Save purchase");
-    add(f,dt,wh,am,ca,mi,rcl,sv);add1.appendChild(f);c.appendChild(add1);
-    sv.addEventListener("click",function(){sv.disabled=true;post({action:"addCost",date:dt.value,what:wh.value,amount:am.value,cat:ca.value,miles:mi.value,receipt:rcl.value}).then(refresh).catch(function(){sv.disabled=false;sv.textContent="Didn't save. Check date, what, amount."})});
-    if(!D.book.costs.length)add(c,el("p","small","No purchases yet."));
+    /* purchases */
+    var c=el("div","card");add(c,el("h2","","Costs"),el("p","note","One-time costs: equipment, ads, filing fees, wallet top-ups, web addresses."));
+    var d2=el("details");add(d2,add(el("summary"),document.createTextNode("+ Add a cost")));
+    var f=el("div","form"),dt=field("Date","date",D.today),wh=field("What was it"),am=field("Amount $","number"),ca=el("select");
+    Object.keys(D.cats).forEach(function(k){ca.appendChild(new Option(D.cats[k],k))});
+    var mi=field("Miles (optional)","number"),rcl=field("Receipt link (optional)"),sv=btn("Save cost","p");add(f,dt,wh,am,ca,mi,rcl,sv);d2.appendChild(f);c.appendChild(d2);
+    sv.addEventListener("click",function(){save({action:"addCost",date:dt.value,what:wh.value,amount:am.value,cat:ca.value,miles:mi.value,receipt:rcl.value},sv,"Check the date, what it was and the amount.")});
+    if(!D.book.costs.length)add(c,el("div","empty","No costs yet."));
     var pt=0;D.book.costs.forEach(function(x){pt+=Number(x.amount)});
-    D.book.costs.slice(0,80).forEach(function(x){var it=el("div","item"),t=el("div","t");add(t,el("b","",x.what),el("div","small",fmtDate(x.date)+(x.cat&&D.cats[x.cat]?" · "+D.cats[x.cat]:"")+(x.vendor?" · "+x.vendor:"")));add(it,t,el("b","",usd(x.amount)));
-      if(x.receipt&&/^https:/.test(x.receipt))it.appendChild(link("Receipt",x.receipt));
-      var d=el("button","btn ghost sm","Remove");d.addEventListener("click",function(){if(d.dataset.s){post({action:"delCost",id:x.id}).then(refresh)}else{d.dataset.s=1;d.textContent="Tap again"}});it.appendChild(d);
-      c.appendChild(it)});
-    add(c,el("div","small","Total purchases: "+usd(pt)));
-    p.appendChild(c);
+    var more=el("details"),mh=el("summary");mh.appendChild(document.createTextNode("Show all "+D.book.costs.length+" costs"));more.appendChild(mh);
+    D.book.costs.slice(0,200).forEach(function(x,ix){var r=el("div","row"),grow=el("div","grow");add(grow,el("div","tt",x.what),el("div","mm",fmtDate(x.date)+(x.cat&&D.cats[x.cat]?" · "+D.cats[x.cat]:"")+(x.vendor?" · "+x.vendor:"")));
+      add(r,ico("card"),grow,el("span","amt",usd(x.amount)));
+      if(x.receipt&&/^https:/.test(x.receipt))r.appendChild(link("Receipt",x.receipt,"sm","out"));
+      var d=btn("Remove","sm g");tap2(d,function(){save({action:"delCost",id:x.id})},"Remove");r.appendChild(d);(ix<6?c:more).appendChild(r)});
+    if(D.book.costs.length>6)c.appendChild(more);
+    var t3=el("div","total");add(t3,el("span","","Total costs"),el("span","",usd(pt)));c.appendChild(t3);
+    two.appendChild(c);p.appendChild(two);p.appendChild(su);
 
-    var tx=el("details");add(tx,el("summary","","Tax: due dates, payments, set-aside %"));
-    var pf=el("div","row"),pc=field("Set aside %","number",String(D.book.pct));pc.step="1";var ps=el("button","btn sm ghost","Save %");add(pf,pc,ps);tx.appendChild(pf);
-    ps.addEventListener("click",function(){post({action:"setPct",pct:pc.value}).then(refresh)});
-    D.allDates.filter(function(d){return /^tax-/.test(d.key)}).forEach(function(d){var it=el("div","item");add(it,el("div","t",d.what+" · "+fmtDate(d.date)));if(d.link)it.appendChild(link("Pay",d.link));tx.appendChild(it)});
-    add(tx,el("h3","","Tax payments I made"));
-    D.book.pays.forEach(function(x){var it=el("div","item");add(it,el("div","t",fmtDate(x.date)+" · "+x.who),el("b","",usd(x.amt)));var d=el("button","btn ghost sm","Remove");d.addEventListener("click",function(){post({action:"delPay",id:x.id}).then(refresh)});it.appendChild(d);tx.appendChild(it)});
-    var yf=el("div","row"),yd=field("Date","date",D.today),yw=el("select");["IRS","California"].forEach(function(w){yw.appendChild(new Option(w,w))});var ya=field("Amount $","number"),yb=el("button","btn","Log payment");add(yf,yd,yw,ya,yb);tx.appendChild(yf);
-    yb.addEventListener("click",function(){post({action:"addPay",date:yd.value,who:yw.value,amt:ya.value}).then(refresh).catch(function(){yb.textContent="Check the fields"})});
-    add(tx,el("h3","","Other money in (not through Stripe)"));
-    D.book.income.forEach(function(x){var it=el("div","item");add(it,el("div","t",fmtDate(x.date)+" · "+x.what),el("b","",usd(x.amount)));var d=el("button","btn ghost sm","Remove");d.addEventListener("click",function(){post({action:"delIncome",id:x.id}).then(refresh)});it.appendChild(d);tx.appendChild(it)});
-    var nf=el("div","row"),nd=field("Date","date",D.today),nw=field("What"),na=field("Amount $","number"),nb=el("button","btn","Add");add(nf,nd,nw,na,nb);tx.appendChild(nf);
-    nb.addEventListener("click",function(){post({action:"addIncome",date:nd.value,what:nw.value,amount:na.value}).then(refresh).catch(function(){nb.textContent="Check the fields"})});
-    var cp=el("button","btn ghost","Copy summary for my tax person");cp.addEventListener("click",function(){var t="Ardeon Systems, "+m.year+" (tracking numbers, not tax advice)\nMoney in: "+usd(m.moneyIn)+"\nWrite-offs: "+usd(m.writeOffs)+"\nProfit: "+usd(m.profit)+"\n\nCosts:\n"+rows.map(function(x){return x.date+"  "+x.what+"  "+usd(x.amount)}).join("\n");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){cp.textContent="Copied"}).catch(function(){prompt("Copy this:",t)})});
+    /* tax */
+    var tx=el("div","card");add(tx,el("h2","","Taxes"),el("p","note","Estimated payments are due on these dates. Log what you pay so the set-aside number stays right."));
+    var pf=el("div","form"),pc=field("Set aside %","number",String(D.book.pct)),ps=btn("Save %");pc.step="1";add(pf,pc,ps);ps.addEventListener("click",function(){save({action:"setPct",pct:pc.value},ps,"Use a number from 0 to 60.")});tx.appendChild(pf);
+    D.allDates.filter(function(d){return /^tax-/.test(d.key)}).forEach(function(d){var r=el("div","row");add(r,ico("cal","teal"),add(el("div","grow"),el("div","tt",d.what),el("div","mm",fmtDay(d.date))));if(d.link)r.appendChild(link("Pay",d.link,"sm","out"));tx.appendChild(r)});
+    add(tx,el("h3","grp","Payments I made"));
+    if(!D.book.pays.length)add(tx,el("div","empty","None logged yet."));
+    D.book.pays.forEach(function(x){var r=el("div","row");add(r,add(el("div","grow"),el("div","tt",x.who),el("div","mm",fmtDay(x.date))),el("span","amt",usd(x.amt)));var d=btn("Remove","sm g");tap2(d,function(){save({action:"delPay",id:x.id})},"Remove");r.appendChild(d);tx.appendChild(r)});
+    var d3=el("details");add(d3,add(el("summary"),document.createTextNode("+ Log a tax payment")));
+    var yf=el("div","form"),yd=field("Date","date",D.today),yw=el("select"),ya=field("Amount $","number"),yb=btn("Log payment","p");["IRS","California"].forEach(function(w){yw.appendChild(new Option(w,w))});add(yf,yd,yw,ya,yb);d3.appendChild(yf);tx.appendChild(d3);
+    yb.addEventListener("click",function(){save({action:"addPay",date:yd.value,who:yw.value,amt:ya.value},yb,"Check the date and amount.")});
+    add(tx,el("h3","grp","Other money in (not through Stripe)"));
+    if(!D.book.income.length)add(tx,el("div","empty","None."));
+    D.book.income.forEach(function(x){var r=el("div","row");add(r,add(el("div","grow"),el("div","tt",x.what),el("div","mm",fmtDay(x.date))),el("span","amt",usd(x.amount)));var d=btn("Remove","sm g");tap2(d,function(){save({action:"delIncome",id:x.id})},"Remove");r.appendChild(d);tx.appendChild(r)});
+    var d4=el("details");add(d4,add(el("summary"),document.createTextNode("+ Add other money in")));
+    var nf=el("div","form"),nd=field("Date","date",D.today),nw=field("What"),na=field("Amount $","number"),nb=btn("Add","p");add(nf,nd,nw,na,nb);d4.appendChild(nf);tx.appendChild(d4);
+    nb.addEventListener("click",function(){save({action:"addIncome",date:nd.value,what:nw.value,amount:na.value},nb,"Check the date, what and the amount.")});
+    var rows=D.book.costs.concat(D.book.billCharges.map(function(b){return {date:b.date,what:b.what+" (monthly)",amount:b.amount}})).sort(function(a,b){return b.date.localeCompare(a.date)});
+    var cp=btn("Copy summary for my tax person","","");cp.style.marginTop="14px";
+    cp.addEventListener("click",function(){var s="Ardeon Systems, "+m.year+" (tracking numbers, not tax advice)\nMoney in: "+usd(m.moneyIn)+"\nWrite-offs: "+usd(m.writeOffs)+"\nProfit: "+usd(m.profit)+"\n\nCosts:\n"+rows.map(function(x){return x.date+"  "+x.what+"  "+usd(x.amount)}).join("\n");(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){toast("Copied")}).catch(function(){prompt("Copy this:",s)})});
     tx.appendChild(cp);p.appendChild(tx);
   }
 
-  /* LINKS */
+  /* ---------- WEBSITES ---------- */
+  var sitesLoaded=false;
+  function sitesView(){var p=$("#p-sites");add(p,header("Websites","Sample website builder","Paste a Google Maps link and get a sample site for a shop that asked to see one."))}
+  function loadSites(){if(sitesLoaded)return;sitesLoaded=true;try{localStorage.setItem("ard-mk",key)}catch(e){}var f=el("iframe");f.src="/builder?embed=1";f.title="Sample website builder";$("#p-sites").appendChild(f)}
+
+  /* ---------- LINKS ---------- */
   function links(){
-    var p=$("#p-links");p.innerHTML="";add(p,el("h1","","Links"));
-    var G=[["Run the business",[["HighLevel","https://app.ardeonsystems.com"],["Stripe","https://dashboard.stripe.com"],["Netlify","https://app.netlify.com"],["Porkbun (web addresses)","https://porkbun.com/account"],["Google Business Profile","https://business.google.com"],["Facebook Ads Manager","https://adsmanager.facebook.com"]]],
-      ["Clients and signups",[["Staff progress page","/staff.html"],["Sample builder","/builder"],["Agreement (Starter, Growth, Pro)","/agreement.html"],["Privacy","/privacy.html"],["Welcome form","/welcome.html"],["Demo booking page","/demo.html"],["Short video","/video"]]],
-      ["Money and legal",[["California business filing (LLC)","https://bizfileonline.sos.ca.gov"],["IRS Direct Pay","https://www.irs.gov/payments/direct-pay"],["California FTB payments","https://www.ftb.ca.gov/pay/bank-account"]]]];
-    G.forEach(function(g){var c=el("div","card");c.appendChild(el("h2","",g[0]));g[1].forEach(function(l){var it=el("div","item");it.appendChild(el("div","t",l[0]));it.appendChild(link("Open",l[1]));c.appendChild(it)});p.appendChild(c)});
+    var p=$("#p-links");p.innerHTML="";add(p,header("Links","Quick links","One tap to the places you use."));
+    var G=[["Run the business",[["HighLevel","app.ardeonsystems.com","https://app.ardeonsystems.com","users"],["Stripe","dashboard.stripe.com","https://dashboard.stripe.com","card"],["Netlify","app.netlify.com","https://app.netlify.com","globe"],["Porkbun","web addresses","https://porkbun.com/account","link"],["Google Business Profile","business.google.com","https://business.google.com","globe"],["Facebook Ads Manager","adsmanager.facebook.com","https://adsmanager.facebook.com","msg"]]],
+      ["Clients and signups",[["Client progress","setup steps per client","/staff.html","tool"],["Agreement","Starter, Growth, Pro","/agreement.html","link"],["Privacy policy","privacy.html","/privacy.html","link"],["Welcome form","what clients fill in","/welcome.html","mail"],["Demo booking page","demo.html","/demo.html","cal"],["Short video","for sales calls","/video","globe"]]],
+      ["Money and legal",[["California business filing","bizfileonline.sos.ca.gov","https://bizfileonline.sos.ca.gov","link"],["IRS Direct Pay","irs.gov","https://www.irs.gov/payments/direct-pay","money"],["California FTB payments","ftb.ca.gov","https://www.ftb.ca.gov/pay/bank-account","money"]]]];
+    G.forEach(function(g){add(p,el("h3","grp",g[0]));var t=el("div","tiles");g[1].forEach(function(l){var a=el("a","tile");a.href=l[2];if(/^https?:/.test(l[2])){a.target="_blank";a.rel="noopener"}var s=el("span");add(s,document.createTextNode(l[0]),el("small","",l[1]));add(a,ico(l[3],"teal"),s);t.appendChild(a)});p.appendChild(t)});
   }
 
-  function render(){nav();today();clients();sales();money();links();$("#stamp").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});}
-  function refresh(){return api().then(function(j){D=j;render();show(tab)}).catch(function(s){if(s===404||s===401){try{localStorage.removeItem("ard-owner")}catch(e){}view("lock");$("#kerr").textContent="That key didn't work."}else{view("load");$("#load").innerHTML="";$("#load").appendChild(el("h1","","Didn't load. Pull down to retry."))}})}
-  function view(v){["lock","main","load"].forEach(function(x){$("#"+x).classList.toggle("hide",x!==v)})}
-  function start(){if(!key){view("lock");return}view("load");refresh().then(function(){if(D)view("main")})}
+  function render(){nav();today();clients();money();links();show(tab);$("#stamp").textContent="Updated "+new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"})}
+  function refresh(){return api().then(function(j){D=j;render();return j}).catch(function(s){if(s===404||s===401){try{localStorage.removeItem("ard-owner")}catch(e){}view("lock");$("#kerr").textContent="That key didn't work.";throw s}toast("Couldn't refresh. Try again.");throw s})}
+  function view(v){["lock","app","load"].forEach(function(x){$("#"+x).classList.toggle("hide",x!==v)})}
+  function start(){if(!key){view("lock");return}view("load");sitesView();refresh().then(function(){view("app");show(tab)}).catch(function(s){if(s!==404&&s!==401){view("load");$("#load").innerHTML='<div style="text-align:center"><div style="color:var(--ink)">Couldn\'t load. Check your connection.</div><div class="acts" style="justify-content:center"><button class="btn p" onclick="location.reload()">Try again</button></div></div>'}})}
   $("#kf").addEventListener("submit",function(e){e.preventDefault();key=$("#kin").value.trim();try{localStorage.setItem("ard-owner",key)}catch(x){}$("#kerr").textContent="";start()});
-  document.addEventListener("visibilitychange",function(){if(!document.hidden&&D&&tab!=="money")refresh()});
+  ["#rf1","#rf2"].forEach(function(s){$(s).addEventListener("click",function(){refresh().then(function(){toast("Updated")}).catch(function(){})})});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&D&&tab!=="money"&&tab!=="sites")refresh().catch(function(){})});
   start();
 })();
 </script>
