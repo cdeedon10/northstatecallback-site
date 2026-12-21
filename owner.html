@@ -113,7 +113,7 @@ a{color:#60a5fa}
   /* CLIENTS */
   function clients(){
     var p=$("#p-clients");p.innerHTML="";
-    add(p,el("h1","","Clients"),el("p","lead","Tap a client for details. Money numbers come from Stripe and HighLevel."));
+    add(p,el("h1","","Clients"),el("p","lead","Money numbers come from Stripe and HighLevel. Open setup to finish a client with them."));
     if(D.clients.error){p.appendChild(errBox(D.clients));return}
     if(!D.clients.length)add(p,el("div","card small","No clients yet. They show up here by themselves after they pay."));
     D.clients.forEach(function(c){
