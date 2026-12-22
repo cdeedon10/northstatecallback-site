@@ -1,0 +1,162 @@
+// /api/owner: backs owner.html (Chris only). Header x-staff-key = Netlify env STAFF_KEY (same key as the staff page).
+//   GET            -> every section at once; a section that fails comes back as { error } so the rest still show
+//   POST {action}  -> save a cost, bill, tax payment, "done" tick, client-to-GHL-account pick (see lib/owner.mjs applyAction)
+// Env: STAFF_KEY, GHL_TOKEN, STRIPE_KEY, GHL_AGENCY_TOKEN (read-only wallet.readonly key from agency Private Integrations, for per-client usage).
+// Reads only: GHL (contacts, calendars, opportunities, wallet usage) and Stripe (subscriptions, charges). Nothing is sent or changed there.
+import { checkStaff, rowFor } from "../lib/staff.mjs";
+import { pageInfo } from "../lib/start-page.mjs";
+import { openStore } from "../lib/welcome-done.mjs";
+import { emptyBook, applyAction, upcomingDates, yearMoney, billCharges, matchLocation, usageNow, clientProfit, monthlyPrice, todayPT, SALES_PIPELINE, SALES_STAGES, AI_LIMIT, CATS } from "../lib/owner.mjs";
+
+export const config = { path: "/api/owner" };
+const GHL = "https://services.leadconnectorhq.com";
+const LOCATION = () => process.env.GHL_LOCATION_ID || "jj9haAB2A5ORnpbfcrlv";
+const json = (o, status = 200) => Response.json(o, { status, headers: { "Cache-Control": "no-store" } });
+const mask = (e) => String((e && e.message) || e || "failed").replace(/Bearer\s+\S+/g, "").slice(0, 160);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// retry on 429 / 5xx with a short backoff (HighLevel rate-limits bursts)
+async function retry(doFetch) {
+  let res;
+  for (let i = 0; i < 3; i++) {
+    res = await doFetch();
+    if (res.status !== 429 && res.status < 500) return res;
+    await sleep(400 * (i + 1) * (i + 1));
+  }
+  return res;
+}
+// Keep good answers for a few minutes so quick tab reloads don't hit HighLevel/Stripe again; if a call fails later, show the last good answer.
+const CACHE = new Map();
+async function cached(key, ttlMs, fn) {
+  const hit = CACHE.get(key);
+  if (hit && Date.now() - hit.at < ttlMs) return hit.v;
+  if (hit && hit.p) return hit.p;
+  const p = fn().then((v) => { CACHE.set(key, { at: Date.now(), v }); return v; }).catch((e) => { if (hit && hit.v) { CACHE.set(key, { at: Date.now() - ttlMs + 30000, v: hit.v }); return hit.v; } CACHE.delete(key); throw e; });
+  CACHE.set(key, { ...(hit || {}), p, at: hit ? hit.at : 0 });
+  return p.finally(() => { const c = CACHE.get(key); if (c) delete c.p; });
+}
+const friendly = (e, what) => { const m = String((e && e.message) || e || ""); return /429/.test(m) ? what + " is busy right now. Wait a minute and tap Refresh." : "Couldn't reach " + what + " right now. Tap Refresh to try again."; };
+
+async function ghl(path, token = process.env.GHL_TOKEN, body) {
+  const res = await retry(() => fetch(GHL + path, { method: body ? "POST" : "GET", headers: { Authorization: "Bearer " + token, Version: "2021-07-28", Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined }));
+  const t = await res.text();
+  if (!res.ok) throw new Error(path.split("?")[0] + " " + res.status + " " + t.slice(0, 120));
+  return t ? JSON.parse(t) : {};
+}
+async function stripe(path) {
+  const res = await retry(() => fetch("https://api.stripe.com" + path, { headers: { Authorization: "Bearer " + process.env.STRIPE_KEY } }));
+  const t = await res.text();
+  if (!res.ok) throw new Error("Stripe " + path.split("?")[0] + " " + res.status + " " + (JSON.parse(t || "{}").error?.message || "").slice(0, 100));
+  return JSON.parse(t);
+}
+async function stripeAll(path, max = 5) {
+  const out = []; let after = "";
+  for (let i = 0; i < max; i++) {
+    const r = await stripe(path + (after ? "&starting_after=" + after : ""));
+    out.push(...r.data); if (!r.has_more || !r.data.length) break; after = r.data.at(-1).id;
+  }
+  return out;
+}
+
+async function getSubs() {
+  const subs = await stripeAll("/v1/subscriptions?status=all&limit=100&expand[]=data.customer");
+  return subs.map((s) => {
+    const it = s.items?.data?.[0], pr = it?.price || {};
+    return { id: s.id, status: s.status, email: String(s.customer?.email || "").toLowerCase(), name: s.customer?.name || "", amount: pr.unit_amount || 0, interval: pr.recurring?.interval || "month", periodEnd: s.current_period_end || it?.current_period_end || 0, cancelling: !!(s.cancel_at_period_end || s.cancel_at), created: s.created };
+  });
+}
+async function getYear(year) {
+  const since = Math.floor(Date.UTC(year, 0, 1) / 1000);
+  const ch = await stripeAll("/v1/charges?limit=100&created[gte]=" + since + "&expand[]=data.balance_transaction");
+  let gross = 0, refunded = 0, fees = 0, n = 0; const byMonth = {};
+  for (const c of ch) {
+    if (!c.paid || c.status !== "succeeded") continue;
+    n++; gross += c.amount; refunded += c.amount_refunded || 0; fees += c.balance_transaction?.fee || 0;
+    const k = new Date(c.created * 1000 - 8 * 3600 * 1000).toISOString().slice(0, 7); const bm = (byMonth[k] ||= { in: 0, fee: 0 }); bm.in += (c.amount - (c.amount_refunded || 0)) / 100; bm.fee += (c.balance_transaction?.fee || 0) / 100;
+  }
+  // newest first: keep the first seen per email
+  const seen = {}; for (const c of ch) { const e = String(c.billing_details?.email || c.receipt_email || "").toLowerCase(); if (e && !seen[e] && c.balance_transaction) seen[e] = (c.balance_transaction.fee || 0) / 100; }
+  return { net: (gross - refunded) / 100, gross: gross / 100, refunded: refunded / 100, fees: fees / 100, charges: n, lastFee: seen, byMonth };
+}
+async function getClients() {
+  const r = await ghl("/contacts/search", undefined, { locationId: LOCATION(), pageLimit: 100, filters: [{ field: "tags", operator: "eq", value: "client" }] });
+  const cs = (r.contacts || []).sort((a, b) => Date.parse(b.dateAdded || 0) - Date.parse(a.dateAdded || 0)).slice(0, 60);
+  return cs.map((ct) => rowFor(ct, pageInfo(ct)));
+}
+async function getSales() {
+  const L = LOCATION();
+  const counts = await Promise.all(SALES_STAGES.map(async ([id, name]) => {
+    const r = await ghl("/opportunities/search?location_id=" + L + "&pipeline_id=" + SALES_PIPELINE + "&pipeline_stage_id=" + id + "&limit=1");
+    return { name, n: r.meta?.total ?? (r.opportunities || []).length };
+  }));
+  return { stages: counts };
+}
+async function getMeetings() {
+  const L = LOCATION(), now = Date.now(), end = now + 14 * 864e5;
+  const cal = await ghl("/calendars/?locationId=" + L);
+  const list = (cal.calendars || []).filter((c) => c.isActive !== false).slice(0, 12);
+  const names = Object.fromEntries(list.map((c) => [c.id, c.name]));
+  const all = [];
+  await Promise.all(list.map(async (c) => {
+    try { const r = await ghl("/calendars/events?locationId=" + L + "&calendarId=" + c.id + "&startTime=" + now + "&endTime=" + end); all.push(...(r.events || []).map((e) => ({ title: e.title || "", start: e.startTime, status: e.appointmentStatus || e.status || "", cal: names[c.id] || "" }))); } catch {}
+  }));
+  return all.filter((e) => !/cancel|no.?show/i.test(e.status)).sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).slice(0, 15);
+}
+async function getUsage() {
+  const t = process.env.GHL_AGENCY_TOKEN;
+  if (!t) return { off: true };
+  const r = await ghl("/wallet/usage-records/by-location?limit=100&sortBy=total&sortOrder=desc", t);
+  const d = r.data || r;
+  return { locations: d.locations || [] };
+}
+
+export default async (req) => {
+  if (!checkStaff(req.headers.get("x-staff-key")) || !process.env.GHL_TOKEN) return json({ error: "no" }, 404);
+  let store; try { store = await openStore("owner"); } catch { return json({ error: "storage" }, 503); }
+  const book = (await store.get("book", { type: "json" }).catch(() => null)) || emptyBook();
+  if (req.method === "POST") {
+    let b; try { b = await req.json(); } catch { return json({ error: "bad" }, 400); }
+    try { const nb = applyAction(book, b || {}); await store.setJSON("book", nb); return json({ ok: true, book: nb }); }
+    catch (e) { return json({ error: String(e.message || "bad").slice(0, 60) }, 400); }
+  }
+  const today = todayPT(), year = Number(today.slice(0, 4)), ym = today.slice(0, 7);
+  const settle = (what) => async (p) => { try { return await p; } catch (e) { console.log("owner part failed:", what, mask(e)); return { error: friendly(e, what) }; } };
+  const T = 3 * 60 * 1000;
+  const [clients, subs, yr, meetings, usage] = await Promise.all([settle("HighLevel")(cached("clients", T, getClients)), settle("Stripe")(cached("subs", T, getSubs)), settle("Stripe")(cached("year" + year, T, () => getYear(year))), settle("HighLevel")(cached("meetings", 5 * 60 * 1000, getMeetings)), settle("HighLevel")(cached("usage", 5 * 60 * 1000, getUsage))]);
+  const sales = null; // the Sales tab was removed: no pipeline calls needed
+
+  // Join: client row + Stripe sub (by email) + GHL account (pick or same name) + real usage
+  const locs = usage.locations || [];
+  let rows = [];
+  if (!clients.error) {
+    rows = clients.map((c) => {
+      const sub = subs.error ? null : subs.find((s) => s.email && s.email === String(c.email || "").toLowerCase() && s.status !== "incomplete_expired") || null;
+      const loc = usage.locations ? matchLocation(c, locs, book.ghlMap) : null;
+      const u = loc ? usageNow(loc, ym) : null;
+      const price = monthlyPrice(sub);
+      const fee = yr.error ? 0 : yr.lastFee[String(c.email || "").toLowerCase()] || (price ? price * 0.029 + 0.3 : 0);
+      const prof = price ? clientProfit({ price, usage: u ? u.amount : 0, hasUsage: !!u, ghlShare: 0, stripeFee: fee }) : null;
+      return { ...c, sub: sub && { status: sub.status, price: Math.round(price * 100) / 100, interval: sub.interval, next: sub.periodEnd, cancelling: sub.cancelling }, loc: loc && { id: loc.locationId, name: loc.locationName }, usage: u, aiNow: loc ? book.aiNow[loc.locationId] || null : null, profit: prof };
+    });
+  }
+  const paying = rows.filter((r) => r.sub && ["active", "trialing", "past_due"].includes(r.sub.status));
+  // GHL plan is shared across all accounts: split evenly over paying clients (estimate, set on the bills list)
+  const ghlBill = (book.bills || []).find((b) => /highlevel|ghl/i.test(b.what));
+  const share = ghlBill && paying.length ? Number(ghlBill.amount) / paying.length : 0;
+  for (const r of paying) if (r.profit) { r.profit.ghlShare = Math.round(share * 100) / 100; r.profit.profit = Math.round((r.profit.profit - share) * 100) / 100; }
+
+  const usageByMonth = {};
+  for (const l of locs) for (const k of Object.keys(l.months || {})) usageByMonth[k] = Math.round(((usageByMonth[k] || 0) + Number(l.months[k].amount || 0)) * 100) / 100;
+  const money = yearMoney(book, yr, today, year, usage.error || usage.off ? {} : usageByMonth);
+  const bills = billCharges(book.bills, today, year);
+  const needs = [];
+  if (!subs.error) for (const s of subs) {
+    if (["past_due", "unpaid"].includes(s.status)) needs.push({ kind: "card", text: (s.name || s.email) + ": card failed", link: "https://dashboard.stripe.com/subscriptions/" + s.id });
+    else if (s.cancelling && s.status === "active") needs.push({ kind: "cancel", text: (s.name || s.email) + " is cancelling. Start the shut-down steps.", link: "https://dashboard.stripe.com/subscriptions/" + s.id });
+  }
+  for (const r of rows) { const open = r.steps.filter((s) => !s.done && !s.locked).length; if (open || !r.built) needs.push({ kind: "setup", text: (r.business || r.name) + ": setup not finished" + (r.built ? "" : " (account not built)"), id: r.id }); }
+  for (const r of rows) if (r.usage && r.usage.amount >= 100) needs.push({ kind: "usage", text: (r.business || r.name) + ": $" + r.usage.amount.toFixed(2) + " spent in GHL this month. Check the AI limit ($" + AI_LIMIT + ")." });
+  const dates = upcomingDates(today, book.done, 14);
+  const allDates = upcomingDates(today, book.done, 400).slice(0, 14);
+  return json({ today, ym, clients: clients.error ? clients : rows, subs: subs.error ? subs : undefined, stripe: yr.error ? yr : { net: yr.net, fees: yr.fees, charges: yr.charges, byMonth: Object.fromEntries(Object.entries(yr.byMonth || {}).map(([k, v]) => [k, { in: Math.round(v.in * 100) / 100, fee: Math.round(v.fee * 100) / 100 }])) }, sales, meetings, usage: usage.error ? usage : usage.off ? { off: true } : { ok: true, accounts: locs.map((l) => ({ id: l.locationId, name: l.locationName, amount: usageNow(l, ym).amount, last: usageNow(l, ym).count })) }, needs, dates, allDates, money, usageByMonth: usage.error || usage.off ? {} : usageByMonth, book: { costs: [...book.costs].sort((a, b) => b.date.localeCompare(a.date)), billList: book.bills, billCharges: bills, income: book.income, pays: book.pays, pct: book.pct, done: book.done, ghlMap: book.ghlMap }, cats: CATS, aiLimit: AI_LIMIT });
+};

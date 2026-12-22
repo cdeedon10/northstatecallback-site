@@ -17,3 +17,6 @@ http://www.northstatecallback.com/*   https://ardeonsystems.com/:splat  301!
 
 # Instant sample websites (Dec 18 2026): private builder page
 /builder  /builder.html  200
+
+# Owner page (Chris only, Dec 21 2026)
+/owner  /owner.html  200
