@@ -48,7 +48,7 @@ export function nextStepsEmail({ name, plan, link, formDone }) {
     L.push("WHAT YOU DO");
     if (!formDone) L.push("1. Fill out the setup form and pick a time for your setup call (about 5 minutes):", link);
     else L.push("1. Pick a time for your setup call, if you haven't yet:", link);
-    L.push("2. On the call (about 30 minutes), have your cell phone and your driver's license with you. We put the app on your phone, and you do a 2-minute ID check so we can turn on your new business number.");
+    L.push("2. On the call (about 30 minutes), have your cell phone and your driver's license with you. We put the app on your phone, and you do a quick ID check so we can turn on your new business number.");
     L.push("3. Watch for an email from Google. Just tap Approve. It makes us a manager on your Google listing. You stay the owner.");
     L.push("", "WHAT WE DO");
     L.push("- Set up your new business number. Calls to it ring your cell." + (base === "pro" ? " If you miss one, your AI receptionist takes a message." : ""));

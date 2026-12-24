@@ -158,20 +158,22 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <!-- ===== ID check (before we buy their number) ===== -->
     <section class="card step hide" data-step="idcheck">
       <div class="stepno"></div>
-      <h2>Do your 2-minute ID check</h2>
+      <h2>Do your quick ID check</h2>
       <p class="wait locked">🔒 Ready once your account is built. We'll email you when it is, and this step opens here by itself.</p>
       <div class="unlocked">
       <p>The phone company needs to know a real person owns your new business number. You only do this once. Only you can do it, because it's your face and your ID.</p>
       <ol class="how">
-        <li>Have your driver's license (or other photo ID) with you.</li>
-        <li>Tap the button and log in with <b class="id-email">your email</b> and your password. No password yet? Use the email <b>“Activate Your Account | Ardeon Systems”</b>, or tap <b>Forgot password?</b> on the login page.</li>
-        <li>Tap <b>Complete verification</b>, then <b>Begin verifying</b>. Take a photo of your ID and a quick selfie.</li>
+        <li>Keep your driver's license (or other photo ID) next to you.</li>
+        <li>Tap <b>1. Log in first</b> and log in with <b class="id-email">your email</b> and your password. No password yet? Use the email <b>“Activate Your Account | Ardeon Systems”</b>, or tap <b>Forgot password?</b> on the login page. Then come back to this page.</li>
+        <li>Tap <b>2. Open my ID check</b>. <b>Turn your phone sideways</b>, then tap the blue <b>Complete verification</b> button, then <b>Begin verifying</b>. Take a photo of your ID and a quick selfie.</li>
+        <li>Page looks wrong or cut off? Do the same steps on a computer instead. Not on the ID page after you log in? Click <b>Settings</b>, <b>Phone System</b>, <b>Additional Settings</b>, then <b>KYC Verification</b>.</li>
       </ol>
       <div class="btns">
-        <a class="btn" id="idbtn" href="https://app.ardeonsystems.com/" target="_blank" rel="noopener">Start my ID check</a>
+        <a class="btn" id="idlogin" href="https://app.ardeonsystems.com/" target="_blank" rel="noopener">1. Log in first</a>
+        <a class="btn" id="idbtn" href="https://app.ardeonsystems.com/" target="_blank" rel="noopener">2. Open my ID check</a>
         <button class="btn next" data-next>Done</button>
       </div>
-      <p class="small">Works on a smartphone or a computer with a camera. When it says "Verified," we get your new number ready. Stuck? Text us at (530) 999-7593.</p>
+      <p class="small">Keep the page open until it finishes. When it says "Verified," we get your new number ready. Stuck? Text us at (530) 999-7593.</p>
       </div>
     </section>
 
@@ -394,7 +396,10 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
         $$('input[name="l"]').forEach(function(i){ i.value = l; });
         $$('input[name="k"]').forEach(function(i){ i.value = k; });
         if (state.steps.indexOf("domain") >= 0) setupDomain();
-        cur = firstOpen(); show("page");
+        cur = firstOpen();
+        // ?s=idcheck (the "Text ID link" button): open that step first when it can be done now
+        var S = (q.get("s") || "").toLowerCase().replace(/[^a-z]/g, ""); if (S && state.steps.indexOf(S) >= 0 && !isDone(S) && !isLocked(S)) cur = state.steps.indexOf(S);
+        show("page");
       }
       draw();
     });
