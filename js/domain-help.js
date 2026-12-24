@@ -8,7 +8,7 @@
   var form = box.closest("form"), mode = box.getAttribute("data-mode") || "call";
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
 
-  // Dec 24 2026: GoDaddy owners get an access request from us (they tap Confirm Access in GoDaddy's email). Everyone else adds
+  // Dec 24 2026: GoDaddy owners get an access request from us (they tap Sign In to Give Access in GoDaddy's email). Everyone else adds
   // us as a helper on the setup call. We connect the address last, after they approve the new site.
   var TRUST = {
     godaddy: "GoDaddy doesn\'t let a helper change your payment methods or see your order history.",
@@ -35,7 +35,7 @@
     stepsBox.classList.remove("hidden");
     var nm = (label && key !== "other" && key !== "notsure" ? label : "");
     var how = 'On your ' + (mode === 'call' ? 'setup call' : 'phone call') + ' we\'ll ask you to add us as a helper' + (nm ? ' at ' + esc(nm) : '') + '. It takes about 1 minute.';
-    if (key === 'godaddy') how = 'After you sign up, GoDaddy will email you a request from us. Open it, tap <b>Log In &amp; Grant Access</b>, sign in, then tap <b>Confirm Access</b>. If GoDaddy asks which web address, pick yours. About 1 minute.';
+    if (key === 'godaddy') how = 'After you sign up, GoDaddy will email you a request from us. Its subject is "Ardeon Systems is requesting account access". Open it, tap <b>Sign In to Give Access</b>, sign in, and approve if it asks. If GoDaddy asks which web address, pick yours. About 1 minute.';
     stepsBox.innerHTML = '<p class="dt">' + (nm ? 'At ' + esc(nm) + ': nothing to do now.' : 'Nothing to do now.') + '</p><p>' + how +
       ' Then we connect it when your new site is ready. Your old site stays up until you\'ve seen it and said go.</p><p class="note">You stay the owner and can remove us any time.' + (TRUST[key] ? ' ' + TRUST[key] : '') + ' Please make sure you can sign in' + (nm ? ' to ' + esc(nm) : '') + '.</p>';
   }
