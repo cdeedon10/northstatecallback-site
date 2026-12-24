@@ -76,6 +76,35 @@ export function subAccountFromNotes(notes = []) {
   return "";
 }
 export const STEP_IDS = STEPS.map((s) => s.id);
+
+// ---- Website preview (the "Look at your new website" card at the top of the page) ----
+// The build thread saves a private preview link as a contact note whose first line starts "Site preview link: <url>" and adds tag
+// site-preview-ready. Newest note wins, so a new version is just a new note. Tags the page/server use:
+//   site-preview-ready  a version is waiting for the owner      site-approved  owner tapped "Looks good, go ahead"
+//   site-change-requested  owner sent changes (we clear it when the new version is ready)   site-round-<n>  one per change list sent
+//   all-set  everything owed is done and checked (build thread adds it)
+// Agreement: 2 rounds of changes before the site goes live. Only plans that get a website see the card.
+export const SITE_PLANS = ["growth", "pro", "website"];
+export const SITE_ROUNDS = 2;
+const PREVIEW_HOST = /(^|\.)ardeonsystems\.com$/i;
+// Only an https link on our own domain is ever shown as a button (a note is text anyone with GHL access could edit).
+export function previewUrl(u) {
+  try { const x = new URL(clean(u)); return x.protocol === "https:" && PREVIEW_HOST.test(x.hostname) && !x.username && !x.password && x.port === "" ? x.href : ""; } catch { return ""; }
+}
+// Newest "Site preview link:" note -> { id, url } (id = the note id: one email per version).
+export function sitePreviewFromNotes(notes = []) {
+  const hits = notes.map((n) => ({ n, b: String(n.body || n.bodyText || "") })).filter((x) => /^Site preview link:/i.test(x.b.trim()))
+    .sort((a, b) => Date.parse(b.n.dateAdded || b.n.createdAt || 0) - Date.parse(a.n.dateAdded || a.n.createdAt || 0));
+  for (const h of hits) { const url = previewUrl(h.b.trim().replace(/^Site preview link:\s*/i, "").split(/\s/)[0]); if (url) return { id: clean(h.n.id), url }; }
+  return { id: "", url: "" };
+}
+export function siteInfo(plan, tags = [], preview = {}) {
+  if (!SITE_PLANS.includes(plan)) return { has: false, state: "", url: "", round: 0, left: 0 };
+  const round = tags.filter((t) => /^site-round-\d+$/.test(t)).length;
+  const state = tags.includes("site-approved") ? "approved" : tags.includes("site-change-requested") ? "changes"
+    : tags.includes("site-preview-ready") && preview.url ? "ready" : "";
+  return { has: true, state, url: state === "ready" ? preview.url : "", round, left: Math.max(0, SITE_ROUNDS - round) };
+}
 // "start-<step>": the owner tapped Done. "start-<step>-ok": we checked it really happened
 // (Claude's hourly check adds these: Google invite accepted, web address login checked, owner logged in to GHL).
 export const doneTag = (id) => "start-" + id;
@@ -99,6 +128,8 @@ export function pageInfo(contact, l = "", extra = {}) {
     plan,
     steps,
     done: steps.filter((id) => tags.includes(doneTag(id)) || tags.includes(okTag(id))),
+    site: siteInfo(plan, tags, extra.preview || {}),
+    allSet: tags.includes("all-set"),
     ok: steps.filter((id) => tags.includes(okTag(id))),
     built: isBuilt(tags, l),
     l,
