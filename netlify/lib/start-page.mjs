@@ -119,7 +119,7 @@ export function pageInfo(contact, l = "", extra = {}) {
 const WHERE_KEYS = { "godaddy": "godaddy", "squarespace": "squarespace", "wix": "wix", "namecheap": "namecheap", "porkbun": "porkbun", "cloudflare": "cloudflare",
   "ionos": "ionos", "network solutions": "networksolutions", "bluehost": "bluehost", "hostinger": "hostinger", "shopify": "shopify", "hostgator": "hostgator", "dynadot": "dynadot", "name.com": "namecom" };
 export function domainFromNotes(notes = []) {
-  const n = notes.find((x) => /^Setup form answers/.test(String(x.body || x.bodyText || "")));
+  const n = notes.find((x) => /^(Setup form answers|Website only: client form answers)/.test(String(x.body || x.bodyText || "")));
   if (!n) return {};
   const b = String(n.body || n.bodyText);
   const dm = b.match(/^Domain: (.+)$/m), wm = b.match(/^Kept at: (.+)$/m);
