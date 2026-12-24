@@ -37,12 +37,15 @@ export const streetAddress = (a) => (/^\d+\s+\S/.test(clean(a)) ? clean(a).repla
 // Which kind of shop this is, from Google's category (e.g. "Septic system service", "Excavating contractor"). Picks the emergency
 // choices on the Pro form step. Unknown / mixed -> "" (the form then shows neutral choices, never plumbing ones by mistake).
 export function tradeKey(p = {}) {
-  const t = (clean(p.primaryTypeDisplayName && p.primaryTypeDisplayName.text) + " " + clean(p.primaryType) + " " + (p.types || []).join(" ")).toLowerCase().replace(/_/g, " ");
-  if (/septic|sewer|drain clean|rooter/.test(t)) return "septic";
-  if (/excavat|grading|backhoe|trench|earth ?moving|forestry|land clearing|tree service|site work/.test(t)) return "excavation";
+  // Google's category AND the shop's own name (a septic + backhoe shop is often filed as just "General contractor").
+  const t = (clean(p.primaryTypeDisplayName && p.primaryTypeDisplayName.text) + " " + clean(p.primaryType) + " " + (p.types || []).join(" ") + " " + clean(p.displayName && p.displayName.text)).toLowerCase().replace(/_/g, " ");
+  const septic = /septic|sewer|drain clean|rooter/.test(t), dig = /excavat|grading|backhoe|trench|earth ?moving|forestry|land clearing|tree service|site work/.test(t);
+  if (septic && dig) return "septic-excavation";
+  if (septic) return "septic";
+  if (dig) return "excavation";
   if (/plumb/.test(t)) return "plumbing";
   if (/electric/.test(t)) return "electrical";
-  if (/hvac|heating|air condition|cooling|furnace/.test(t)) return "hvac";
+  if (/hvac|heating|air condition|cooling|furnace|\bair\b/.test(t)) return "hvac";
   if (/roof/.test(t)) return "roofing";
   if (/concrete|paving|asphalt|masonry/.test(t)) return "concrete";
   if (/general contractor|construction|remodel|builder|home improvement/.test(t)) return "general";
