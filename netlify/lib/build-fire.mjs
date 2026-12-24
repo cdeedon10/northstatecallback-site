@@ -67,7 +67,8 @@ export async function fireStepOnce(id, step, contact, deps) {
   const tags = (contact && contact.tags) || [];
   const data = { email: contact.email, cell: contact.phone, "owner-name": clean(contact.firstName) + " " + clean(contact.lastName), "business-name": contact.companyName };
   if (tags.includes("test-contact") || looksLikeTest(data)) return "skip: test";
-  if (tags.includes("plan-website")) return "skip: website plan";
+  // Website-only clients have no account build, but their web address access request (step "domain") still needs the check.
+  if (tags.includes("plan-website") && step !== "domain") return "skip: website plan";
   const fired = await deps.store.get("fire-" + id, { type: "json" });
   if (!(fired && fired.ok) && !(await deps.paid(data))) return "skip: no payment found";
   const now = (deps.now ? deps.now() : new Date()).getTime(), key = "step-" + id;
