@@ -83,7 +83,12 @@ async function getYear(year) {
 async function getClients() {
   const r = await ghl("/contacts/search", undefined, { locationId: LOCATION(), pageLimit: 100, filters: [{ field: "tags", operator: "eq", value: "client" }] });
   const cs = (r.contacts || []).sort((a, b) => Date.parse(b.dateAdded || 0) - Date.parse(a.dateAdded || 0)).slice(0, 60);
-  return cs.map((ct) => ({ ...rowFor(ct, pageInfo(ct)), link: startSecret() ? startLink(startSecret(), ct.id) : "" }));
+  const ms = await openStore("owner-mail").catch(() => null);
+  return Promise.all(cs.map(async (ct) => {
+    const row = { ...rowFor(ct, pageInfo(ct)), link: startSecret() ? startLink(startSecret(), ct.id) : "" };
+    if (ms && row.built) { const rec = await ms.get("m-" + ct.id, { type: "json" }).catch(() => null); if (rec && rec.id) row.mail = rec.id; }
+    return row;
+  }));
 }
 async function getSales() {
   const L = LOCATION();
@@ -121,7 +126,43 @@ async function findPaid(email, cell) {
   return matchPayment({ email: String(email || "").trim(), cell: cell || "" }, sessions);
 }
 const paidInfo = (s) => ({ found: true, amount: Math.round((s.amount_total || 0)) / 100, date: new Date((s.created || 0) * 1000).toISOString().slice(0, 10), name: String((s.customer_details && s.customer_details.name) || "").slice(0, 60) });
-async function onboardAction(b) {
+// Which plan each live Stripe payment link is for (from where it sends people after paying).
+async function planByLink() {
+  const { planFromRedirect } = await import("../lib/reminders.mjs");
+  const out = {};
+  for (const l of (await stripe("/v1/payment_links?limit=100")).data || []) {
+    const pl = planFromRedirect(l.after_completion && l.after_completion.redirect && l.after_completion.redirect.url);
+    if (pl) out[l.id] = pl.replace(/-yearly$/, "");
+  }
+  return out;
+}
+// Paid in the last 14 days, and no client row yet (no welcome form, not started): "Paid, form not sent".
+async function getPaidNoForm(clients, hidden) {
+  const { paidSessions } = await import("../lib/form-rescue-live.mjs");
+  const sessions = await cached("paid", 2 * 60 * 1000, paidSessions), plans = await cached("plans", 10 * 60 * 1000, planByLink);
+  const emails = new Set(clients.map((c) => String(c.email || "").toLowerCase()).filter(Boolean)), phones = new Set(clients.map((c) => phoneKey10(c.phone)).filter(Boolean));
+  const cut = Date.now() / 1000 - 14 * 86400, out = [];
+  for (const s of sessions) {
+    const cd = s.customer_details || {}, plan = plans[s.payment_link];
+    if (!plan || s.created < cut || !["paid", "no_payment_required"].includes(s.payment_status) || hidden.includes(s.id)) continue;
+    const em = String(cd.email || "").toLowerCase(), ph = phoneKey10(cd.phone);
+    if ((em && emails.has(em)) || (ph && phones.has(ph))) continue;
+    out.push({ id: s.id, business: String(cd.business_name || "").slice(0, 80), name: String(cd.individual_name || cd.name || "").slice(0, 80), email: em, phone: ph, plan, amount: Math.round(s.amount_total || 0) / 100, date: new Date(s.created * 1000).toISOString().slice(0, 10) });
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10);
+}
+async function startFrom(i, s) {
+  const token = process.env.GHL_TOKEN, L = LOCATION();
+  const { saveClient } = await import("./submission-created.mjs");
+  const when = new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT";
+  const pi = paidInfo(s);
+  const id = await saveClient(token, L, { locationId: L, firstName: i.first, lastName: i.last || undefined, email: i.email, phone: i.phone, companyName: i.shop, source: "Owner page" }, ["client", PLAN_TAGS[i.plan], REQ_TAG], onboardNote(i, "$" + pi.amount.toFixed(2) + " on " + pi.date, when));
+  if (!id) return json({ error: "couldn't save" }, 502);
+  CACHE.delete("clients");
+  return json({ ok: true, id, startLink: startSecret() ? startLink(startSecret(), id) : "" });
+}
+const MAIL_HOSTS = ["ardeonsystems.com", "www.ardeonsystems.com"];
+async function onboardAction(b, req) {
   const token = process.env.GHL_TOKEN, L = LOCATION();
   if (b.action === "payCheck") {
     if (!String(b.email || "").includes("@") && !phoneKey10(b.cell)) return json({ found: false });
@@ -132,13 +173,35 @@ async function onboardAction(b) {
     let i; try { i = onboardInput(b); } catch (e) { return json({ error: String(e.message) }, 400); }
     const s = await findPaid(i.email, i.phone);
     if (!s) return json({ error: "no payment" }, 402);
-    const { saveClient } = await import("./submission-created.mjs");
-    const when = new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT";
-    const pi = paidInfo(s);
-    const id = await saveClient(token, L, { locationId: L, firstName: i.first, lastName: i.last || undefined, email: i.email, phone: i.phone, companyName: i.shop, source: "Owner page" }, ["client", PLAN_TAGS[i.plan], REQ_TAG], onboardNote(i, "$" + pi.amount.toFixed(2) + " on " + pi.date, when));
-    if (!id) return json({ error: "couldn't save" }, 502);
+    return startFrom(i, s);
+  }
+  if (b.action === "onboardPaid") {
+    // One tap on a "Paid, form not sent" row: everything comes from their Stripe checkout, nothing is typed.
+    const { paidSessions } = await import("../lib/form-rescue-live.mjs");
+    const s = (await cached("paid", 2 * 60 * 1000, paidSessions)).find((x) => x.id === String(b.session || ""));
+    const plan = s && (await cached("plans", 10 * 60 * 1000, planByLink))[s.payment_link];
+    if (!s || !plan || !["paid", "no_payment_required"].includes(s.payment_status)) return json({ error: "no payment" }, 402);
+    const cd = s.customer_details || {};
+    let i; try { i = onboardInput({ shop: cd.business_name || cd.name, owner: cd.individual_name || cd.name || cd.business_name, email: cd.email, cell: cd.phone, plan }); } catch (e) { return json({ error: String(e.message) }, 400); }
+    return startFrom(i, s);
+  }
+  if (b.action === "hidePaid") {
+    const st = await openStore("owner"), h = (await st.get("paidhide", { type: "json" }).catch(() => null)) || [];
+    if (/^cs_[A-Za-z0-9_]{6,120}$/.test(String(b.session || "")) && !h.includes(b.session)) await st.setJSON("paidhide", [...h, b.session].slice(-100));
+    return json({ ok: true });
+  }
+  if (b.action === "resendMail") {
+    // Send the "account is ready, do your ID check" email again by hand. Only from the live site.
+    if (!MAIL_HOSTS.includes(new URL(req.url).hostname)) return json({ error: "Emails only send from the live site." }, 400);
+    const c = String(b.c || "");
+    if (!/^[A-Za-z0-9]{6,40}$/.test(c)) return json({ error: "bad" }, 400);
+    const r = await ghl("/contacts/" + c), ct = r.contact || r;
+    if (!isClient(ct, L) || !pageInfo(ct).built) return json({ error: "not built" }, 400);
+    const { sendOwnerMail } = await import("../lib/owner-mail.mjs");
+    const { gmailSend } = await import("../lib/reminders-live.mjs");
+    const res = await sendOwnerMail("id", c, { name: ct.firstName, business: ct.companyName, email: ct.email, link: startLink(startSecret(), c) + "&s=idcheck", tags: ct.tags }, { store: await openStore("owner-mail"), send: gmailSend, off: process.env.OWNER_MAIL_OFF === "yes", testTo: process.env.REMINDER_TEST_TO || "" }, true);
     CACHE.delete("clients");
-    return json({ ok: true, id, startLink: startSecret() ? startLink(startSecret(), id) : "" });
+    return json(res);
   }
   if (b.action === "tick") {
     const c = String(b.c || ""), step = String(b.step || "");
@@ -158,8 +221,8 @@ export default async (req) => {
   const book = (await store.get("book", { type: "json" }).catch(() => null)) || emptyBook();
   if (req.method === "POST") {
     let b; try { b = await req.json(); } catch { return json({ error: "bad" }, 400); }
-    if (b && ["payCheck", "onboard", "tick"].includes(b.action)) {
-      try { return (await onboardAction(b)) || json({ error: "bad" }, 400); }
+    if (b && ["payCheck", "onboard", "onboardPaid", "hidePaid", "resendMail", "tick"].includes(b.action)) {
+      try { return (await onboardAction(b, req)) || json({ error: "bad" }, 400); }
       catch (e) { console.log("owner onboard failed:", mask(e)); return json({ error: friendly(e, "HighLevel or Stripe") }, 502); }
     }
     try { const nb = applyAction(book, b || {}); await store.setJSON("book", nb); return json({ ok: true, book: nb }); }
@@ -170,6 +233,11 @@ export default async (req) => {
   const T = 3 * 60 * 1000;
   const [clients, subs, yr, meetings, usage] = await Promise.all([settle("HighLevel")(cached("clients", T, getClients)), settle("Stripe")(cached("subs", T, getSubs)), settle("Stripe")(cached("year" + year, T, () => getYear(year))), settle("HighLevel")(cached("meetings", 5 * 60 * 1000, getMeetings)), settle("HighLevel")(cached("usage", 5 * 60 * 1000, getUsage))]);
   const sales = null; // the Sales tab was removed: no pipeline calls needed
+  let paidNoForm = [];
+  if (!clients.error && process.env.STRIPE_KEY) {
+    try { paidNoForm = await getPaidNoForm(clients, (await store.get("paidhide", { type: "json" }).catch(() => null)) || []); }
+    catch (e) { console.log("owner paid list failed:", mask(e)); paidNoForm = { error: friendly(e, "Stripe") }; }
+  }
 
   // Join: client row + Stripe sub (by email) + GHL account (pick or same name) + real usage
   const locs = usage.locations || [];
@@ -204,5 +272,5 @@ export default async (req) => {
   for (const r of rows) if (r.usage && r.usage.amount >= 100) needs.push({ kind: "usage", text: (r.business || r.name) + ": $" + r.usage.amount.toFixed(2) + " spent in GHL this month. Check the AI limit ($" + AI_LIMIT + ")." });
   const dates = upcomingDates(today, book.done, 14);
   const allDates = upcomingDates(today, book.done, 400).slice(0, 14);
-  return json({ today, ym, clients: clients.error ? clients : rows, subs: subs.error ? subs : undefined, stripe: yr.error ? yr : { net: yr.net, fees: yr.fees, charges: yr.charges, byMonth: Object.fromEntries(Object.entries(yr.byMonth || {}).map(([k, v]) => [k, { in: Math.round(v.in * 100) / 100, fee: Math.round(v.fee * 100) / 100 }])) }, sales, meetings, usage: usage.error ? usage : usage.off ? { off: true } : { ok: true, accounts: locs.map((l) => ({ id: l.locationId, name: l.locationName, amount: usageNow(l, ym).amount, last: usageNow(l, ym).count })) }, needs, dates, allDates, money, usageByMonth: usage.error || usage.off ? {} : usageByMonth, book: { costs: [...book.costs].sort((a, b) => b.date.localeCompare(a.date)), billList: book.bills, billCharges: bills, income: book.income, pays: book.pays, pct: book.pct, done: book.done, ghlMap: book.ghlMap }, cats: CATS, aiLimit: AI_LIMIT });
+  return json({ today, ym, paidNoForm, clients: clients.error ? clients : rows, subs: subs.error ? subs : undefined, stripe: yr.error ? yr : { net: yr.net, fees: yr.fees, charges: yr.charges, byMonth: Object.fromEntries(Object.entries(yr.byMonth || {}).map(([k, v]) => [k, { in: Math.round(v.in * 100) / 100, fee: Math.round(v.fee * 100) / 100 }])) }, sales, meetings, usage: usage.error ? usage : usage.off ? { off: true } : { ok: true, accounts: locs.map((l) => ({ id: l.locationId, name: l.locationName, amount: usageNow(l, ym).amount, last: usageNow(l, ym).count })) }, needs, dates, allDates, money, usageByMonth: usage.error || usage.off ? {} : usageByMonth, book: { costs: [...book.costs].sort((a, b) => b.date.localeCompare(a.date)), billList: book.bills, billCharges: bills, income: book.income, pays: book.pays, pct: book.pct, done: book.done, ghlMap: book.ghlMap }, cats: CATS, aiLimit: AI_LIMIT });
 };

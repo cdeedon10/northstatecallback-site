@@ -331,6 +331,10 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
       if(x.id==="idcheck"&&x.k!=="ok"&&c.built&&c.phone&&c.link){var first=(c.name||"").trim().split(/\s+/)[0]||"there",body="Hi "+first+", this is Chris at Ardeon Systems. Your account is ready. Please do your quick ID check. Have your driver's license handy and open this on your phone: "+c.link.replace(/^https?:\/\/[^\/]+/,location.origin)+"&s=idcheck";
         bw.appendChild(link("Text ID link","sms:"+c.phone+"?&body="+encodeURIComponent(body),"sm","msg"));
         var cl=btn("Copy ID link","sm");cl.addEventListener("click",function(){try{navigator.clipboard.writeText(c.link.replace(/^https?:\/\/[^\/]+/,location.origin)+"&s=idcheck").then(function(){toast("Link copied")})}catch(e){toast("Couldn't copy")}});bw.appendChild(cl)}
+      if(x.id==="idcheck"&&c.built&&x.k!=="ok"){
+        var ml=c.mail,mt=ml?(ml.ok?"ID email sent "+fmtDate(ml.at):"ID email failed. Tap Resend, or use Text ID link."):(c.email?"ID email goes out by itself within the hour.":"No email on file for them.");
+        var sp=el("span","",mt);if(ml&&!ml.ok)sp.style.color="var(--warn)";tx.appendChild(sp);
+        if(c.email){var rs=btn(ml&&ml.ok?"Resend email":"Send email now","sm");rs.addEventListener("click",function(){rs.disabled=true;post({action:"resendMail",c:c.id}).then(function(r){toast(r&&r.ok?"Email sent":r&&r.skip?"Not sent: "+r.skip:"Email failed")}).then(function(){return refresh()}).catch(function(){rs.disabled=false;toast("That didn't work. Try again.")})});bw.appendChild(rs)}}
       if(!x.auto&&x.k!=="na"){var t=btn(x.k==="ok"?"Undo":"Mark confirmed","sm"+(x.k==="ok"?" g":""));t.addEventListener("click",function(){t.disabled=true;post({action:"tick",c:c.id,step:x.id,state:x.k==="ok"?"off":"ok"}).then(function(){return refresh()}).catch(function(){t.disabled=false;toast("That didn't save. Try again.")})});bw.appendChild(t)}
       if(bw.children.length)r.appendChild(bw);
       list.appendChild(r)});
@@ -338,8 +342,26 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     var a=el("div","acts"),o=btn("Open setup","p sm","tool");o.addEventListener("click",function(){location.href="/staff.html?c="+encodeURIComponent(c.id)});a.appendChild(o);
     if(c.phone){a.appendChild(link("Call","tel:"+c.phone,"sm","phone"));a.appendChild(link("Text","sms:"+c.phone,"sm","msg"))}card.appendChild(a);
     return card}
+  function onbBlock(){
+    var res=el("div");if(!onbResult)return res;
+    add(res,el("p","note","Started. They are in your client list now and the account build is flagged. My hourly check builds the account at 17 minutes past each hour, 7 AM to 10 PM, so it can take up to an hour. If you are with the client, also text me this line so I build it right away:"));
+    var ln=el("p","note");ln.style.cssText="font-weight:700;color:var(--ink)";ln.textContent="Start onboarding: "+onbResult.shop;res.appendChild(ln);
+    var a=el("div","acts"),sh=onbResult.shop,cl=btn("Copy that line","sm");cl.addEventListener("click",function(){try{navigator.clipboard.writeText("Start onboarding: "+sh).then(function(){toast("Copied")})}catch(e){toast("Couldn't copy")}});a.appendChild(cl);
+    var dn=btn("Done","sm g");dn.addEventListener("click",function(){onbResult=null;clients()});a.appendChild(dn);res.appendChild(a);return res}
+  function paidList(){
+    var L=D.paidNoForm,w=el("div");
+    if(!L||L.error||!L.length)return w;
+    add(w,el("h3","","Paid, form not sent"),el("p","note","They paid and should land on the welcome form by themselves. Nothing to do unless you are with them and want their account built before the form is done. Tap Start onboarding then. It uses what they typed at checkout."));
+    w.firstChild.style.cssText="margin:16px 0 4px";
+    L.forEach(function(x){
+      var r=el("div","ck"),tx=el("div","tx");add(tx,el("b","",x.business||x.name),el("span","",(x.business&&x.name?x.name+" · ":"")+cap(x.plan)+" plan · paid "+usd(x.amount)+" on "+fmtDate(x.date)+(x.email?" · "+x.email:"")));add(r,tx);
+      var bw=el("div","ckb"),go=btn("Start onboarding","p sm"),hd=btn("Hide","sm g");
+      go.addEventListener("click",function(){go.disabled=true;post({action:"onboardPaid",session:x.id}).then(function(){onbResult={shop:x.business||x.name};return refresh()}).catch(function(e){go.disabled=false;toast(e===402?"I can't find that payment anymore.":"That didn't work. Try again, or add them by hand below.")})});
+      hd.addEventListener("click",function(){hd.disabled=true;post({action:"hidePaid",session:x.id}).then(function(){return refresh()}).catch(function(){hd.disabled=false;toast("That didn't save. Try again.")})});
+      bw.appendChild(go);bw.appendChild(hd);r.appendChild(bw);w.appendChild(r)});
+    return w}
   function startOnboarding(){
-    var d=el("details","fold");add(d,add(el("summary"),document.createTextNode("+ Start onboarding for a new client")));
+    var d=el("details","fold");add(d,add(el("summary"),document.createTextNode("Not in the list above? Add a paid client by hand")));
     var f=el("div","form"),sh=field("Shop name"),ow=field("Owner's full name"),em=field("Owner's email","email"),ce=field("Owner's cell","tel"),pl=el("select");pl.setAttribute("aria-label","Plan");
     [["pro","Pro"],["growth","Growth"],["starter","Starter"],["website","Website only"]].forEach(function(x){pl.appendChild(new Option(x[1],x[0]))});
     var pay=el("div","mm","Type their email or cell and I'll look for their payment."),go=btn("Start onboarding","p");go.disabled=true;var found=false,tmr=0;
@@ -349,18 +371,9 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
         pay.textContent=found?"Payment found: "+usd(r.amount)+" on "+fmtDate(r.date)+(r.name?" ("+r.name+")":"")+". OK to start.":"No payment found for that email or cell yet. Nothing is built before they pay.";pay.style.color=found?"var(--good)":"var(--warn)"}).catch(function(){pay.textContent="Couldn't check payments right now. Try again in a minute.";pay.style.color="var(--warn)"})},500)}
     em.addEventListener("input",look);ce.addEventListener("input",look);
     add(f,sh,ow,em,ce,pl,pay,go);d.appendChild(f);
-    var res=el("div");d.appendChild(res);
-    if(onbResult){d.open=true;var o=onbResult,msg="Hi "+o.first+", here is your Ardeon setup page: "+o.link;
-      add(res,el("p","note","Started. They are in your client list now and the account build is flagged. My hourly check builds the account at 17 minutes past each hour, 7 AM to 10 PM, so it can take up to an hour. If you are with the client, also text me this line so I build it right away:"));
-      var ln=el("p","note");ln.style.cssText="font-weight:700;color:var(--ink)";ln.textContent="Start onboarding: "+o.shop;res.appendChild(ln);
-      var cl=btn("Copy that line","sm");cl.addEventListener("click",function(){try{navigator.clipboard.writeText("Start onboarding: "+o.shop).then(function(){toast("Copied")})}catch(e){toast("Couldn't copy")}});res.appendChild(cl);
-      add(res,el("p","note","Then send them their setup page:"));
-      var a=el("div","acts");a.appendChild(link("Text it to them","sms:"+o.cell+"?&body="+encodeURIComponent(msg),"sm","msg"));
-      var cp=btn("Copy link","sm");cp.addEventListener("click",function(){try{navigator.clipboard.writeText(o.link).then(function(){toast("Link copied")})}catch(e){toast("Couldn't copy")}});a.appendChild(cp);
-      var dn=btn("Done","sm g");dn.addEventListener("click",function(){onbResult=null;res.innerHTML=""});a.appendChild(dn);res.appendChild(a)}
     go.addEventListener("click",function(){go.disabled=true;go.lastChild.textContent="Starting…";
       post({action:"onboard",shop:sh.value,owner:ow.value,email:em.value,cell:ce.value,plan:pl.value}).then(function(r){
-        onbResult={shop:sh.value.trim(),link:r.startLink,first:ow.value.trim().split(/\s+/)[0],cell:ce.value.replace(/[^\d+]/g,"")};
+        onbResult={shop:sh.value.trim()};
         refresh().catch(function(){})}).catch(function(e){go.disabled=false;go.lastChild.textContent="Start onboarding";toast(e===402?"No payment found for them yet.":"That didn't work. Check the fields and try again.")})});
     return d}
 
@@ -372,7 +385,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     if(!paying.length){var c=el("div","card"),e=el("div","empty");add(e,ico("users","teal"),el("span","","No paying clients yet. The first one will show up here with plan, contact info and setup progress."));c.appendChild(e);p.appendChild(c)}
     var onb=D.clients.filter(function(c){return !onboardDone(c)}),oc=el("div","card");
     add(oc,el("h2","","Onboarding"),el("p","note","Tick marks: the form is automatic. For the others, a box shows ✓ once it is confirmed and ? when the owner says they did it but nobody has checked yet."));
-    oc.appendChild(startOnboarding());p.appendChild(oc);
+    oc.appendChild(onbBlock());oc.appendChild(paidList());oc.appendChild(startOnboarding());p.appendChild(oc);
     if(onb.length){var og=el("div","mas");og.style.marginBottom="16px";onb.forEach(function(c){og.appendChild(onboardCard(c))});p.appendChild(og)}
     var cm=el("div","mas");paying.forEach(function(c){cm.appendChild(clientCard(c))});p.appendChild(cm);
     if(other.length){var det=el("details","fold");add(det,add(el("summary"),document.createTextNode("Signed up but not paying ("+other.length+")")));other.forEach(function(c){det.appendChild(clientCard(c))});p.appendChild(det)}

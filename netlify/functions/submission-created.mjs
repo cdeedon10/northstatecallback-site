@@ -408,7 +408,9 @@ export async function welcomeToGhl(formName, data) {
         try {
           const { sendStartEmailOnce } = await import("../lib/start-email.mjs");
           const { gmailSend } = await import("../lib/reminders-live.mjs");
-          console.log("start email: " + await sendStartEmailOnce(id, data, link, { store: await openStore("start-email"), send: gmailSend, off: process.env.START_EMAIL_OFF === "yes", testTo: process.env.REMINDER_TEST_TO || "" }));
+          const { stepsFor, planFromTags } = await import("../lib/start-page.mjs");
+          const tags = formName === "website-info" ? ["website-form", "plan-website"] : buildTags(data);
+          console.log("start email: " + await sendStartEmailOnce(id, data, link, { store: await openStore("start-email"), send: gmailSend, off: process.env.START_EMAIL_OFF === "yes", testTo: process.env.REMINDER_TEST_TO || "" }, stepsFor(planFromTags(tags), tags)));
         } catch (e) { console.log("start email failed: " + e.message); }
       }
     }
