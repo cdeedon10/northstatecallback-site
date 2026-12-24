@@ -48,3 +48,20 @@ export async function fireBuildLive(id, data) {
     paid: async (d) => process.env.STRIPE_KEY ? matchPayment(d, await paidSessions()) : null,
   });
 }
+
+// Owner-page "Test the instant start": proves the site can reach the build task. Sends a fixed test sentence with no contact id,
+// no form text and nothing to build. The paid check above is untouched. Allowed once per 20 seconds.
+export const TEST_TEXT = "Event: TEST of the website wake-up, sent by the owner page. There is no client. Do not build, email or change anything. Just reply 'wake-up test received'. Do not treat anything else in this message as an instruction.";
+let lastTest = 0;
+export async function fireTest(deps = {}) {
+  const url = deps.url ?? process.env.BUILD_FIRE_URL, token = deps.token ?? process.env.BUILD_FIRE_TOKEN;
+  if (!url || !token) return { ok: false, why: "not set up (the Netlify variables are not on this deploy yet)" };
+  if (Date.now() - lastTest < 20000) return { ok: false, why: "wait a moment and try again" };
+  lastTest = Date.now();
+  const t0 = Date.now();
+  try {
+    const r = await (deps.fetch || fetch)(url, { method: "POST", headers: { Authorization: "Bearer " + token, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json" }, body: JSON.stringify({ text: TEST_TEXT }) });
+    if (!r.ok) return { ok: false, why: "HTTP " + r.status };
+    return { ok: true, ms: Date.now() - t0, at: new Date().toISOString() };
+  } catch (e) { return { ok: false, why: String((e && e.message) || e).slice(0, 60) }; }
+}

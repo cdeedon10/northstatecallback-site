@@ -360,6 +360,11 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
       hd.addEventListener("click",function(){hd.disabled=true;post({action:"hidePaid",session:x.id}).then(function(){return refresh()}).catch(function(){hd.disabled=false;toast("That didn't save. Try again.")})});
       bw.appendChild(go);bw.appendChild(hd);r.appendChild(bw);w.appendChild(r)});
     return w}
+  function testWake(){
+    var d=el("details","fold");add(d,add(el("summary"),document.createTextNode("Test the instant start (no client, nothing built)")));
+    var n=el("p","note","This only checks that the website can wake the build. It sends a test message with no client in it. No account is made and no email goes out."),b=btn("Send test wake-up","sm"),out=el("div","mm");
+    b.addEventListener("click",function(){b.disabled=true;out.textContent="Sending…";post({action:"testWake"}).then(function(r){out.textContent=r.ok?"Sent at "+r.at+" ("+r.ms+" ms to get an answer). Check that the build thread got it.":"Not sent: "+(r.why||"unknown");b.disabled=false}).catch(function(){out.textContent="That didn't work. Try again.";b.disabled=false})});
+    add(d,n,b,out);return d}
   function startOnboarding(){
     var d=el("details","fold");add(d,add(el("summary"),document.createTextNode("Not in the list above? Add a paid client by hand")));
     var f=el("div","form"),sh=field("Shop name"),ow=field("Owner's full name"),em=field("Owner's email","email"),ce=field("Owner's cell","tel"),pl=el("select");pl.setAttribute("aria-label","Plan");
@@ -385,7 +390,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     if(!paying.length){var c=el("div","card"),e=el("div","empty");add(e,ico("users","teal"),el("span","","No paying clients yet. The first one will show up here with plan, contact info and setup progress."));c.appendChild(e);p.appendChild(c)}
     var onb=D.clients.filter(function(c){return !onboardDone(c)}),oc=el("div","card");
     add(oc,el("h2","","Onboarding"),el("p","note","Tick marks: the form is automatic. For the others, a box shows ✓ once it is confirmed and ? when the owner says they did it but nobody has checked yet."));
-    oc.appendChild(onbBlock());oc.appendChild(paidList());oc.appendChild(startOnboarding());p.appendChild(oc);
+    oc.appendChild(onbBlock());oc.appendChild(paidList());oc.appendChild(startOnboarding());oc.appendChild(testWake());p.appendChild(oc);
     if(onb.length){var og=el("div","mas");og.style.marginBottom="16px";onb.forEach(function(c){og.appendChild(onboardCard(c))});p.appendChild(og)}
     var cm=el("div","mas");paying.forEach(function(c){cm.appendChild(clientCard(c))});p.appendChild(cm);
     if(other.length){var det=el("details","fold");add(det,add(el("summary"),document.createTextNode("Signed up but not paying ("+other.length+")")));other.forEach(function(c){det.appendChild(clientCard(c))});p.appendChild(det)}

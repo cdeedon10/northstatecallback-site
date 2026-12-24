@@ -187,6 +187,7 @@ async function onboardAction(b, req) {
     let i; try { i = onboardInput({ shop: cd.business_name || cd.name, owner: cd.individual_name || cd.name || cd.business_name, email: cd.email, cell: cd.phone, plan }); } catch (e) { return json({ error: String(e.message) }, 400); }
     return startFrom(i, s);
   }
+  if (b.action === "testWake") { const { fireTest } = await import("../lib/build-fire.mjs"); return json(await fireTest()); }
   if (b.action === "hidePaid") {
     const st = await openStore("owner"), h = (await st.get("paidhide", { type: "json" }).catch(() => null)) || [];
     if (/^cs_[A-Za-z0-9_]{6,120}$/.test(String(b.session || "")) && !h.includes(b.session)) await st.setJSON("paidhide", [...h, b.session].slice(-100));
