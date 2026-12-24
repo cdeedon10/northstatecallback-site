@@ -224,7 +224,7 @@ export default async (req) => {
   const book = (await store.get("book", { type: "json" }).catch(() => null)) || emptyBook();
   if (req.method === "POST") {
     let b; try { b = await req.json(); } catch { return json({ error: "bad" }, 400); }
-    if (b && ["payCheck", "onboard", "onboardPaid", "hidePaid", "resendMail", "tick"].includes(b.action)) {
+    if (b && ["payCheck", "onboard", "onboardPaid", "hidePaid", "resendMail", "testWake", "tick"].includes(b.action)) {
       try { return (await onboardAction(b, req)) || json({ error: "bad" }, 400); }
       catch (e) { console.log("owner onboard failed:", mask(e)); return json({ error: friendly(e, "HighLevel or Stripe") }, 502); }
     }
