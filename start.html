@@ -119,7 +119,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <section class="card step hide" data-step="domain">
       <div class="stepno"></div>
       <h2>Make sure you can sign in to your web address</h2>
-      <p>Nothing to share. When your new site is ready and you say go, we point <b id="dm-name">your web address</b> to it together on a short call. Your old site stays up until then. You stay the owner. We can't buy anything or see your card.</p>
+      <p>Nothing to share. When your new site is ready and you say go, you connect <b id="dm-name">your web address</b> to it. We show you how, step by step, and help if you get stuck. Your old site stays up until then. You stay the owner. We can't buy anything or see your card.</p>
       <p id="dm-where" class="hide"></p>
       <p id="dm-how"></p>
       <div class="btns">
@@ -356,8 +356,8 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     wh.classList.toggle("hide", !name);
     if (name) { wh.innerHTML = "Your web address is kept at <b></b>."; $("b", wh).textContent = name; }
     $("#dm-how").innerHTML = AUTO[key]
-      ? "At the end you sign in to " + (name || "it") + " and tap <b>Approve</b>. That's it."
-      : "At the end we copy two settings into " + (name || "your account") + " together. About 2 minutes.";
+      ? "At the end you sign in to " + (name || "it") + " and connect it. We show you how."
+      : "At the end you add two settings in " + (name || "your account") + ". We show you exactly what to copy.";
     var url = w ? w.url : o ? o.url : "", a = $("#dm-open");
     a.classList.toggle("hide", !url);
     if (url) { a.href = url; a.textContent = "Open " + (name || "it") + " to check your login"; }
