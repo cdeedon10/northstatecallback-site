@@ -8,9 +8,8 @@
   var form = box.closest("form"), mode = box.getAttribute("data-mode") || "call";
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
 
-  // No invites (Dec 24 2026). Nothing to do now: they only need to know where it's kept and be able to sign in.
-  // At go-live (after they approve the new site) we connect it together: GoDaddy and Cloudflare owners sign in and
-  // tap Authorize (HighLevel Domain Connect, no password shared); everyone else copies two settings with us.
+  // Dec 24 2026: GoDaddy owners get an access request from us (they tap Confirm Access in GoDaddy's email). Everyone else adds
+  // us as a helper on the setup call. We connect the address last, after they approve the new site.
   var TRUST = {
     godaddy: "GoDaddy doesn\'t let a helper change your payment methods or see your order history.",
     squarespace: "Squarespace doesn\'t let a domain manager see or change your payment information, or delete your web address."
@@ -23,8 +22,15 @@
   function hasDomain(){ var r = form.querySelector('input[name="has-domain"]:checked'); return r ? r.value : ""; }
   function access(){ var r = form.querySelector('input[name="domain-access"]:checked'); return r ? r.value : ""; }
 
+  // GoDaddy sign-in email: start from the email they gave above; stop following once they type their own.
+  var gdIn = $("domain-godaddy-email"), mainEmail = form.querySelector('input[name="email"]'), gdTyped = false;
+  function fillGdEmail(){ if (gdIn && mainEmail && !gdTyped) gdIn.value = mainEmail.value; }
+  if (gdIn) gdIn.addEventListener("input", function(){ gdTyped = true; });
+  if (mainEmail) mainEmail.addEventListener("input", fillGdEmail);
+
   function showSteps(key, label){
     var gw = $("gd-email-wrap"); if (gw) gw.classList.toggle("hidden", key !== "godaddy");
+    if (key === "godaddy") fillGdEmail();
     if (!key || key === "unknown") { stepsBox.classList.add("hidden"); stepsBox.innerHTML = ""; return; }
     stepsBox.classList.remove("hidden");
     var nm = (label && key !== "other" && key !== "notsure" ? label : "");

@@ -126,7 +126,7 @@ export function buildNote(data) {
 // they can sign in. We connect it LAST (after they approve the site, because it replaces the old site right away):
 // GoDaddy/Cloudflare = HighLevel Sites > Domains > Connect a domain > Authorize, owner signs in; others = two records by hand.
 const WHERE_NAMES = { godaddy: "GoDaddy", squarespace: "Squarespace (or Google Domains)", wix: "Wix", namecheap: "Namecheap", porkbun: "Porkbun",
-  cloudflare: "Cloudflare", ionos: "IONOS", networksolutions: "Network Solutions", bluehost: "Bluehost", hostinger: "Hostinger", shopify: "Shopify", other: "Somewhere else", notsure: "Not sure" };
+  cloudflare: "Cloudflare", ionos: "IONOS", networksolutions: "Network Solutions", bluehost: "Bluehost", hostinger: "Hostinger", shopify: "Shopify", hostgator: "HostGator", dynadot: "Dynadot", namecom: "Name.com", other: "Somewhere else", notsure: "Not sure" };
 export function domainLines(data) {
   if (clean(data["has-domain"]) !== "Yes" || !clean(data.domain)) return [];
   const where = clean(data["domain-where"]);
@@ -137,7 +137,7 @@ export function domainLines(data) {
   if (clean(data["domain-who"])) out.push("Set up by (contact them): " + clean(data["domain-who"]));
   if (where === "godaddy") out.push("GoDaddy sign-in email: " + (clean(data["domain-godaddy-email"]) || clean(data.email) || "(ask them)"));
   if (clean(data["domain-lookup"])) out.push(clean(data["domain-lookup"]));
-  if (where === "godaddy") out.push("NEXT: send GoDaddy's access request (our GoDaddy account > Delegate Access > + Request Access: the owner's name, the GoDaddy email above, Domains Only/Management). They tap Log In & Grant Access, sign in, tap Confirm Access. Requests run out in 48 to 72 hours. Then add tag domain-request-sent. We hear of the approval by GoDaddy's confirmation email to ardeonsystems@gmail.com: then add start-domain-ok. If it runs out, add domain-request-expired.");
+  if (where === "godaddy") out.push("NEXT (step A8, automatic, nobody texts anyone; details /mnt/project-files/onboarding/Domain-Access-Request.md): send GoDaddy's access request (our GoDaddy account > Delegate Access > + Request Access: the owner's name, the GoDaddy email above, Domains Only/Management). They tap Log In & Grant Access, sign in, tap Confirm Access. Requests run out in 48 to 72 hours. Then add tag domain-request-sent. We hear of the approval by GoDaddy's confirmation email to ardeonsystems@gmail.com: then add start-domain-ok. If it runs out, add domain-request-expired.");
   else out.push("NEXT: on the setup call the owner adds ardeonsystems@gmail.com as a helper (see the call sheet on the staff page). Connect the address LAST, after they approve the site (it replaces their old site at once).");
   if (/^Not sure/.test(access)) out.push("They are not sure of their login: help them reset it before the connect call.");
   if (/email on it: (?!none)/.test(clean(data["domain-lookup"]))) out.push("EMAIL RUNS ON THIS DOMAIN: never change MX records or nameservers.");
