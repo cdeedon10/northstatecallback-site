@@ -328,9 +328,9 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     checksFor(c).forEach(function(x){var r=el("div","ck"),b=el("span","bx "+x.k,x.k==="ok"?"✓":x.k==="said"?"?":x.k==="na"?"–":"");b.setAttribute("role","img");b.setAttribute("aria-label",x.l+": "+(x.k==="ok"?"done":x.k==="said"?"owner says done, not confirmed":x.k==="na"?"not needed":"not done"));
       var tx=el("div","tx");add(tx,el("b","",x.l),el("span","",x.t));add(r,b,tx);
       var bw=el("div","ckb");
-      if(x.id==="idcheck"&&x.k!=="ok"&&c.built&&c.phone&&c.link){var first=(c.name||"").trim().split(/\s+/)[0]||"there",body="Hi "+first+", this is Chris at Ardeon Systems. Your account is ready. Please do your 2-minute ID check. Have your driver's license handy and open this on your phone: "+c.link+"&s=idcheck";
+      if(x.id==="idcheck"&&x.k!=="ok"&&c.built&&c.phone&&c.link){var first=(c.name||"").trim().split(/\s+/)[0]||"there",body="Hi "+first+", this is Chris at Ardeon Systems. Your account is ready. Please do your quick ID check. Have your driver's license handy and open this on your phone: "+c.link.replace(/^https?:\/\/[^\/]+/,location.origin)+"&s=idcheck";
         bw.appendChild(link("Text ID link","sms:"+c.phone+"?&body="+encodeURIComponent(body),"sm","msg"));
-        var cl=btn("Copy ID link","sm");cl.addEventListener("click",function(){try{navigator.clipboard.writeText(c.link+"&s=idcheck").then(function(){toast("Link copied")})}catch(e){toast("Couldn't copy")}});bw.appendChild(cl)}
+        var cl=btn("Copy ID link","sm");cl.addEventListener("click",function(){try{navigator.clipboard.writeText(c.link.replace(/^https?:\/\/[^\/]+/,location.origin)+"&s=idcheck").then(function(){toast("Link copied")})}catch(e){toast("Couldn't copy")}});bw.appendChild(cl)}
       if(!x.auto&&x.k!=="na"){var t=btn(x.k==="ok"?"Undo":"Mark confirmed","sm"+(x.k==="ok"?" g":""));t.addEventListener("click",function(){t.disabled=true;post({action:"tick",c:c.id,step:x.id,state:x.k==="ok"?"off":"ok"}).then(function(){return refresh()}).catch(function(){t.disabled=false;toast("That didn't save. Try again.")})});bw.appendChild(t)}
       if(bw.children.length)r.appendChild(bw);
       list.appendChild(r)});
