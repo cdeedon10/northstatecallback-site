@@ -83,7 +83,7 @@ async function getYear(year) {
 async function getClients() {
   const r = await ghl("/contacts/search", undefined, { locationId: LOCATION(), pageLimit: 100, filters: [{ field: "tags", operator: "eq", value: "client" }] });
   const cs = (r.contacts || []).sort((a, b) => Date.parse(b.dateAdded || 0) - Date.parse(a.dateAdded || 0)).slice(0, 60);
-  return cs.map((ct) => rowFor(ct, pageInfo(ct)));
+  return cs.map((ct) => ({ ...rowFor(ct, pageInfo(ct)), link: startSecret() ? startLink(startSecret(), ct.id) : "" }));
 }
 async function getSales() {
   const L = LOCATION();

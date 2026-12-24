@@ -394,7 +394,10 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
         $$('input[name="l"]').forEach(function(i){ i.value = l; });
         $$('input[name="k"]').forEach(function(i){ i.value = k; });
         if (state.steps.indexOf("domain") >= 0) setupDomain();
-        cur = firstOpen(); show("page");
+        cur = firstOpen();
+        // ?s=idcheck (the "Text ID link" button): open that step first when it can be done now
+        var S = q.get("s") || ""; if (S && state.steps.indexOf(S) >= 0 && !isDone(S) && !isLocked(S)) cur = state.steps.indexOf(S);
+        show("page");
       }
       draw();
     });
