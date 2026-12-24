@@ -211,7 +211,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
   <div class="hero">
     <span class="pill"><span class="dot"></span><span id="plan-pill">Payment received</span></span>
     <h1>You're in. Thanks for signing up!</h1>
-    <p class="sub">Two quick steps. First answer a few short questions, one at a time. Then pick a time for your setup call. Stripe is emailing you a receipt.</p>
+    <p class="sub">Two quick steps. First answer a few short questions, one at a time. Then pick a time for your setup call. Stripe is emailing you a receipt. Right after you send your answers, we also email you \u201CGot your info\u201D (from ardeonsystems@gmail.com) with what to do next. Check your spam folder if you don't see it.</p>
   </div>
 
   <section class="card line" aria-labelledby="s0">
@@ -224,7 +224,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
   <section class="card" aria-labelledby="s1">
     <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
     <p class="note">About 2 minutes. Not sure about one? Type "not sure" and we'll text you about it.</p>
-    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers. Now pick a time for your call in step 2.</div>
+    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers, and we just emailed you \u201CGot your info\u201D (from ardeonsystems@gmail.com, check spam). Now pick a time for your setup call in step 2.</div>
     <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="form-name" value="setup-info">
       <div class="wz-top hidden" id="wz-top"><div class="wz-count" id="wz-count" aria-live="polite"></div><div class="wz-bar"><span id="wz-fill"></span></div></div>
@@ -436,13 +436,14 @@ main.lg .btn:disabled{opacity:.6}
 
   <section class="card hidden" aria-labelledby="s-start" id="step-start">
     <div class="step"><span class="num">3</span><h2 id="s-start">Do your setup steps</h2></div>
-    <p>After you pick a call time above, tap the button. A few quick things only you can do, one at a time. About 5 to 10 minutes. Skip anything and we'll do it on the call.</p>
+    <p>After you pick a call time above, tap the button. A few quick things only you can do, one at a time. About 5 to 10 minutes. Skip anything and we'll do it on the call. A few steps open only after we build your account. That is not instant. We email you when each one is ready.</p>
     <a class="btn startbtn" id="start-go" aria-disabled="true">Getting your page ready…</a>
     <p class="note hidden" id="start-later">Check your email. We just sent you the link to your setup steps.</p>
   </section>
   <section class="card" aria-labelledby="s3">
     <h2 id="s3">What happens next</h2>
     <ol class="timeline">
+      <li><b>Your account (emails)</b><span>We build your account. It can be the next day if you sign up late at night or on a weekend. You get two emails: \u201CActivate Your Account | Ardeon Systems\u201D (make your password) and \u201CYour account is ready. Next: your ID check\u201D. Check your spam folder too.</span></li>
       <li><b>Setup call</b><span>We set up your new business number so calls to it ring your cell, put the app on your cell, and set everything up together.</span></li>
       <li><b>Carrier approval, usually 1 to 3 weeks</b><span>Phone carriers require every business that sends texts to register first. We submit it the same day as your call. The timing is up to the carriers, and you'll get updates along the way.</span></li>
       <li><b>Go-live</b><span>We test it with a real missed call before telling you it's on.</span></li>
