@@ -3,6 +3,8 @@
 // Never sent to test contacts (tag test-contact, or an email with "+test" / "example"). Off switch: OWNER_MAIL_OFF=yes.
 // (Paying leads straight to the welcome form, so there is no separate "here is your setup link" email.)
 // Wording needs Chris's OK before it goes live.
+import { planFromTags, stepsFor, doneTag, okTag } from "./start-page.mjs";
+import { stepsNow } from "./start-email.mjs";
 const clean = (v) => (v == null ? "" : String(v).trim());
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const BTN = "display:inline-block;background:#0d8a7d;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold";
@@ -17,7 +19,13 @@ function build(lines) {
   return { text, html };
 }
 
-export function idEmail({ name, business, link }) {
+const OWED_WORDS = { google: "Give access to my Google listing", domain: "Give access to my web address", photos: "Send my job photos" };
+export function idEmail({ name, business, link, tags = [] }) {
+  const base = link.replace(/&s=idcheck$/, "");
+  const owed = stepsNow(stepsFor(planFromTags(tags), tags, "")).filter((id) => !tags.includes(doneTag(id)) && !tags.includes(okTag(id)));
+  const tail = owed.length
+    ? ['When it says "Verified," the ID check is done. These are still open, a minute or two each:', ...owed.map((id) => ({ btn: OWED_WORDS[id], href: base + "&s=" + id })), "", "Then I set up your new number and calls, and I will let you know when it is ready.", ""]
+    : ['When it says "Verified," you are done. Nothing else is waiting on you right now. Then I set up your new number and calls, and I will let you know when it is ready.', ""];
   const m = build([name ? "Hi " + name + "," : "Hi there,", "",
     "Your " + (business ? business + " " : "") + "account is built. Two things, in this order:", "",
     "1. Make your password.",
@@ -27,7 +35,7 @@ export function idEmail({ name, business, link }) {
     { btn: "Start my ID check", href: link }, "",
     'On that page: tap "1. Log in first" and log in. Come back to the page, then tap "2. Open my ID check". Turn your phone sideways and tap the blue "Complete verification" button.',
     "If the page looks cut off, do the same steps on a computer.", "",
-    'When it says "Verified," you are done. That is the last thing I need from you for now. Then I set up your new number and calls, and I will let you know when it is ready.', "",
+    ...tail,
     "Questions? Just reply to this email or text (530) 999-7593.", "", "Chris", "Ardeon Systems"]);
   return { subject: "Your account is ready. Next: your ID check", ...m };
 }
@@ -49,7 +57,7 @@ export async function sendOwnerMail(kind, id, data, deps, force = false) {
   const rec = (await deps.store.get(key, { type: "json" }).catch(() => null)) || {};
   if (rec[kind] && rec[kind].ok && !force) return { skip: "already sent" };
   const at = (deps.now ? deps.now() : new Date()).toISOString();
-  const m = build_({ name: clean(data.name), business: clean(data.business), link: data.link });
+  const m = build_({ name: clean(data.name), business: clean(data.business), link: data.link, tags: data.tags || [] });
   let res;
   try {
     await deps.send({ to: deps.testTo || to, subject: (deps.testTo ? "[TEST] " : "") + m.subject, text: m.text, html: m.html });

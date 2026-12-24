@@ -300,11 +300,13 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       $("#end-title").textContent = all ? "All done. Thank you!" : "That's everything for now";
       $("#end-lead").textContent = all ? "We'll take it from here."
         : (locked ? "Thank you! The last " + (locked > 1 ? "steps open" : "step opens") + " once your account is built. " : "Thank you! ")
-          + (skips ? "Anything you skipped, we'll do together on the setup call. Tap one to try it again." : "");
+          ;
       var nx = [];
-      if (locked) nx.push("What comes next: check your email. When your account is built you get two emails: \u201CActivate Your Account | Ardeon Systems\u201D (make your password) and \u201CYour account is ready. Next: your ID check\u201D (from ardeonsystems@gmail.com). It's not instant: it can be the next day if you finished late at night or on a weekend. Check your spam folder too. This page also opens the next step by itself.");
+      if (skips) nx.push("You skipped " + (skips === 1 ? "1 step" : skips + " steps") + ". Tap " + (skips === 1 ? "it" : "one") + " below to do it now, or we'll do " + (skips === 1 ? "it" : "them") + " together on your setup call.");
+      if (locked) nx.unshift("What comes next: check your email. When your account is built you get two emails: \u201CActivate Your Account | Ardeon Systems\u201D (make your password) and \u201CYour account is ready. Next: your ID check\u201D (from ardeonsystems@gmail.com). It's not instant: it can be the next day if you finished late at night or on a weekend. Check your spam folder too. This page also opens the next step by itself.");
       else if (all) nx.push("There is nothing else for you to do right now. We set up your new number and calls next, and we'll let you know when it's ready.");
-      else nx.push("There is nothing else for you to do right now. We'll go over anything you skipped on your setup call.");
+      else if (!skips) nx.push("There is nothing else for you to do right now.");
+      else nx.push("Nothing else is waiting on you.");
       $("#end-next").textContent = nx.join(" ");
       var ul = $("#sum"); ul.innerHTML = "";
       state.steps.forEach(function(id, j){
