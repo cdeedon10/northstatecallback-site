@@ -113,8 +113,12 @@ const fileLine = (data, formName) => {
   return got.length ? ["", "Files (in Netlify > Forms > " + formName + "): " + got.join(", ")] : [];
 };
 
+// The Stripe checkout (cs_...) or customer (cus_...) the client paid with, taken from their welcome link. The build thread checks
+// THIS in Stripe, so a client who paid with one email and typed another on the form is still found. Private (GHL note only).
+export const paidRefLine = (data) => /^(cs_(live|test)_|cus_)[A-Za-z0-9]+$/.test(clean(data["paid-ref"])) ? ["Paid with Stripe (check this one): " + clean(data["paid-ref"])] : [];
+
 export function buildNote(data) {
-  const lines = ["Setup form answers (welcome page)", ""];
+  const lines = ["Setup form answers (welcome page)", ""].concat(paidRefLine(data), paidRefLine(data).length ? [""] : []);
   for (const [key, label] of FIELDS) {
     const v = clean(data[key]);
     if (v) lines.push(label + ": " + v);
