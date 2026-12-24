@@ -1,0 +1,62 @@
+// The email the owner gets once their account is built: make your password, then do the ID check
+// (the link opens the ID step of their setup page). Sent once per client (record in Blobs store "owner-mail", key "m-<contactId>"), from ardeonsystems@gmail.com.
+// Never sent to test contacts (tag test-contact, or an email with "+test" / "example"). Off switch: OWNER_MAIL_OFF=yes.
+// (Paying leads straight to the welcome form, so there is no separate "here is your setup link" email.)
+// Wording needs Chris's OK before it goes live.
+const clean = (v) => (v == null ? "" : String(v).trim());
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+const BTN = "display:inline-block;background:#0d8a7d;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold";
+
+// lines: plain strings. {btn, href} = a button. Returns text + html.
+function build(lines) {
+  const text = lines.map((l) => (typeof l === "string" ? l : l.btn + ": " + l.href)).join("\n");
+  const html = '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#111">' + lines.map((l) => {
+    if (typeof l !== "string") return '<p><a href="' + esc(l.href) + '" style="' + BTN + '">' + esc(l.btn) + '</a><br><span style="font-size:13px;color:#555">' + esc(l.href) + "</span></p>";
+    return l ? esc(l) + "<br>" : "<br>";
+  }).join("") + "</div>";
+  return { text, html };
+}
+
+export function idEmail({ name, business, link }) {
+  const m = build([name ? "Hi " + name + "," : "Hi there,", "",
+    "Your " + (business ? business + " " : "") + "account is built. Two things, in this order:", "",
+    "1. Make your password.",
+    'Open the email titled "Activate Your Account | Ardeon Systems" and make your password. Cannot find it? Tap "Forgot password?" on the login page.', "",
+    "2. Do your quick ID check.",
+    "The phone company needs to know a real person owns your new business number. Only you can do it, because it is your face and your ID. Have your driver's license (or other photo ID) next to you, then open this on your phone:",
+    { btn: "Start my ID check", href: link }, "",
+    'On that page: tap "1. Log in first" and log in. Come back to the page, then tap "2. Open my ID check". Turn your phone sideways and tap the blue "Complete verification" button.',
+    "If the page looks cut off, do the same steps on a computer.", "",
+    "Questions? Just reply to this email or text (530) 999-7593.", "", "Chris", "Ardeon Systems"]);
+  return { subject: "Your account is ready. Next: your ID check", ...m };
+}
+
+export const KINDS = { id: idEmail };
+export const isTestAddress = (to) => /\+test|example\.|@test\./i.test(to);
+
+// deps: { store, send({to,subject,text,html}), off, testTo, now }.
+// data: { name, business, email, link, tags }. force = resend even if already sent (the Resend button).
+// Returns { ok, at } or { fail, at, err } or { skip: why }. Saves the result on the client's record.
+export async function sendOwnerMail(kind, id, data, deps, force = false) {
+  const build_ = KINDS[kind];
+  if (!build_) return { skip: "bad kind" };
+  if (deps.off) return { skip: "off" };
+  const to = clean(data.email);
+  if (!id || !data.link || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return { skip: "no email or link" };
+  if ((data.tags || []).includes("test-contact") || isTestAddress(to)) return { skip: "test contact" };
+  const key = "m-" + id;
+  const rec = (await deps.store.get(key, { type: "json" }).catch(() => null)) || {};
+  if (rec[kind] && rec[kind].ok && !force) return { skip: "already sent" };
+  const at = (deps.now ? deps.now() : new Date()).toISOString();
+  const m = build_({ name: clean(data.name), business: clean(data.business), link: data.link });
+  let res;
+  try {
+    await deps.send({ to: deps.testTo || to, subject: (deps.testTo ? "[TEST] " : "") + m.subject, text: m.text, html: m.html });
+    res = { ok: true, at };
+  } catch (e) {
+    res = { fail: true, at, err: String((e && e.message) || e).slice(0, 80) };
+  }
+  rec[kind] = res;
+  await deps.store.setJSON(key, rec).catch(() => {});
+  return res;
+}
