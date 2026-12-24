@@ -62,6 +62,11 @@ export default async (req) => {
       if (LOGIN_STEPS.includes(step) && !info.built && b.done !== false) return json({ error: "not built yet" }, 409);
       await ghl("/contacts/" + c + "/tags", { tags: [doneTag(step)] }, b.done === false ? "DELETE" : "POST");
       const done = b.done === false ? info.done.filter((s) => s !== step) : [...new Set([...info.done, step])];
+      if (b.done !== false) {
+        // Start the check right away instead of at the next scheduled run (build-fire.mjs; the scheduled check stays as the backup).
+        try { const { fireStepLive } = await import("../lib/build-fire.mjs"); console.log("step fire: " + await fireStepLive(c, step, contact)); }
+        catch (e) { console.log("step fire failed: " + String((e && e.message) || e).slice(0, 80)); }
+      }
       return json({ ok: true, done });
     }
   } catch (e) {
