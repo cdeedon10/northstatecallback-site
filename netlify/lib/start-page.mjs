@@ -102,6 +102,8 @@ export function pageInfo(contact, l = "", extra = {}) {
     ok: steps.filter((id) => tags.includes(okTag(id))),
     built: isBuilt(tags, l),
     l,
+    // Plain login lands on whatever page they used last (Settings > Business Profile for a new owner); this lands on the Dashboard.
+    loginUrl: l ? "https://app.ardeonsystems.com/v2/location/" + l + "/dashboard" : "",
     idUrl: l && steps.includes("idcheck") ? "https://app.ardeonsystems.com/v2/location/" + l + "/settings/phone_system?tab=advanced-settings&childtab=kyc-verification" : "",
     stripeUrl: l && steps.includes("stripe") ? "https://app.ardeonsystems.com/v2/location/" + l + "/payments/integrations" : "",
     domain: steps.includes("domain") ? clean(extra.domain) : "",

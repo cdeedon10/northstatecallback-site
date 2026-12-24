@@ -35,9 +35,9 @@ export function idEmail({ name, business, link, tags = [] }) {
     "The phone company needs to know a real person owns your new business number. Only you can do it, because it is your face and your ID. Have your driver's license (or other photo ID) next to you, then open this on your phone:",
     { btn: "Start my ID check", href: link }, "",
     'On that page: tap "1. Log in first" and log in. Come back to the page, then tap "2. Open my ID check".',
-    "Heads up: on a phone this page looks squished. A menu covers half the screen and the blue button is cut off. That is normal. Turn your phone sideways, then tap the blue \"Complete verification\" button. It looks like this:",
-    { img: "https://ardeonsystems.com/media/id-check-sideways.png", alt: "Example of the ID check page with the phone turned sideways. A menu on the left and a blue Complete verification button on the right." },
-    "If it still looks cut off, do the same steps on a computer.", "",
+    'Hold your phone upright, scroll down, and tap the blue "Complete verification" button. It looks like this:',
+    { img: "https://ardeonsystems.com/media/id-check-phone.png", alt: "The ID check page on a phone with the blue Complete verification button near the bottom." },
+    "Page looks squeezed? Turn your phone sideways, or use a computer.", "",
     ...tail,
     "Questions? Just reply to this email or text (530) 999-7593.", "", "Chris", "Ardeon Systems"]);
   return { subject: "Your account is ready. Next: your ID check", ...m };
