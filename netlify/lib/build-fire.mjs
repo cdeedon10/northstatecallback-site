@@ -61,7 +61,9 @@ export async function fireTest(deps = {}) {
   const t0 = Date.now();
   try {
     const r = await (deps.fetch || fetch)(url, { method: "POST", headers: { Authorization: "Bearer " + token, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json" }, body: JSON.stringify({ text: TEST_TEXT }) });
-    if (!r.ok) return { ok: false, why: "HTTP " + r.status };
-    return { ok: true, ms: Date.now() - t0, at: new Date().toISOString() };
+    const body = String(await r.text().catch(() => "")).replace(/sk-ant-[A-Za-z0-9_-]+/g, "[token]").slice(0, 300);
+    const trig = (String(url).match(/(trig_[A-Za-z0-9]+)/) || [])[1] || "none";
+    if (!r.ok) return { ok: false, why: "HTTP " + r.status + " " + body, trig };
+    return { ok: true, ms: Date.now() - t0, at: new Date().toISOString(), status: r.status, trig, body };
   } catch (e) { return { ok: false, why: String((e && e.message) || e).slice(0, 60) }; }
 }

@@ -363,7 +363,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   function testWake(){
     var d=el("details","fold");add(d,add(el("summary"),document.createTextNode("Test the instant start (no client, nothing built)")));
     var n=el("p","note","This only checks that the website can wake the build. It sends a test message with no client in it. No account is made and no email goes out."),b=btn("Send test wake-up","sm"),out=el("div","mm");
-    b.addEventListener("click",function(){b.disabled=true;out.textContent="Sending…";post({action:"testWake"}).then(function(r){out.textContent=r.ok?"Sent at "+r.at+" ("+r.ms+" ms to get an answer). Check that the build thread got it.":"Not sent: "+(r.why||"unknown");b.disabled=false}).catch(function(e){out.textContent="That didn't work (the site answered "+e+"). Try again.";b.disabled=false})});
+    b.addEventListener("click",function(){b.disabled=true;out.textContent="Sending…";post({action:"testWake"}).then(function(r){out.textContent=r.ok?"Sent at "+r.at+" ("+r.ms+" ms to get an answer). Status "+r.status+", task "+r.trig+". Answer: "+(r.body||"(empty)"):"Not sent: "+(r.why||"unknown")+(r.trig?" (task "+r.trig+")":"");b.disabled=false}).catch(function(e){out.textContent="That didn't work (the site answered "+e+"). Try again.";b.disabled=false})});
     add(d,n,b,out);return d}
   function startOnboarding(){
     var d=el("details","fold");add(d,add(el("summary"),document.createTextNode("Not in the list above? Add a paid client by hand")));
