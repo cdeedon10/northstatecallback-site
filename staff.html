@@ -61,7 +61,7 @@ a.back{color:#60a5fa;cursor:pointer;text-decoration:underline;background:none;bo
 </div>
 <script>
 (function(){
-  var NAMES = { google: "Google manager invite", domain: "Web address login check", app: "Password + app", idcheck: "ID check", line: "Saved our number", photos: "Job photos", stripe: "Stripe" };
+  var NAMES = { google: "Google manager invite", domain: "Web address login check", connect: "Connect web address", app: "Password + app", idcheck: "ID check", line: "Saved our number", photos: "Job photos", stripe: "Stripe" };
   var $ = function(s){ return document.querySelector(s); };
   var key = (location.hash.match(/k=([^&]+)/) || [])[1] || ""; try { if (key) sessionStorage.setItem("ard-staff", key); else key = sessionStorage.getItem("ard-staff") || localStorage.getItem("ard-owner") || ""; } catch(e){}
   if (location.hash) history.replaceState(null, "", location.pathname);

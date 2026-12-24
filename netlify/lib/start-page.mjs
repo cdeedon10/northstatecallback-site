@@ -53,6 +53,9 @@ export const STEPS = [
   // "I'm not on Google" / "none" gets no tag, Dec 18 rehearsal). Any start-google tick keeps it showing.
   { id: "google", when: (p, t) => p !== "website" && p !== "" && (t.includes("google-access-todo") || t.includes("start-google") || t.includes("start-google-ok")) },
   { id: "domain", when: (p, t) => t.includes("domain-access-todo") || t.includes("start-domain") || t.includes("start-domain-ok") },
+  // Connect the web address (Dec 24): opens only after we add tag "site-approved" (the owner said go). The owner does the two
+  // settings at their domain company; /api/domain-check watches for them. See connect-check.mjs. Done = our "start-connect-ok" only.
+  { id: "connect", when: (p, t) => t.includes("domain-access-todo") && t.includes("site-approved") },
   // Flip phone on the welcome form (tag "no-app"): no app to install, so no app step.
   { id: "app", when: (p, t) => p !== "website" && !t.includes("no-app") },
   // ID check (Dec 18): the phone company's one-time selfie + photo ID check for their account. Owner does it alone,
@@ -98,14 +101,17 @@ export function pageInfo(contact, l = "", extra = {}) {
     business: clean(contact.companyName),
     plan,
     steps,
-    done: steps.filter((id) => tags.includes(doneTag(id)) || tags.includes(okTag(id))),
+    done: steps.filter((id) => (id === "connect" ? tags.includes(okTag(id)) : tags.includes(doneTag(id)) || tags.includes(okTag(id)))),
     ok: steps.filter((id) => tags.includes(okTag(id))),
     built: isBuilt(tags, l),
     l,
     idUrl: l && steps.includes("idcheck") ? "https://app.ardeonsystems.com/v2/location/" + l + "/settings/phone_system?tab=advanced-settings&childtab=kyc-verification" : "",
     stripeUrl: l && steps.includes("stripe") ? "https://app.ardeonsystems.com/v2/location/" + l + "/payments/integrations" : "",
-    domain: steps.includes("domain") ? clean(extra.domain) : "",
-    where: steps.includes("domain") ? clean(extra.where) : "",
+    domain: steps.includes("domain") || steps.includes("connect") ? clean(extra.domain) : "",
+    where: steps.includes("domain") || steps.includes("connect") ? clean(extra.where) : "",
+    // Connect step: ready = owner tapped "I'm ready"; go = we added the address in HighLevel and the two settings can be shown;
+    // dnsOk = the settings are right (our check added it); the step is done only when we add start-connect-ok.
+    connect: steps.includes("connect") ? { ready: tags.includes(doneTag("connect")), go: tags.includes("connect-go"), dnsOk: tags.includes("connect-dns-ok") } : null,
     email: clean(contact.email),
   };
 }

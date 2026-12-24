@@ -61,7 +61,7 @@ export default async (req) => {
       if (!info.steps.includes(step)) return json({ error: "bad" }, 400);
       if (LOGIN_STEPS.includes(step) && !info.built && b.done !== false) return json({ error: "not built yet" }, 409);
       await ghl("/contacts/" + c + "/tags", { tags: [doneTag(step)] }, b.done === false ? "DELETE" : "POST");
-      const done = b.done === false ? info.done.filter((s) => s !== step) : [...new Set([...info.done, step])];
+      const done = step === "connect" ? info.done : b.done === false ? info.done.filter((s) => s !== step) : [...new Set([...info.done, step])]; // connect is done only when we check it (start-connect-ok)
       if (b.done !== false) {
         // Start the check right away instead of at the next scheduled run (build-fire.mjs; the scheduled check stays as the backup).
         try { const { fireStepLive } = await import("../lib/build-fire.mjs"); console.log("step fire: " + await fireStepLive(c, step, contact)); }
