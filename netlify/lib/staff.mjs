@@ -24,6 +24,8 @@ export function rowFor(contact, info) {
     email: clean(contact.email),
     phone: clean(contact.phone),
     built: info.built,
+    form: (contact.tags || []).some((t) => t === "welcome-form" || t === "website-form"),
+    req: (contact.tags || []).includes("build-requested"),
     steps: info.steps.map((id) => ({ id, done: info.done.includes(id), ok: info.ok.includes(id), locked: !info.built && ["app", "idcheck", "stripe"].includes(id) && !info.done.includes(id) })),
     left,
   };
