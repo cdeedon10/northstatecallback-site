@@ -135,11 +135,10 @@ export function domainLines(data) {
   if (where) out.push("Kept at: " + (WHERE_NAMES[where] || where));
   if (access) out.push("Access: " + access);
   if (clean(data["domain-who"])) out.push("Set up by (contact them): " + clean(data["domain-who"]));
+  if (where === "godaddy") out.push("GoDaddy sign-in email: " + (clean(data["domain-godaddy-email"]) || clean(data.email) || "(ask them)"));
   if (clean(data["domain-lookup"])) out.push(clean(data["domain-lookup"]));
-  const auto = /^(godaddy|cloudflare)$/.test(where);
-  out.push("NEXT: nothing to do now. Connect it LAST, after they approve the site (it replaces their old site at once). " +
-    (auto ? "Use HighLevel Sites > Domains > Connect a domain > Authorize with the owner signed in to " + WHERE_NAMES[where] + " (read the changes it lists first)."
-      : "Add the two records HighLevel shows (A @ and CNAME www) together with the owner at their company."));
+  if (where === "godaddy") out.push("NEXT: send GoDaddy's access request (our GoDaddy account > Delegate Access > + Request Access: the owner's name, the GoDaddy email above, Domains Only/Management). They tap Log In & Grant Access, sign in, tap Confirm Access. Requests run out in 48 to 72 hours. Then add tag domain-request-sent. We hear of the approval by GoDaddy's confirmation email to ardeonsystems@gmail.com: then add start-domain-ok. If it runs out, add domain-request-expired.");
+  else out.push("NEXT: on the setup call the owner adds ardeonsystems@gmail.com as a helper (see the call sheet on the staff page). Connect the address LAST, after they approve the site (it replaces their old site at once).");
   if (/^Not sure/.test(access)) out.push("They are not sure of their login: help them reset it before the connect call.");
   if (/email on it: (?!none)/.test(clean(data["domain-lookup"]))) out.push("EMAIL RUNS ON THIS DOMAIN: never change MX records or nameservers.");
   return out;
