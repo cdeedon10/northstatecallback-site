@@ -361,6 +361,11 @@ async function startFormToGhl(formName, data, token, locationId) {
   }
   await ghl("/contacts/" + c + "/tags", token, { tags: startFormTags(formName, data) });
   console.log(formName + " saved on GHL contact " + c);
+  // Job photos sent from the setup page are a "done" tap too: wake the check at once (build-fire.mjs; the scheduled check stays the backup).
+  if (formName === "owner-files" && clean(data.kind) === "photos") {
+    try { const { fireStepLive } = await import("../lib/build-fire.mjs"); console.log("step fire (photos): " + await fireStepLive(c, "photos", contact)); }
+    catch (e) { console.log("step fire (photos) failed: " + String((e && e.message) || e).slice(0, 80)); }
+  }
 }
 
 export default async (req) => {
