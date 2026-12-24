@@ -14,7 +14,7 @@ export const STEP_WORDS = {
   google: "Give us access to your Google listing",
   domain: "Let us into your web address",
   app: "Make your password and get the app",
-  idcheck: "Do your 2-minute ID check",
+  idcheck: "Do your quick ID check",
   line: "Save our number",
   photos: "Send a few job photos",
   stripe: "Connect Stripe so customers can pay you",
