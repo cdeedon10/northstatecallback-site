@@ -118,14 +118,15 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <!-- ===== Web address ===== -->
     <section class="card step hide" data-step="domain">
       <div class="stepno"></div>
-      <h2>Make sure you can sign in to your web address</h2>
-      <p>Nothing to share. When your new site is ready and you say go, you connect <b id="dm-name">your web address</b> to it. We show you how, step by step, and help if you get stuck. Your old site stays up until then. You stay the owner. We can't buy anything or see your card.</p>
+      <h2>Get ready for your web address</h2>
+      <p id="dm-lead">Nothing to do right now except make sure you can sign in<span id="dm-at"></span>. On your <span class="dm-call">setup call</span> we'll ask you to add us as a helper. It takes about 1 minute.</p>
+      <p>Then we connect <b id="dm-name">your web address</b> to your new site when it's ready. Your old site stays up until then. You stay the owner. We can't buy anything or see your card.</p>
       <p id="dm-where" class="hide"></p>
-      <p id="dm-how"></p>
       <div class="btns">
         <a class="btn ghost hide" id="dm-open" target="_blank" rel="noopener"></a>
         <button class="btn next" data-next id="dm-done">I can sign in</button>
-        <button class="btn ghost" type="button" id="dm-call">Can't sign in? Skip it. We'll sort it out together on a setup call</button>
+        <a class="btn ghost" id="dm-pick" href="welcome.html?sent=1">Pick a call time</a>
+        <button class="btn ghost" type="button" id="dm-call">Can't sign in? Skip it. We'll sort it out together on the call</button>
       </div>
       <p class="small" id="dm-later"></p>
     </section>
@@ -255,6 +256,21 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
 (function(){
   var q = new URLSearchParams(location.search), c = q.get("c")||"", l = q.get("l")||"", k = q.get("k")||"";
   var $ = function(s, r){ return (r||document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  // ?demo=domain&co=godaddy&plan=pro : a pretend client to click through. Nothing is sent or saved, no real link needed.
+  var DEMO = q.get("demo") === "domain" ? { co: (q.get("co") || "godaddy").toLowerCase(), plan: q.get("plan") || "pro" } : null;
+  if (DEMO) {
+    c = c || "demo"; k = k || "demo";
+    var realFetch = window.fetch.bind(window);
+    window.fetch = function(u, o){
+      u = String(u);
+      var R = function(j){ return Promise.resolve(new Response(JSON.stringify(j), { status: 200, headers: { "Content-Type": "application/json" } })); };
+      if (u.indexOf("/api/start") === 0) {
+        if (o && o.method === "POST") return R({ ok: true, done: [] });
+        return R({ first: "Sam", business: "Cedar Ridge Excavation", plan: DEMO.plan, steps: ["domain", "line"], done: [], ok: [], built: false, l: "", domain: "cedarridgeexcavation.com", where: DEMO.co, email: "sam@example.com" });
+      }
+      return realFetch(u, o);
+    };
+  }
   var EMAIL = "ardeonsystems@gmail.com";
   var NAMES = { google: "Google manager", domain: "Web address login", app: "Password and app", idcheck: "ID check", line: "Our number", list: "Customer list", photos: "Job photos", stripe: "Stripe" };
   // Domain companies: where to sign in. GoDaddy and Cloudflare connect with HighLevel's Authorize button (owner signs in, no password shared).
@@ -355,13 +371,15 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     var wh = $("#dm-where");
     wh.classList.toggle("hide", !name);
     if (name) { wh.innerHTML = "Your web address is kept at <b></b>."; $("b", wh).textContent = name; }
-    $("#dm-how").innerHTML = AUTO[key]
-      ? "At the end you sign in to " + (name || "it") + " and connect it. We show you how."
-      : "At the end you add two settings in " + (name || "your account") + ". We show you exactly what to copy.";
+    $("#dm-at").textContent = name ? " to " + name : "";
     var url = w ? w.url : o ? o.url : "", a = $("#dm-open");
     a.classList.toggle("hide", !url);
-    if (url) { a.href = url; a.textContent = "Open " + (name || "it") + " to check your login"; }
-    $("#dm-later").textContent = "Forgot your password? Use the Forgot password link there. Still stuck? Skip it and we'll sort it out on the call.";
+    if (url) { a.href = url; a.textContent = "Open " + name + " to check your login"; }
+    var site = state.plan === "website";
+    $$(".dm-call").forEach(function(e){ e.textContent = site ? "phone call" : "setup call"; });
+    $("#dm-pick").classList.toggle("hide", site);
+    $("#dm-pick").href = "welcome.html?sent=1&plan=" + encodeURIComponent(state.plan || "pro");
+    $("#dm-later").textContent = "Forgot your password? Use the Forgot password link there. We never need your password.";
     // They didn't say (or said "somewhere else" / "not sure"): look the web address up and fill in the company.
     if (!w && !o && state.domain && !dmLooked) {
       dmLooked = true;

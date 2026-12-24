@@ -24,11 +24,9 @@
     if (!key || key === "unknown") { stepsBox.classList.add("hidden"); stepsBox.innerHTML = ""; return; }
     stepsBox.classList.remove("hidden");
     var nm = AUTO[key] || (label && key !== "other" && key !== "notsure" ? label : "");
-    var how = AUTO[key]
-      ? 'When it\'s time, you sign in to ' + AUTO[key] + ' and connect it. We show you how. Your password stays with you.'
-      : 'When it\'s time, you add two settings in ' + (nm || 'your account') + '. We show you exactly what to copy.';
+    var how = 'On your ' + (mode === 'call' ? 'setup call' : 'phone call') + ' we\'ll ask you to add us as a helper' + (nm ? ' at ' + esc(nm) : '') + '. It takes about 1 minute.';
     stepsBox.innerHTML = '<p class="dt">' + (nm ? 'At ' + esc(nm) + ': nothing to do now.' : 'Nothing to do now.') + '</p><p>' + how +
-      ' Your old site stays up until you\'ve seen the new one and said go.</p><p class="note">You stay the owner. We can\'t buy anything or see your card. Please make sure you can sign in' + (nm ? ' to ' + esc(nm) : '') + '.</p>';
+      ' Then we connect it when your new site is ready. Your old site stays up until you\'ve seen it and said go.</p><p class="note">You stay the owner. We can\'t buy anything or see your card. Please make sure you can sign in' + (nm ? ' to ' + esc(nm) : '') + '.</p>';
   }
 
   function sync(){

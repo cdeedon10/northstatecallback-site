@@ -54,6 +54,7 @@ a.back{color:#60a5fa;cursor:pointer;text-decoration:underline;background:none;bo
       <button class="btn ghost" id="d-copy" type="button">Copy their link</button>
     </div>
     <p class="small">"Open with them" is the client's own step page. Skips on their phone are ignored, so every open step shows.</p>
+    <div class="card hide" id="d-dom"><h2>Web address: call sheet</h2><div id="d-dom-body"></div></div>
     <div class="card"><h2>Steps</h2><ul class="st" id="d-steps"></ul><div class="msg err hide" id="d-err"></div></div>
     <div class="card"><h2>Their welcome form answers</h2><pre id="d-ans"></pre></div>
   </div>
@@ -102,6 +103,49 @@ a.back{color:#60a5fa;cursor:pointer;text-decoration:underline;background:none;bo
       view("list");
     }).catch(function(){ view("off"); });
   }
+  // ---- Web address call sheet (Dec 24 2026): the owner adds ardeonsystems@gmail.com as a helper ON THE CALL; we connect it when the site is approved. ----
+  var OUR_EMAIL = "ardeonsystems@gmail.com";
+  var DOMSHEET = {
+    godaddy: { name: "GoDaddy", url: "https://account.godaddy.com/access", level: "Domains Only. If it asks, Management (NOT Transfer).",
+      steps: ["Owner signs in at account.godaddy.com/access.", "Tap Invite to Access.", "Name: Ardeon Systems. Email: " + OUR_EMAIL + ".", "Pick Domains Only (Management, not Transfer). Tap Invite.", "Same day: accept the invite in " + OUR_EMAIL + " (it runs out in 2 to 3 days)."],
+      proof: "UNPROVEN: GoDaddy's page says Management access can edit nameservers and hostnames. It never says 'DNS records'. Check with Troy first. If it can't, use the backup below.",
+      alt: "GoDaddy also lets us ASK for access instead: our account, Delegate Access, Request Access, enter the owner's name and GoDaddy email. The owner gets an email, taps Log In & Grant Access, signs in, taps Confirm Access. Also unproven for DNS." },
+    squarespace: { name: "Squarespace", url: "https://account.squarespace.com/domains", level: "Domain manager (the only choice).",
+      steps: ["Owner signs in, opens the domains dashboard, taps the web address.", "Tap Permissions, then Invite domain manager.", "Name: Ardeon Systems. Email: " + OUR_EMAIL + ". Send invitation.", "We accept it. We need our own free Squarespace account on that email (not made yet)."],
+      proof: "Squarespace's page says a domain manager can manage domain settings and DNS. Cannot see payment info or delete the domain. Good." },
+    wix: { name: "Wix", url: "https://manage.wix.com", level: "Domain Manager (if the list has it).",
+      steps: ["Owner signs in, opens their site, Settings, Roles & permissions.", "Tap Invite people. Email: " + OUR_EMAIL + ".", "Pick the role Domain Manager and send.", "We need a free Wix account on that email."],
+      proof: "UNPROVEN: I could not find a Domain Manager role on Wix's help pages, and nothing says a helper can edit DNS. Use the backup." },
+    namecheap: { name: "Namecheap", url: "https://ap.www.namecheap.com/domains/list/", level: "Tick ONLY the DNS setting.",
+      steps: ["Owner signs in. Domain List, Manage, Sharing & Transfer tab.", "Under Share Access, type our Namecheap username (ardeonsystems) or " + OUR_EMAIL + ", tap Add.", "Tick only DNS, confirm with their password.", "We click the link in the invite email while signed in to our Namecheap account, in the same browser (good for 7 days)."],
+      proof: "Namecheap's page says DNS can be shared on its own. Our Namecheap ID check may still be pending: check before the call." },
+    cloudflare: { name: "Cloudflare", url: "https://dash.cloudflare.com", level: "Role: DNS (it only edits DNS records).",
+      steps: ["Owner signs in, opens Manage Account, then Members.", "Invite " + OUR_EMAIL + " with the DNS role.", "We accept. We need a free Cloudflare account on that email (not made yet)."],
+      proof: "Cloudflare lists a DNS role, 'can edit DNS records', for the whole account. Menu names not checked." },
+    porkbun: { name: "Porkbun", url: "https://porkbun.com/account/login", level: "Do NOT use Authorized Users.",
+      steps: ["Porkbun's helper access covers every domain on their account and lets us buy with their saved card. It also needs app 2FA on both accounts.", "Instead: on the call the owner signs in on a video call and shares their screen, and we tell them each tap. (Or later, our one-tap link.)"],
+      proof: "Helper access can edit DNS, but the card access breaks our no-spend rule." },
+    other: { name: "their domain company", url: "", level: "Whatever it calls a helper that can change DNS (domain or DNS access, never billing).",
+      steps: ["Owner signs in where they bought the address.", "Find Users, Team, Sharing, Members or Account access. Invite " + OUR_EMAIL + ".", "If it asks what we can do, pick domains or DNS, not billing.", "If there is no helper option, use the backup."],
+      proof: "UNPROVEN for this company." }
+  };
+  var DOM_BACKUP = "Backup on any call: owner signs in on a video call (FaceTime or Zoom) and shares their screen. They type their own password. We tell them each tap, then check the address loads the new site. Remote control (Chrome Remote Desktop or Windows Quick Assist) works on a computer, not a phone. None of this is tested yet.";
+  function drawDom(j){
+    var box = $("#d-dom"), body = $("#d-dom-body"); body.innerHTML = "";
+    var has = j.domain || (j.tags || []).indexOf("domain-access-todo") >= 0;
+    box.classList.toggle("hide", !has); if (!has) return;
+    var d = DOMSHEET[j.where] || DOMSHEET.other, site = j.row.plan === "website";
+    body.appendChild(el("p", "", (j.domain || "(address not on the form)") + " at " + d.name + ". " + (site ? "No setup call for this plan: do it by phone." : "Do it on their setup call.") + " Their page already told them.")) ;
+    body.appendChild(el("p", "small", "Access level: " + d.level));
+    var ol = document.createElement("ol"); d.steps.forEach(function(t){ ol.appendChild(el("li", "", t)); }); body.appendChild(ol);
+    if (d.url) { var a = el("a", "btn ghost", "Open " + d.name); a.href = d.url; a.target = "_blank"; a.rel = "noopener"; body.appendChild(a); }
+    var cb = el("button", "btn ghost", "Copy our email"); cb.addEventListener("click", function(){ var b = this; (navigator.clipboard ? navigator.clipboard.writeText(OUR_EMAIL) : Promise.reject()).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy our email"; }, 1500); }).catch(function(){ prompt("Copy this:", OUR_EMAIL); }); });
+    body.appendChild(cb);
+    body.appendChild(el("p", "small " + (/UNPROVEN/.test(d.proof) ? "no" : "ok"), d.proof));
+    if (d.alt) body.appendChild(el("p", "small", d.alt));
+    body.appendChild(el("p", "small", DOM_BACKUP));
+    body.appendChild(el("p", "small", "Email on the domain? Never touch MX, TXT or nameservers. After they invite us: add the address in HighLevel (Sites, Domains), and connect it only when they've approved the new site (it replaces the old one at once)."));
+  }
   function openClient(id){
     cur = id; view("loading");
     api("?c=" + encodeURIComponent(id)).then(function(j){
@@ -122,6 +166,7 @@ a.back{color:#60a5fa;cursor:pointer;text-decoration:underline;background:none;bo
       });
       var bl = el("li"), bt = el("div"); bt.appendChild(el("b", "", "Account built")); bt.appendChild(el("div", "small " + (r.built ? "ok" : "no"), r.built ? "✓ Opens their app, ID check and Stripe steps" : "Turn on once their sub-account + login email are ready"));
       bl.appendChild(bt); var bb = el("button", "btn ghost", r.built ? "Turn off" : "Mark built"); bb.addEventListener("click", function(){ tick("built", !r.built); }); bl.appendChild(bb); ul.appendChild(bl);
+      drawDom(j);
       view("detail");
     }).catch(function(){ view("off"); });
   }
@@ -132,8 +177,15 @@ a.back{color:#60a5fa;cursor:pointer;text-decoration:underline;background:none;bo
   }
   $("#back").addEventListener("click", loadList);
   $("#d-copy").addEventListener("click", function(){ var b = this, l = b.dataset.link; (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(function(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy their link"; }, 1500); }).catch(function(){ prompt("Copy this:", l); }); });
+  // ?demo=sheet&co=godaddy&plan=pro : the call sheet for a pretend client. No key, nothing real.
+  var DQ = new URLSearchParams(location.search);
+  if (DQ.get("demo") === "sheet") {
+    key = "demo";
+    window.fetch = function(){ return Promise.resolve(new Response(JSON.stringify({ domain: "cedarridgeexcavation.com", where: (DQ.get("co") || "godaddy").toLowerCase(), row: { business: "Cedar Ridge Excavation", name: "Sam Rivers", plan: DQ.get("plan") || "pro", phone: "", email: "", built: false, steps: [{ id: "domain", done: false, ok: false, locked: false }] }, answers: "(demo)", startLink: "", withLink: "#", tags: ["domain-access-todo"] }), { status: 200, headers: { "Content-Type": "application/json" } })); };
+    openClient("demo");
+  }
   var want = (location.search.match(/[?&]c=([A-Za-z0-9]+)/) || [])[1];
-  if (!key) view("off"); else if (want) openClient(want); else loadList();
+  if (DQ.get("demo") === "sheet") { /* demo already open */ } else if (!key) view("off"); else if (want) openClient(want); else loadList();
 })();
 </script>
 </body>

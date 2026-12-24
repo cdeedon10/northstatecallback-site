@@ -37,7 +37,7 @@ export default async (req) => {
         const info = pageInfo(contact, "", { ...domainFromNotes(notes), sub: subAccountFromNotes(notes) });
         const a = notes.find((n) => /^Setup form answers/.test(String(n.body || n.bodyText || "")));
         const link = startLink(startSecret(), c, info.l);
-        return json({ row: rowFor(contact, info), answers: a ? String(a.body || a.bodyText) : "", startLink: link, withLink: withLink(link), tags: (contact.tags || []).filter((t) => /^(start-|plan-|account-built|domain-|google-|no-app|change-request)/.test(t)) });
+        return json({ domain: info.domain || "", where: info.where || "", row: rowFor(contact, info), answers: a ? String(a.body || a.bodyText) : "", startLink: link, withLink: withLink(link), tags: (contact.tags || []).filter((t) => /^(start-|plan-|account-built|domain-|google-|no-app|change-request)/.test(t)) });
       }
       const r = await ghl("/contacts/search", { locationId: LOCATION(), pageLimit: 100, filters: [{ field: "tags", operator: "eq", value: "client" }] });
       const contacts = (r.contacts || []).sort((a, b) => Date.parse(b.dateAdded || 0) - Date.parse(a.dateAdded || 0)).slice(0, 60);
