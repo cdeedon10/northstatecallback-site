@@ -322,7 +322,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   function onboardDone(c){return checksFor(c).every(function(x){return x.k==="ok"||x.k==="na"})}
   function onboardCard(c){
     var card=el("div","card"),name=c.business||c.name,top=el("div");top.style.cssText="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center";
-    var acct=c.built?"Account built":c.req?"Build requested. Waiting for the build.":"Account not started";
+    var acct=c.built?"Account built":c.req?"Build requested. Built at :17 past the hour.":"Account not started";
     add(top,el("h2","",name),el("span","pill "+(c.built?"good":c.req?"warn":""),acct));add(card,top,el("div","mm",c.name+" · "+cap(c.plan)+" plan"));card.lastChild.style.cssText="font-size:13.5px;color:var(--ink3)";
     var list=el("div","chk");
     checksFor(c).forEach(function(x){var r=el("div","ck"),b=el("span","bx "+x.k,x.k==="ok"?"✓":x.k==="said"?"?":x.k==="na"?"–":"");b.setAttribute("role","img");b.setAttribute("aria-label",x.l+": "+(x.k==="ok"?"done":x.k==="said"?"owner says done, not confirmed":x.k==="na"?"not needed":"not done"));
@@ -346,13 +346,16 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     add(f,sh,ow,em,ce,pl,pay,go);d.appendChild(f);
     var res=el("div");d.appendChild(res);
     if(onbResult){d.open=true;var o=onbResult,msg="Hi "+o.first+", here is your Ardeon setup page: "+o.link;
-      add(res,el("p","note","Started. They are in your client list now and the account build is flagged. Send them their setup page:"));
+      add(res,el("p","note","Started. They are in your client list now and the account build is flagged. My hourly check builds the account at 17 minutes past each hour, 7 AM to 10 PM, so it can take up to an hour. If you are with the client, also text me this line so I build it right away:"));
+      var ln=el("p","note");ln.style.cssText="font-weight:700;color:var(--ink)";ln.textContent="Start onboarding: "+o.shop;res.appendChild(ln);
+      var cl=btn("Copy that line","sm");cl.addEventListener("click",function(){try{navigator.clipboard.writeText("Start onboarding: "+o.shop).then(function(){toast("Copied")})}catch(e){toast("Couldn't copy")}});res.appendChild(cl);
+      add(res,el("p","note","Then send them their setup page:"));
       var a=el("div","acts");a.appendChild(link("Text it to them","sms:"+o.cell+"?&body="+encodeURIComponent(msg),"sm","msg"));
       var cp=btn("Copy link","sm");cp.addEventListener("click",function(){try{navigator.clipboard.writeText(o.link).then(function(){toast("Link copied")})}catch(e){toast("Couldn't copy")}});a.appendChild(cp);
       var dn=btn("Done","sm g");dn.addEventListener("click",function(){onbResult=null;res.innerHTML=""});a.appendChild(dn);res.appendChild(a)}
     go.addEventListener("click",function(){go.disabled=true;go.lastChild.textContent="Starting…";
       post({action:"onboard",shop:sh.value,owner:ow.value,email:em.value,cell:ce.value,plan:pl.value}).then(function(r){
-        onbResult={link:r.startLink,first:ow.value.trim().split(/\s+/)[0],cell:ce.value.replace(/[^\d+]/g,"")};
+        onbResult={shop:sh.value.trim(),link:r.startLink,first:ow.value.trim().split(/\s+/)[0],cell:ce.value.replace(/[^\d+]/g,"")};
         refresh().catch(function(){})}).catch(function(e){go.disabled=false;go.lastChild.textContent="Start onboarding";toast(e===402?"No payment found for them yet.":"That didn't work. Check the fields and try again.")})});
     return d}
 
