@@ -159,7 +159,9 @@ async function startFrom(i, s) {
   const id = await saveClient(token, L, { locationId: L, firstName: i.first, lastName: i.last || undefined, email: i.email, phone: i.phone, companyName: i.shop, source: "Owner page" }, ["client", PLAN_TAGS[i.plan], REQ_TAG], onboardNote(i, "$" + pi.amount.toFixed(2) + " on " + pi.date, when));
   if (!id) return json({ error: "couldn't save" }, 502);
   CACHE.delete("clients");
-  return json({ ok: true, id, startLink: startSecret() ? startLink(startSecret(), id) : "" });
+  let fired = "";
+  if (i.plan !== "website") { try { const { fireBuildLive } = await import("../lib/build-fire.mjs"); fired = await fireBuildLive(id, { email: i.email, cell: i.phone, "owner-name": i.owner, "business-name": i.shop }); } catch (e) { fired = "failed"; } }
+  return json({ ok: true, id, fired, startLink: startSecret() ? startLink(startSecret(), id) : "" });
 }
 const MAIL_HOSTS = ["ardeonsystems.com", "www.ardeonsystems.com"];
 async function onboardAction(b, req) {

@@ -8,8 +8,8 @@ const clean = (v) => (v == null ? "" : String(v).trim());
 
 // Steps the owner can do right now (before their account is built), with the button words.
 const NOW_STEPS = {
-  google: "Give us access to my Google listing",
-  domain: "Give us access to my web address",
+  google: "Give access to my Google listing",
+  domain: "Give access to my web address",
   photos: "Send my job photos",
 };
 export const stepsNow = (steps = []) => steps.filter((s) => NOW_STEPS[s]);

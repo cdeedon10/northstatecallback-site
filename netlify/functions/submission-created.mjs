@@ -414,6 +414,11 @@ export async function welcomeToGhl(formName, data) {
         } catch (e) { console.log("start email failed: " + e.message); }
       }
     }
+    // Start the account build right away (not at the next hourly check). Never blocks or fails the form.
+    if (id && formName !== "website-info") {
+      try { const { fireBuildLive } = await import("../lib/build-fire.mjs"); console.log("build fire: " + await fireBuildLive(id, data)); }
+      catch (e) { console.log("build fire failed: " + e.message); }
+    }
     return id || "";
   } catch (err) {
     // The form itself still saved and emailed Chris. This only logs the GHL problem.
