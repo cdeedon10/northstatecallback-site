@@ -47,7 +47,7 @@ main.lg .nav,main.lg.nav{background:var(--bg);border-bottom:1px solid var(--line
 main.lg .nav .wrap,main.lg.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 main.lg .logo,main.lg.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:1rem}
 main.lg .nav-phone,main.lg.nav-phone{font-weight:600;color:var(--ink);text-decoration:none;font-size:.95rem;white-space:nowrap}
-main.lg{display:flex;flex-direction:column;gap:20px;padding-block:36px 80px}
+main.lg,main.lg.wrap{display:flex!important;flex-direction:column;gap:20px;padding-block:36px 80px}
 main.lg .hero,main.lg.hero{display:flex;flex-direction:column;gap:12px}
 main.lg .pill,main.lg.pill{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--ink)}
 main.lg .pill .dot,main.lg.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--good)}
@@ -201,7 +201,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
   <section class="card" aria-labelledby="s1">
     <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
     <p class="note">About 5 minutes. Questions with a <span class="req">*</span> are needed to start. Not sure about one? Type "not sure."</p>
-    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers and we're starting on your site. We just emailed you \u201CGot your info\u201D (from ardeonsystems@gmail.com, check spam) with anything we need from you. We'll text or email you a private preview link when the site is ready. Until then there is nothing else you need to do.</div>
+    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers and we're starting on your site. We just emailed you “Got your info” (from ardeonsystems@gmail.com, check spam) with anything we need from you. We'll text or email you a private preview link when the site is ready. Until then there is nothing else you need to do.</div>
     <form name="website-info" id="web-form" method="POST" action="/website-welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="form-name" value="website-info">
       <input type="hidden" name="plan" value="website">
@@ -333,7 +333,7 @@ main.lg .btn:disabled{opacity:.6}
     <div class="step"><span class="num">2</span><h2 id="s-start">Do your setup steps</h2></div>
     <p>Next: A few quick things only you can do, one at a time. About 5 to 10 minutes. Skip anything and we'll do it on the call.</p>
     <a class="btn startbtn" id="start-go" aria-disabled="true">Getting your page ready…</a>
-    <p class="note hidden" id="start-later">Check your email (and spam folder) for \u201CGot your info\u201D from ardeonsystems@gmail.com. It has the link to your setup steps.</p>
+    <p class="note hidden" id="start-later">Check your email (and spam folder) for “Got your info” from ardeonsystems@gmail.com. It has the link to your setup steps.</p>
   </section>
   <section class="card" aria-labelledby="s3">
     <h2 id="s3">What happens next</h2>
@@ -449,8 +449,8 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
   var q = new URLSearchParams(location.search), sentBefore = false;
   // ?with=1: Chris fills it in with the client (Hub button). Nothing about it is remembered on his device.
   var STAFF = q.get("with") === "1";
-  if (!STAFF) try { sentBefore = localStorage.getItem(DONE_KEY) === "1"; } catch(e) {}
-  function markDone(){ form.classList.add("hidden"); $("thanks").classList.remove("hidden"); if (!STAFF) try { localStorage.setItem(DONE_KEY, "1"); } catch(e) {} if (window.ardeonDraftClear) window.ardeonDraftClear(); }
+  if (!STAFF) try { var dv = localStorage.getItem(DONE_KEY), pr = q.get("session_id") || q.get("c") || ""; sentBefore = !!dv && (!pr || dv === pr); } catch(e) {}
+  function markDone(){ form.classList.add("hidden"); $("thanks").classList.remove("hidden"); if (!STAFF) try { localStorage.setItem(DONE_KEY, q.get("session_id") || q.get("c") || "1"); } catch(e) {} if (window.ardeonDraftClear) window.ardeonDraftClear(); }
   if (q.get("sent") === "1" || sentBefore) { markDone(); var sl = ""; try { sl = localStorage.getItem("ardeon-start-link") || ""; } catch(e) {} if (sl) showStart(sl); }
   // Who paid (Stripe checkout or customer id from the link), so reminder emails stop even if they type another email.
   (function(){ var r = q.get("session_id") || q.get("c") || ""; if (/^(cs_(live|test)_|cus_)[A-Za-z0-9]+$/.test(r)) document.getElementById("paid-ref").value = r; })();
