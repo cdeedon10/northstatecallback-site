@@ -139,7 +139,7 @@ export function domainLines(data) {
   const auto = /^(godaddy|cloudflare)$/.test(where);
   out.push("NEXT: nothing to do now. Connect it LAST, after they approve the site (it replaces their old site at once). " +
     (auto ? "Use HighLevel Sites > Domains > Connect a domain > Authorize with the owner signed in to " + WHERE_NAMES[where] + " (read the changes it lists first)."
-      : "Add the two records HighLevel shows (A @ and CNAME www) together with the owner at their company."));
+      : "Add the two records HighLevel shows (A @ and CNAME www) with the owner on the call, they only sign in."));
   if (/^Not sure/.test(access)) out.push("They are not sure of their login: help them reset it before the connect call.");
   if (/email on it: (?!none)/.test(clean(data["domain-lookup"]))) out.push("EMAIL RUNS ON THIS DOMAIN: never change MX records or nameservers.");
   return out;

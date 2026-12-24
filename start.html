@@ -121,7 +121,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <section class="card step hide" data-step="domain">
       <div class="stepno"></div>
       <h2>Make sure you can sign in to your web address</h2>
-      <p>Nothing to share. When your new site is ready and you say go, you connect <b id="dm-name">your web address</b> to it. We show you how, step by step, and help if you get stuck. Your old site stays up until then. You stay the owner. We can't buy anything or see your card.</p>
+      <p>Nothing to share. When your new site is ready and you say go, we connect <b id="dm-name">your web address</b> to it with you on a short call. Your old site stays up until then. You stay the owner. We can't buy anything or see your card.</p>
       <p id="dm-where" class="hide"></p>
       <p id="dm-how"></p>
       <div class="btns">
@@ -132,36 +132,21 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       <p class="small" id="dm-later"></p>
     </section>
 
-    <!-- ===== Connect the web address (opens after the owner approves the new site) ===== -->
+    <!-- ===== Connect the web address (opens after the owner approves the new site). Owner never sees or copies settings. ===== -->
     <section class="card step hide" data-step="connect">
       <div class="stepno"></div>
       <h2>Connect your web address</h2>
       <div id="cn-new">
-        <p>Your new site is approved. Now we switch <b class="cn-dom">your web address</b> over to it. It takes about 10 minutes and we show you every tap.</p>
-        <p class="small">Your old site keeps working until you change the two settings below. Have your login for <b class="cn-co">your domain company</b> ready.</p>
-        <div class="btns"><button class="btn next" type="button" id="cn-ready">I'm ready. Get it set up</button></div>
+        <p>Your new site is approved. Last step: we switch <b class="cn-dom">your web address</b> over to it.</p>
+        <p>You don't type or copy anything. We do it with you on a short call. You only sign in to <b class="cn-co">your domain company</b> when we ask, and we do the rest. About 10 minutes.</p>
+        <p class="small">Your old site keeps working until that moment.</p>
+        <div class="btns"><button class="btn next" type="button" id="cn-call-btn">Do it with me: pick a call time</button></div>
       </div>
       <div id="cn-wait" class="hide">
-        <p class="wait">We're getting <b class="cn-dom">your web address</b> ready on our side. It's not instant: usually within the hour on a weekday. This page updates by itself, and you can close it and come back.</p>
+        <p class="wait">Thanks! If you haven't picked a time yet, tap below. On the call you only sign in to <b class="cn-co">your domain company</b>, and we connect <b class="cn-dom">your web address</b>. This page says <b>Connected</b> when it's done.</p>
+        <div class="btns"><a class="btn" id="cn-call-link" href="welcome.html?sent=1">Pick a call time</a></div>
       </div>
-      <div id="cn-go" class="hide">
-        <p>Do these 2 things at <b class="cn-co">your domain company</b>. Your email is not touched. <b>Don't change anything that says MX or TXT.</b></p>
-        <div class="btns"><a class="btn" id="cn-open" target="_blank" rel="noopener">Open your domain company</a></div>
-        <p><b>Setting 1</b> (the main address)</p>
-        <div class="kv"><span>Type</span><b>A</b><span>Name</span><b>@</b></div>
-        <div class="copybox"><code id="cn-a"></code><button type="button" data-copy="" id="cn-a-btn">Copy</button></div>
-        <p><b>Setting 2</b> (the www address)</p>
-        <div class="kv"><span>Type</span><b>CNAME</b><span>Name</span><b>www</b></div>
-        <div class="copybox"><code id="cn-c"></code><button type="button" data-copy="" id="cn-c-btn">Copy</button></div>
-        <p><b>Then:</b></p>
-        <ol class="how" id="cn-steps"></ol>
-        <p class="small" id="cn-note"></p>
-        <ul class="sum chk" id="cn-status"></ul>
-        <p class="msg" id="cn-msg"></p>
-        <div class="btns"><button class="btn ghost" type="button" id="cn-check">Check it now</button><a class="btn ghost" href="sms:+15309997593">Stuck? Text us</a></div>
-        <p class="small">We check by ourselves every 20 seconds. A change can take a few minutes, sometimes up to an hour, to show.</p>
-      </div>
-      <div id="cn-fin" class="hide"><p class="wait">Both settings are right. We're finishing the last step on our side. About 10 minutes. This page updates by itself.</p></div>
+      <div id="cn-fin" class="hide"><p class="wait">Almost there. We're finishing the last step on our side. About 10 minutes. This page updates by itself.</p></div>
       <div id="cn-done" class="hide"><p class="ok"><b>✓ Connected.</b> <span class="cn-dom">your web address</span> now shows your new site.</p></div>
     </section>
 
@@ -290,7 +275,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
 (function(){
   var q = new URLSearchParams(location.search), c = q.get("c")||"", l = q.get("l")||"", k = q.get("k")||"";
   var $ = function(s, r){ return (r||document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
-  // ?demo=connect&co=godaddy&s=new|ready|go|fix|ok|done : a pretend client to click through. Nothing is sent or saved, no real link needed.
+  // ?demo=connect&co=godaddy&s=new|ready|ok|done : a pretend client to click through. Nothing is sent or saved, no real link needed.
   var DEMO = q.get("demo") === "connect" ? { co: (q.get("co") || "godaddy").toLowerCase(), s: q.get("s") || "new" } : null;
   if (DEMO) {
     c = c || "demo"; k = k || "demo";
@@ -415,8 +400,8 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     wh.classList.toggle("hide", !name);
     if (name) { wh.innerHTML = "Your web address is kept at <b></b>."; $("b", wh).textContent = name; }
     $("#dm-how").innerHTML = AUTO[key]
-      ? "At the end you sign in to " + (name || "it") + " and connect it. We show you how."
-      : "At the end you add two settings in " + (name || "your account") + ". We show you exactly what to copy.";
+      ? "At the end we connect it with you on a short call. You only sign in to " + (name || "it") + "."
+      : "At the end we connect it with you on a short call. You only sign in to " + (name || "your account") + ".";
     var url = w ? w.url : o ? o.url : "", a = $("#dm-open");
     a.classList.toggle("hide", !url);
     if (url) { a.href = url; a.textContent = "Open " + (name || "it") + " to check your login"; }
@@ -434,48 +419,22 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       }).catch(function(){});
     }
   }
-  // ---- Connect the web address: two settings at their domain company, checked live from public DNS (/api/domain-check) ----
-  var CN_STEPS = {
-    godaddy: ["Tap <b>Open your domain company</b> and sign in to GoDaddy.", "Tap your web address, then <b>DNS</b>.", "Find the line with Type <b>A</b> and Name <b>@</b>. Tap the pencil (Edit), paste Setting 1 into <b>Value</b>, tap <b>Save</b>. No such line? Tap <b>Add New Record</b> and pick <b>A</b>.", "Find the line with Type <b>CNAME</b> and Name <b>www</b>. Tap Edit, paste Setting 2 into <b>Value</b>, tap <b>Save</b>. No such line? Add a <b>CNAME</b>.", "Any other line with Type <b>A</b> for <b>@</b> (like \"Parked\")? Delete it. Then come back here."],
-    squarespace: ["Tap <b>Open your domain company</b> and sign in. Tap your web address.", "Tap <b>DNS</b>, then <b>DNS Settings</b>. Scroll to <b>Custom records</b> and tap <b>Add record</b> (it may ask for your password).", "Type <b>A</b>, Name <b>@</b>, paste Setting 1 into <b>IP Address</b>, tap <b>Save</b>.", "Add record again: Type <b>CNAME</b>, Name <b>www</b>, paste Setting 2 into <b>Data</b>, tap <b>Save</b>.", "Delete any other A or CNAME line for <b>@</b> or <b>www</b>. Then come back here."],
-    wix: ["Tap <b>Open your domain company</b> and sign in. Tap <b>Domains</b>.", "Tap the three dots by your web address, then <b>Manage DNS Records</b>.", "In the <b>A (Host)</b> box tap <b>+ Add Record</b>. Leave the name empty (that means @), paste Setting 1 into <b>Value</b>, tap <b>Save</b>.", "In the <b>CNAME</b> box tap <b>+ Add Record</b>. Name <b>www</b>, paste Setting 2 into <b>Value</b>, tap <b>Save</b>.", "Delete any other A line for the main address. Then come back here."],
-    namecheap: ["Tap <b>Open your domain company</b> and sign in. Tap <b>Domain List</b>, then <b>Manage</b> by your web address.", "Tap the <b>Advanced DNS</b> tab, then <b>Add New Record</b>.", "Type <b>A Record</b>, Host <b>@</b>, paste Setting 1 into the value, tap the green check to save.", "Add New Record again: Type <b>CNAME Record</b>, Host <b>www</b>, paste Setting 2, save.", "Delete any other A, CNAME or Redirect line for <b>@</b> or <b>www</b>. Then come back here."],
-    cloudflare: ["Tap <b>Open your domain company</b> and sign in. Tap your web address, then <b>DNS</b>, then <b>Records</b>.", "Tap <b>Add record</b>. Type <b>A</b>, Name <b>@</b>, paste Setting 1 into <b>IPv4 address</b>. Turn the orange cloud <b>gray</b> (DNS only). Save.", "Add record again: Type <b>CNAME</b>, Name <b>www</b>, paste Setting 2 into <b>Target</b>. Gray cloud (DNS only). Save.", "Delete any other A, AAAA or CNAME line for <b>@</b> or <b>www</b>. Then come back here."]
-  };
-  var CN_GENERIC = ["Tap <b>Open your domain company</b> (or sign in where you bought your web address).", "Find <b>DNS</b>, <b>DNS settings</b> or <b>Manage DNS</b>.", "Add a setting: Type <b>A</b>, Name <b>@</b>, paste Setting 1 as the value. Save.", "Add a setting: Type <b>CNAME</b>, Name <b>www</b>, paste Setting 2 as the value. Save.", "Delete any other A, AAAA or CNAME line for <b>@</b> or <b>www</b>. Not sure? Tap <b>Stuck? Text us</b> below and we'll walk you through it."];
-  var cnTimer = null, cnRes = null;
-  function cnState(){ var cn = state.connect || {}; return isDone("connect") ? "done" : cn.dnsOk ? "fin" : cn.go ? "go" : cn.ready ? "wait" : "new"; }
+  // ---- Connect the web address: done WITH the owner on a short call (they only sign in). No settings are shown to the owner. ----
+  // Our side (Claude / staff): tag connect-go = address added in HighLevel and ready; /api/domain-check watches the public DNS;
+  // tag connect-dns-ok = both settings are right; start-connect-ok = site loads at the address (shows Connected here).
+  function cnState(){ var cn = state.connect || {}; return isDone("connect") ? "done" : cn.dnsOk ? "fin" : cn.ready ? "wait" : "new"; }
   function drawConnect(){
-    var st = cnState(), key = state.where || "", co = (DM[key] || DM_OTHER[key] || {}).name || state.whereName || "your domain company", url = (DM[key] || DM_OTHER[key] || {}).url || "";
+    var st = cnState(), key = state.where || "", co = (DM[key] || DM_OTHER[key] || {}).name || state.whereName || "your domain company";
     $$(".cn-dom").forEach(function(e){ e.textContent = state.domain || "your web address"; });
     $$(".cn-co").forEach(function(e){ e.textContent = co; });
-    ["new", "wait", "go", "fin", "done"].forEach(function(x){ $("#cn-" + x).classList.toggle("hide", x !== st); });
+    ["new", "wait", "fin", "done"].forEach(function(x){ $("#cn-" + x).classList.toggle("hide", x !== st); });
     $("#stepnav").classList.toggle("hide", st === "done" || st === "fin");
-    var a = $("#cn-open"); a.classList.toggle("hide", !url); if (url) a.href = url;
-    var steps = (CN_STEPS[key] || CN_GENERIC), ol = $("#cn-steps"); ol.innerHTML = "";
-    steps.forEach(function(t){ var li = document.createElement("li"); li.innerHTML = t; ol.appendChild(li); });
-    var w = (cnRes && cnRes.want) || { a: "162.159.140.166", cname: "sites.ludicrous.cloud" };
-    $("#cn-a").textContent = w.a; $("#cn-c").textContent = w.cname; $("#cn-a-btn").setAttribute("data-copy", w.a); $("#cn-c-btn").setAttribute("data-copy", w.cname);
-    $("#cn-note").textContent = key === "namecheap" ? "Namecheap only works this way if your web address uses Namecheap's own DNS (most do). If a line is missing, tell us." : "";
-    clearInterval(cnTimer); cnTimer = null;
-    if (st === "go") { cnCheck(); cnTimer = setInterval(function(){ if (!document.hidden) cnCheck(); }, 20000); }
   }
-  function cnCheck(){
-    return fetch("/api/domain-check?" + new URLSearchParams({ c: c, k: k })).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
-      if (!j || j.state === "wait") return;
-      cnRes = j;
-      var ul = $("#cn-status"); ul.innerHTML = "";
-      [["Setting 1 (@)", j.root], ["Setting 2 (www)", j.www]].forEach(function(r){
-        var li = document.createElement("li"); li.innerHTML = '<span class="dot ' + (r[1].ok ? "good" : "bad") + '">' + (r[1].ok ? "✓" : "✗") + "</span><span></span>";
-        li.lastChild.textContent = r[0] + (r[1].ok ? " is right." : " is not right yet."); ul.appendChild(li);
-      });
-      var m = $("#cn-msg"); m.className = "msg" + (j.allOk ? " ok" : "");
-      m.textContent = j.allOk ? "Both settings are right. One moment..." : (j.problems || []).map(function(p){ return p.text; }).join(" ");
-      if (j.allOk) { state.connect = state.connect || {}; state.connect.dnsOk = true; drawConnect(); }
-    }).catch(function(){});
-  }
-  $("#cn-check").addEventListener("click", cnCheck);
-  $("#cn-ready").addEventListener("click", function(){ var b = this; b.disabled = true; mark("connect").then(function(){ state.connect = state.connect || {}; state.connect.ready = true; b.disabled = false; drawConnect(); }); });
+  // "Do it with me": tells us right away (instant signal), then opens the call picker.
+  $("#cn-call-btn").addEventListener("click", function(){
+    var b = this; b.disabled = true;
+    mark("connect").then(function(){ state.connect = state.connect || {}; state.connect.ready = true; b.disabled = false; drawConnect(); if (!DEMO) location.href = "welcome.html?sent=1"; });
+  });
   function load(first){
     return fetch("/api/start?" + new URLSearchParams({ c: c, l: l, k: k })).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
       var keepDone = state.done || [], curId = cur < (state.steps || []).length ? state.steps[cur] : "";

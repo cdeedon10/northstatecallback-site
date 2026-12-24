@@ -10,7 +10,7 @@
 
   // No invites (Dec 24 2026). Nothing to do now: they only need to know where it's kept and be able to sign in.
   // At go-live (after they approve the new site) we connect it together: GoDaddy and Cloudflare owners sign in and
-  // tap Authorize (HighLevel Domain Connect, no password shared); everyone else copies two settings with us.
+  // tap one button once GoDaddy/Cloudflare turn on our Domain Connect link; everyone else does it with us on a short call (they only sign in).
   var AUTO = { godaddy: "GoDaddy", cloudflare: "Cloudflare" };
   var yesBox = $("domain-yes"), noNote = $("domain-no"), unsure = $("domain-unsure"), input = $("domain"),
       status = $("domain-status"), pickWrap = $("domain-pick-wrap"), pick = $("domain-where"),
@@ -24,9 +24,7 @@
     if (!key || key === "unknown") { stepsBox.classList.add("hidden"); stepsBox.innerHTML = ""; return; }
     stepsBox.classList.remove("hidden");
     var nm = AUTO[key] || (label && key !== "other" && key !== "notsure" ? label : "");
-    var how = AUTO[key]
-      ? 'When it\'s time, you sign in to ' + AUTO[key] + ' and connect it. We show you how. Your password stays with you.'
-      : 'When it\'s time, you add two settings in ' + (nm || 'your account') + '. We show you exactly what to copy.';
+    var how = 'When it\'s time, we connect it with you on a short call. You only sign in to ' + (nm || 'your account') + '. Your password stays with you.';
     stepsBox.innerHTML = '<p class="dt">' + (nm ? 'At ' + esc(nm) + ': nothing to do now.' : 'Nothing to do now.') + '</p><p>' + how +
       ' Your old site stays up until you\'ve seen the new one and said go.</p><p class="note">You stay the owner. We can\'t buy anything or see your card. Please make sure you can sign in' + (nm ? ' to ' + esc(nm) : '') + '.</p>';
   }
