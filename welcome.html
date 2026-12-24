@@ -389,10 +389,10 @@ main.lg .btn:disabled{opacity:.6}
             </select></label>
           <div class="dsteps hidden" id="domain-steps"></div>
           <fieldset>
-            <legend>Giving us access <span class="req">*</span> <span>We never need your password.</span></legend>
+            <legend>Can you sign in there? <span class="req">*</span> <span>We never need your password. This is just so you're ready.</span></legend>
             <div class="choices">
-              <label class="choice"><input type="radio" name="domain-access" value="Done, I sent the invite"> Done, I sent the invite</label>
-              <label class="choice"><input type="radio" name="domain-access" value="Do it with me on the setup call"> Do it with me on the setup call</label>
+              <label class="choice"><input type="radio" name="domain-access" value="I can sign in"> Yes, I can sign in</label>
+              <label class="choice"><input type="radio" name="domain-access" value="Not sure of my login"> Not sure of my login (we'll help on the call)</label>
               <label class="choice"><input type="radio" name="domain-access" value="Someone else set it up for me"> Someone else set it up for me</label>
             </div>
           </fieldset>
@@ -856,7 +856,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
 })();
 </script>
 <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
-<script src="js/domain-help.js?v=2"></script>
+<script src="js/domain-help.js?v=3"></script>
 <script src="js/form-draft.js?v=4"></script>
 </body>
 </html>

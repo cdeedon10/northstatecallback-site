@@ -122,8 +122,9 @@ export function buildNote(data) {
   return lines.concat(fileLine(data, "setup-info"), domainLines(data)).join("\n");
 }
 
-// Web address access (both welcome forms). Owner never types a password: they invite
-// ardeonsystems@gmail.com at their domain company, or we do it with them on a call.
+// Web address (both welcome forms). Changed Dec 24 2026: no invites. The owner only says where it's kept and that
+// they can sign in. We connect it LAST (after they approve the site, because it replaces the old site right away):
+// GoDaddy/Cloudflare = HighLevel Sites > Domains > Connect a domain > Authorize, owner signs in; others = two records by hand.
 const WHERE_NAMES = { godaddy: "GoDaddy", squarespace: "Squarespace (or Google Domains)", wix: "Wix", namecheap: "Namecheap", porkbun: "Porkbun",
   cloudflare: "Cloudflare", ionos: "IONOS", networksolutions: "Network Solutions", bluehost: "Bluehost", hostinger: "Hostinger", shopify: "Shopify", other: "Somewhere else", notsure: "Not sure" };
 export function domainLines(data) {
@@ -135,8 +136,12 @@ export function domainLines(data) {
   if (access) out.push("Access: " + access);
   if (clean(data["domain-who"])) out.push("Set up by (contact them): " + clean(data["domain-who"]));
   if (clean(data["domain-lookup"])) out.push(clean(data["domain-lookup"]));
-  if (/^Done/.test(access)) out.push("NEXT: accept the invite in ardeonsystems@gmail.com (GoDaddy invites run out in 2 to 3 days).");
-  if (/email on it: (?!none)/.test(clean(data["domain-lookup"]))) out.push("EMAIL RUNS ON THIS DOMAIN: never change MX records.");
+  const auto = /^(godaddy|cloudflare)$/.test(where);
+  out.push("NEXT: nothing to do now. Connect it LAST, after they approve the site (it replaces their old site at once). " +
+    (auto ? "Use HighLevel Sites > Domains > Connect a domain > Authorize with the owner signed in to " + WHERE_NAMES[where] + " (read the changes it lists first)."
+      : "Add the two records HighLevel shows (A @ and CNAME www) together with the owner at their company."));
+  if (/^Not sure/.test(access)) out.push("They are not sure of their login: help them reset it before the connect call.");
+  if (/email on it: (?!none)/.test(clean(data["domain-lookup"]))) out.push("EMAIL RUNS ON THIS DOMAIN: never change MX records or nameservers.");
   return out;
 }
 

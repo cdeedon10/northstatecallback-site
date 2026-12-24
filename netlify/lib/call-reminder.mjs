@@ -12,7 +12,7 @@ export const SETUP_CALENDAR = "UlN0jTSGOfQhAuJX2lzt";
 // What each step is called in the email (very simple words).
 export const STEP_WORDS = {
   google: "Give us access to your Google listing",
-  domain: "Let us into your web address",
+  domain: "Check you can sign in to your web address",
   app: "Make your password and get the app",
   idcheck: "Do your quick ID check",
   line: "Save our number",

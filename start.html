@@ -118,15 +118,14 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <!-- ===== Web address ===== -->
     <section class="card step hide" data-step="domain">
       <div class="stepno"></div>
-      <h2>Let us into your web address</h2>
-      <p>So we can point <b id="dm-name">your web address</b> to your new website. You stay the owner. We can't buy anything or see your card.</p>
+      <h2>Make sure you can sign in to your web address</h2>
+      <p>Nothing to share. When your new site is ready and you say go, you connect <b id="dm-name">your web address</b> to it. We show you how, step by step, and help if you get stuck. Your old site stays up until then. You stay the owner. We can't buy anything or see your card.</p>
       <p id="dm-where" class="hide"></p>
-      <ol class="how" id="dm-steps"></ol>
-      <div class="copybox hide" id="dm-copy"><code>ardeonsystems@gmail.com</code><button type="button" data-copy="ardeonsystems@gmail.com">Copy</button></div>
+      <p id="dm-how"></p>
       <div class="btns">
         <a class="btn ghost hide" id="dm-open" target="_blank" rel="noopener"></a>
-        <button class="btn next" data-next id="dm-done">I sent the invite</button>
-        <button class="btn ghost" type="button" id="dm-call">Can't find it? Skip it. We'll do it together on a setup call</button>
+        <button class="btn next" data-next id="dm-done">I can sign in</button>
+        <button class="btn ghost" type="button" id="dm-call">Can't sign in? Skip it. We'll sort it out together on a setup call</button>
       </div>
       <p class="small" id="dm-later"></p>
     </section>
@@ -257,13 +256,14 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
   var q = new URLSearchParams(location.search), c = q.get("c")||"", l = q.get("l")||"", k = q.get("k")||"";
   var $ = function(s, r){ return (r||document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
   var EMAIL = "ardeonsystems@gmail.com";
-  var NAMES = { google: "Google manager", domain: "Web address", app: "Password and app", idcheck: "ID check", line: "Our number", list: "Customer list", photos: "Job photos", stripe: "Stripe" };
-  // Invite steps per domain company (checked against each company's help pages, Dec 14 2026; same as js/domain-help.js).
+  var NAMES = { google: "Google manager", domain: "Web address login", app: "Password and app", idcheck: "ID check", line: "Our number", list: "Customer list", photos: "Job photos", stripe: "Stripe" };
+  // Domain companies: where to sign in. GoDaddy and Cloudflare connect with HighLevel's Authorize button (owner signs in, no password shared).
+  var AUTO = { godaddy: 1, cloudflare: 1 };
   var DM = {
-    godaddy: { name: "GoDaddy", url: "https://account.godaddy.com/access", steps: ["Tap <b>Open GoDaddy</b> and sign in.", "Tap <b>Invite to Access</b>.", "Name: <b>Ardeon Systems</b>. Email: paste ours (below).", "Pick <b>Domains Only</b>. If it asks, pick <b>Management</b> (not Transfer).", "Tap <b>Invite</b>, then come back and tap <b>Done</b>."] },
-    squarespace: { name: "Squarespace", url: "https://domains.squarespace.com", steps: ["Tap <b>Open Squarespace</b> and sign in.", "Tap your web address, then <b>Permissions</b>.", "Tap <b>Invite domain manager</b> and paste our email (below).", "Tap <b>Submit</b>, then come back and tap <b>Done</b>."] },
-    wix: { name: "Wix", url: "https://manage.wix.com", steps: ["Tap <b>Open Wix</b> and sign in.", "Open your site. Tap <b>Settings</b>, then <b>Roles &amp; permissions</b>.", "Tap <b>Invite people</b> and paste our email (below).", "Pick the role <b>Domain Manager</b>, send the invite, then come back and tap <b>Done</b>."] },
-    namecheap: { name: "Namecheap", url: "https://ap.www.namecheap.com/domains/list/", steps: ["Tap <b>Open Namecheap</b> and sign in.", "Tap <b>Manage</b> next to your web address.", "Tap <b>Sharing &amp; Transfer</b>. Under <b>Share Access</b>, paste our email (below) and tap <b>Add</b>.", "Tick only the DNS settings, confirm, then come back and tap <b>Done</b>."] }
+    godaddy: { name: "GoDaddy", url: "https://account.godaddy.com" },
+    squarespace: { name: "Squarespace", url: "https://domains.squarespace.com" },
+    wix: { name: "Wix", url: "https://manage.wix.com" },
+    namecheap: { name: "Namecheap", url: "https://ap.www.namecheap.com/domains/list/" }
   };
   var state = { steps: [], done: [], ok: [] }, cur = 0, skipped = {}, wasBuilt = false;
   // &with=1: Chris opens this from the staff page and does it with the owner. Skips on the owner's phone are ignored
@@ -355,20 +355,13 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     var wh = $("#dm-where");
     wh.classList.toggle("hide", !name);
     if (name) { wh.innerHTML = "Your web address is kept at <b></b>."; $("b", wh).textContent = name; }
-    var steps = w ? w.steps : [
-      name ? "Tap <b>Open " + name.replace(/[<>&]/g, "") + "</b> and sign in." : "Sign in where you bought your web address. Not sure where? Search your email for a receipt with your web address in it.",
-      "Look for <b>Users</b>, <b>Team</b>, <b>Sharing</b>, <b>Members</b> or <b>Account access</b>. It's often under your name or <b>Settings</b>.",
-      "Invite our email (below). If it asks what we can do, pick the one for <b>domains</b> or <b>DNS</b>, not billing.",
-      "Send it, then come back and tap <b>I sent the invite</b>."
-    ];
-    var ol = $("#dm-steps"); ol.innerHTML = ""; ol.classList.remove("hide");
-    steps.forEach(function(t){ var li = document.createElement("li"); li.innerHTML = t; ol.appendChild(li); });
-    $("#dm-copy").classList.remove("hide");
+    $("#dm-how").innerHTML = AUTO[key]
+      ? "At the end you sign in to " + (name || "it") + " and connect it. We show you how."
+      : "At the end you add two settings in " + (name || "your account") + ". We show you exactly what to copy.";
     var url = w ? w.url : o ? o.url : "", a = $("#dm-open");
     a.classList.toggle("hide", !url);
-    if (url) { a.href = url; a.textContent = "Open " + name; }
-    $("#dm-done").textContent = w ? "Done" : "I sent the invite";
-    $("#dm-later").textContent = "You stay in charge. You can remove us any time.";
+    if (url) { a.href = url; a.textContent = "Open " + (name || "it") + " to check your login"; }
+    $("#dm-later").textContent = "Forgot your password? Use the Forgot password link there. Still stuck? Skip it and we'll sort it out on the call.";
     // They didn't say (or said "somewhere else" / "not sure"): look the web address up and fill in the company.
     if (!w && !o && state.domain && !dmLooked) {
       dmLooked = true;

@@ -6,34 +6,12 @@
   var $ = function(id){ return document.getElementById(id); };
   var box = $("domain-box"); if (!box) return;
   var form = box.closest("form"), mode = box.getAttribute("data-mode") || "call";
-  var EMAIL = "ardeonsystems@gmail.com", NAME = "Ardeon Systems";
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
 
-  // Steps per company. Checked against each company's own help pages (Dec 14 2026).
-  var who = 'Name: <b>' + NAME + '</b>. Email: <b>' + EMAIL + '</b> <button type="button" class="copy" data-copy="' + EMAIL + '">Copy email</button>';
-  var STEPS = {
-    godaddy: { name: "GoDaddy", url: "https://account.godaddy.com/access", steps: [
-      'Tap the button below and sign in to GoDaddy.', 'Tap <b>Invite to Access</b>.', who,
-      'Pick <b>Domains Only</b>. If it asks, pick <b>Management</b> (not Transfer).', 'Tap <b>Invite</b>. Done!'],
-      safe: "You stay the owner. We can't buy anything, see your card, or move your web address." },
-    squarespace: { name: "Squarespace", url: "https://domains.squarespace.com", steps: [
-      'Tap the button below and sign in to Squarespace.', 'Tap your web address.', 'Tap <b>Permissions</b>.',
-      'Tap <b>Invite domain manager</b>.', who, 'Tap <b>Submit</b>. Done!'],
-      safe: "You stay the owner. We can't see your billing or delete your web address." },
-    wix: { name: "Wix", url: "https://manage.wix.com", steps: [
-      'Tap the button below and sign in to Wix.', 'Open your site. Tap <b>Settings</b>, then <b>Roles &amp; permissions</b>.',
-      'Tap <b>Invite people</b>.', who, 'Pick the role <b>Domain Manager</b>, then send the invite. Done!'],
-      safe: "You stay the owner. A Domain Manager can't buy anything." },
-    namecheap: { name: "Namecheap", url: "https://ap.www.namecheap.com/domains/list/", steps: [
-      'Tap the button below and sign in to Namecheap.', 'Tap <b>Manage</b> next to your web address.',
-      'Tap <b>Sharing &amp; Transfer</b>. Under <b>Share Access</b>, type <b>' + EMAIL + '</b> <button type="button" class="copy" data-copy="' + EMAIL + '">Copy email</button> and tap <b>Add</b>.',
-      'Tick only the DNS settings, then confirm. Done!'],
-      safe: "You stay the owner and pick what we can change." }
-  };
-  var LATER = mode === "call"
-    ? "No steps needed now. We'll do it together on your setup call. It takes about 2 minutes. Just have your login for it handy."
-    : "No steps needed now. We'll text you when your site is ready and do it with you on a short call. It takes about 2 minutes. Just have your login for it handy.";
-
+  // No invites (Dec 24 2026). Nothing to do now: they only need to know where it's kept and be able to sign in.
+  // At go-live (after they approve the new site) we connect it together: GoDaddy and Cloudflare owners sign in and
+  // tap Authorize (HighLevel Domain Connect, no password shared); everyone else copies two settings with us.
+  var AUTO = { godaddy: "GoDaddy", cloudflare: "Cloudflare" };
   var yesBox = $("domain-yes"), noNote = $("domain-no"), unsure = $("domain-unsure"), input = $("domain"),
       status = $("domain-status"), pickWrap = $("domain-pick-wrap"), pick = $("domain-where"),
       stepsBox = $("domain-steps"), whoWrap = $("domain-who-wrap"), hidden = $("domain-lookup"),
@@ -43,14 +21,14 @@
   function access(){ var r = form.querySelector('input[name="domain-access"]:checked'); return r ? r.value : ""; }
 
   function showSteps(key, label){
-    var s = STEPS[key];
     if (!key || key === "unknown") { stepsBox.classList.add("hidden"); stepsBox.innerHTML = ""; return; }
     stepsBox.classList.remove("hidden");
-    if (!s) { stepsBox.innerHTML = '<p>' + esc(label && key !== "other" && key !== "notsure" ? LATER.replace("login for it", label + " login") : LATER) + '</p>'; return; }
-    stepsBox.innerHTML = '<p class="dt">Give us access at ' + s.name + ' (about 1 minute, no password needed):</p><ol>' +
-      s.steps.map(function(x){ return '<li>' + x + '</li>'; }).join("") +
-      '</ol><a class="btn" href="' + s.url + '" target="_blank" rel="noopener">Open ' + s.name + '</a><p class="note">' + s.safe +
-      ' Stuck? Pick "Do it with me" below and we\'ll help.</p>';
+    var nm = AUTO[key] || (label && key !== "other" && key !== "notsure" ? label : "");
+    var how = AUTO[key]
+      ? 'When it\'s time, you sign in to ' + AUTO[key] + ' and connect it. We show you how. Your password stays with you.'
+      : 'When it\'s time, you add two settings in ' + (nm || 'your account') + '. We show you exactly what to copy.';
+    stepsBox.innerHTML = '<p class="dt">' + (nm ? 'At ' + esc(nm) + ': nothing to do now.' : 'Nothing to do now.') + '</p><p>' + how +
+      ' Your old site stays up until you\'ve seen the new one and said go.</p><p class="note">You stay the owner. We can\'t buy anything or see your card. Please make sure you can sign in' + (nm ? ' to ' + esc(nm) : '') + '.</p>';
   }
 
   function sync(){
