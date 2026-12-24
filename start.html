@@ -158,7 +158,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <!-- ===== ID check (before we buy their number) ===== -->
     <section class="card step hide" data-step="idcheck">
       <div class="stepno"></div>
-      <h2>Do your 2-minute ID check</h2>
+      <h2>Do your quick ID check</h2>
       <p class="wait locked">🔒 Ready once your account is built. We'll email you when it is, and this step opens here by itself.</p>
       <div class="unlocked">
       <p>The phone company needs to know a real person owns your new business number. You only do this once. Only you can do it, because it's your face and your ID.</p>
@@ -396,7 +396,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
         if (state.steps.indexOf("domain") >= 0) setupDomain();
         cur = firstOpen();
         // ?s=idcheck (the "Text ID link" button): open that step first when it can be done now
-        var S = q.get("s") || ""; if (S && state.steps.indexOf(S) >= 0 && !isDone(S) && !isLocked(S)) cur = state.steps.indexOf(S);
+        var S = (q.get("s") || "").toLowerCase().replace(/[^a-z]/g, ""); if (S && state.steps.indexOf(S) >= 0 && !isDone(S) && !isLocked(S)) cur = state.steps.indexOf(S);
         show("page");
       }
       draw();
