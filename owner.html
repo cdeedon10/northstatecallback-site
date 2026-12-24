@@ -76,7 +76,11 @@ svg.i.s{width:16px;height:16px}
 .kpi-line{font:700 1.8rem var(--sans);color:var(--ink)}.row .av{width:40px;height:40px;font-size:16px;border-radius:12px}
 .empty{display:flex;align-items:center;gap:12px;color:var(--ink3);padding:10px 0}
 .empty .ic{background:var(--goodbg);color:var(--good)}
-input[type=file]{flex:1 1 100%;min-width:0;font:inherit;color:var(--ink)}.fld{display:block;margin:12px 0 0}.fl{display:block;font-size:13px;color:var(--ink3);margin-bottom:5px}.fr{display:flex;gap:8px}.fr input{flex:1;min-width:0}.mask{-webkit-text-security:disc;text-security:disc}textarea{width:100%;min-height:80px;font:inherit;color:var(--ink);background:#fff;border:1px solid #b6bcc7;border-radius:10px;padding:10px 12px;resize:vertical}.mnav{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.mnav b{font-size:20px;color:var(--ink);min-width:170px;text-align:center}.spent{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--tealfill);border-radius:12px;padding:14px 18px;margin:0 0 14px}.spent .lab{font-weight:600;color:var(--ink);font-size:18px}.spent b{font:700 1.8rem var(--sans);color:var(--ink)}.spent .how{color:var(--ink3);font-size:15px}
+input[type=file]{flex:1 1 100%;min-width:0;font:inherit;color:var(--ink)}.chk{display:grid;gap:2px;margin-top:10px}.chk .ck{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.chk .ck:first-child{border-top:0}
+.bx{flex:none;width:26px;height:26px;border-radius:7px;border:2px solid #8a93a6;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;line-height:1;color:#fff}
+.bx.ok{background:var(--tealfill);border-color:var(--tealfill)}.bx.said{border-color:var(--warn);color:var(--warn)}.bx.na{background:#eef0f3;border-color:#c3c8d2;color:#8a93a6}
+.ck .tx{flex:1;min-width:0}.ck .tx b{display:block;color:var(--ink);font-size:15.5px}.ck .tx span{font-size:13.5px;color:var(--ink3)}
+.fld{display:block;margin:12px 0 0}.fl{display:block;font-size:13px;color:var(--ink3);margin-bottom:5px}.fr{display:flex;gap:8px}.fr input{flex:1;min-width:0}.mask{-webkit-text-security:disc;text-security:disc}textarea{width:100%;min-height:80px;font:inherit;color:var(--ink);background:#fff;border:1px solid #b6bcc7;border-radius:10px;padding:10px 12px;resize:vertical}.mnav{display:flex;align-items:center;gap:14px;margin:6px 0 14px}.mnav b{font-size:20px;color:var(--ink);min-width:170px;text-align:center}.spent{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--tealfill);border-radius:12px;padding:14px 18px;margin:0 0 14px}.spent .lab{font-weight:600;color:var(--ink);font-size:18px}.spent b{font:700 1.8rem var(--sans);color:var(--ink)}.spent .how{color:var(--ink3);font-size:15px}
 .total.top{border-top:0;margin:6px 0 10px;padding:12px 14px;background:var(--panel2);border-radius:12px;font-size:18px}
 .total{display:flex;justify-content:space-between;border-top:1px solid var(--line2);margin-top:6px;padding-top:12px;color:var(--ink);font-weight:600}
 
@@ -304,12 +308,64 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     if(D.usage&&D.usage.ok){var sel=el("select");sel.style.marginTop="12px";sel.setAttribute("aria-label","HighLevel account for this client");sel.appendChild(new Option("HighLevel account: pick one",""));D.usage.accounts.forEach(function(x){var op=new Option(x.name+" ("+usd(x.amount)+")",x.id);if(c.loc&&c.loc.id===x.id)op.selected=true;sel.appendChild(op)});sel.addEventListener("change",function(){save({action:"mapClient",client:c.id,location:sel.value})});card.appendChild(sel)}
     return card;
   }
+
+  /* ---------- ONBOARDING (Clients tab) ---------- */
+  function checksFor(c){
+    var by={};c.steps.forEach(function(s){by[s.id]=s});
+    function st(id,none){var s=by[id];if(!s)return {k:"na",t:none};return s.ok?{k:"ok"}:s.done?{k:"said"}:{k:"no",locked:s.locked}}
+    var out=[{id:"form",l:"Form submitted",auto:true,k:c.form?"ok":"no",t:c.form?"Submitted":"Not submitted yet"}];
+    [["idcheck","ID verified","Not needed for a website-only plan"],["domain","Domain access","No domain to connect"],["google","Google Business Profile access","No Google listing"]].forEach(function(x){
+      var r=st(x[0],x[2]);r.id=x[0];r.l=x[1];
+      if(r.k==="ok")r.t="Confirmed";else if(r.k==="said")r.t="Owner says they did it. Not confirmed yet.";else if(r.k==="no")r.t=r.locked?"Waits for their account to be built":"Not done yet";
+      out.push(r)});
+    return out}
+  function onboardDone(c){return checksFor(c).every(function(x){return x.k==="ok"||x.k==="na"})}
+  function onboardCard(c){
+    var card=el("div","card"),name=c.business||c.name,top=el("div");top.style.cssText="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center";
+    var acct=c.built?"Account built":c.req?"Build requested. Waiting for the build.":"Account not started";
+    add(top,el("h2","",name),el("span","pill "+(c.built?"good":c.req?"warn":""),acct));add(card,top,el("div","mm",c.name+" · "+cap(c.plan)+" plan"));card.lastChild.style.cssText="font-size:13.5px;color:var(--ink3)";
+    var list=el("div","chk");
+    checksFor(c).forEach(function(x){var r=el("div","ck"),b=el("span","bx "+x.k,x.k==="ok"?"✓":x.k==="said"?"?":x.k==="na"?"–":"");b.setAttribute("role","img");b.setAttribute("aria-label",x.l+": "+(x.k==="ok"?"done":x.k==="said"?"owner says done, not confirmed":x.k==="na"?"not needed":"not done"));
+      var tx=el("div","tx");add(tx,el("b","",x.l),el("span","",x.t));add(r,b,tx);
+      if(!x.auto&&x.k!=="na"){var t=btn(x.k==="ok"?"Undo":"Mark confirmed","sm"+(x.k==="ok"?" g":""));t.addEventListener("click",function(){t.disabled=true;post({action:"tick",c:c.id,step:x.id,state:x.k==="ok"?"off":"ok"}).then(function(){return refresh()}).catch(function(){t.disabled=false;toast("That didn't save. Try again.")})});r.appendChild(t)}
+      list.appendChild(r)});
+    card.appendChild(list);
+    var a=el("div","acts"),o=btn("Open setup","p sm","tool");o.addEventListener("click",function(){location.href="/staff.html?c="+encodeURIComponent(c.id)});a.appendChild(o);
+    if(c.phone){a.appendChild(link("Call","tel:"+c.phone,"sm","phone"));a.appendChild(link("Text","sms:"+c.phone,"sm","msg"))}card.appendChild(a);
+    return card}
+  function startOnboarding(){
+    var d=el("details","fold");add(d,add(el("summary"),document.createTextNode("+ Start onboarding for a new client")));
+    var f=el("div","form"),sh=field("Shop name"),ow=field("Owner's full name"),em=field("Owner's email","email"),ce=field("Owner's cell","tel"),pl=el("select");pl.setAttribute("aria-label","Plan");
+    [["pro","Pro"],["growth","Growth"],["starter","Starter"],["website","Website only"]].forEach(function(x){pl.appendChild(new Option(x[1],x[0]))});
+    var pay=el("div","mm","Type their email or cell and I'll look for their payment."),go=btn("Start onboarding","p");go.disabled=true;var found=false,tmr=0;
+    pay.style.cssText="font-size:14px;color:var(--ink3);margin:6px 0";
+    function look(){clearTimeout(tmr);found=false;go.disabled=true;if(!/@.+\./.test(em.value)&&ce.value.replace(/\D/g,"").length<10){pay.textContent="Type their email or cell and I'll look for their payment.";pay.style.color="var(--ink3)";return}
+      pay.textContent="Looking for their payment…";tmr=setTimeout(function(){post({action:"payCheck",email:em.value,cell:ce.value}).then(function(r){found=!!r.found;go.disabled=!found;
+        pay.textContent=found?"Payment found: "+usd(r.amount)+" on "+fmtDate(r.date)+(r.name?" ("+r.name+")":"")+". OK to start.":"No payment found for that email or cell yet. Nothing is built before they pay.";pay.style.color=found?"var(--good)":"var(--warn)"}).catch(function(){pay.textContent="Couldn't check payments right now. Try again in a minute.";pay.style.color="var(--warn)"})},500)}
+    em.addEventListener("input",look);ce.addEventListener("input",look);
+    add(f,sh,ow,em,ce,pl,pay,go);d.appendChild(f);
+    var res=el("div");d.appendChild(res);
+    if(onbResult){d.open=true;var o=onbResult,msg="Hi "+o.first+", here is your Ardeon setup page: "+o.link;
+      add(res,el("p","note","Started. They are in your client list now and the account build is flagged. Send them their setup page:"));
+      var a=el("div","acts");a.appendChild(link("Text it to them","sms:"+o.cell+"?&body="+encodeURIComponent(msg),"sm","msg"));
+      var cp=btn("Copy link","sm");cp.addEventListener("click",function(){try{navigator.clipboard.writeText(o.link).then(function(){toast("Link copied")})}catch(e){toast("Couldn't copy")}});a.appendChild(cp);
+      var dn=btn("Done","sm g");dn.addEventListener("click",function(){onbResult=null;res.innerHTML=""});a.appendChild(dn);res.appendChild(a)}
+    go.addEventListener("click",function(){go.disabled=true;go.lastChild.textContent="Starting…";
+      post({action:"onboard",shop:sh.value,owner:ow.value,email:em.value,cell:ce.value,plan:pl.value}).then(function(r){
+        onbResult={link:r.startLink,first:ow.value.trim().split(/\s+/)[0],cell:ce.value.replace(/[^\d+]/g,"")};
+        refresh().catch(function(){})}).catch(function(e){go.disabled=false;go.lastChild.textContent="Start onboarding";toast(e===402?"No payment found for them yet.":"That didn't work. Check the fields and try again.")})});
+    return d}
+
   function clients(){
     var p=$("#p-clients");p.innerHTML="";
     if(D.clients.error){add(p,header("Clients","Clients"),errCard(D.clients));return}
     var paying=D.clients.filter(isPaying),other=D.clients.filter(function(c){return !isPaying(c)});
     add(p,header("Clients",paying.length+" paying "+(paying.length===1?"client":"clients"),"Clients appear here by themselves after they pay through Stripe."));
     if(!paying.length){var c=el("div","card"),e=el("div","empty");add(e,ico("users","teal"),el("span","","No paying clients yet. The first one will show up here with plan, contact info and setup progress."));c.appendChild(e);p.appendChild(c)}
+    var onb=D.clients.filter(function(c){return !onboardDone(c)}),oc=el("div","card");
+    add(oc,el("h2","","Onboarding"),el("p","note","Tick marks: the form is automatic. For the others, a box shows ✓ once it is confirmed and ? when the owner says they did it but nobody has checked yet."));
+    oc.appendChild(startOnboarding());p.appendChild(oc);
+    if(onb.length){var og=el("div","mas");og.style.marginBottom="16px";onb.forEach(function(c){og.appendChild(onboardCard(c))});p.appendChild(og)}
     var cm=el("div","mas");paying.forEach(function(c){cm.appendChild(clientCard(c))});p.appendChild(cm);
     if(other.length){var det=el("details","fold");add(det,add(el("summary"),document.createTextNode("Signed up but not paying ("+other.length+")")));other.forEach(function(c){det.appendChild(clientCard(c))});p.appendChild(det)}
 
@@ -461,7 +517,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
 
 
   /* ---------- BUSINESS (private info + documents) ---------- */
-  var BZ=null;
+  var BZ=null,onbResult=null;
   function bizApi(q,opt){opt=opt||{};opt.headers=Object.assign({"x-staff-key":key},opt.headers||{});return fetch("/api/owner-biz"+(q||""),opt).then(function(r){if(!r.ok)throw r.status;return r})}
   function bizPost(o){return bizApi("",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(){return loadBiz(true)})}
   function loadBiz(force){var p=$("#p-biz");if(BZ&&!force)return Promise.resolve();

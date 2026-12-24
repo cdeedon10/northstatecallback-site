@@ -6,6 +6,8 @@
 import { checkStaff, rowFor } from "../lib/staff.mjs";
 import { pageInfo } from "../lib/start-page.mjs";
 import { openStore } from "../lib/welcome-done.mjs";
+import { onboardInput, onboardNote, PLAN_TAGS, MANUAL_STEPS, REQ_TAG, phoneKey10 } from "../lib/onboard.mjs";
+import { startSecret, startLink, doneTag, okTag, isClient } from "../lib/start-page.mjs";
 import { emptyBook, applyAction, upcomingDates, yearMoney, billCharges, matchLocation, usageNow, clientProfit, monthlyPrice, todayPT, SALES_PIPELINE, SALES_STAGES, AI_LIMIT, CATS } from "../lib/owner.mjs";
 
 export const config = { path: "/api/owner" };
@@ -37,8 +39,8 @@ async function cached(key, ttlMs, fn) {
 }
 const friendly = (e, what) => { const m = String((e && e.message) || e || ""); return /429/.test(m) ? what + " is busy right now. Wait a minute and tap Refresh." : "Couldn't reach " + what + " right now. Tap Refresh to try again."; };
 
-async function ghl(path, token = process.env.GHL_TOKEN, body) {
-  const res = await retry(() => fetch(GHL + path, { method: body ? "POST" : "GET", headers: { Authorization: "Bearer " + token, Version: "2021-07-28", Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined }));
+async function ghl(path, token = process.env.GHL_TOKEN, body, method) {
+  const res = await retry(() => fetch(GHL + path, { method: method || (body ? "POST" : "GET"), headers: { Authorization: "Bearer " + token, Version: "2021-07-28", Accept: "application/json", ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined }));
   const t = await res.text();
   if (!res.ok) throw new Error(path.split("?")[0] + " " + res.status + " " + t.slice(0, 120));
   return t ? JSON.parse(t) : {};
@@ -110,12 +112,56 @@ async function getUsage() {
   return { locations: d.locations || [] };
 }
 
+
+// ---- Start onboarding + tick a check (Clients tab). Every change is made by a button Chris presses. ----
+async function findPaid(email, cell) {
+  const { matchPayment } = await import("../lib/form-rescue.mjs");
+  const { paidSessions } = await import("../lib/form-rescue-live.mjs");
+  const sessions = await cached("paid", 2 * 60 * 1000, paidSessions);
+  return matchPayment({ email: String(email || "").trim(), cell: cell || "" }, sessions);
+}
+const paidInfo = (s) => ({ found: true, amount: Math.round((s.amount_total || 0)) / 100, date: new Date((s.created || 0) * 1000).toISOString().slice(0, 10), name: String((s.customer_details && s.customer_details.name) || "").slice(0, 60) });
+async function onboardAction(b) {
+  const token = process.env.GHL_TOKEN, L = LOCATION();
+  if (b.action === "payCheck") {
+    if (!String(b.email || "").includes("@") && !phoneKey10(b.cell)) return json({ found: false });
+    const s = await findPaid(b.email, b.cell);
+    return json(s ? paidInfo(s) : { found: false });
+  }
+  if (b.action === "onboard") {
+    let i; try { i = onboardInput(b); } catch (e) { return json({ error: String(e.message) }, 400); }
+    const s = await findPaid(i.email, i.phone);
+    if (!s) return json({ error: "no payment" }, 402);
+    const { saveClient } = await import("./submission-created.mjs");
+    const when = new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " PT";
+    const pi = paidInfo(s);
+    const id = await saveClient(token, L, { locationId: L, firstName: i.first, lastName: i.last || undefined, email: i.email, phone: i.phone, companyName: i.shop, source: "Owner page" }, ["client", PLAN_TAGS[i.plan], REQ_TAG], onboardNote(i, "$" + pi.amount.toFixed(2) + " on " + pi.date, when));
+    if (!id) return json({ error: "couldn't save" }, 502);
+    CACHE.delete("clients");
+    return json({ ok: true, id, startLink: startSecret() ? startLink(startSecret(), id) : "" });
+  }
+  if (b.action === "tick") {
+    const c = String(b.c || ""), step = String(b.step || "");
+    if (!/^[A-Za-z0-9]{6,40}$/.test(c) || !MANUAL_STEPS.includes(step)) return json({ error: "bad" }, 400);
+    const r = await ghl("/contacts/" + c);
+    if (!isClient(r.contact || r, L)) return json({ error: "not a client" }, 404);
+    await ghl("/contacts/" + c + "/tags", token, { tags: [doneTag(step), okTag(step)] }, b.state === "off" ? "DELETE" : "POST");
+    CACHE.delete("clients");
+    return json({ ok: true });
+  }
+  return null;
+}
+
 export default async (req) => {
   if (!checkStaff(req.headers.get("x-staff-key")) || !process.env.GHL_TOKEN) return json({ error: "no" }, 404);
   let store; try { store = await openStore("owner"); } catch { return json({ error: "storage" }, 503); }
   const book = (await store.get("book", { type: "json" }).catch(() => null)) || emptyBook();
   if (req.method === "POST") {
     let b; try { b = await req.json(); } catch { return json({ error: "bad" }, 400); }
+    if (b && ["payCheck", "onboard", "tick"].includes(b.action)) {
+      try { return (await onboardAction(b)) || json({ error: "bad" }, 400); }
+      catch (e) { console.log("owner onboard failed:", mask(e)); return json({ error: friendly(e, "HighLevel or Stripe") }, 502); }
+    }
     try { const nb = applyAction(book, b || {}); await store.setJSON("book", nb); return json({ ok: true, book: nb }); }
     catch (e) { return json({ error: String(e.message || "bad").slice(0, 60) }, 400); }
   }
