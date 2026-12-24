@@ -29,6 +29,9 @@ const KNOWN = [
   ["bluehost", "Bluehost", /bluehost|fastdomain/i, /bluehost\.com$/i],
   ["hostinger", "Hostinger", /hostinger/i, /dns-parking\.com$|hostinger/i],
   ["shopify", "Shopify", /shopify/i, /shopify/i],
+  ["hostgator", "HostGator", /hostgator/i, /hostgator\.com$/i],
+  ["dynadot", "Dynadot", /dynadot/i, /dynadot\.com$/i],
+  ["namecom", "Name.com", /name\.com/i, /name\.com$/i],
 ];
 
 export function normalizeDomain(raw) {

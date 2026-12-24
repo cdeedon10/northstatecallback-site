@@ -118,16 +118,30 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <!-- ===== Web address ===== -->
     <section class="card step hide" data-step="domain">
       <div class="stepno"></div>
-      <h2>Make sure you can sign in to your web address</h2>
-      <p>Nothing to share. When your new site is ready and you say go, you connect <b id="dm-name">your web address</b> to it. We show you how, step by step, and help if you get stuck. Your old site stays up until then. You stay the owner. We can't buy anything or see your card.</p>
-      <p id="dm-where" class="hide"></p>
-      <p id="dm-how"></p>
-      <div class="btns">
-        <a class="btn ghost hide" id="dm-open" target="_blank" rel="noopener"></a>
-        <button class="btn next" data-next id="dm-done">I can sign in</button>
-        <button class="btn ghost" type="button" id="dm-call">Can't sign in? Skip it. We'll sort it out together on a setup call</button>
+      <h2>Get ready for your web address</h2>
+      <div id="dm-std">
+        <p>Make sure you can sign in<span id="dm-at"></span>. <a id="dm-open" class="hide" target="_blank" rel="noopener"></a></p>
+        <p>On your <span class="dm-call">setup call</span> we'll ask you to add us as a helper. It takes about 1 minute.</p>
       </div>
-      <p class="small" id="dm-later"></p>
+      <div id="dm-gd" class="hide">
+        <p id="dm-gd-text"></p>
+        <p class="small">Then tap <b>Log In &amp; Grant Access</b> in it, sign in, and tap <b>Confirm Access</b>. About 1 minute. <a id="dm-gd-open" href="https://account.godaddy.com" target="_blank" rel="noopener">Open GoDaddy</a></p>
+      </div>
+      <p>We connect <b id="dm-name">your web address</b> to your new site when it's ready. Your old site stays up until then. You stay the owner and can remove us any time. <span id="dm-trust"></span></p>
+      <div class="btns">
+        <button class="btn next" data-next id="dm-done">I can sign in</button>
+        <button class="btn next hide" type="button" id="dm-resend">Send me a new request</button>
+        <button class="skip" type="button" id="dm-help">I need help</button>
+      </div>
+      <div id="dm-helpbox" class="hide">
+        <p class="wait" id="dm-help-std">No problem. We'll sort it out together on your <span class="dm-call">setup call</span>. Forgot your password? Use the Forgot password link at your domain company. We never need your password.</p>
+        <p class="wait hide" id="dm-help-gd">No problem. Didn't get GoDaddy's email? Check your spam folder, or we can send a new request. If you'd rather, we'll sort it out together on your <span class="dm-call">setup call</span>.</p>
+        <div class="btns">
+          <button class="btn hide" type="button" id="dm-resend2">Send me a new request</button>
+          <a class="btn" id="dm-pick" href="welcome.html?sent=1">Pick a call time</a>
+          <button class="btn ghost" type="button" id="dm-call">Okay, next</button>
+        </div>
+      </div>
     </section>
 
     <!-- ===== App ===== -->
@@ -255,10 +269,28 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
 (function(){
   var q = new URLSearchParams(location.search), c = q.get("c")||"", l = q.get("l")||"", k = q.get("k")||"";
   var $ = function(s, r){ return (r||document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+  // ?demo=domain&co=godaddy&plan=pro : a pretend client to click through. Nothing is sent or saved, no real link needed.
+  var DEMO = q.get("demo") === "domain" ? { co: (q.get("co") || "godaddy").toLowerCase(), plan: q.get("plan") || "pro", r: q.get("r") || "new" } : null;  // r (GoDaddy only) = new | sent | expired | resend
+  if (DEMO) {
+    c = c || "demo"; k = k || "demo";
+    var realFetch = window.fetch.bind(window);
+    window.fetch = function(u, o){
+      u = String(u);
+      var R = function(j){ return Promise.resolve(new Response(JSON.stringify(j), { status: 200, headers: { "Content-Type": "application/json" } })); };
+      if (u.indexOf("/api/start") === 0) {
+        if (o && o.method === "POST") return R({ ok: true, done: [] });
+        return R({ first: "Sam", business: "Cedar Ridge Excavation", plan: DEMO.plan, steps: ["domain", "line"], done: [], ok: [], built: false, l: "", domain: "cedarridgeexcavation.com", where: DEMO.co, email: "sam@example.com", req: { email: "sam@example.com", sent: DEMO.r !== "new", expired: DEMO.r === "expired", resend: DEMO.r === "resend" } });
+      }
+      return realFetch(u, o);
+    };
+  }
   var EMAIL = "ardeonsystems@gmail.com";
   var NAMES = { google: "Google manager", domain: "Web address login", app: "Password and app", idcheck: "ID check", line: "Our number", list: "Customer list", photos: "Job photos", stripe: "Stripe" };
   // Domain companies: where to sign in. GoDaddy and Cloudflare connect with HighLevel's Authorize button (owner signs in, no password shared).
-  var AUTO = { godaddy: 1, cloudflare: 1 };
+  var TRUST = {
+    godaddy: "GoDaddy doesn't let a helper change your payment methods or see your order history.",
+    squarespace: "Squarespace doesn't let a domain manager see or change your payment information, or delete your web address."
+  };
   var DM = {
     godaddy: { name: "GoDaddy", url: "https://account.godaddy.com" },
     squarespace: { name: "Squarespace", url: "https://domains.squarespace.com" },
@@ -345,23 +377,43 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     networksolutions: { name: "Network Solutions", url: "https://www.networksolutions.com" },
     bluehost: { name: "Bluehost", url: "https://my.bluehost.com" },
     hostinger: { name: "Hostinger", url: "https://hpanel.hostinger.com" },
-    shopify: { name: "Shopify", url: "https://admin.shopify.com" }
+    shopify: { name: "Shopify", url: "https://admin.shopify.com" },
+    hostgator: { name: "HostGator", url: "https://portal.hostgator.com" },
+    dynadot: { name: "Dynadot", url: "https://www.dynadot.com/account/" },
+    namecom: { name: "Name.com", url: "https://www.name.com/account" }
   };
   var dmLooked = false;
   function setupDomain(){
     var key = state.where || "", w = DM[key], o = DM_OTHER[key];
     var name = w ? w.name : o ? o.name : (state.whereName || "");
     if (state.domain) $("#dm-name").textContent = state.domain;
-    var wh = $("#dm-where");
-    wh.classList.toggle("hide", !name);
-    if (name) { wh.innerHTML = "Your web address is kept at <b></b>."; $("b", wh).textContent = name; }
-    $("#dm-how").innerHTML = AUTO[key]
-      ? "At the end you sign in to " + (name || "it") + " and connect it. We show you how."
-      : "At the end you add two settings in " + (name || "your account") + ". We show you exactly what to copy.";
+    var cname = String(name || "").replace(/\.$/, "");
+    $("#dm-at").textContent = cname ? " to " + cname : " where you bought your web address";
     var url = w ? w.url : o ? o.url : "", a = $("#dm-open");
     a.classList.toggle("hide", !url);
-    if (url) { a.href = url; a.textContent = "Open " + (name || "it") + " to check your login"; }
-    $("#dm-later").textContent = "Forgot your password? Use the Forgot password link there. Still stuck? Skip it and we'll sort it out on the call.";
+    if (url) { a.href = url; a.textContent = "Open " + cname + " to check"; }
+    // Only say what the company's own help pages confirm for the access level we ask for (checked Dec 24 2026).
+    $("#dm-trust").textContent = TRUST[key] || "";
+    var site = state.plan === "website";
+    $$(".dm-call").forEach(function(e){ e.textContent = site ? "phone call" : "setup call"; });
+    $("#dm-pick").classList.toggle("hide", site);
+    $("#dm-pick").href = "welcome.html?sent=1&plan=" + encodeURIComponent(state.plan || "pro");
+    // GoDaddy: we send them GoDaddy's own access request; they approve it from GoDaddy's email.
+    var gd = key === "godaddy" && state.req, rq = state.req || {};
+    $("#dm-std").classList.toggle("hide", !!gd); $("#dm-gd").classList.toggle("hide", !gd);
+    $("#dm-help-std").classList.toggle("hide", !!gd); $("#dm-help-gd").classList.toggle("hide", !gd);
+    $("#dm-resend2").classList.toggle("hide", !gd);
+    var expired = !!(gd && rq.expired && !rq.resend);
+    $("#dm-done").classList.toggle("hide", expired); $("#dm-resend").classList.toggle("hide", !expired);
+    if (gd) {
+      var em = rq.email ? " at " + rq.email : "";
+      $("#dm-gd-text").textContent = rq.resend ? "Got it. We're sending a new request from GoDaddy" + em + ". Give us a few minutes on a weekday, then check your email."
+        : expired ? "The request from GoDaddy ran out (they keep it 2 to 3 days). Tap below and we'll send a new one."
+        : rq.sent ? "GoDaddy just emailed a request" + em + ". Open it. Can't find it? Check your spam folder."
+        : "We'll send you a request from GoDaddy" + em + " soon, usually within the hour on a weekday. When it comes, open it.";
+      $("#dm-done").textContent = "I approved it";
+      $("#dm-resend").disabled = $("#dm-resend2").disabled = !!rq.resend;
+    } else { $("#dm-done").textContent = "I can sign in"; }
     // They didn't say (or said "somewhere else" / "not sure"): look the web address up and fill in the company.
     if (!w && !o && state.domain && !dmLooked) {
       dmLooked = true;
@@ -389,6 +441,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       if (!first && j.built && !wasBuilt && cur >= state.steps.length) cur = firstOpen();
       else if (!first && curId && state.steps.indexOf(curId) >= 0) cur = state.steps.indexOf(curId); // order can change once built: stay on the same step
       wasBuilt = !!j.built;
+      if (state.steps.indexOf("domain") >= 0) setupDomain(); // also on the 60-second refresh, so a GoDaddy request that ran out shows its button
       keepDone.forEach(function(id){ if (state.done.indexOf(id) < 0 && state.steps.indexOf(id) >= 0) state.done.push(id); });
       if (first) {
         $("#hello").textContent = "Hi " + (j.first || "there") + ", let's get " + (j.business || "you") + " set up.";
@@ -399,7 +452,6 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
         $$('input[name="c"]').forEach(function(i){ i.value = c; });
         $$('input[name="l"]').forEach(function(i){ i.value = l; });
         $$('input[name="k"]').forEach(function(i){ i.value = k; });
-        if (state.steps.indexOf("domain") >= 0) setupDomain();
         cur = firstOpen();
         // ?s=idcheck (the "Text ID link" button): open that step first when it can be done now
         var S = (q.get("s") || "").toLowerCase().replace(/[^a-z]/g, ""); if (S && state.steps.indexOf(S) >= 0 && !isDone(S) && !isLocked(S)) cur = state.steps.indexOf(S);
@@ -420,6 +472,15 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       go(nextOpen());
     });
   });
+  $("#dm-help").addEventListener("click", function(){ $("#dm-helpbox").classList.remove("hide"); this.classList.add("hide"); $("#dm-done").classList.add("hide"); $("#dm-resend").classList.add("hide"); });
+  // GoDaddy: "send me a new request" (ran out, or never came). Tags the contact and wakes our check; does not tick the step.
+  function resendReq(){
+    var b = this; b.disabled = true;
+    fetch("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ c: c, l: l, k: k, step: "domain", resend: true }) })
+      .then(function(r){ if (!r.ok) throw 0; state.req = state.req || {}; state.req.resend = true; setupDomain(); })
+      .catch(function(){ b.disabled = false; $("#saveerr").textContent = "That didn't send. Check your internet and tap it again."; $("#saveerr").classList.remove("hide"); });
+  }
+  $("#dm-resend").addEventListener("click", resendReq); $("#dm-resend2").addEventListener("click", resendReq);
   $("#dm-call").addEventListener("click", function(){ if (!isDone("domain")) { skipped.domain = 1; saveSkip(); } go(nextOpen()); });
   $("#skipbtn").addEventListener("click", function(){ var id = state.steps[cur]; if (!isDone(id)) { skipped[id] = 1; saveSkip(); } go(nextOpen()); });
   document.addEventListener("click", function(e){

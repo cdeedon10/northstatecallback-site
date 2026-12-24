@@ -60,6 +60,13 @@ export default async (req) => {
       const info = pageInfo(contact, l);
       if (!info.steps.includes(step)) return json({ error: "bad" }, 400);
       if (LOGIN_STEPS.includes(step) && !info.built && b.done !== false) return json({ error: "not built yet" }, 409);
+      if (step === "domain" && b.resend === true) {
+        // "Send me a new request" (GoDaddy): tag it and wake our check. Does NOT tick the step.
+        await ghl("/contacts/" + c + "/tags", { tags: ["domain-resend"] }, "POST");
+        try { const { fireStepLive } = await import("../lib/build-fire.mjs"); console.log("resend fire: " + await fireStepLive(c, "domain", contact)); }
+        catch (e) { console.log("resend fire failed: " + String((e && e.message) || e).slice(0, 80)); }
+        return json({ ok: true, done: info.done });
+      }
       await ghl("/contacts/" + c + "/tags", { tags: [doneTag(step)] }, b.done === false ? "DELETE" : "POST");
       const done = b.done === false ? info.done.filter((s) => s !== step) : [...new Set([...info.done, step])];
       if (b.done !== false) {

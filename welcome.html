@@ -387,6 +387,7 @@ main.lg .btn:disabled{opacity:.6}
               <option value="other">Somewhere else</option>
               <option value="notsure">Not sure</option>
             </select></label>
+          <label class="hidden" id="gd-email-wrap">Your GoDaddy sign-in email <span>The email you use to sign in to GoDaddy. Leave it blank if it's the same as your email above.</span><input name="domain-godaddy-email" id="domain-godaddy-email" type="email" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
           <div class="dsteps hidden" id="domain-steps"></div>
           <fieldset>
             <legend>Can you sign in there? <span class="req">*</span> <span>We never need your password. This is just so you're ready.</span></legend>
@@ -856,7 +857,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
 })();
 </script>
 <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
-<script src="js/domain-help.js?v=3"></script>
+<script src="js/domain-help.js?v=5"></script>
 <script src="js/form-draft.js?v=4"></script>
 </body>
 </html>

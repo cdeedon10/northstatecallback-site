@@ -11,7 +11,10 @@
   // No invites (Dec 24 2026). Nothing to do now: they only need to know where it's kept and be able to sign in.
   // At go-live (after they approve the new site) we connect it together: GoDaddy and Cloudflare owners sign in and
   // tap Authorize (HighLevel Domain Connect, no password shared); everyone else copies two settings with us.
-  var AUTO = { godaddy: "GoDaddy", cloudflare: "Cloudflare" };
+  var TRUST = {
+    godaddy: "GoDaddy doesn\'t let a helper change your payment methods or see your order history.",
+    squarespace: "Squarespace doesn\'t let a domain manager see or change your payment information, or delete your web address."
+  };
   var yesBox = $("domain-yes"), noNote = $("domain-no"), unsure = $("domain-unsure"), input = $("domain"),
       status = $("domain-status"), pickWrap = $("domain-pick-wrap"), pick = $("domain-where"),
       stepsBox = $("domain-steps"), whoWrap = $("domain-who-wrap"), hidden = $("domain-lookup"),
@@ -21,14 +24,14 @@
   function access(){ var r = form.querySelector('input[name="domain-access"]:checked'); return r ? r.value : ""; }
 
   function showSteps(key, label){
+    var gw = $("gd-email-wrap"); if (gw) gw.classList.toggle("hidden", key !== "godaddy");
     if (!key || key === "unknown") { stepsBox.classList.add("hidden"); stepsBox.innerHTML = ""; return; }
     stepsBox.classList.remove("hidden");
-    var nm = AUTO[key] || (label && key !== "other" && key !== "notsure" ? label : "");
-    var how = AUTO[key]
-      ? 'When it\'s time, you sign in to ' + AUTO[key] + ' and connect it. We show you how. Your password stays with you.'
-      : 'When it\'s time, you add two settings in ' + (nm || 'your account') + '. We show you exactly what to copy.';
+    var nm = (label && key !== "other" && key !== "notsure" ? label : "");
+    var how = 'On your ' + (mode === 'call' ? 'setup call' : 'phone call') + ' we\'ll ask you to add us as a helper' + (nm ? ' at ' + esc(nm) : '') + '. It takes about 1 minute.';
+    if (key === 'godaddy') how = 'After you sign up, GoDaddy will email you a request from us. Open it, tap <b>Log In &amp; Grant Access</b>, sign in, then tap <b>Confirm Access</b>. About 1 minute.';
     stepsBox.innerHTML = '<p class="dt">' + (nm ? 'At ' + esc(nm) + ': nothing to do now.' : 'Nothing to do now.') + '</p><p>' + how +
-      ' Your old site stays up until you\'ve seen the new one and said go.</p><p class="note">You stay the owner. We can\'t buy anything or see your card. Please make sure you can sign in' + (nm ? ' to ' + esc(nm) : '') + '.</p>';
+      ' Then we connect it when your new site is ready. Your old site stays up until you\'ve seen it and said go.</p><p class="note">You stay the owner and can remove us any time.' + (TRUST[key] ? ' ' + TRUST[key] : '') + ' Please make sure you can sign in' + (nm ? ' to ' + esc(nm) : '') + '.</p>';
   }
 
   function sync(){

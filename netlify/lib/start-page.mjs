@@ -107,22 +107,27 @@ export function pageInfo(contact, l = "", extra = {}) {
     domain: steps.includes("domain") ? clean(extra.domain) : "",
     where: steps.includes("domain") ? clean(extra.where) : "",
     email: clean(contact.email),
+    // GoDaddy access request (we send it from our GoDaddy account; the owner approves it from GoDaddy's email).
+    // Tags we add: domain-request-sent, domain-request-expired (48-72 h passed), start-domain-ok (approved).
+    // The owner's "send me a new one" tap adds domain-resend; we clear it when we send again.
+    req: steps.includes("domain") ? { email: clean(extra.gdEmail) || clean(contact.email), sent: tags.includes("domain-request-sent"), expired: tags.includes("domain-request-expired"), resend: tags.includes("domain-resend") } : null,
   };
 }
 
 // From the welcome form note: which web address they own and where it's kept (see domainLines in submission-created).
 // Label text (lower case, as the note writes it) -> key the start page knows. "Somewhere else" / "Not sure" -> "" (the page looks it up).
 const WHERE_KEYS = { "godaddy": "godaddy", "squarespace": "squarespace", "wix": "wix", "namecheap": "namecheap", "porkbun": "porkbun", "cloudflare": "cloudflare",
-  "ionos": "ionos", "network solutions": "networksolutions", "bluehost": "bluehost", "hostinger": "hostinger", "shopify": "shopify" };
+  "ionos": "ionos", "network solutions": "networksolutions", "bluehost": "bluehost", "hostinger": "hostinger", "shopify": "shopify", "hostgator": "hostgator", "dynadot": "dynadot", "name.com": "namecom" };
 export function domainFromNotes(notes = []) {
   const n = notes.find((x) => /^Setup form answers/.test(String(x.body || x.bodyText || "")));
   if (!n) return {};
   const b = String(n.body || n.bodyText);
   const dm = b.match(/^Domain: (.+)$/m), wm = b.match(/^Kept at: (.+)$/m);
+  const gm = b.match(/^GoDaddy sign-in email: (.+)$/m);
   const w = wm ? wm[1].toLowerCase() : "";
   const hit = Object.keys(WHERE_KEYS).find((k) => w.includes(k));
   const where = hit ? WHERE_KEYS[hit] : "";
-  return { domain: dm ? dm[1].trim() : "", where };
+  return { domain: dm ? dm[1].trim() : "", where, gdEmail: gm && !/^\(ask/.test(gm[1]) ? gm[1].trim() : "" };
 }
 
 // A real client of ours: in the Ardeon sub-account and tagged "client" by the welcome form.
