@@ -48,7 +48,7 @@ export function nextStepsEmail({ name, plan, link, formDone }) {
     L.push("WHAT YOU DO");
     if (!formDone) L.push("1. Fill out the setup form and pick a time for your setup call (about 5 minutes):", link);
     else L.push("1. Pick a time for your setup call, if you haven't yet:", link);
-    L.push("2. When your account is ready, we email you. Open that email on your phone, make your password, and do a quick ID check (have your driver's license with you). That is what turns on your new business number.");
+    L.push("2. When your account is ready, we email you. Open that email on your phone, make your password, and do a quick ID check (have your driver's license with you). That is what turns on your new business number. Building your account is not instant. If you sign up late at night or on a weekend, it can be the next day. Look for two emails: \"Activate Your Account | Ardeon Systems\" and \"Your account is ready. Next: your ID check\". Check your spam folder if you don't see them.");
     L.push("3. Watch for an email from Google. Just tap Approve. It makes us a manager on your Google listing. You stay the owner.");
     L.push("", "WHAT WE DO");
     L.push("- Set up your new business number. Calls to it ring your cell." + (base === "pro" ? " If you miss one, your AI receptionist takes a message." : ""));

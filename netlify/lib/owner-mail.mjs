@@ -21,12 +21,13 @@ export function idEmail({ name, business, link }) {
   const m = build([name ? "Hi " + name + "," : "Hi there,", "",
     "Your " + (business ? business + " " : "") + "account is built. Two things, in this order:", "",
     "1. Make your password.",
-    'Open the email titled "Activate Your Account | Ardeon Systems" and make your password. Cannot find it? Tap "Forgot password?" on the login page.', "",
+    'Open the email titled "Activate Your Account | Ardeon Systems" (it comes from Ardeon Systems and should already be in your inbox) and make your password. Cannot find it? Check your spam folder, or tap "Forgot password?" on the login page.', "",
     "2. Do your quick ID check.",
     "The phone company needs to know a real person owns your new business number. Only you can do it, because it is your face and your ID. Have your driver's license (or other photo ID) next to you, then open this on your phone:",
     { btn: "Start my ID check", href: link }, "",
     'On that page: tap "1. Log in first" and log in. Come back to the page, then tap "2. Open my ID check". Turn your phone sideways and tap the blue "Complete verification" button.',
     "If the page looks cut off, do the same steps on a computer.", "",
+    'When it says "Verified," you are done. That is the last thing I need from you for now. Then I set up your new number and calls, and I will let you know when it is ready.', "",
     "Questions? Just reply to this email or text (530) 999-7593.", "", "Chris", "Ardeon Systems"]);
   return { subject: "Your account is ready. Next: your ID check", ...m };
 }

@@ -22,8 +22,8 @@ export function startEmail({ name, link, steps = [] }) {
     lines.push("Here " + (todo.length === 1 ? "is the one thing" : "are the things") + " only you can do right now. Each takes a minute or two:", "");
     for (const s of todo) lines.push({ btn: NOW_STEPS[s], href: link + (link.includes("?") ? "&" : "?") + "s=" + s });
     lines.push("");
-  } else lines.push("Nothing else for you right now.", "");
-  lines.push("When your account is ready, I'll email you again with your ID check. That one needs you and your driver's license.", "",
+  } else lines.push("There is nothing else for you to do right now.", "");
+  lines.push("What's next: I'm building your account now. That is not instant. If you signed up late at night or on a weekend, it can be the next day. When it's ready you'll get two emails: \"Activate Your Account | Ardeon Systems\" (make your password) and \"Your account is ready. Next: your ID check\". That one needs you and your driver's license. Don't see them? Check your spam folder.", "",
     "Save this email. Your setup page always works and shows what's done:", { btn: "Open my setup page", href: link }, "",
     "Questions? Just reply to this email or text (530) 999-7593.", "", "Chris", "Ardeon Systems");
   const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");

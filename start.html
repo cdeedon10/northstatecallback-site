@@ -105,7 +105,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       <div class="copybox"><code>ardeonsystems@gmail.com</code><button type="button" data-copy="ardeonsystems@gmail.com">Copy</button></div>
       <ol class="how" start="5">
         <li>Under Access, pick <b>Manager</b> (not Owner). Tap <b>Invite</b>.</li>
-        <li>Come back here and tap <b>Done</b>.</li>
+        <li>Come back here and tap <b>Done</b>. The next step opens right away.</li>
       </ol>
       <div class="btns">
         <a class="btn" href="https://business.google.com/locations" target="_blank" rel="noopener">Open my Google listing</a>
@@ -135,7 +135,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <section class="card step hide" data-step="app">
       <div class="stepno"></div>
       <h2>Make your password and get the app</h2>
-      <p class="wait locked">🔒 Ready once your account is built. We'll email you when it is, and this step opens here by itself.</p>
+      <p class="wait locked">🔒 Opens once your account is built. This is not instant: late at night or on a weekend it can be the next day. You get an email from Ardeon Systems called <b>“Activate Your Account | Ardeon Systems”</b>, and this step opens here by itself too. Check your spam folder if you don't see it.</p>
       <div class="unlocked">
       <ol class="how">
         <li>Find the email <b>“Activate Your Account | Ardeon Systems”</b> (it comes once your account is built). Tap <b>Click Here To Login</b> and make your password. Give it a few seconds: the make-a-password box comes up after a short sign-in page.</li>
@@ -151,7 +151,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
         </div>
         <button class="btn next" data-next>Done</button>
       </div>
-      <p class="small">No email yet? Skip this for now. We'll tell you when your account is ready.</p>
+      <p class="small">After you make your password, tap Done. The next step is your ID check. No email yet? Check your spam folder, or tap Forgot password? on the login page.</p>
       </div>
     </section>
 
@@ -159,7 +159,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <section class="card step hide" data-step="idcheck">
       <div class="stepno"></div>
       <h2>Do your quick ID check</h2>
-      <p class="wait locked">🔒 Ready once your account is built. We'll email you when it is, and this step opens here by itself.</p>
+      <p class="wait locked">🔒 Opens once your account is built. This is not instant: late at night or on a weekend it can be the next day. Watch your email for <b>“Your account is ready. Next: your ID check”</b> (from ardeonsystems@gmail.com), and this step opens here by itself too. Check your spam folder if you don't see it.</p>
       <div class="unlocked">
       <p>The phone company needs to know a real person owns your new business number. You only do this once. Only you can do it, because it's your face and your ID.</p>
       <ol class="how">
@@ -212,7 +212,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <section class="card step hide" data-step="stripe">
       <div class="stepno"></div>
       <h2>Connect Stripe so customers can pay you from the app</h2>
-      <p class="wait locked">🔒 Ready once your account is built. We'll email you when it is, and this step opens here by itself.</p>
+      <p class="wait locked">🔒 Opens once your account is built. This is not instant: late at night or on a weekend it can be the next day. You'll get an email, and this step opens here by itself too. Do your password and ID check first.</p>
       <div class="unlocked">
       <p>The money goes straight to your own bank. We never touch it. Invoices by email work right away. Pay-by-text links start once your texting is approved (usually 1 to 3 weeks).</p>
       <p>Do this after you've made your password. Tap the button, sign in, then tap <b>Connect</b> next to Stripe. No Stripe account? It walks you through making one. Have your bank info handy.</p>
@@ -228,6 +228,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <section class="card hide" id="end">
       <h2 id="end-title">That's everything for now</h2>
       <p class="lead" id="end-lead"></p>
+      <p class="lead" id="end-next"></p>
       <ul class="sum" id="sum"></ul>
     </section>
 
@@ -297,9 +298,14 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       $("#end").classList.remove("hide"); $("#stepnav").classList.add("hide");
       var all = got === n, locked = state.steps.filter(isLocked).length, skips = state.steps.filter(function(id){ return !isDone(id) && !isLocked(id); }).length;
       $("#end-title").textContent = all ? "All done. Thank you!" : "That's everything for now";
-      $("#end-lead").textContent = all ? "We'll take it from here. See you on the setup call."
-        : (locked ? "Thank you! The last " + (locked > 1 ? "steps open" : "step opens") + " once your account is built. We'll email you. " : "Thank you! ")
+      $("#end-lead").textContent = all ? "We'll take it from here."
+        : (locked ? "Thank you! The last " + (locked > 1 ? "steps open" : "step opens") + " once your account is built. " : "Thank you! ")
           + (skips ? "Anything you skipped, we'll do together on the setup call. Tap one to try it again." : "");
+      var nx = [];
+      if (locked) nx.push("What comes next: check your email. When your account is built you get two emails: \u201CActivate Your Account | Ardeon Systems\u201D (make your password) and \u201CYour account is ready. Next: your ID check\u201D (from ardeonsystems@gmail.com). It's not instant: it can be the next day if you finished late at night or on a weekend. Check your spam folder too. This page also opens the next step by itself.");
+      else if (all) nx.push("There is nothing else for you to do right now. We set up your new number and calls next, and we'll let you know when it's ready.");
+      else nx.push("There is nothing else for you to do right now. We'll go over anything you skipped on your setup call.");
+      $("#end-next").textContent = nx.join(" ");
       var ul = $("#sum"); ul.innerHTML = "";
       state.steps.forEach(function(id, j){
         var li = document.createElement("li"), b = document.createElement("button"), sp = document.createElement("span");

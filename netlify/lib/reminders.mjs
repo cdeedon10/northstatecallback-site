@@ -46,7 +46,7 @@ export function reminderEmail(n, { name, plan, link }) {
   const hi = name ? "Hi " + name + "," : "Hi there,";
   const web = plan === "website";
   const what = web ? "your website" : "your account";
-  const after = web ? "As soon as we get it, we start on your website." : "After you send it, you'll pick a time for your setup call.";
+  const after = web ? "As soon as we get it, we start on your website." : "After you send it, you'll pick a time for your setup call. We'll also email you right away (\"Got your info\", from ardeonsystems@gmail.com) with what to do next. Check spam if you don't see it.";
   const subject = n === 1 ? "One quick step so we can start" : "We still need your setup info";
   const lines = n === 1
     ? [hi, "", "Thanks for signing up with Ardeon Systems! We're ready to start on " + what + ", but we need a few answers from you first.", "", "It takes about 5 minutes:", link, "", after, "", "Questions? Just reply to this email or text (530) 999-7593.", "", "Chris", "Ardeon Systems"]
