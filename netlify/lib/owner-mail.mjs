@@ -11,8 +11,9 @@ const BTN = "display:inline-block;background:#0d8a7d;color:#fff;padding:12px 20p
 
 // lines: plain strings. {btn, href} = a button. Returns text + html.
 function build(lines) {
-  const text = lines.map((l) => (typeof l === "string" ? l : l.btn + ": " + l.href)).join("\n");
+  const text = lines.map((l) => (typeof l === "string" ? l : l.img ? "[Picture: " + l.alt + " " + l.img + "]" : l.btn + ": " + l.href)).join("\n");
   const html = '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#111">' + lines.map((l) => {
+    if (typeof l !== "string" && l.img) return '<p><img src="' + esc(l.img) + '" width="480" alt="' + esc(l.alt || "") + '" style="max-width:100%;height:auto;border:1px solid #ddd;border-radius:8px"></p>';
     if (typeof l !== "string") return '<p><a href="' + esc(l.href) + '" style="' + BTN + '">' + esc(l.btn) + '</a><br><span style="font-size:13px;color:#555">' + esc(l.href) + "</span></p>";
     return l ? esc(l) + "<br>" : "<br>";
   }).join("") + "</div>";
@@ -33,8 +34,10 @@ export function idEmail({ name, business, link, tags = [] }) {
     "2. Do your quick ID check.",
     "The phone company needs to know a real person owns your new business number. Only you can do it, because it is your face and your ID. Have your driver's license (or other photo ID) next to you, then open this on your phone:",
     { btn: "Start my ID check", href: link }, "",
-    'On that page: tap "1. Log in first" and log in. Come back to the page, then tap "2. Open my ID check". Turn your phone sideways and tap the blue "Complete verification" button.',
-    "If the page looks cut off, do the same steps on a computer.", "",
+    'On that page: tap "1. Log in first" and log in. Come back to the page, then tap "2. Open my ID check".',
+    "Heads up: on a phone this page looks squished. A menu covers half the screen and the blue button is cut off. That is normal. Turn your phone sideways, then tap the blue \"Complete verification\" button. It looks like this:",
+    { img: "https://ardeonsystems.com/media/id-check-sideways.png", alt: "Example of the ID check page with the phone turned sideways. A menu on the left and a blue Complete verification button on the right." },
+    "If it still looks cut off, do the same steps on a computer.", "",
     ...tail,
     "Questions? Just reply to this email or text (530) 999-7593.", "", "Chris", "Ardeon Systems"]);
   return { subject: "Your account is ready. Next: your ID check", ...m };
