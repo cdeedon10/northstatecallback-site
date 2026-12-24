@@ -1,7 +1,7 @@
 // Welcome form "Find your business on Google": fills name, address, phone, website and hours
 // from their Google listing so the owner only checks them.
 //   GET /api/place-fill?q=<name and town>  -> up to 5 matches {id, name, address}
-//   GET /api/place-fill?id=<place id>       -> {name, address, phone, website, hours, maps}
+//   GET /api/place-fill?id=<place id>       -> {name, address, phone, website, hours, maps, trade}
 // Uses the same Places API (New) key as the SEO scan (Netlify env PLACES_KEY or GOOGLE_KEY).
 // COST GUARD ($0, Chris's rule). Google gives each SKU its own free amount every month:
 //   search = "Text Search Pro" (5,000 free a month)      -> at most SEARCH_DAY a day (~1,240 a month)
@@ -34,8 +34,24 @@ export function shortHours(lines = []) {
 // Only a real street address ("123 Main St, ..."). Service-area businesses show just a town: leave it for them to type.
 export const streetAddress = (a) => (/^\d+\s+\S/.test(clean(a)) ? clean(a).replace(/, USA$/, "") : "");
 
+// Which kind of shop this is, from Google's category (e.g. "Septic system service", "Excavating contractor"). Picks the emergency
+// choices on the Pro form step. Unknown / mixed -> "" (the form then shows neutral choices, never plumbing ones by mistake).
+export function tradeKey(p = {}) {
+  const t = (clean(p.primaryTypeDisplayName && p.primaryTypeDisplayName.text) + " " + clean(p.primaryType) + " " + (p.types || []).join(" ")).toLowerCase().replace(/_/g, " ");
+  if (/septic|sewer|drain clean|rooter/.test(t)) return "septic";
+  if (/excavat|grading|backhoe|trench|earth ?moving|forestry|land clearing|tree service|site work/.test(t)) return "excavation";
+  if (/plumb/.test(t)) return "plumbing";
+  if (/electric/.test(t)) return "electrical";
+  if (/hvac|heating|air condition|cooling|furnace/.test(t)) return "hvac";
+  if (/roof/.test(t)) return "roofing";
+  if (/concrete|paving|asphalt|masonry/.test(t)) return "concrete";
+  if (/general contractor|construction|remodel|builder|home improvement/.test(t)) return "general";
+  return "";
+}
+
 export function pickOut(p = {}) {
   return {
+    trade: tradeKey(p),
     name: clean(p.displayName && p.displayName.text),
     address: streetAddress(p.formattedAddress),
     phone: clean(p.nationalPhoneNumber),
@@ -75,7 +91,7 @@ export default async (req) => {
   if (id) {
     if (!/^[A-Za-z0-9_-]{10,300}$/.test(id)) return json({ error: "bad" }, 400);
     if (!(await takeOne(store, "pick", PICK_DAY))) return json({ busy: true });
-    const p = await google("places/" + id, { method: "GET" }, key, "id,displayName,formattedAddress,nationalPhoneNumber,websiteUri,regularOpeningHours,googleMapsUri");
+    const p = await google("places/" + id, { method: "GET" }, key, "id,displayName,formattedAddress,nationalPhoneNumber,websiteUri,regularOpeningHours,googleMapsUri,primaryType,primaryTypeDisplayName,types");
     return p ? json(pickOut(p)) : json({ fail: true });
   }
   if (q.length < 3) return json({ error: "Type your business name and town." }, 400);

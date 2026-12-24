@@ -19,7 +19,7 @@ export function startEmail({ name, link, steps = [] }) {
   const hi = name ? "Hi " + name + "," : "Hi there,";
   const lines = [hi, "", "Thanks! We got your setup info. Next, I build your account.", ""];
   if (todo.length) {
-    lines.push("Here " + (todo.length === 1 ? "is the one thing" : "are the things") + " only you can do right now. Each takes a minute or two:", "");
+    lines.push(todo.length === 1 ? "Here is the one thing only you can do right now. It takes a minute or two:" : "Here are the things only you can do right now. Each takes a minute or two:", "");
     for (const s of todo) lines.push({ btn: NOW_STEPS[s], href: link + (link.includes("?") ? "&" : "?") + "s=" + s });
     lines.push("");
   } else lines.push("There is nothing else for you to do right now.", "");

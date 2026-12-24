@@ -257,6 +257,7 @@ main.lg .agree input[type=checkbox],main.lg.agree input[type=checkbox]{width:22p
 main.lg .agree .btn,main.lg.agree .btn{width:100%}
 main.lg .btn[aria-disabled="true"],main.lg.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 main.lg .fine,main.lg.fine{font-size:.85rem;color:var(--muted)}
+.ask.ask-away{opacity:0;pointer-events:none;transform:translateY(8px)}
 </style>
 
 
@@ -599,6 +600,14 @@ var PLANS = {
   }
   box.addEventListener("change", update); update();
 })();
+</script>
+<script>
+/* "Ask a question" bubble steps aside while it would sit on top of the plan price (phones especially), then comes back */
+(function(){var a=document.getElementById('ask'),p=document.getElementById('plan-price');if(!a||!p||!window.requestAnimationFrame)return;
+var t=0;function chk(){t=0;var r=p.getBoundingClientRect(),b=a.getBoundingClientRect(),pad=10;
+a.classList.toggle('ask-away',r.right>b.left-pad&&r.left<b.right+pad&&r.bottom>b.top-pad&&r.top<b.bottom+pad);}
+function go(){if(!t)t=requestAnimationFrame(chk);}
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);setTimeout(chk,300);})();
 </script>
 </body>
 </html>

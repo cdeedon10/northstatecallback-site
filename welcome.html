@@ -343,7 +343,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         <label>Jobs you don't take <input name="ai-no-jobs" id="ai-no-jobs"></label>
         <div class="chips" data-for="ai-no-jobs"><button type="button" class="chip">No commercial work</button><button type="button" class="chip">Nothing outside our service area</button><button type="button" class="chip">No mobile homes</button><button type="button" class="chip">No small handyman jobs</button></div>
         <label>Emergencies <span>The AI marks these urgent so you see them first.</span><input name="ai-emergency" id="ai-emergency"></label>
-        <div class="chips" data-for="ai-emergency"><button type="button" class="chip">Water leaking or flooding</button><button type="button" class="chip">Sewage backing up</button><button type="button" class="chip">No heat or no AC</button><button type="button" class="chip">No power or sparks</button><button type="button" class="chip">Can't use the toilet or sink</button></div>
+        <div class="chips" id="emerg-chips" data-for="ai-emergency"><button type="button" class="chip">Water leaking or flooding</button><button type="button" class="chip">Storm or tree damage</button><button type="button" class="chip">Gas smell or sparks</button><button type="button" class="chip">Someone could get hurt</button></div>
         <input type="hidden" name="review-name" id="review-name">
       </div>
 
@@ -804,16 +804,36 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
         var got = [];
         [["business-name", d.name, "name"], ["address", d.address, "address"], ["main-number", d.phone, "phone"], ["website", d.website, "website"], ["hours", d.hours, "hours"]]
           .forEach(function(f){ if (setField(f[0], f[1])) got.push(f[2]); });
+        setEmergChips(d.trade || "");
         say(got.length ? "Filled in from Google: " + got.join(", ") + ". Check them on the next screens." : "Got it.");
       });
     }
     go.addEventListener("click", search);
     q.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); search(); } });
-    $("gq-none").addEventListener("click", function(){ setField("google-listing", "none", true); list.innerHTML = ""; say("No problem. We'll help you set one up on your call."); if (window.ardeonDraftTouch) window.ardeonDraftTouch(); });
+    $("gq-none").addEventListener("click", function(){ setEmergChips(""); setField("google-listing", "none", true); list.innerHTML = ""; say("No problem. We'll help you set one up on your call."); if (window.ardeonDraftTouch) window.ardeonDraftTouch(); });
     // Typed by them = theirs: Google won't replace it.
     form.addEventListener("input", function(e){ if (e.isTrusted && e.target.dataset) { delete e.target.dataset.auto; e.target.classList.remove("filled"); } });
     form.addEventListener("input", function(e){ if (e.isTrusted) $("form-err").classList.add("hidden"); }); // fixed it: the old warning goes away while they type (not on blur, which moved the Next button under their finger)
   })();
+
+  // Emergency choices follow the kind of shop Google says they are (set when they pick their listing). Unknown = neutral choices.
+  var EMERG = {
+    "": ["Water leaking or flooding", "Storm or tree damage", "Gas smell or sparks", "Someone could get hurt"],
+    plumbing: ["Water leaking or flooding", "Burst pipe", "Sewage backing up", "No hot water", "Can't use the toilet or sink"],
+    septic: ["Sewage backing up", "Septic tank overflowing", "Water leaking or flooding", "Can't use the toilet or sink"],
+    excavation: ["Broken water or sewer line", "Flooding or washout", "Tree or debris blocking the road", "Hole or trench collapsing"],
+    electrical: ["No power or sparks", "Burning smell from a panel or outlet", "Power out to part of the building"],
+    hvac: ["No heat or no AC", "Gas smell", "Water leaking from the unit"],
+    roofing: ["Roof leaking", "Storm or tree damage", "Tarp needed today"],
+    concrete: ["Cracked or sunken slab that is unsafe", "Storm or flood damage", "Pour needs finishing today"],
+    general: ["Water damage", "Storm or tree damage", "Structure unsafe"]
+  };
+  function setEmergChips(trade){
+    var box = document.getElementById("emerg-chips"); if (!box) return;
+    var list = EMERG[trade] || EMERG[""];
+    box.innerHTML = "";
+    list.forEach(function(t){ var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t; box.appendChild(b); });
+  }
 
   // Pro AI questions: tap a ready answer to add it (they can change it after).
   Array.prototype.forEach.call(form.querySelectorAll(".chips"), function(c){
