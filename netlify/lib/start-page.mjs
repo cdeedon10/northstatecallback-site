@@ -77,7 +77,7 @@ export function subAccountFromNotes(notes = []) {
 }
 export const STEP_IDS = STEPS.map((s) => s.id);
 // "start-<step>": the owner tapped Done. "start-<step>-ok": we checked it really happened
-// (Claude's hourly check adds these: Google invite accepted, web address invite accepted, owner logged in to GHL).
+// (Claude's hourly check adds these: Google invite accepted, web address login checked, owner logged in to GHL).
 export const doneTag = (id) => "start-" + id;
 export function okTag(id) { return "start-" + id + "-ok"; }
 

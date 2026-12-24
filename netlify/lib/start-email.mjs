@@ -1,6 +1,6 @@
 // "Got your info. Here are your setup steps" email (Chris yes Dec 16).
 // Sent once per client, the moment their welcome form reaches HighLevel: one email with a button for each
-// step they can do right now (Google access, web address access, job photos), plus their setup page link. Sent from ardeonsystems@gmail.com.
+// step they can do right now (Google access, web address login check, job photos), plus their setup page link. Sent from ardeonsystems@gmail.com.
 // Off switch: START_EMAIL_OFF=yes. Chris must OK any wording change.
 import { firstName } from "./reminders.mjs";
 
@@ -9,7 +9,7 @@ const clean = (v) => (v == null ? "" : String(v).trim());
 // Steps the owner can do right now (before their account is built), with the button words.
 const NOW_STEPS = {
   google: "Give access to my Google listing",
-  domain: "Give access to my web address",
+  domain: "Check I can sign in to my web address",
   photos: "Send my job photos",
 };
 export const stepsNow = (steps = []) => steps.filter((s) => NOW_STEPS[s]);

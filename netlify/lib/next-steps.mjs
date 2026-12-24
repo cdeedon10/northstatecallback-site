@@ -41,7 +41,7 @@ export function nextStepsEmail({ name, plan, link, formDone }) {
     L.push("", "WHAT WE DO");
     L.push("- Build your website and send you a preview link.");
     L.push("- Make any changes you want. It goes live when you say OK.");
-    L.push("- Help you connect your web address (it stays in your name).");
+    L.push("- Connect your web address with you when you say go (it stays in your name).");
   } else {
     const site = base === "growth" || base === "pro";
     L.push(hi, "", "Thanks for signing up with Ardeon Systems! Here's what happens next.", "");

@@ -20,7 +20,7 @@ function build(lines) {
   return { text, html };
 }
 
-const OWED_WORDS = { google: "Give access to my Google listing", domain: "Give access to my web address", photos: "Send my job photos" };
+const OWED_WORDS = { google: "Give access to my Google listing", domain: "Check I can sign in to my web address", photos: "Send my job photos" };
 export function idEmail({ name, business, link, tags = [] }) {
   const base = link.replace(/&s=idcheck$/, "");
   const owed = stepsNow(stepsFor(planFromTags(tags), tags, "")).filter((id) => !tags.includes(doneTag(id)) && !tags.includes(okTag(id)));

@@ -314,7 +314,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     var by={};c.steps.forEach(function(s){by[s.id]=s});
     function st(id,none){var s=by[id];if(!s)return {k:"na",t:none};return s.ok?{k:"ok"}:s.done?{k:"said"}:{k:"no",locked:s.locked}}
     var out=[{id:"form",l:"Form submitted",auto:true,k:c.form?"ok":"no",t:c.form?"Submitted":"Not submitted yet"}];
-    [["idcheck","ID verified","Not needed for a website-only plan"],["domain","Domain access","No domain to connect"],["google","Google Business Profile access","No Google listing"]].forEach(function(x){
+    [["idcheck","ID verified","Not needed for a website-only plan"],["domain","Domain login check","No domain to connect"],["google","Google Business Profile access","No Google listing"]].forEach(function(x){
       var r=st(x[0],x[2]);r.id=x[0];r.l=x[1];
       if(r.k==="ok")r.t="Confirmed";else if(r.k==="said")r.t="Owner says they did it. Not confirmed yet.";else if(r.k==="no")r.t=r.locked?"Waits for their account to be built":"Not done yet";
       out.push(r)});
