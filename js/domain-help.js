@@ -35,7 +35,7 @@
     stepsBox.classList.remove("hidden");
     var nm = (label && key !== "other" && key !== "notsure" ? label : "");
     var how = 'On your ' + (mode === 'call' ? 'setup call' : 'phone call') + ' we\'ll ask you to add us as a helper' + (nm ? ' at ' + esc(nm) : '') + '. It takes about 1 minute.';
-    if (key === 'godaddy') how = 'After you sign up, GoDaddy will email you a request from us. Open it, tap <b>Log In &amp; Grant Access</b>, sign in, then tap <b>Confirm Access</b>. About 1 minute.';
+    if (key === 'godaddy') how = 'After you sign up, GoDaddy will email you a request from us. Open it, tap <b>Log In &amp; Grant Access</b>, sign in, then tap <b>Confirm Access</b>. If GoDaddy asks which web address, pick yours. About 1 minute.';
     stepsBox.innerHTML = '<p class="dt">' + (nm ? 'At ' + esc(nm) + ': nothing to do now.' : 'Nothing to do now.') + '</p><p>' + how +
       ' Then we connect it when your new site is ready. Your old site stays up until you\'ve seen it and said go.</p><p class="note">You stay the owner and can remove us any time.' + (TRUST[key] ? ' ' + TRUST[key] : '') + ' Please make sure you can sign in' + (nm ? ' to ' + esc(nm) : '') + '.</p>';
   }
