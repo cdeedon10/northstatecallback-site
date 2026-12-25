@@ -3,7 +3,7 @@
 //   POST {c, l, k, step, done:true|false} -> ticks or unticks a step (GHL tag "start-<step>")
 // The link itself is made when the welcome form comes in (submission-created.mjs adds it as a note
 // on the GHL contact, and the Hub picks it up). Netlify secrets (never in this repo): GHL_TOKEN (also signs the links unless START_SECRET is set).
-import { startSecret, checkKey, pageInfo, isClient, STEP_IDS, doneTag, domainFromNotes, subAccountFromNotes, LOGIN_STEPS, BUILT_TAG } from "../lib/start-page.mjs";
+import { startSecret, checkKey, pageInfo, isClient, STEP_IDS, doneTag, domainFromNotes, subAccountFromNotes, sitePreviewFromNotes, SITE_ROUNDS, LOGIN_STEPS, BUILT_TAG } from "../lib/start-page.mjs";
 
 export const config = { path: "/api/start" };
 
@@ -28,6 +28,38 @@ async function loadClient(c) {
   return isClient(contact, LOCATION()) ? contact : null;
 }
 
+// "Looks good, go ahead" / "I want a change" on the website preview card. Only while a version is waiting (tag site-preview-ready).
+async function siteAction(b, c, k) {
+  if (!checkKey(startSecret(), c, k) || !["approve", "change"].includes(b.site)) return json({ error: "bad" }, 400);
+  const contact = await loadClient(c);
+  if (!contact) return json({ error: "bad link" }, 404);
+  const tags = contact.tags || [], info = pageInfo(contact, "");
+  if (!info.site.has) return json({ error: "bad" }, 400);
+  if (tags.includes("site-approved")) return json({ ok: true, state: "approved" });   // already done (double tap)
+  if (!tags.includes("site-preview-ready") || tags.includes("site-change-requested")) return json({ error: "not ready" }, 409);
+  if (b.site === "approve") {
+    await ghl("/contacts/" + c + "/tags", { tags: ["site-approved"] }, "POST");
+    await ghl("/contacts/" + c + "/tags", { tags: ["site-preview-ready"] }, "DELETE").catch(() => {});
+    await siteFire(c, contact);
+    return json({ ok: true, state: "approved" });
+  }
+  const text = String(b.text == null ? "" : b.text).replace(/\r/g, "").trim().slice(0, 1500);
+  if (!text) return json({ error: "empty" }, 400);
+  const round = info.site.round + 1;
+  await ghl("/contacts/" + c + "/notes", { body: "Site change request: " + text + "\n\nRound " + round + " of " + SITE_ROUNDS + (round > SITE_ROUNDS ? " (past the 2 included: reply before doing it)" : "") }, "POST");
+  // Same alert path as the page's "Need something changed?" box (workflow "Change request alert": inbox note + HighLevel app alert to Chris, never a text).
+  const field = process.env.GHL_CHANGE_FIELD_ID || "wW4aIqkK4oOXzbob1JdY";
+  await ghl("/contacts/" + c, { customFields: [{ id: field, field_value: ("Website change: " + text).slice(0, 2000) }] }, "PUT").catch((e) => console.log("site change field: " + e.message));
+  await ghl("/contacts/" + c + "/tags", { tags: ["site-change-requested", "site-round-" + round, "change-request-todo", "change-request-new"] }, "POST");
+  await ghl("/contacts/" + c + "/tags", { tags: ["site-preview-ready"] }, "DELETE").catch(() => {});
+  await siteFire(c, contact);
+  return json({ ok: true, state: "changes", round });
+}
+async function siteFire(c, contact) {
+  try { const { fireStepLive } = await import("../lib/build-fire.mjs"); console.log("site fire: " + await fireStepLive(c, "site", contact)); }
+  catch (e) { console.log("site fire failed: " + String((e && e.message) || e).slice(0, 80)); }
+}
+
 export default async (req) => {
   const secret = startSecret();
   if (!secret || !process.env.GHL_TOKEN) return json({ error: "off" }, 503);
@@ -41,10 +73,10 @@ export default async (req) => {
       if (!contact) return json({ error: "bad link" }, 404);
       let extra = {};
       const tags = contact.tags || [];
-      if (tags.some((t) => /domain/.test(t)) || (tags.includes(BUILT_TAG) && !l)) {
+      if (tags.some((t) => /domain/.test(t)) || (tags.includes(BUILT_TAG) && !l) || tags.includes("site-preview-ready")) {
         try {
           const notes = (await ghl("/contacts/" + c + "/notes")).notes || [];
-          extra = { ...domainFromNotes(notes), sub: subAccountFromNotes(notes) };
+          extra = { ...domainFromNotes(notes), sub: subAccountFromNotes(notes), preview: sitePreviewFromNotes(notes) };
         } catch (e) { console.log("start notes: " + e.message); }
       }
       return json(pageInfo(contact, l, extra));
@@ -54,6 +86,7 @@ export default async (req) => {
       let b;
       try { b = await req.json(); } catch { return json({ error: "bad" }, 400); }
       const { c, l = "", k, step } = b || {};
+      if (b && b.site) return await siteAction(b, c, k);
       if (!checkKey(secret, c, k) || !STEP_IDS.includes(step)) return json({ error: "bad" }, 400);
       const contact = await loadClient(c);
       if (!contact) return json({ error: "bad link" }, 404);

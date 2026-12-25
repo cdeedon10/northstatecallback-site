@@ -43,7 +43,20 @@ export function idEmail({ name, business, link, tags = [] }) {
   return { subject: "Your account is ready. Next: your ID check", ...m };
 }
 
-export const KINDS = { id: idEmail };
+// "Your new website is ready to look at" (Growth, Pro, Website only). One per version (a new preview note = a new version).
+// The button opens the setup page's website card (link ends &s=site); the preview link itself is never put in the email, so it stays private.
+// The hourly onboarding task must NOT send its own "preview" email (key `preview`): this one replaces it.
+export function siteEmail({ name, business, link, again }) {
+  const m = build([name ? "Hi " + name + "," : "Hi there,", "",
+    again ? "Your updated " + (business ? business + " " : "") + "website is ready to look at." : "Your new " + (business ? business + " " : "") + "website is ready to look at.", "",
+    "Tap the button, open your website, and look it over on your phone or a computer. No login needed. Then tell us right on that page: \"Looks good, go ahead\" or \"I want a change.\"",
+    { btn: "Look at my new website", href: link }, "",
+    "Nothing goes live until you say it looks good. You get 2 rounds of changes. A round is one list of changes you send at once.", "",
+    "Questions? Just reply to this email or text (530) 999-7593.", "", "Chris", "Ardeon Systems"]);
+  return { subject: again ? "Your updated website is ready to look at" : "Your new website is ready to look at", ...m };
+}
+
+export const KINDS = { id: idEmail, site: siteEmail };
 export const isTestAddress = (to) => /\+test|example\.|@test\./i.test(to);
 
 // deps: { store, send({to,subject,text,html}), off, testTo, now }.
@@ -56,11 +69,11 @@ export async function sendOwnerMail(kind, id, data, deps, force = false) {
   const to = clean(data.email);
   if (!id || !data.link || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return { skip: "no email or link" };
   if ((data.tags || []).includes("test-contact") || isTestAddress(to)) return { skip: "test contact" };
-  const key = "m-" + id;
+  const key = "m-" + id, rk = data.version ? kind + ":" + data.version : kind;   // data.version: one email per version (website preview note id)
   const rec = (await deps.store.get(key, { type: "json" }).catch(() => null)) || {};
-  if (rec[kind] && rec[kind].ok && !force) return { skip: "already sent" };
+  if (rec[rk] && rec[rk].ok && !force) return { skip: "already sent" };
   const at = (deps.now ? deps.now() : new Date()).toISOString();
-  const m = build_({ name: clean(data.name), business: clean(data.business), link: data.link, tags: data.tags || [] });
+  const m = build_({ name: clean(data.name), business: clean(data.business), link: data.link, tags: data.tags || [], again: !!data.again });
   let res;
   try {
     await deps.send({ to: deps.testTo || to, subject: (deps.testTo ? "[TEST] " : "") + m.subject, text: m.text, html: m.html });
@@ -68,7 +81,7 @@ export async function sendOwnerMail(kind, id, data, deps, force = false) {
   } catch (e) {
     res = { fail: true, at, err: String((e && e.message) || e).slice(0, 80) };
   }
-  rec[kind] = res;
+  rec[rk] = res;
   await deps.store.setJSON(key, rec).catch(() => {});
   return res;
 }

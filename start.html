@@ -63,6 +63,8 @@ label.chk{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:.95
 .msg{margin-top:8px;font-size:.95rem}.msg.ok{color:#86efac}.msg.err{color:#fca5a5}
 #withbar{background:#3a3210;border-color:#facc15}
 .hide{display:none!important}
+.good{background:#052e16;border:1px solid #166534}
+.sitebtns{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .sum{list-style:none;padding:0;margin:10px 0}
 .sum li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .sum li button{background:none;border:0;color:var(--brand2);font:inherit;cursor:pointer;padding:0;text-align:left}
@@ -90,6 +92,44 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     <div class="dots" id="dots"></div>
     <p class="msg err hide" id="saveerr" role="alert"></p>
     <div class="count" id="count"></div>
+
+    <!-- ===== All set (tag all-set) ===== -->
+    <section class="card good hide" id="allset">
+      <h2>You're all set</h2>
+      <p>Everything we needed from you is done and checked. There is nothing else for you to do.</p>
+      <p class="lead" id="allset-next"></p>
+    </section>
+
+    <!-- ===== Nothing owed right now ===== -->
+    <p class="wait hide" id="building" role="status"></p>
+
+    <!-- ===== Look at your new website (Growth, Pro, Website only; shows once a preview is ready) ===== -->
+    <section class="card hide" id="sitecard">
+      <div class="stepno" id="site-no"></div>
+      <h2 id="site-h">Look at your new website</h2>
+      <div id="site-ready" class="hide">
+        <p>Your new website is ready to look over. Tap the button and look through it on your phone or a computer. No login needed.</p>
+        <div class="btns"><a class="btn" id="site-open" href="#" target="_blank" rel="noopener noreferrer">Open my new website</a></div>
+        <p>Then tell us what you think. Nothing goes live until you say it looks good.</p>
+        <div class="sitebtns">
+          <button class="btn next" type="button" id="site-ok">Looks good, go ahead</button>
+          <button class="btn ghost" type="button" id="site-chg">I want a change</button>
+        </div>
+        <div id="site-box" class="hide">
+          <p class="small" id="site-rounds"></p>
+          <textarea id="site-text" maxlength="1500" aria-label="What do you want changed?" placeholder="Put every change in one list. Example: change my phone number, add septic pumping, swap the first photo"></textarea>
+          <div class="btns"><button class="btn" type="button" id="site-send">Send my changes</button></div>
+        </div>
+        <p class="msg err hide" id="site-err" role="alert"></p>
+      </div>
+      <div id="site-changes" class="hide">
+        <p>Got your changes. We're working on them now. We'll email you when the new version is ready to look at. Nothing for you to do until then.</p>
+      </div>
+      <div id="site-approved" class="hide">
+        <p class="ok"><b>✓ You approved your new website.</b></p>
+        <p>Thank you. We'll put it live and email you when it is. Nothing for you to do right now.</p>
+      </div>
+    </section>
 
     <!-- ===== Google ===== -->
     <section class="card step hide" data-step="google">
@@ -229,9 +269,10 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       <p class="wait locked">🔒 Opens once your account is built. This is not instant: late at night or on a weekend it can be the next day. You'll get an email, and this step opens here by itself too. Do your password and ID check first.</p>
       <div class="unlocked">
       <p>The money goes straight to your own bank. We never touch it. Invoices by email work right away. Pay-by-text links start once your texting is approved (usually 1 to 3 weeks).</p>
-      <p>Do this after you've made your password. Tap the button, sign in, then tap <b>Connect</b> next to Stripe. No Stripe account? It walks you through making one. Have your bank info handy.</p>
+      <p>Do this after you've made your password. Tap <b>1. Log in first</b> and log in with <b class="id-email">your email</b>. Come back to this page and tap <b>2. Open my payments page</b>, then tap <b>Connect</b> next to Stripe. No Stripe account? It walks you through making one. Have your bank info handy.</p>
       <div class="btns">
-        <a class="btn" id="stripebtn" href="#" target="_blank" rel="noopener">Open my payments page</a>
+        <a class="btn" id="stripelogin" href="https://app.ardeonsystems.com/" target="_blank" rel="noopener">1. Log in first</a>
+        <a class="btn" id="stripebtn" href="#" target="_blank" rel="noopener">2. Open my payments page</a>
         <button class="btn next" data-next>Done</button>
       </div>
       <p class="small">Easier on a computer. Stuck? Skip it. You can do it later, or together with us on a setup call.</p>
@@ -312,8 +353,43 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
   function firstOpen(){ for (var i = 0; i < state.steps.length; i++){ if (open_(state.steps[i])) return i; } return state.steps.length; }
   function nextOpen(){ for (var i = cur + 1; i < state.steps.length; i++){ if (open_(state.steps[i])) return i; } return state.steps.length; }
   function statusText(id){ return isDone(id) ? "✓ Done" : isLocked(id) ? "🔒 Once your account is built" : skipped[id] ? "Skipped for now" : "Not yet"; }
+  var SITE_PLANS = ["growth", "pro", "website"];
+  function drawSite(){
+    var st = state.site || { state: "" }, sc = $("#sitecard");
+    sc.classList.toggle("hide", !st.state);
+    ["ready","changes","approved"].forEach(function(x){ $("#site-" + x).classList.toggle("hide", st.state !== x); });
+    $("#site-no").textContent = st.state === "approved" ? "✓ DONE" : st.state === "changes" ? "WE'RE ON IT" : "YOUR TURN";
+    if (st.state === "ready") {
+      $("#site-open").href = st.url;
+      $("#site-rounds").textContent = st.left > 0
+        ? "You get 2 rounds of changes. A round is one list of changes you send at once. This is round " + (st.round + 1) + " of 2."
+        : "Your 2 rounds of changes are used. Send what you'd like anyway. We'll reply before we do anything.";
+    }
+    $("#allset").classList.toggle("hide", !state.allSet);
+    $("#allset-next").textContent = SITE_PLANS.indexOf(state.plan) >= 0 ? "We'll email you if anything new needs you. Questions? Text (530) 999-7593." : "We'll let you know when your number and calls are ready. Questions? Text (530) 999-7593.";
+    // Nothing owed right now: say what we are doing, so a quiet page never looks stuck.
+    var owed = state.steps.filter(open_).length, b = $("#building");
+    var show = !state.allSet && owed === 0 && st.state !== "ready" && st.state !== "changes" && st.state !== "approved";
+    b.classList.toggle("hide", !show);
+    if (show) b.textContent = !state.built ? "Nothing to do right now. We're building your account. You'll get an email when it's ready."
+      : st.has ? "Nothing to do right now. We're building your website. You'll get an email the moment it's ready to look at."
+      : "Nothing to do right now. We're setting up your account.";
+  }
+  function siteCall(body, btn){
+    btn.disabled = true; $("#site-err").classList.add("hide");
+    body.c = c; body.k = k;
+    return fetch("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function(r){ if (!r.ok && r.status !== 409) throw 0; return r.json(); })
+      .then(function(j){
+        if (j && j.state) { state.site = state.site || {}; state.site.state = j.state; if (j.round) { state.site.round = j.round; state.site.left = Math.max(0, 2 - j.round); } drawSite(); return load(false).catch(function(){}); }
+        throw 0;
+      })
+      .catch(function(){ $("#site-err").textContent = "That didn't send. Check your internet and tap it again, or text Chris."; $("#site-err").classList.remove("hide"); })
+      .then(function(){ btn.disabled = false; });
+  }
   function draw(){
     var n = state.steps.length;
+    drawSite();
     $$(".step").forEach(function(s){ s.classList.add("hide"); });
     var dots = $("#dots"); dots.innerHTML = "";
     state.steps.forEach(function(id, j){
@@ -342,6 +418,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       else if (!skips) nx.push("There is nothing else for you to do right now.");
       else nx.push("Nothing else is waiting on you.");
       $("#end-next").textContent = nx.join(" ");
+      if (state.site && state.site.state === "ready") { $("#end-title").textContent = "One more thing"; $("#end-lead").textContent = "Look at your new website at the top of this page, then tell us if it looks good."; $("#end-next").textContent = ""; }
       $("#end-call").classList.toggle("hide", !skips || state.plan === "website");
       $("#end-call-btn").href = "welcome.html?sent=1&plan=" + encodeURIComponent(state.plan || "pro");
       var ul = $("#sum"); ul.innerHTML = "";
@@ -441,7 +518,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       // Link made before the build: use the sub-account id the server found, for the Stripe button.
       if (!l && j.l) { l = j.l; $$('input[name="l"]').forEach(function(i){ i.value = l; }); }
       if (j.stripeUrl) $("#stripebtn").href = j.stripeUrl;
-      if (j.loginUrl) $("#idlogin").href = j.loginUrl;
+      if (j.loginUrl) { $("#idlogin").href = j.loginUrl; $("#stripelogin").href = j.loginUrl; }
       if (j.idUrl) $("#idbtn").href = j.idUrl;
       // Just got built while the page is open: if they were on the end card, take them to the step that opened.
       if (!first && j.built && !wasBuilt && cur >= state.steps.length) cur = firstOpen();
@@ -477,6 +554,13 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       mark(id);
       go(nextOpen());
     });
+  });
+  $("#site-ok").addEventListener("click", function(){ siteCall({ site: "approve" }, this); });
+  $("#site-chg").addEventListener("click", function(){ $("#site-box").classList.remove("hide"); this.classList.add("hide"); $("#site-text").focus(); });
+  $("#site-send").addEventListener("click", function(){
+    var t = $("#site-text").value.trim();
+    if (!t) { $("#site-err").textContent = "Type what you want changed first."; $("#site-err").classList.remove("hide"); return; }
+    siteCall({ site: "change", text: t }, this);
   });
   $("#dm-help").addEventListener("click", function(){ $("#dm-helpbox").classList.remove("hide"); this.classList.add("hide"); $("#dm-done").classList.add("hide"); $("#dm-resend").classList.add("hide"); });
   // GoDaddy: "send me a new request" (ran out, or never came). Tags the contact and wakes our check; does not tick the step.

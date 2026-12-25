@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /mockup/
 Disallow: /builder
+Disallow: /d/
 
 Sitemap: https://ardeonsystems.com/sitemap.xml
