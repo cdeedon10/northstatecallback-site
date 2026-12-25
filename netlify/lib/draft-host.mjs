@@ -5,9 +5,10 @@
 //   * Content-Security-Policy "sandbox" WITHOUT allow-same-origin: the draft gets an empty origin, so its code cannot read localStorage,
 //     cookies or call our APIs as us. connect-src 'none' and form-action 'none': a draft cannot send anything anywhere.
 //   * noindex + no-store + no-referrer on every response. Only an https page that knows the token can load it. The token is never listed.
-//   * Uploading, listing and deleting need the secret DRAFT_KEY (Netlify env, header x-draft-key); viewing needs only the token.
-// Pure handlers: deps = { store (Netlify Blobs or a fake with get/set/delete/list), key (the secret) }.
-import { timingSafeEqual, randomBytes } from "node:crypto";
+//   * Uploading, listing and deleting need a one-time code that only someone who can READ the client's HighLevel contact can get (see admin below);
+//     viewing needs only the token. There is no hand-set key.
+// Pure handlers: deps = { store (Netlify Blobs or a fake with get/set/delete/list), ghl: {contact(id), addNote(id, body) -> noteId, delNote(id, noteId)}, now }.
+import { timingSafeEqual, randomBytes, createHash } from "node:crypto";
 
 export const TOKEN = /^[a-f0-9]{32}$/;
 export const MAX_FILE = 5 * 1024 * 1024;          // Netlify functions answer up to ~6 MB: bigger pictures must be shrunk first
@@ -26,10 +27,9 @@ export function cleanPath(p) {
   if (parts.some((x) => !x || x === "." || x === "..")) return "";
   return s;
 }
-export function keyOk(secret, given) {
-  const a = Buffer.from(String(secret || "")), b = Buffer.from(String(given || ""));
-  return a.length >= 24 && a.length === b.length && timingSafeEqual(a, b);   // a short or missing secret = uploads off
-}
+const sha = (x) => createHash("sha256").update(String(x)).digest("hex");
+const same = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
+const ID = /^[A-Za-z0-9]{6,40}$/;
 export const newToken = () => randomBytes(16).toString("hex");
 
 const BANNER = '<div id="ard-prev" role="status" style="background:#111827;color:#fff;font:600 15px/1.35 system-ui,Arial,sans-serif;padding:10px 14px;text-align:center">This is a preview of your new website. Forms and send buttons are turned off here, so nothing you type is sent.</div>';
@@ -64,23 +64,70 @@ export async function view(pathname, deps) {
   return new Response(body, { status: 200, headers: { "Content-Type": t, ...VIEW_HEADERS } });
 }
 
-// /api/draft: the upload side. Needs the secret.  deps.url = the request URL, deps.method, deps.body (ArrayBuffer for PUT), deps.keyHeader.
-//   POST ?action=new {label}         -> { token }
-//   PUT  ?token=&path=  (raw bytes)  -> { ok, path, bytes }
-//   GET  ?action=list                -> [{ token, label, created, files }]
-//   DELETE ?token=                   -> { ok, removed }
-export async function admin(url, method, keyHeader, body, deps) {
-  if (!keyOk(deps.key, keyHeader)) return Response.json({ error: "no" }, { status: deps.key ? 401 : 503, headers: { "Cache-Control": "no-store" } });
-  const q = url.searchParams, J = (o, s = 200) => Response.json(o, { status: s, headers: { "Cache-Control": "no-store" } });
+// ---- Upload side: /api/draft ----
+// No stored secret. Proof = being able to READ a private note on the client's HighLevel contact:
+//   1. POST ?action=challenge {c}   the SITE makes a random one-time code, saves only its hash, and writes the code as a note on that client's contact.
+//   2. Whoever can read that contact (our HighLevel connector) reads the note and sends POST ?action=redeem {c, code}.
+//   3. A good code (right client, once, within 10 minutes) returns a session (header x-draft-session, 60 minutes, that one client only) and the note is deleted.
+// Nothing a stranger or client can send ever becomes a code: the code is made by the server, and nobody else can read it.
+// Session actions: POST ?action=new {label} | PUT ?token=&path= (raw bytes) | GET ?action=list | DELETE ?token= : each only on that client's own drafts.
+export const CODE_MS = 10 * 60 * 1000, SESSION_MS = 60 * 60 * 1000, CHALLENGE_GAP_MS = 60 * 1000, CHALLENGES_PER_HOUR = 20;
+const J = (o, s = 200) => Response.json(o, { status: s, headers: { "Cache-Control": "no-store" } });
+const now = (deps) => (deps.now ? deps.now() : new Date()).getTime();
+
+export async function challenge(c, deps) {
+  c = String(c || "");
+  if (!ID.test(c)) return J({ ok: true }, 202);                       // same answer for anything: no probing
+  const t = now(deps), rate = (await deps.store.get("auth/rate", { type: "json" }).catch(() => null)) || { hour: 0, n: 0 };
+  const hour = Math.floor(t / 3600000);
+  if (rate.hour !== hour) { rate.hour = hour; rate.n = 0; }
+  const prev = await deps.store.get("auth/code-" + c, { type: "json" }).catch(() => null);
+  if (rate.n >= CHALLENGES_PER_HOUR || (prev && t - prev.at < CHALLENGE_GAP_MS)) return J({ ok: true }, 202);
+  const contact = await deps.ghl.contact(c).catch(() => null);
+  if (!contact || !(contact.tags || []).includes("client")) return J({ ok: true }, 202);
+  rate.n++; await deps.store.setJSON("auth/rate", rate);
+  if (prev && prev.noteId) await deps.ghl.delNote(c, prev.noteId).catch(() => {});
+  const code = randomBytes(16).toString("hex");
+  const noteId = await deps.ghl.addNote(c, "Draft upload code (one use, good for 10 minutes, do not share): " + code);
+  await deps.store.setJSON("auth/code-" + c, { hash: sha(code), at: t, exp: t + CODE_MS, noteId: noteId || "" });
+  return J({ ok: true }, 202);
+}
+
+export async function redeem(c, code, deps) {
+  c = String(c || ""); code = String(code || "");
+  const bad = () => J({ error: "no" }, 401);
+  if (!ID.test(c) || !/^[a-f0-9]{32}$/.test(code)) return bad();
+  const key = "auth/code-" + c, rec = await deps.store.get(key, { type: "json" }).catch(() => null);
+  if (!rec || !rec.hash || now(deps) > rec.exp || !same(rec.hash, sha(code))) return bad();
+  await deps.store.delete(key);                                       // one use: gone before anything else happens
+  if (rec.noteId) await deps.ghl.delNote(c, rec.noteId).catch(() => {});
+  const session = randomBytes(24).toString("hex");
+  await deps.store.setJSON("auth/sess-" + sha(session), { c, exp: now(deps) + SESSION_MS });
+  return J({ session, contact: c, expiresInMinutes: SESSION_MS / 60000 });
+}
+
+async function sessionOf(h, deps) {
+  if (!/^[a-f0-9]{48}$/.test(String(h || ""))) return null;
+  const r = await deps.store.get("auth/sess-" + sha(h), { type: "json" }).catch(() => null);
+  return r && now(deps) <= r.exp ? r : null;
+}
+
+export async function admin(url, method, sessionHeader, body, deps) {
+  const q = url.searchParams, action = q.get("action");
+  if (method === "POST" && action === "challenge") { let b = {}; try { b = JSON.parse(Buffer.from(body || new ArrayBuffer(0)).toString("utf8") || "{}"); } catch {} return challenge(b.c, deps); }
+  if (method === "POST" && action === "redeem") { let b = {}; try { b = JSON.parse(Buffer.from(body || new ArrayBuffer(0)).toString("utf8") || "{}"); } catch {} return redeem(b.c, b.code, deps); }
+  const sess = await sessionOf(sessionHeader, deps);
+  if (!sess) return J({ error: "no" }, 401);
   const token = q.get("token") || "";
-  if (method === "POST" && q.get("action") === "new") {
+  const mine = async (t) => TOKEN.test(t) && ((await deps.store.get(t + "/.meta", { type: "json" }).catch(() => null)) || {}).contact === sess.c;
+  if (method === "POST" && action === "new") {
     let b = {}; try { b = JSON.parse(Buffer.from(body || new ArrayBuffer(0)).toString("utf8") || "{}"); } catch {}
     const t = newToken();
-    await deps.store.setJSON(t + "/.meta", { created: new Date().toISOString(), label: String(b.label || "").slice(0, 80) });
+    await deps.store.setJSON(t + "/.meta", { created: new Date(now(deps)).toISOString(), label: String(b.label || "").slice(0, 80), contact: sess.c });
     return J({ token: t, url: "https://ardeonsystems.com/d/" + t + "/" });
   }
   if (method === "PUT") {
-    if (!TOKEN.test(token) || !(await deps.store.get(token + "/.meta", { type: "json" }).catch(() => null))) return J({ error: "bad token" }, 404);
+    if (!(await mine(token))) return J({ error: "bad token" }, 404);
     const path = cleanPath(q.get("path"));
     if (!path || !typeOf(path)) return J({ error: "bad path or type" }, 400);
     const bytes = body ? body.byteLength : 0;
@@ -90,16 +137,16 @@ export async function admin(url, method, keyHeader, body, deps) {
     await deps.store.set(token + "/f/" + path, body);
     return J({ ok: true, path, bytes });
   }
-  if (method === "GET" && q.get("action") === "list") {
+  if (method === "GET" && action === "list") {
     const all = ((await deps.store.list()).blobs || []).map((b) => b.key), out = [];
     for (const k of all.filter((x) => x.endsWith("/.meta"))) {
       const t = k.slice(0, -6), meta = await deps.store.get(k, { type: "json" }).catch(() => null);
-      out.push({ token: t, label: meta && meta.label, created: meta && meta.created, files: all.filter((x) => x.startsWith(t + "/f/")).length });
+      if (meta && meta.contact === sess.c) out.push({ token: t, label: meta.label, created: meta.created, files: all.filter((x) => x.startsWith(t + "/f/")).length });
     }
     return J(out);
   }
   if (method === "DELETE") {
-    if (!TOKEN.test(token)) return J({ error: "bad token" }, 400);
+    if (!(await mine(token))) return J({ error: "bad token" }, 404);
     const keys = ((await deps.store.list({ prefix: token + "/" })).blobs || []).map((b) => b.key);
     for (const k of keys) await deps.store.delete(k);
     return J({ ok: true, removed: keys.length });
