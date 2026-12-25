@@ -514,6 +514,8 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     return fetch("/api/start?" + new URLSearchParams({ c: c, l: l, k: k })).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(j){
       var keepDone = state.done || [], curId = cur < (state.steps || []).length ? state.steps[cur] : "";
       state = j; state.ok = j.ok || [];
+      // "All set" is only true when nothing the client has to do is still open. If the tag is on by mistake, show the open steps instead.
+      if (state.allSet && !state.steps.every(function(x){ return state.done.indexOf(x) >= 0; })) state.allSet = false;
       // No account yet (link from the welcome form, before we build it): steps that need their login go last, locked.
       if (!state.built) { var lk = state.steps.filter(function(x){ return LOGIN.indexOf(x) >= 0 && state.done.indexOf(x) < 0; }); state.steps = state.steps.filter(function(x){ return lk.indexOf(x) < 0; }).concat(lk); }
       // Link made before the build: use the sub-account id the server found, for the Stripe button.
