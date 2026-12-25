@@ -431,6 +431,7 @@ main.lg .btn:disabled{opacity:.6}
     <p>About 30 minutes by phone. We'll call you. Have your cell phone with you, because we'll put the app on it together.</p>
     <p><b>Also have your driver's license (or other photo ID) handy.</b> The phone company needs a quick ID check with a selfie before we can turn on your new business number. Only you can do it.</p>
     <div class="locked" id="locked">Finish step 1 first. Then you can pick a time here.</div>
+    <p class="hidden" id="booking-tip"><b>Tap a day to see the times.</b></p>
     <div class="booking hidden" id="booking"></div>
     <p class="note hidden" id="booking-alt">Can't see the times? <a id="booking-alt-a" href="https://api.leadconnectorhq.com/widget/booking/UlN0jTSGOfQhAuJX2lzt" target="_blank" rel="noopener">Open the calendar on its own page.</a></p>
     <p class="note">No time that works? Text <a href="sms:+15309997593">(530) 999-7593</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> and we'll find one.</p>
@@ -665,7 +666,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
       if (window.ardeonBooking) window.ardeonBooking(f);
       $("booking-alt-a").href = url; $("booking-alt").classList.remove("hidden");
     }
-    b.classList.remove("hidden"); $("locked").classList.add("hidden");
+    b.classList.remove("hidden"); $("booking-tip").classList.remove("hidden"); $("locked").classList.add("hidden");
   }
   function markDone(){
     form.classList.add("hidden"); $("thanks").classList.remove("hidden");
@@ -751,6 +752,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     $("wz-count").textContent = "Step " + (cur + 1) + " of " + STEPS.length;
     $("wz-fill").style.width = Math.round((cur + 1) / STEPS.length * 100) + "%";
     $("form-err").classList.add("hidden");
+    refreshEmerg();
     if (scroll) $("wz-top").scrollIntoView({block:"start", behavior:"smooth"});
   }
   function next(){ if (check(STEPS[cur])) show(cur + 1, true); }
@@ -808,13 +810,13 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
         var got = [];
         [["business-name", d.name, "name"], ["address", d.address, "address"], ["main-number", d.phone, "phone"], ["website", d.website, "website"], ["hours", d.hours, "hours"]]
           .forEach(function(f){ if (setField(f[0], f[1])) got.push(f[2]); });
-        setEmergChips(d.trade || "");
+        gTrade = d.trade || ""; setEmergChips(gTrade);
         say(got.length ? "Filled in from Google: " + got.join(", ") + ". Check them on the next screens." : "Got it.");
       });
     }
     go.addEventListener("click", search);
     q.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); search(); } });
-    $("gq-none").addEventListener("click", function(){ setEmergChips(""); setField("google-listing", "none", true); list.innerHTML = ""; say("No problem. We'll help you set one up on your call."); if (window.ardeonDraftTouch) window.ardeonDraftTouch(); });
+    $("gq-none").addEventListener("click", function(){ gTrade = null; setEmergChips(""); setField("google-listing", "none", true); list.innerHTML = ""; say("No problem. We'll help you set one up on your call."); if (window.ardeonDraftTouch) window.ardeonDraftTouch(); });
     // Typed by them = theirs: Google won't replace it.
     form.addEventListener("input", function(e){ if (e.isTrusted && e.target.dataset) { delete e.target.dataset.auto; e.target.classList.remove("filled"); } });
     form.addEventListener("input", function(e){ if (e.isTrusted) $("form-err").classList.add("hidden"); }); // fixed it: the old warning goes away while they type (not on blur, which moved the Next button under their finger)
@@ -833,8 +835,26 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     concrete: ["Cracked or sunken slab that is unsafe", "Storm or flood damage", "Pour needs finishing today"],
     general: ["Water damage", "Storm or tree damage", "Structure unsafe"]
   };
+  // Not picked from Google (or Google gave no kind): use the shop name they typed ("Larkspur Ridge Electric" -> electrical). Same words as the server's tradeKey.
+  var gTrade = null, shownTrade = null;
+  function nameTrade(n){
+    var t = String(n || "").toLowerCase(), septic = /septic|sewer|drain clean|rooter/.test(t), dig = /excavat|grading|backhoe|trench|earth ?moving|forestry|land clearing|tree service|site work/.test(t);
+    if (septic && dig) return "septic-excavation"; if (septic) return "septic"; if (dig) return "excavation";
+    if (/plumb/.test(t)) return "plumbing"; if (/electric/.test(t)) return "electrical";
+    if (/hvac|heating|air condition|cooling|furnace|\bair\b/.test(t)) return "hvac"; if (/roof/.test(t)) return "roofing";
+    if (/concrete|paving|asphalt|masonry/.test(t)) return "concrete";
+    if (/general contractor|construction|remodel|builder|home improvement/.test(t)) return "general";
+    return "";
+  }
+  function refreshEmerg(){
+    if (gTrade) return;   // Google already said what they are
+    if (typeof EMERG === "undefined" || !EMERG) return;   // the table below is not read yet (first screen)
+    var bn = form.elements["business-name"], tr = nameTrade(bn && bn.value);
+    if (tr !== shownTrade) setEmergChips(tr);
+  }
   function setEmergChips(trade){
     var box = document.getElementById("emerg-chips"); if (!box) return;
+    shownTrade = trade || "";
     var list = EMERG[trade] || EMERG[""];
     box.innerHTML = "";
     list.forEach(function(t){ var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t; box.appendChild(b); });
