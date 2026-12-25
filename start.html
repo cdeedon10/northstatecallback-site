@@ -165,7 +165,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       </div>
       <div id="dm-gd" class="hide">
         <p id="dm-gd-text"></p>
-        <p class="small">Its subject is "Ardeon Systems is requesting account access". Tap <b>Sign In to Give Access</b>, sign in, and approve if it asks. If GoDaddy asks which web address, pick yours. About 1 minute. <a id="dm-gd-open" href="https://account.godaddy.com" target="_blank" rel="noopener">Open GoDaddy</a></p>
+        <p class="small" id="dm-gd-act">Its subject is "Ardeon Systems is requesting account access". Tap <b>Sign In to Give Access</b>, sign in, and approve if it asks. If GoDaddy asks which web address, pick yours. About 1 minute. <a id="dm-gd-open" href="https://account.godaddy.com" target="_blank" rel="noopener">Open GoDaddy</a></p>
       </div>
       <p>We connect <b id="dm-name">your web address</b> to your new site when it's ready. Your old site stays up until then. You stay the owner and can remove us any time. <span id="dm-trust"></span></p>
       <div class="btns">
@@ -312,7 +312,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
   var q = new URLSearchParams(location.search), c = q.get("c")||"", l = q.get("l")||"", k = q.get("k")||"";
   var $ = function(s, r){ return (r||document).querySelector(s); }, $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
   // ?demo=domain&co=godaddy&plan=pro : a pretend client to click through. Nothing is sent or saved, no real link needed.
-  var DEMO = q.get("demo") === "domain" ? { co: (q.get("co") || "godaddy").toLowerCase(), plan: q.get("plan") || "pro", r: q.get("r") || "new" } : null;  // r (GoDaddy only) = new | sent | expired | resend
+  var DEMO = q.get("demo") === "domain" ? { co: (q.get("co") || "godaddy").toLowerCase(), plan: q.get("plan") || "pro", r: q.get("r") || "new" } : null;  // r (GoDaddy only) = new | sent | expired | resend | failed
   if (DEMO) {
     c = c || "demo"; k = k || "demo";
     var realFetch = window.fetch.bind(window);
@@ -321,7 +321,7 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       var R = function(j){ return Promise.resolve(new Response(JSON.stringify(j), { status: 200, headers: { "Content-Type": "application/json" } })); };
       if (u.indexOf("/api/start") === 0) {
         if (o && o.method === "POST") return R({ ok: true, done: [] });
-        return R({ first: "Sam", business: "Cedar Ridge Excavation", plan: DEMO.plan, steps: ["domain", "line"], done: [], ok: [], built: false, l: "", domain: "cedarridgeexcavation.com", where: DEMO.co, email: "sam@example.com", req: { email: "sam@example.com", sent: DEMO.r !== "new", expired: DEMO.r === "expired", resend: DEMO.r === "resend" } });
+        return R({ first: "Sam", business: "Cedar Ridge Excavation", plan: DEMO.plan, steps: ["domain", "line"], done: [], ok: [], built: false, l: "", domain: "cedarridgeexcavation.com", where: DEMO.co, email: "sam@example.com", req: { email: "sam@example.com", sent: DEMO.r !== "new" && DEMO.r !== "failed", expired: DEMO.r === "expired", resend: DEMO.r === "resend", failed: DEMO.r === "failed" } });
       }
       return realFetch(u, o);
     };
@@ -482,13 +482,17 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
     $("#dm-help-std").classList.toggle("hide", !!gd); $("#dm-help-gd").classList.toggle("hide", !gd);
     $("#dm-resend2").classList.toggle("hide", !gd);
     var expired = !!(gd && rq.expired && !rq.resend);
-    $("#dm-done").classList.toggle("hide", expired); $("#dm-resend").classList.toggle("hide", !expired);
+    // Only tell them to act on GoDaddy's email once it was really sent (tag domain-request-sent) and no new one is pending.
+    var live = !!(gd && rq.sent && !rq.resend && !rq.failed && !rq.expired);
+    $("#dm-gd-act").classList.toggle("hide", !live);
+    $("#dm-done").classList.toggle("hide", expired || (gd && !live)); $("#dm-resend").classList.toggle("hide", !expired);
     if (gd) {
       var em = rq.email ? " at " + rq.email : "";
-      $("#dm-gd-text").textContent = rq.resend ? "Got it. We're sending a new request from GoDaddy" + em + ". Give us a few minutes on a weekday, then check your email."
+      $("#dm-gd-text").textContent = rq.resend ? "Got it. We're sending a new request from GoDaddy" + em + ". Nothing to do until it arrives. Give us a few minutes on a weekday."
         : expired ? "The request from GoDaddy ran out (they keep it 2 to 3 days). Tap below and we'll send a new one."
+        : rq.failed ? "We hit a snag sending GoDaddy's request. We'll try again, or sort it out together on your setup call. Nothing to do now."
         : rq.sent ? "GoDaddy just emailed a request" + em + ". Open it. Can't find it? Check your spam folder."
-        : "We'll send you a request from GoDaddy" + em + " soon, usually within the hour on a weekday. When it comes, open it.";
+        : "We'll send you a request from GoDaddy" + em + " shortly. Nothing to do yet.";
       $("#dm-done").textContent = "I approved it";
       $("#dm-resend").disabled = $("#dm-resend2").disabled = !!rq.resend;
     } else { $("#dm-done").textContent = "I can sign in"; }

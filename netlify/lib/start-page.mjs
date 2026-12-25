@@ -143,7 +143,7 @@ export function pageInfo(contact, l = "", extra = {}) {
     // GoDaddy access request (we send it from our GoDaddy account; the owner approves it from GoDaddy's email).
     // Tags we add: domain-request-sent, domain-request-expired (48-72 h passed), start-domain-ok (approved).
     // The owner's "send me a new one" tap adds domain-resend; we clear it when we send again.
-    req: steps.includes("domain") ? { email: clean(extra.gdEmail) || clean(contact.email), sent: tags.includes("domain-request-sent"), expired: tags.includes("domain-request-expired"), resend: tags.includes("domain-resend") } : null,
+    req: steps.includes("domain") ? { email: clean(extra.gdEmail) || clean(contact.email), sent: tags.includes("domain-request-sent"), expired: tags.includes("domain-request-expired"), resend: tags.includes("domain-resend"), failed: tags.includes("domain-request-failed") } : null,
   };
 }
 

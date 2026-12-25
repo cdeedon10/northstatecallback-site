@@ -41,6 +41,7 @@
 <section class="phero"><div class="wrap"><span class="pill"><i></i>Book a demo</span><h1>See how it works on a short call.</h1><p class="lead">Pick a time below. Chris calls you, shows you the app and the plans, and answers your questions. About 20 minutes. Free, no pressure.</p></div></section>
 <section class="sec" style="padding-top:0;border-top:0"><div class="wrap"><p class="muted" style="margin-bottom:18px">Times are weekdays, 2:00 to 3:30 PM Pacific. Chris calls the number you enter.</p>
 <div class="demo-cal"><iframe src="https://api.leadconnectorhq.com/widget/booking/ImzPGV52HMFbKGxgg8uz" id="ImzPGV52HMFbKGxgg8uz_demo" title="Book a demo call with Chris" scrolling="no"></iframe></div>
+<p class="note" style="margin-top:12px">Can't see the times? <a href="https://api.leadconnectorhq.com/widget/booking/ImzPGV52HMFbKGxgg8uz" target="_blank" rel="noopener">Open the calendar on its own page.</a></p>
 <p class="note" style="margin-top:18px">Rather not talk yet? <a href="work.html#demo">Watch the 2-minute demo video</a> or see <a href="pricing.html">every price</a>.</p></div></section>
 <section class="sec cta" id="contact">
   <div class="wrap cta-grid">
@@ -173,5 +174,7 @@ f.addEventListener('submit',function(e){e.preventDefault();err.hidden=true;
  }).catch(function(){btn.disabled=false;btn.textContent='Get my free mockup';bad('That didn\'t send. Please try again, or text (530) 248-6884.');});});})();
 </script>
 <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
+<script src="js/booking-embed.js"></script>
+<script>ardeonBooking(document.getElementById("ImzPGV52HMFbKGxgg8uz_demo"));</script>
 </body>
 </html>
