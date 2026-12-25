@@ -398,7 +398,8 @@ details summary{cursor:pointer;color:var(--brand2);margin-top:10px}
       b.onclick = function(){ go(j); }; dots.appendChild(b);
     });
     var got = state.steps.filter(isDone).length;
-    $("#count").textContent = got + " of " + n + " done";
+    $("#count").textContent = state.allSet ? "" : got + " of " + n + " done";   // all set: nothing left to count
+    $("#count").classList.toggle("hide", !!state.allSet);
     if (cur < n) {
       var id = state.steps[cur], s = $('[data-step="'+id+'"]');
       s.classList.remove("hide"); s.classList.toggle("is-locked", isLocked(id));
