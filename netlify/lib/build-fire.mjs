@@ -102,15 +102,52 @@ export async function fireStepOnce(id, step, contact, deps) {
     await deps.store.setJSON(key, { ...((await deps.store.get(key, { type: "json" })) || {}), pending: step }).catch(() => {});
     return "combined: a signal for this client just went out";
   }
+  return sendStep(id, step, key, now, deps);
+}
+
+// Sends one step signal for a record this run has already claimed. On success the record becomes {at, ok:true}; a tap that landed
+// in the window while we were sending (it wrote "pending") is kept, so the trailing flush below still sends it.
+async function sendStep(id, step, key, now, deps, restore) {
   try {
     const r = await (deps.fetch || fetch)(deps.url, { method: "POST", headers: { Authorization: "Bearer " + deps.token, "anthropic-version": "2023-06-01", "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json" }, body: JSON.stringify({ text: STEP_TEXT(id, step) }), signal: AbortSignal.timeout(6000) });
     if (!r.ok) throw new Error("HTTP " + r.status);
   } catch (e) {
-    await deps.store.delete(key).catch(() => {});
+    if (restore) await deps.store.setJSON(key, restore).catch(() => {});   // keep the waiting tap so the next flush retries it
+    else await deps.store.delete(key).catch(() => {});
     return "failed: " + String((e && e.message) || e).slice(0, 60);
   }
-  await deps.store.setJSON(key, { at: new Date(now).toISOString(), ok: true });
+  const cur = await deps.store.get(key, { type: "json" }).catch(() => null);
+  const rec = { at: new Date(now).toISOString(), ok: true };
+  if (cur && cur.pending) rec.pending = cur.pending;
+  await deps.store.setJSON(key, rec);
   return "fired";
+}
+
+// Trailing flush (scheduled every minute): a tap that landed inside the window only wrote "pending". Once the window is over, send ONE
+// signal for it, so back-to-back taps are never left waiting for the scheduled check. Returns [{id, result}].
+export async function flushPendingSteps(deps) {
+  if (deps.off) return [];
+  if (!deps.url || !deps.token) return [];
+  const now = (deps.now ? deps.now() : new Date()).getTime(), out = [];
+  const listed = await deps.store.list({ prefix: "step-" });
+  for (const b of (listed && listed.blobs) || []) {
+    const key = b.key, id = key.slice(5);
+    if (!/^[A-Za-z0-9]{6,40}$/.test(id)) continue;
+    const rec = await deps.store.get(key, { type: "json" }).catch(() => null);
+    if (!rec || !rec.pending || !STEP_SIGNAL_STEPS.includes(rec.pending)) continue;
+    const age = now - Date.parse(rec.at || 0);
+    if (age < STEP_WINDOW_MS) continue;                                   // still inside the window: a later flush sends it
+    if (rec.sending && age < CLAIM_STALE_MS) continue;                    // a send is running right now
+    const keep = { ...rec };
+    if (!(await claim(deps.store, key, { at: new Date(now).toISOString(), sending: true }, false))) { out.push({ id, result: "skip: claimed elsewhere" }); continue; }
+    out.push({ id, step: rec.pending, result: await sendStep(id, rec.pending, key, now, deps, keep) });
+  }
+  return out;
+}
+
+export async function flushPendingStepsLive() {
+  const { openStore } = await import("./welcome-done.mjs");
+  return flushPendingSteps({ store: await openStore("build-fire"), off: process.env.BUILD_FIRE_OFF === "yes", url: process.env.BUILD_FIRE_URL, token: process.env.BUILD_FIRE_TOKEN });
 }
 
 export async function fireStepLive(id, step, contact) {
