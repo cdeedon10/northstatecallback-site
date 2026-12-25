@@ -26,6 +26,9 @@ const ghl = {
 
 export default async (req) => {
   if (!process.env.GHL_TOKEN) return Response.json({ error: "off" }, { status: 503 });
+  // Netlify turns a body sent as a form (curl's default) or as text into UTF-8 text before we see it, which wrecks photos and fonts.
+  // So a file upload must say it is raw bytes; anything else is refused instead of being stored damaged.
+  if (req.method === "PUT" && !/^application\/octet-stream\b/i.test(req.headers.get("content-type") || "")) return Response.json({ error: "send the file with the header Content-Type: application/octet-stream" }, { status: 415 });
   const body = req.method === "PUT" || req.method === "POST" ? await req.arrayBuffer() : null;
   try { return await admin(new URL(req.url), req.method, req.headers.get("x-draft-session"), body, { store: await openStore("drafts"), ghl }); }
   catch (e) { console.log("draft: " + e.message); return Response.json({ error: "try again" }, { status: 502 }); }
