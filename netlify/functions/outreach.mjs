@@ -1,33 +1,14 @@
 // /api/outreach: backs the Outreach tab on the owner page (Chris only). Header x-staff-key = STAFF_KEY.
-//   GET           -> { today, follow, replied, counts, templates }  (shops from the HighLevel Sales pipeline "To call" stage)
-//   POST {action} -> sent / followed / replied / skip / undo (saved in Netlify Blobs store "outreach"; nothing is sent anywhere)
-// Reads HighLevel only. Never writes to HighLevel, never sends a message.
+//   GET           -> { today, follow, replied, counts, templates }  (only shops with a confirmed Facebook page, list kept in Blobs key "fb")
+//   POST {action} -> sent / followed / replied / skip / undo (saved in Netlify Blobs store "outreach"), or setlist {list:[{shop,fb,phone,trade,site}]}
+// Never touches HighLevel, never sends a message.
 import { checkStaff } from "../lib/staff.mjs";
 import { openStore } from "../lib/welcome-done.mjs";
-import { SALES_PIPELINE, SALES_STAGES, todayPT } from "../lib/owner.mjs";
-import { shopFrom, buildView, applyOutreach, TEMPLATES, PER_DAY } from "../lib/outreach.mjs";
+import { todayPT } from "../lib/owner.mjs";
+import { listFrom, buildView, applyOutreach, TEMPLATES, PER_DAY } from "../lib/outreach.mjs";
 
 export const config = { path: "/api/outreach" };
 const json = (o, status = 200) => Response.json(o, { status, headers: { "Cache-Control": "no-store" } });
-const LOCATION = () => process.env.GHL_LOCATION_ID || "jj9haAB2A5ORnpbfcrlv";
-const TO_CALL = (SALES_STAGES.find((s) => /to call/i.test(s[1])) || [])[0];
-
-let CACHE = { at: 0, shops: null };
-async function shopsNow() {
-  if (CACHE.shops && Date.now() - CACHE.at < 5 * 60000) return CACHE.shops;
-  const out = []; let after = "", afterId = "";
-  for (let i = 0; i < 6; i++) {
-    const q = "/opportunities/search?location_id=" + LOCATION() + "&pipeline_id=" + SALES_PIPELINE + "&pipeline_stage_id=" + TO_CALL + "&status=open&limit=100" + (after ? "&startAfter=" + after + "&startAfterId=" + afterId : "");
-    const res = await fetch("https://services.leadconnectorhq.com" + q, { headers: { Authorization: "Bearer " + process.env.GHL_TOKEN, Version: "2021-07-28", Accept: "application/json" } });
-    if (!res.ok) throw new Error("HighLevel " + res.status);
-    const j = await res.json();
-    for (const o of j.opportunities || []) { const s = shopFrom(o); if (s) out.push(s); }
-    if (!j.meta || !j.meta.nextPage || !(j.opportunities || []).length) break;
-    after = j.meta.startAfter; afterId = j.meta.startAfterId;
-  }
-  CACHE = { at: Date.now(), shops: out };
-  return out;
-}
 // start of today in Pacific time, as epoch ms
 function dayStartPT() {
   const d = todayPT(); // "YYYY-MM-DD"
@@ -41,12 +22,14 @@ export default async (req) => {
   let store; try { store = await openStore("outreach"); } catch { return json({ error: "storage" }, 503); }
   const state = (await store.get("state", { type: "json" }).catch(() => null)) || {};
   if (req.method === "POST") {
-    try { const a = await req.json(); await store.setJSON("state", applyOutreach(state, a || {}, new Date().toISOString())); return json({ ok: true }); }
+    try { const a = await req.json();
+      if (a && a.action === "setlist") { const l = listFrom(a.list); if (!l.length) throw new Error("empty list"); await store.setJSON("fb", l); return json({ ok: true, count: l.length }); }
+      await store.setJSON("state", applyOutreach(state, a || {}, new Date().toISOString())); return json({ ok: true }); }
     catch (e) { return json({ error: String(e.message || "bad").slice(0, 60) }, 400); }
   }
   if (req.method !== "GET") return json({ error: "bad" }, 405);
   try {
-    const shops = await shopsNow();
+    const shops = listFrom(await store.get("fb", { type: "json" }).catch(() => null));
     return json({ ...buildView(shops, state, Date.now(), dayStartPT()), templates: TEMPLATES, perDay: PER_DAY });
-  } catch (e) { return json({ error: "Couldn't reach HighLevel. Tap Try again." }, 502); }
+  } catch (e) { return json({ error: "Couldn't load the list. Tap Try again." }, 502); }
 };
