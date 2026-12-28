@@ -147,8 +147,8 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   .mbar{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:var(--side);border-bottom:1px solid var(--sideln);padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top))}
   .mbar img{height:22px}
   .main{padding:22px 16px 110px}
-  .tabbar{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--side);border-top:1px solid var(--sideln);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-  .tabbar button{appearance:none;border:0;background:none;color:var(--sidetx);display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12.5px var(--sans);padding:7px 2px;min-height:54px;border-radius:12px;position:relative}
+  .tabbar{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--side);border-top:1px solid var(--sideln);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar button{appearance:none;border:0;background:none;color:var(--sidetx);display:flex;flex-direction:column;align-items:center;gap:3px;font:600 11.5px var(--sans);padding:7px 1px;min-height:54px;border-radius:12px;position:relative}
   .tabbar button.on{color:var(--sideontx);background:var(--sideon)}
   .tabbar .bd{position:absolute;top:3px;left:calc(50% + 6px);background:var(--bad);color:#fff;border-radius:99px;font-size:10.5px;padding:0 6px;font-weight:700}
   iframe{height:calc(100vh - 230px)}
@@ -178,7 +178,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   <div>
     <div class="mbar"><img src="brand/ardeon-logo.svg" alt="Ardeon Systems"><button class="btn sm g" id="rf2" type="button" aria-label="Refresh"></button></div>
     <main class="main" id="main">
-      <section id="p-today"></section><section id="p-clients" class="hide"></section><section id="p-money" class="hide"></section><section id="p-biz" class="hide"></section><section id="p-sites" class="hide"></section><section id="p-links" class="hide"></section>
+      <section id="p-today"></section><section id="p-clients" class="hide"></section><section id="p-money" class="hide"></section><section id="p-biz" class="hide"></section><section id="p-outreach" class="hide"></section><section id="p-sites" class="hide"></section><section id="p-links" class="hide"></section>
     </main>
   </div>
   <nav class="tabbar" id="tnav" aria-label="Sections"></nav>
@@ -232,7 +232,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   function kpi(l,v,d,c){var k=el("div","kpi "+(c||""));add(k,el("div","l",l),el("span","v",v));if(d)add(k,el("div","d",d));return k}
   function errCard(x){var c=el("div","card");add(c,el("h2","","Couldn't load this part"),el("p","note",String(x.error)));var b=btn("Try again","p","refresh");b.addEventListener("click",function(){b.disabled=true;refresh().catch(function(){})});c.appendChild(b);return c}
 
-  var TABS=[["today","Today","home"],["clients","Clients","users"],["money","Finances","money"],["biz","Business","brief"],["sites","Websites","globe"],["links","Links","link"]];
+  var TABS=[["today","Today","home"],["clients","Clients","users"],["outreach","Outreach","msg"],["money","Finances","money"],["biz","Business","brief"],["sites","Websites","globe"],["links","Links","link"]];
   function nav(){
     var n=$("#snav"),t=$("#tnav");n.innerHTML="";t.innerHTML="";
     var cnt=D.needs.length+D.dates.length;
@@ -243,7 +243,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
         b.addEventListener("click",function(){show(x[0]);window.scrollTo(0,0)});host.appendChild(b)})});
     $("#rf1").innerHTML=svg("refresh","s")+" Refresh";$("#rf2").innerHTML=svg("refresh","s");
   }
-  function show(t){tab=t;TABS.forEach(function(x){$("#p-"+x[0]).classList.toggle("hide",x[0]!==t)});document.querySelectorAll("[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});if(t==="sites")loadSites();if(t==="biz")loadBiz(false)}
+  function show(t){tab=t;TABS.forEach(function(x){$("#p-"+x[0]).classList.toggle("hide",x[0]!==t)});document.querySelectorAll("[data-t]").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});if(t==="sites")loadSites();if(t==="biz")loadBiz(false);if(t==="outreach")loadOut(false)}
 
   /* ---------- TODAY ---------- */
   function greet(){var h=Number(new Intl.DateTimeFormat("en-US",{hour:"numeric",hour12:false,timeZone:"America/Los_Angeles"}).format(new Date()))%24;return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
@@ -542,6 +542,41 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   function loadSites(){if(sitesLoaded)return;sitesLoaded=true;try{localStorage.setItem("ard-mk",key)}catch(e){}var f=el("iframe");f.src="/builder?embed=1";f.title="Sample website builder";$("#p-sites").appendChild(f)}
 
 
+
+  /* ---------- OUTREACH (Facebook messages, no cold calls) ---------- */
+  var OUT=null;
+  function outApi(opt){opt=opt||{};opt.headers=Object.assign({"x-staff-key":key},opt.headers||{});return fetch("/api/outreach",opt).then(function(r){if(!r.ok)throw r.status;return r.json()})}
+  function outPost(o){return outApi({method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(o)}).then(function(){return loadOut(true)}).catch(function(){toast("That didn't save. Try again.")})}
+  function loadOut(force){var p=$("#p-outreach");if(OUT&&!force)return Promise.resolve();
+    if(!OUT){p.innerHTML="";add(p,header("Outreach","Facebook messages","Loading…"))}
+    return outApi().then(function(j){if(j.error)throw 0;OUT=j;outView()}).catch(function(){p.innerHTML="";var c=el("div","card");add(c,el("h2","","Couldn't load this part"),el("p","note","Tap Try again."));var b=btn("Try again","p","refresh");b.addEventListener("click",function(){OUT=null;loadOut(true)});c.appendChild(b);add(p,header("Outreach","Facebook messages",""),c)})}
+  function copyText(t,b){var done=function(){var l=b.lastChild,o=l.textContent;l.textContent="Copied";setTimeout(function(){l.textContent=o},1500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){toast("Press and hold the message to copy it")})}else{toast("Press and hold the message to copy it")}}
+  function outRow(r,kind){
+    var row=el("div","row"),gr=el("div","grow");
+    add(gr,el("div","tt",r.shop),el("div","mm",[r.trade?cap(r.trade):"",r.phone?ph(r.phone):""].filter(Boolean).join(" · ")));
+    var m=el("div","mm",r.text);m.style.cssText="color:var(--ink);margin-top:8px;white-space:pre-wrap;user-select:text";gr.appendChild(m);
+    var a=el("div","acts");
+    var cp=btn("Copy message","sm","msg");cp.addEventListener("click",function(){copyText(r.text,cp)});
+    var fb=link("Find on Facebook",r.fb,"sm","out");
+    var sent=btn(kind==="first"?"I sent it":"I sent the follow-up","p sm","check");sent.addEventListener("click",function(){sent.disabled=true;outPost(kind==="first"?{action:"sent",id:r.id,shop:r.shop}:{action:"followed",id:r.id})});
+    add(a,cp,fb,sent);
+    var rp=btn("They replied","sm");rp.addEventListener("click",function(){rp.disabled=true;outPost({action:"replied",id:r.id,shop:r.shop})});
+    var sk=btn("Skip","sm g");sk.addEventListener("click",function(){sk.disabled=true;outPost({action:"skip",id:r.id,shop:r.shop})});
+    add(a,rp,sk);gr.appendChild(a);row.appendChild(gr);return row}
+  function outView(){
+    var p=$("#p-outreach");p.innerHTML="";var c=OUT.counts;
+    add(p,header("Outreach","Facebook messages","Send from your own Facebook, never a text. Replies come to your Messenger, so tap They replied here when one does."));
+    var g=el("div","kpis");add(g,kpi("Left to send today",String(c.left),"of "+OUT.perDay+" a day"),kpi("Waiting on a reply",String(c.waiting),"messaged, no answer yet"),kpi("Replied",String(c.replied),"to follow up yourself"),kpi("Shops not yet messaged",String(c.openLeft),"in the Sales board"));p.appendChild(g);
+    var f=el("div","card");add(f,el("h2","","Follow-ups due ("+OUT.follow.length+")"));
+    if(!OUT.follow.length)f.appendChild(el("p","note","None due. A follow-up shows up 3 days after the first message, then once more 4 days later. Then stop."));
+    OUT.follow.forEach(function(r){f.appendChild(outRow(r,"follow"))});p.appendChild(f);
+    var t=el("div","card");add(t,el("h2","","Send today ("+OUT.today.length+")"));
+    t.appendChild(el("p","note","Tap Find on Facebook, open the shop's page, paste the message. Don't add the owner as a friend. Stop for the day if Facebook warns you."));
+    if(!OUT.today.length)t.appendChild(el("p","note",c.left?"No shops left in the To call list.":"That's the 10 for today. Come back tomorrow."));
+    OUT.today.forEach(function(r){t.appendChild(outRow(r,"first"))});p.appendChild(t);
+    if(OUT.replied.length){var rc=el("div","card");add(rc,el("h2","","Replied ("+OUT.replied.length+")"));OUT.replied.forEach(function(r){var row=el("div","row"),gr=el("div","grow");add(gr,el("div","tt",r.shop),el("div","mm","Replied "+fmtDate(String(r.at).slice(0,10))));var u=btn("Undo","sm g");u.addEventListener("click",function(){u.disabled=true;outPost({action:"undo",id:r.id})});add(row,gr,u);rc.appendChild(row)});p.appendChild(rc)}
+  }
   /* ---------- BUSINESS (private info + documents) ---------- */
   var BZ=null,onbResult=null;
   function bizApi(q,opt){opt=opt||{};opt.headers=Object.assign({"x-staff-key":key},opt.headers||{});return fetch("/api/owner-biz"+(q||""),opt).then(function(r){if(!r.ok)throw r.status;return r})}
