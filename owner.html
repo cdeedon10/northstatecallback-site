@@ -558,7 +558,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     var m=el("div","mm",r.text);m.style.cssText="color:var(--ink);margin-top:8px;white-space:pre-wrap;user-select:text";gr.appendChild(m);
     var a=el("div","acts");
     var cp=btn("Copy message","sm","msg");cp.addEventListener("click",function(){copyText(r.text,cp)});
-    var fb=link("Find on Facebook",r.fb,"sm","out");
+    var fb=link("Open Facebook page",r.fb,"sm","out");
     var sent=btn(kind==="first"?"I sent it":"I sent the follow-up","p sm","check");sent.addEventListener("click",function(){sent.disabled=true;outPost(kind==="first"?{action:"sent",id:r.id,shop:r.shop}:{action:"followed",id:r.id})});
     add(a,cp,fb,sent);
     var rp=btn("They replied","sm");rp.addEventListener("click",function(){rp.disabled=true;outPost({action:"replied",id:r.id,shop:r.shop})});
@@ -567,13 +567,13 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
   function outView(){
     var p=$("#p-outreach");p.innerHTML="";var c=OUT.counts;
     add(p,header("Outreach","Facebook messages","Send from your own Facebook, never a text. Replies come to your Messenger, so tap They replied here when one does."));
-    var g=el("div","kpis");add(g,kpi("Left to send today",String(c.left),"of "+OUT.perDay+" a day"),kpi("Waiting on a reply",String(c.waiting),"messaged, no answer yet"),kpi("Replied",String(c.replied),"to follow up yourself"),kpi("Shops not yet messaged",String(c.openLeft),"in the Sales board"));p.appendChild(g);
+    var g=el("div","kpis");add(g,kpi("Left to send today",String(c.left),"of "+OUT.perDay+" a day"),kpi("Waiting on a reply",String(c.waiting),"messaged, no answer yet"),kpi("Replied",String(c.replied),"to follow up yourself"),kpi("Shops not yet messaged",String(c.openLeft),"on Facebook, confirmed"));p.appendChild(g);
     var f=el("div","card");add(f,el("h2","","Follow-ups due ("+OUT.follow.length+")"));
     if(!OUT.follow.length)f.appendChild(el("p","note","None due. A follow-up shows up 3 days after the first message, then once more 4 days later. Then stop."));
     OUT.follow.forEach(function(r){f.appendChild(outRow(r,"follow"))});p.appendChild(f);
     var t=el("div","card");add(t,el("h2","","Send today ("+OUT.today.length+")"));
-    t.appendChild(el("p","note","Tap Find on Facebook, open the shop's page, paste the message. Don't add the owner as a friend. Stop for the day if Facebook warns you."));
-    if(!OUT.today.length)t.appendChild(el("p","note",c.left?"No shops left in the To call list.":"That's the 10 for today. Come back tomorrow."));
+    t.appendChild(el("p","note","Tap Open Facebook page, tap Message on their page, paste the message. Don't add the owner as a friend. Stop for the day if Facebook warns you."));
+    if(!OUT.today.length)t.appendChild(el("p","note",c.left?"No Facebook shops left. More get added after each search.":"That's the 10 for today. Come back tomorrow."));
     OUT.today.forEach(function(r){t.appendChild(outRow(r,"first"))});p.appendChild(t);
     if(OUT.replied.length){var rc=el("div","card");add(rc,el("h2","","Replied ("+OUT.replied.length+")"));OUT.replied.forEach(function(r){var row=el("div","row"),gr=el("div","grow");add(gr,el("div","tt",r.shop),el("div","mm","Replied "+fmtDate(String(r.at).slice(0,10))));var u=btn("Undo","sm g");u.addEventListener("click",function(){u.disabled=true;outPost({action:"undo",id:r.id})});add(row,gr,u);rc.appendChild(row)});p.appendChild(rc)}
   }

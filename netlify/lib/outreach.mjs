@@ -8,9 +8,11 @@ export const MAX_FOLLOW = 2;        // then stop, never more
 
 // Wording is Chris's to change here. No numbers, no promises, no shop weak spots named (Chris's rules).
 export const TEMPLATES = {
+  // shops with NO website: free Google check. Shops that already have a website: missed calls + reviews (no website talk).
+  firstSite: "Hi, it's Chris. I'm local here in the Redding area. I help contractors stop losing customers when they miss a call, and get more Google reviews from happy customers. Mind if I send you a quick idea for {shop}? No cost.",
   first: "Hi, it's Chris. I'm local here in the Redding area. I help contractors land more qualified jobs and stop losing customers when they miss a call. Mind if I send you a quick look at how {shop} shows up on Google? No cost.",
-  follow1: "Hi, just making sure my message didn't get buried. Happy to send that quick look at how {shop} shows up on Google. No strings.",
-  follow2: "Last note from me. If a quick look at {shop} on Google would help, just reply yes. If not, no worries at all."
+  follow1: "Hi, just making sure my message didn't get buried. Happy to send that quick idea for {shop}. No strings.",
+  follow2: "Last note from me. If a quick idea for {shop} would help, just reply yes. If not, no worries at all."
 };
 
 // closer to Redding first, then other tags; high-ticket trades first within a group
@@ -28,7 +30,21 @@ export function shopFrom(opp) {
   return { id: c.id || opp.contactId, shop: name, phone: c.phone || "", trade, rank: (near in NEAR ? NEAR[near] : 3) * 10 + (trade ? TRADE.indexOf(trade) : 9) / 100 };
 }
 
-export function msg(kind, shop) { return TEMPLATES[kind].replace(/\{shop\}/g, shop); }
+export function msg(kind, shop, site) { return TEMPLATES[kind === "first" && site ? "firstSite" : kind].replace(/\{shop\}/g, shop); }
+
+// Messengerable shops list (kept in Netlify Blobs, never in the repo): [{shop, fb, phone?, trade?, site?: true if the shop has a website}]
+export function listFrom(arr) {
+  const out = [];
+  for (const x of Array.isArray(arr) ? arr : []) {
+    const shop = String((x && x.shop) || "").trim().slice(0, 80);
+    const fb = String((x && x.fb) || "").trim();
+    if (!shop || !/^https:\/\/(www\.)?facebook\.com\//.test(fb)) continue;
+    const id = shop.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 40);
+    if (!id) continue;
+    out.push({ id, shop, fb, phone: String(x.phone || "").slice(0, 30), trade: String(x.trade || "").slice(0, 20), site: !!x.site, rank: Number.isFinite(x.rank) ? x.rank : out.length });
+  }
+  return out;
+}
 
 export const fbSearch = (shop) => "https://www.facebook.com/search/pages?q=" + encodeURIComponent(shop + " Redding CA");
 
@@ -50,8 +66,8 @@ export function buildView(shops, state, nowMs, dayStartMs) {
     if (nowMs >= due) follow.push({ ...s, shop: name, n: x.n || 0, kind: (x.n || 0) === 0 ? "follow1" : "follow2", at: x.at });
   }
   return {
-    today: open.slice(0, left).map((s) => ({ ...s, text: msg("first", s.shop), fb: fbSearch(s.shop) })),
-    follow: follow.map((f) => ({ ...f, text: msg(f.kind, f.shop), fb: fbSearch(f.shop) })),
+    today: open.slice(0, left).map((s) => ({ ...s, text: msg("first", s.shop, s.site), fb: s.fb || fbSearch(s.shop) })),
+    follow: follow.map((f) => ({ ...f, text: msg(f.kind, f.shop, f.site), fb: f.fb || fbSearch(f.shop) })),
     replied: replied.sort((a, b) => String(b.at).localeCompare(String(a.at))),
     counts: { sentToday, left, waiting: Object.values(st).filter((x) => x.s === "sent").length, replied: replied.length, openLeft: open.length }
   };
