@@ -158,12 +158,14 @@ export function applyAction(book, a) {
 }
 
 // ---- Practice / test records are kept in HighLevel and Stripe but hidden on the owner page. ----
-// Nothing personal lives in this code (the repo is public). A client is a test when: tag test-contact; or the name or business says
-// test / practice / demo / rehearsal / fake; or the contact id is in book.testIds (saved with the "hideTest" action from Chris's browser).
-const TEST_WORDS = /\b(test|tester|practice|rehearsal|demo|fake)\b/i;
+// Nothing personal lives in this code (the repo is public). A client is a test ONLY when: tag test-contact; or the contact id is in
+// book.testIds (saved with the "hideTest" action from Chris's browser); or the business or name STARTS with "TEST " in capitals (his
+// naming for practice shops). A normal shop name like "Practice Plumbing" or "Backflow Testing" is never hidden by its name.
 export function isTestPerson(p = {}, ids = []) {
   if ((p.tags || []).includes("test-contact")) return true;
   if (p.id && ids.includes(p.id)) return true;
-  return TEST_WORDS.test([p.name, p.business].filter(Boolean).join(" "));
+  return /^(TEST|DEMO)\b/.test(String(p.business || "").trim()) || /^(TEST|DEMO)\b/.test(String(p.name || "").trim());
 }
-export const isTestAccount = (name) => TEST_WORDS.test(String(name || "")) || /\btemplate\b/i.test(String(name || ""));
+// Account names only decide where usage money is listed (a named line or "Other accounts"), so the loose words are fine here.
+const ACCOUNT_WORDS = /\b(test|tester|practice|rehearsal|demo|fake|template)\b/i;
+export const isTestAccount = (name) => ACCOUNT_WORDS.test(String(name || ""));
