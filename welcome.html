@@ -15,8 +15,8 @@
   Where Stripe sends people after they pay.
   Each Stripe Payment Link: After payment > Don't show confirmation page > redirect to
   https://ardeonsystems.com/welcome.html?plan=starter   (or growth / pro / starter-yearly / growth-yearly / pro-yearly)
-  Step 1 is the setup form. The booking calendar (step 2) stays locked until the form is sent.
-  Step 2 embeds the GoHighLevel "Setup Call" calendar (Ardeon Systems sub-account,
+  Step 1 is the setup form. The booking calendar (step 3) stays locked until the form is sent.
+  Step 3 embeds the GoHighLevel "Setup Call" calendar (Ardeon Systems sub-account,
   calendar id UlN0jTSGOfQhAuJX2lzt). Hours, reminders and Google Calendar busy-time
   blocking are set in GoHighLevel, not here.
   The form posts to Netlify Forms (form detection must be enabled in Netlify > Forms).
@@ -121,7 +121,7 @@ main.lg .gq-item b{display:block}
 main.lg .gq-item small{color:var(--muted)}
 main.lg .gq-item.on{border-color:#2dd4bf;background:rgba(45,212,191,.08)}
 main.lg .gq-btns{display:flex;gap:8px;flex-wrap:wrap}
-main.lg .chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 6px}
+main.lg .chips,main.lg .hchips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 6px}
 main.lg .chip{font:600 .85rem var(--font);padding:7px 11px;border-radius:99px;border:1px solid #364241;background:transparent;color:#f3f6f5;cursor:pointer}
 main.lg .chip.on{border-color:#2dd4bf;background:rgba(45,212,191,.12)}
 main.lg .filled{outline:2px solid rgba(45,212,191,.35)}
@@ -224,7 +224,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
   <section class="card" aria-labelledby="s1">
     <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
     <p class="note">About 2 minutes. Not sure about one? Type "not sure" and we'll text you about it.</p>
-    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers, and we just emailed you “Got your info” (from ardeonsystems@gmail.com, check spam). Now pick a time for your setup call in step 2.</div>
+    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers, and we just emailed you “Got your info” (from ardeonsystems@gmail.com, check spam). Next: do your setup steps in step 2, then pick a time for your setup call in step 3.</div>
     <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="form-name" value="setup-info">
       <div class="wz-top hidden" id="wz-top"><div class="wz-count" id="wz-count" aria-live="polite"></div><div class="wz-bar"><span id="wz-fill"></span></div></div>
@@ -242,7 +242,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         <div class="gq-btns"><button type="button" class="btn ghost" id="gq-none">I'm not on Google</button><button type="button" class="btn ghost hidden" id="gfind">Open Google Maps</button></div>
         <p class="note hidden" id="gfind-help">Find your business on the map. Tap <b>Share</b>, then <b>Copy link</b>, then come back and paste it in the box above.</p>
         <!-- Filled in from Google when they pick their listing. Never asked. -->
-        <div class="hidden"><input name="website" aria-hidden="true" tabindex="-1"><input name="hours" aria-hidden="true" tabindex="-1"><input name="main-number" id="main-number" aria-hidden="true" tabindex="-1"></div>
+        <div class="hidden"><input name="website" aria-hidden="true" tabindex="-1"><input name="review-link" id="review-link" aria-hidden="true" tabindex="-1"><input name="booking-hours" id="booking-hours" aria-hidden="true" tabindex="-1"><input name="main-number" id="main-number" aria-hidden="true" tabindex="-1"></div>
       </div>
 
       <div class="group">
@@ -315,9 +315,18 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         </fieldset>
       </div>
 
+      <div class="group" id="g-hours">
+        <h3>When are you open?</h3>
+        <p class="note" style="margin:.2rem 0 .4rem">For your Google listing, website and calls. We filled it in from Google if we could. Tap one, or type your own.</p>
+        <label>Your hours <span>Optional.</span><input name="hours" id="hours" placeholder="e.g. Mon-Fri 7 AM-5 PM"></label>
+        <div class="hchips" data-for="hours"><button type="button" class="chip">Mon-Fri 7 AM-5 PM</button><button type="button" class="chip">Mon-Fri 8 AM-5 PM</button><button type="button" class="chip">Mon-Sat 8 AM-5 PM</button><button type="button" class="chip">Every day, 7 AM-7 PM</button><button type="button" class="chip">By appointment only</button></div>
+      </div>
+
       <div class="group web-only" id="g-work">
         <h3>Tell us about your work</h3>
         <p class="note" style="margin:.2rem 0 .4rem">Optional. For your new website. Tap any that fit.</p>
+        <label>Jobs you do <span>Optional. Tap to add, then change it if you like.</span><input name="services" id="services"></label>
+        <div class="chips" id="svc-chips" data-for="services"></div>
         <label>Towns you serve <span>Optional.</span><input name="towns" id="towns" placeholder="e.g. Redding, Anderson, Shasta Lake"></label>
         <label>What makes you different? <span>Optional. Tap to add, then change it if you like.</span><input name="different" id="different"></label>
         <div class="chips" data-for="different"><button type="button" class="chip">Family owned</button><button type="button" class="chip">Fast response</button><button type="button" class="chip">Fair, upfront prices</button><button type="button" class="chip">Licensed and insured</button><button type="button" class="chip">Years in business: </button></div>
@@ -422,12 +431,18 @@ main.lg .btn:disabled{opacity:.6}
 
       <p class="err hidden" id="form-err" role="alert"></p>
       <div class="wz-nav" id="wz-nav"><button type="button" class="btn ghost" id="wz-back">Back</button><button type="button" class="btn" id="wz-next">Next</button></div>
-      <button class="btn" type="submit" id="send-btn">Send and pick a call time</button>
+      <button class="btn" type="submit" id="send-btn">Send and continue</button>
     </form>
   </section>
 
+  <section class="card hidden" aria-labelledby="s-start" id="step-start">
+    <div class="step"><span class="num">2</span><h2 id="s-start">Do your setup steps</h2></div>
+    <p>Tap the button. A few quick things only you can do, one at a time. About 5 to 10 minutes. Skip anything and we'll do it on the call. A few steps open only after we build your account. That is not instant. We email you when each one is ready.</p>
+    <a class="btn startbtn" id="start-go" aria-disabled="true">Getting your page ready…</a>
+    <p class="note hidden" id="start-later">Check your email. We just sent you the link to your setup steps.</p>
+  </section>
   <section class="card" aria-labelledby="s2" id="step2">
-    <div class="step"><span class="num">2</span><h2 id="s2">Book your setup call</h2></div>
+    <div class="step"><span class="num">3</span><h2 id="s2">Book your setup call</h2></div>
     <p>About 30 minutes by phone. We'll call you. Have your cell phone with you, because we'll put the app on it together.</p>
     <p><b>Also have your driver's license (or other photo ID) handy.</b> The phone company needs a quick ID check with a selfie before we can turn on your new business number. Only you can do it.</p>
     <div class="locked" id="locked">Finish step 1 first. Then you can pick a time here.</div>
@@ -437,12 +452,6 @@ main.lg .btn:disabled{opacity:.6}
     <p class="note">No time that works? Text <a href="sms:+15309997593">(530) 999-7593</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> and we'll find one.</p>
   </section>
 
-  <section class="card hidden" aria-labelledby="s-start" id="step-start">
-    <div class="step"><span class="num">3</span><h2 id="s-start">Do your setup steps</h2></div>
-    <p>After you pick a call time above, tap the button. A few quick things only you can do, one at a time. About 5 to 10 minutes. Skip anything and we'll do it on the call. A few steps open only after we build your account. That is not instant. We email you when each one is ready.</p>
-    <a class="btn startbtn" id="start-go" aria-disabled="true">Getting your page ready…</a>
-    <p class="note hidden" id="start-later">Check your email. We just sent you the link to your setup steps.</p>
-  </section>
   <section class="card" aria-labelledby="s3">
     <h2 id="s3">What happens next</h2>
     <ol class="timeline">
@@ -810,6 +819,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
         var got = [];
         [["business-name", d.name, "name"], ["address", d.address, "address"], ["main-number", d.phone, "phone"], ["website", d.website, "website"], ["hours", d.hours, "hours"]]
           .forEach(function(f){ if (setField(f[0], f[1])) got.push(f[2]); });
+        if (/^[A-Za-z0-9_-]{10,300}$/.test(m.id || "")) setField("review-link", "https://search.google.com/local/writereview?placeid=" + m.id, true);
         gTrade = d.trade || ""; setEmergChips(gTrade);
         say(got.length ? "Filled in from Google: " + got.join(", ") + ". Check them on the next screens." : "Got it.");
       });
@@ -852,13 +862,43 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     var bn = form.elements["business-name"], tr = nameTrade(bn && bn.value);
     if (tr !== shownTrade) setEmergChips(tr);
   }
+  // Jobs they do, by kind of shop (same keys as EMERG). Unknown kind: no buttons, they type it.
+  var SVC = {
+    plumbing: ["Leak repair", "Water heaters", "Drain cleaning", "Sewer line repair", "Repiping", "Faucets and fixtures"],
+    septic: ["Septic pumping", "Septic inspections", "Septic repair", "New septic systems", "Drain fields", "Sewer line repair"],
+    "septic-excavation": ["Septic pumping", "Septic repair", "New septic systems", "Excavation", "Grading", "Trenching", "Driveways", "Land clearing"],
+    excavation: ["Excavation", "Grading", "Trenching", "Site prep", "Driveways", "Land clearing"],
+    electrical: ["Panel upgrades", "Wiring and rewiring", "Lighting", "Outlets and switches", "EV chargers", "Generators"],
+    hvac: ["AC repair", "Heating repair", "New systems", "Maintenance", "Duct work", "Thermostats"],
+    roofing: ["Roof repair", "New roofs", "Leak repair", "Inspections", "Gutters"],
+    concrete: ["Driveways", "Patios and slabs", "Foundations", "Walkways", "Retaining walls"],
+    general: ["Remodeling", "Additions", "Kitchens", "Bathrooms", "Repairs", "Decks"]
+  };
+  function setSvcChips(trade){
+    var box = document.getElementById("svc-chips"); if (!box) return;
+    box.innerHTML = "";
+    (SVC[trade] || []).forEach(function(t){ var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t; box.appendChild(b); });
+  }
   function setEmergChips(trade){
+    setSvcChips(trade || "");
     var box = document.getElementById("emerg-chips"); if (!box) return;
     shownTrade = trade || "";
     var list = EMERG[trade] || EMERG[""];
     box.innerHTML = "";
     list.forEach(function(t){ var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t; box.appendChild(b); });
   }
+
+  // Hours: a tap fills the box (replaces), they can still type their own.
+  Array.prototype.forEach.call(form.querySelectorAll(".hchips"), function(c){
+    var inp = $(c.getAttribute("data-for"));
+    c.addEventListener("click", function(e){
+      var b = e.target.closest(".chip"); if (!b) return;
+      inp.value = b.textContent; delete inp.dataset.auto; inp.classList.remove("filled");
+      Array.prototype.forEach.call(c.querySelectorAll(".chip"), function(x){ x.classList.toggle("on", x === b); });
+      inp.dispatchEvent(new Event("input", {bubbles:true}));
+      if (window.ardeonDraftTouch) window.ardeonDraftTouch();
+    });
+  });
 
   // Pro AI questions: tap a ready answer to add it (they can change it after).
   Array.prototype.forEach.call(form.querySelectorAll(".chips"), function(c){
@@ -879,6 +919,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     if (cur < STEPS.length - 1) { next(); return; } // Enter key on an earlier screen = Next
     if (!check(null)) return;
     einPick();
+    $("booking-hours").value = form.elements["hours"].value.trim(); // the job calendar uses the same hours
     $("review-name").value = /^pro/.test(plan) ? (form.elements["owner-name"].value.trim().split(/\s+/)[0] || "") : ""; // Pro only: sign Google review replies with their first name
     if ($("no-ein").value === "yes") $("legal-name").value = form.elements["owner-name"].value.trim(); // sole owner: texting signup uses their own name
     var ringOther = !$("ring-number").required ? "" : $("ring-number").value.trim();
@@ -893,9 +934,9 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
       for (var i = 1; i <= MAX; i++) data.delete("photo-" + i);
       photos.forEach(function(f, i){ data.append("photo-" + (i + 1), f); });
       return fetch("/", {method:"POST", body:data});
-    }).then(function(r){ if (!r.ok) throw new Error(r.status); backup(data); markDone(); showBooking(data); getStart(data); $("step2").scrollIntoView({behavior:"smooth"}); })
+    }).then(function(r){ if (!r.ok) throw new Error(r.status); backup(data); markDone(); showBooking(data); getStart(data); $("step-start").scrollIntoView({behavior:"smooth"}); })
       .catch(function(){
-        btn.disabled = false; btn.textContent = "Send and pick a call time";
+        btn.disabled = false; btn.textContent = "Send and continue";
         fail("Something went wrong sending your answers. Please try again" + (photos.length || logo ? ", or try with fewer photos" : "") + ". Still stuck? Text us at (530) 999-7593 or email chris@ardeonsystems.com.");
       });
   });
