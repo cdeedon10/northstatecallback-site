@@ -305,7 +305,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     if(c.phone){a.appendChild(link("Call","tel:"+c.phone,"sm","phone"));a.appendChild(link("Text","sms:"+c.phone,"sm","msg"))}
     if(c.email)a.appendChild(link("Email","mailto:"+c.email,"sm","mail"));
     card.appendChild(a);
-    if(D.usage&&D.usage.ok){var sel=el("select");sel.style.marginTop="12px";sel.setAttribute("aria-label","HighLevel account for this client");sel.appendChild(new Option("HighLevel account: pick one",""));D.usage.accounts.forEach(function(x){var op=new Option(x.name+" ("+usd(x.amount)+")",x.id);if(c.loc&&c.loc.id===x.id)op.selected=true;sel.appendChild(op)});sel.addEventListener("change",function(){save({action:"mapClient",client:c.id,location:sel.value})});card.appendChild(sel)}
+    if(D.usage&&D.usage.ok){var sel=el("select");sel.style.marginTop="12px";sel.setAttribute("aria-label","HighLevel account for this client");sel.appendChild(new Option("HighLevel account: pick one",""));D.usage.accounts.filter(function(x){return x.id!=="other"}).forEach(function(x){var op=new Option(x.name+" ("+usd(x.amount)+")",x.id);if(c.loc&&c.loc.id===x.id)op.selected=true;sel.appendChild(op)});sel.addEventListener("change",function(){save({action:"mapClient",client:c.id,location:sel.value})});card.appendChild(sel)}
     return card;
   }
 
