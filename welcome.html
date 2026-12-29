@@ -242,7 +242,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         <div class="gq-btns"><button type="button" class="btn ghost" id="gq-none">I'm not on Google</button><button type="button" class="btn ghost hidden" id="gfind">Open Google Maps</button></div>
         <p class="note hidden" id="gfind-help">Find your business on the map. Tap <b>Share</b>, then <b>Copy link</b>, then come back and paste it in the box above.</p>
         <!-- Filled in from Google when they pick their listing. Never asked. -->
-        <div class="hidden"><input name="website" aria-hidden="true" tabindex="-1"><input name="review-link" id="review-link" aria-hidden="true" tabindex="-1"><input name="booking-hours" id="booking-hours" aria-hidden="true" tabindex="-1"><input name="main-number" id="main-number" aria-hidden="true" tabindex="-1"></div>
+        <div class="hidden"><input name="website" aria-hidden="true" tabindex="-1"><input name="review-link" id="review-link" aria-hidden="true" tabindex="-1"><input name="booking-hours" id="booking-hours" aria-hidden="true" tabindex="-1"><input name="hours-default" id="hours-default" aria-hidden="true" tabindex="-1"><input name="main-number" id="main-number" aria-hidden="true" tabindex="-1"></div>
       </div>
 
       <div class="group">
@@ -317,7 +317,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
 
       <div class="group" id="g-hours">
         <h3>When are you open?</h3>
-        <p class="note" style="margin:.2rem 0 .4rem">For your Google listing, website and calls. We filled it in from Google if we could. Tap one, or type your own.</p>
+        <p class="note" style="margin:.2rem 0 .4rem">For your Google listing, website and calls. We filled it in from Google if we could. Tap one, or type your own. Not sure? Skip it. We will use Mon-Fri 8 AM-5 PM until you tell us different.</p>
         <label>Your hours <span>Optional.</span><input name="hours" id="hours" placeholder="e.g. Mon-Fri 7 AM-5 PM"></label>
         <div class="hchips" data-for="hours"><button type="button" class="chip">Mon-Fri 7 AM-5 PM</button><button type="button" class="chip">Mon-Fri 8 AM-5 PM</button><button type="button" class="chip">Mon-Sat 8 AM-5 PM</button><button type="button" class="chip">Every day, 7 AM-7 PM</button><button type="button" class="chip">By appointment only</button></div>
       </div>
@@ -679,6 +679,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
   }
   function markDone(){
     form.classList.add("hidden"); $("thanks").classList.remove("hidden");
+    if ($("hours-default").value === "yes") $("thanks").appendChild(document.createTextNode(" We used Mon-Fri 8 AM-5 PM for your hours, because the hours you gave were not a clear time window. To change them, use \u201CNeed something changed?\u201D on your setup page."));
     if (!STAFF) try { localStorage.setItem(DONE_KEY, $("paid-ref").value || "1"); } catch(e) {}
     if (window.ardeonDraftClear) window.ardeonDraftClear(); // half-done answers (js/form-draft.js) aren't needed once sent
   }
@@ -919,7 +920,11 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     if (cur < STEPS.length - 1) { next(); return; } // Enter key on an earlier screen = Next
     if (!check(null)) return;
     einPick();
-    $("booking-hours").value = form.elements["hours"].value.trim(); // the job calendar uses the same hours
+    // Job calendar hours = the shop hours when they give a real time window. 24 hours, by appointment, blank or unclear: use Mon-Fri 8-5 (we tell them on the thanks screen, they can change it).
+    var hrs = form.elements["hours"].value.trim(), DEF = "Mon-Fri 8 AM-5 PM", usedDefault = false;
+    if (/\d\s*(:\d\d)?\s*(am|pm)?\s*(-|to|–)\s*\d/i.test(hrs) && /(am|pm)/i.test(hrs) && !/24\s*(hours|hrs|\/\s*7)/i.test(hrs)) $("booking-hours").value = hrs;
+    else { $("booking-hours").value = DEF + " (we picked this, owner can change)"; usedDefault = true; if (!hrs) form.elements["hours"].value = DEF + " (we picked this, owner can change)"; }
+    $("hours-default").value = usedDefault ? "yes" : "";
     $("review-name").value = /^pro/.test(plan) ? (form.elements["owner-name"].value.trim().split(/\s+/)[0] || "") : ""; // Pro only: sign Google review replies with their first name
     if ($("no-ein").value === "yes") $("legal-name").value = form.elements["owner-name"].value.trim(); // sole owner: texting signup uses their own name
     var ringOther = !$("ring-number").required ? "" : $("ring-number").value.trim();

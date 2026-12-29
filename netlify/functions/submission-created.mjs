@@ -41,6 +41,7 @@ const FIELDS = [
   ["reviews", "Favorite reviews"],
   ["google-listing", "Google listing (request Manager access)"],
   ["review-link", "Google review link"],
+  ["hours-default", "Hours not clear: we used Mon-Fri 8 AM-5 PM for the calendar (owner was told, can change)"],
   ["google-email", "Email that runs their Google listing"],
   ["booking-hours", "Days and hours they take jobs"],
   ["job-length", "Typical job length"],
