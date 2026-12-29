@@ -8,7 +8,7 @@ import { pageInfo } from "../lib/start-page.mjs";
 import { openStore } from "../lib/welcome-done.mjs";
 import { onboardInput, onboardNote, PLAN_TAGS, MANUAL_STEPS, REQ_TAG, phoneKey10 } from "../lib/onboard.mjs";
 import { startSecret, startLink, doneTag, okTag, isClient } from "../lib/start-page.mjs";
-import { emptyBook, applyAction, upcomingDates, yearMoney, billCharges, matchLocation, usageNow, clientProfit, monthlyPrice, todayPT, SALES_PIPELINE, SALES_STAGES, AI_LIMIT, CATS } from "../lib/owner.mjs";
+import { emptyBook, applyAction, upcomingDates, yearMoney, billCharges, matchLocation, isTestPerson, isTestAccount, usageNow, clientProfit, monthlyPrice, todayPT, SALES_PIPELINE, SALES_STAGES, AI_LIMIT, CATS } from "../lib/owner.mjs";
 
 export const config = { path: "/api/owner" };
 const GHL = "https://services.leadconnectorhq.com";
@@ -107,7 +107,16 @@ async function getMeetings() {
   await Promise.all(list.map(async (c) => {
     try { const r = await ghl("/calendars/events?locationId=" + L + "&calendarId=" + c.id + "&startTime=" + now + "&endTime=" + end); all.push(...(r.events || []).map((e) => ({ title: e.title || "", start: e.startTime, status: e.appointmentStatus || e.status || "", cal: names[c.id] || "" }))); } catch {}
   }));
-  return all.filter((e) => !/cancel|no.?show/i.test(e.status)).sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).slice(0, 15);
+  return all.filter((e) => !/cancel|no.?show/i.test(e.status) && !isTestPerson({ name: e.title })).sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).slice(0, 15);
+}
+// Practice accounts are not listed by name: their spend is folded into one "Other accounts" line (id "other", never offered for a client) so the month total still adds up.
+function usageAccounts(locs, ym) {
+  const real = [], rest = { id: "other", name: "Other accounts", amount: 0, last: 0 };
+  for (const l of locs) {
+    const u = usageNow(l, ym), row = { id: l.locationId, name: l.locationName, amount: u.amount, last: u.count };
+    if (isTestAccount(l.locationName)) { rest.amount = Math.round((rest.amount + (u.amount || 0)) * 100) / 100; rest.last += u.count || 0; } else real.push(row);
+  }
+  return rest.amount > 0 ? [...real, rest] : real;
 }
 async function getUsage() {
   const t = process.env.GHL_AGENCY_TOKEN;
@@ -237,16 +246,20 @@ export default async (req) => {
   const [clients, subs, yr, meetings, usage] = await Promise.all([settle("HighLevel")(cached("clients", T, getClients)), settle("Stripe")(cached("subs", T, getSubs)), settle("Stripe")(cached("year" + year, T, () => getYear(year))), settle("HighLevel")(cached("meetings", 5 * 60 * 1000, getMeetings)), settle("HighLevel")(cached("usage", 5 * 60 * 1000, getUsage))]);
   const sales = null; // the Sales tab was removed: no pipeline calls needed
   let paidNoForm = [];
+  // Practice shops are hidden (kept in HighLevel and Stripe). Their emails are hidden from the Stripe-based lists too.
+  const testIds = book.testIds || [], hiddenEmails = new Set();
+  if (!clients.error) for (const c of clients) if (isTestPerson(c, testIds) && c.email) hiddenEmails.add(String(c.email).toLowerCase());
   if (!clients.error && process.env.STRIPE_KEY) {
     try { paidNoForm = await getPaidNoForm(clients, (await store.get("paidhide", { type: "json" }).catch(() => null)) || []); }
     catch (e) { console.log("owner paid list failed:", mask(e)); paidNoForm = { error: friendly(e, "Stripe") }; }
+    if (Array.isArray(paidNoForm)) paidNoForm = paidNoForm.filter((x) => !hiddenEmails.has(x.email) && !isTestPerson({ name: x.name, business: x.business }));
   }
 
   // Join: client row + Stripe sub (by email) + GHL account (pick or same name) + real usage
   const locs = usage.locations || [];
   let rows = [];
   if (!clients.error) {
-    rows = clients.map((c) => {
+    rows = clients.filter((c) => !isTestPerson(c, testIds)).map((c) => {
       const sub = subs.error ? null : subs.find((s) => s.email && s.email === String(c.email || "").toLowerCase() && s.status !== "incomplete_expired") || null;
       const loc = usage.locations ? matchLocation(c, locs, book.ghlMap) : null;
       const u = loc ? usageNow(loc, ym) : null;
@@ -267,7 +280,7 @@ export default async (req) => {
   const money = yearMoney(book, yr, today, year, usage.error || usage.off ? {} : usageByMonth);
   const bills = billCharges(book.bills, today, year);
   const needs = [];
-  if (!subs.error) for (const s of subs) {
+  if (!subs.error) for (const s of subs.filter((x) => !hiddenEmails.has(x.email) && !isTestPerson({ name: x.name }))) {
     if (["past_due", "unpaid"].includes(s.status)) needs.push({ kind: "card", text: (s.name || s.email) + ": card failed", link: "https://dashboard.stripe.com/subscriptions/" + s.id });
     else if (s.cancelling && s.status === "active") needs.push({ kind: "cancel", text: (s.name || s.email) + " is cancelling. Start the shut-down steps.", link: "https://dashboard.stripe.com/subscriptions/" + s.id });
   }
@@ -275,5 +288,5 @@ export default async (req) => {
   for (const r of rows) if (r.usage && r.usage.amount >= 100) needs.push({ kind: "usage", text: (r.business || r.name) + ": $" + r.usage.amount.toFixed(2) + " spent in GHL this month. Check the AI limit ($" + AI_LIMIT + ")." });
   const dates = upcomingDates(today, book.done, 14);
   const allDates = upcomingDates(today, book.done, 400).slice(0, 14);
-  return json({ today, ym, paidNoForm, clients: clients.error ? clients : rows, subs: subs.error ? subs : undefined, stripe: yr.error ? yr : { net: yr.net, fees: yr.fees, charges: yr.charges, byMonth: Object.fromEntries(Object.entries(yr.byMonth || {}).map(([k, v]) => [k, { in: Math.round(v.in * 100) / 100, fee: Math.round(v.fee * 100) / 100 }])) }, sales, meetings, usage: usage.error ? usage : usage.off ? { off: true } : { ok: true, accounts: locs.map((l) => ({ id: l.locationId, name: l.locationName, amount: usageNow(l, ym).amount, last: usageNow(l, ym).count })) }, needs, dates, allDates, money, usageByMonth: usage.error || usage.off ? {} : usageByMonth, book: { costs: [...book.costs].sort((a, b) => b.date.localeCompare(a.date)), billList: book.bills, billCharges: bills, income: book.income, pays: book.pays, pct: book.pct, done: book.done, ghlMap: book.ghlMap }, cats: CATS, aiLimit: AI_LIMIT });
+  return json({ today, ym, hiddenTests: clients.error ? 0 : clients.length - rows.length, paidNoForm, clients: clients.error ? clients : rows, subs: subs.error ? subs : undefined, stripe: yr.error ? yr : { net: yr.net, fees: yr.fees, charges: yr.charges, byMonth: Object.fromEntries(Object.entries(yr.byMonth || {}).map(([k, v]) => [k, { in: Math.round(v.in * 100) / 100, fee: Math.round(v.fee * 100) / 100 }])) }, sales, meetings, usage: usage.error ? usage : usage.off ? { off: true } : { ok: true, accounts: usageAccounts(locs, ym) }, needs, dates, allDates, money, usageByMonth: usage.error || usage.off ? {} : usageByMonth, book: { costs: [...book.costs].sort((a, b) => b.date.localeCompare(a.date)), billList: book.bills, billCharges: bills, income: book.income, pays: book.pays, pct: book.pct, done: book.done, ghlMap: book.ghlMap }, cats: CATS, aiLimit: AI_LIMIT });
 };

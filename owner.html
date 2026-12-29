@@ -305,7 +305,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     if(c.phone){a.appendChild(link("Call","tel:"+c.phone,"sm","phone"));a.appendChild(link("Text","sms:"+c.phone,"sm","msg"))}
     if(c.email)a.appendChild(link("Email","mailto:"+c.email,"sm","mail"));
     card.appendChild(a);
-    if(D.usage&&D.usage.ok){var sel=el("select");sel.style.marginTop="12px";sel.setAttribute("aria-label","HighLevel account for this client");sel.appendChild(new Option("HighLevel account: pick one",""));D.usage.accounts.forEach(function(x){var op=new Option(x.name+" ("+usd(x.amount)+")",x.id);if(c.loc&&c.loc.id===x.id)op.selected=true;sel.appendChild(op)});sel.addEventListener("change",function(){save({action:"mapClient",client:c.id,location:sel.value})});card.appendChild(sel)}
+    if(D.usage&&D.usage.ok){var sel=el("select");sel.style.marginTop="12px";sel.setAttribute("aria-label","HighLevel account for this client");sel.appendChild(new Option("HighLevel account: pick one",""));D.usage.accounts.filter(function(x){return x.id!=="other"}).forEach(function(x){var op=new Option(x.name+" ("+usd(x.amount)+")",x.id);if(c.loc&&c.loc.id===x.id)op.selected=true;sel.appendChild(op)});sel.addEventListener("change",function(){save({action:"mapClient",client:c.id,location:sel.value})});card.appendChild(sel)}
     return card;
   }
 
@@ -387,6 +387,7 @@ iframe{width:100%;border:1px solid var(--line);border-radius:18px;background:var
     if(D.clients.error){add(p,header("Clients","Clients"),errCard(D.clients));return}
     var paying=D.clients.filter(isPaying),other=D.clients.filter(function(c){return !isPaying(c)});
     add(p,header("Clients",paying.length+" paying "+(paying.length===1?"client":"clients"),"Clients appear here by themselves after they pay through Stripe."));
+    if(D.hiddenTests>0)p.appendChild(el("p","note",D.hiddenTests+(D.hiddenTests===1?" practice shop is":" practice shops are")+" hidden from this page. If a real client is missing, text Claude."));
     if(!paying.length){var c=el("div","card"),e=el("div","empty");add(e,ico("users","teal"),el("span","","No paying clients yet. The first one will show up here with plan, contact info and setup progress."));c.appendChild(e);p.appendChild(c)}
     var onb=D.clients.filter(function(c){return !onboardDone(c)}),oc=el("div","card");
     add(oc,el("h2","","Onboarding"),el("p","note","Tick marks: the form is automatic. For the others, a box shows ✓ once it is confirmed and ? when the owner says they did it but nobody has checked yet."));

@@ -20,7 +20,7 @@ const ymd = (d) => d.toISOString().slice(0, 10);
 const clean = (v) => (v == null ? "" : String(v).trim());
 
 export function emptyBook() {
-  return { costs: [], bills: [], income: [], pays: [], pct: 25, done: {}, ghlMap: {}, aiNow: {} };
+  return { costs: [], bills: [], income: [], pays: [], pct: 25, done: {}, ghlMap: {}, aiNow: {}, testIds: [] };
 }
 
 // One-time business dates Chris wants to see. key = stable id used for "Done". Edit here when plans change.
@@ -136,6 +136,8 @@ export function applyAction(book, a) {
     case "addBill": b.bills.push({ id: id(), what: text(a.what), amount: amt(a.amount), from: date(a.from), cat: CATS[a.cat] ? a.cat : "soft" }); if (!b.bills.at(-1).what) throw new Error("bad what"); break;
     case "stopBill": { const x = b.bills.find((c) => c.id === a.id); if (x) x.to = date(a.to); break; }
     case "editBill": { const x = b.bills.find((c) => c.id === a.id); if (!x) throw new Error("bad"); const w = text(a.what); if (!w) throw new Error("bad what"); x.what = w; x.amount = amt(a.amount); x.from = date(a.from); if (a.to) x.to = date(a.to); else delete x.to; break; }
+    case "hideTest": { const i = clean(a.id); if (!/^[A-Za-z0-9]{6,40}$/.test(i)) throw new Error("bad id"); b.testIds = [...new Set([...(b.testIds || []), i])]; break; }
+    case "showTest": b.testIds = (b.testIds || []).filter((x) => x !== clean(a.id)); break;
     case "delBill": b.bills = b.bills.filter((c) => c.id !== a.id); break;
     case "setPct": { const n = Number(a.pct); if (!(n >= 0 && n <= 60)) throw new Error("bad pct"); b.pct = n; break; }
     case "done": { const k = text(a.key, 40); if (!k) throw new Error("bad"); if (a.on === false) delete b.done[k]; else b.done[k] = clean(a.date) || "yes"; break; }
@@ -154,3 +156,16 @@ export function applyAction(book, a) {
   }
   return b;
 }
+
+// ---- Practice / test records are kept in HighLevel and Stripe but hidden on the owner page. ----
+// Nothing personal lives in this code (the repo is public). A client is a test ONLY when: tag test-contact; or the contact id is in
+// book.testIds (saved with the "hideTest" action from Chris's browser); or the business or name STARTS with "TEST " in capitals (his
+// naming for practice shops). A normal shop name like "Practice Plumbing" or "Backflow Testing" is never hidden by its name.
+export function isTestPerson(p = {}, ids = []) {
+  if ((p.tags || []).includes("test-contact")) return true;
+  if (p.id && ids.includes(p.id)) return true;
+  return /^(TEST|DEMO)\b/.test(String(p.business || "").trim()) || /^(TEST|DEMO)\b/.test(String(p.name || "").trim());
+}
+// Account names only decide where usage money is listed (a named line or "Other accounts"), so the loose words are fine here.
+const ACCOUNT_WORDS = /\b(test|tester|practice|rehearsal|demo|fake|template)\b/i;
+export const isTestAccount = (name) => ACCOUNT_WORDS.test(String(name || ""));
