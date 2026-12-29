@@ -15,8 +15,8 @@
   Where Stripe sends people after they pay.
   Each Stripe Payment Link: After payment > Don't show confirmation page > redirect to
   https://ardeonsystems.com/welcome.html?plan=starter   (or growth / pro / starter-yearly / growth-yearly / pro-yearly)
-  Step 1 is the setup form. The booking calendar (step 2) stays locked until the form is sent.
-  Step 2 embeds the GoHighLevel "Setup Call" calendar (Ardeon Systems sub-account,
+  Step 1 is the setup form. The booking calendar (step 3) stays locked until the form is sent.
+  Step 3 embeds the GoHighLevel "Setup Call" calendar (Ardeon Systems sub-account,
   calendar id UlN0jTSGOfQhAuJX2lzt). Hours, reminders and Google Calendar busy-time
   blocking are set in GoHighLevel, not here.
   The form posts to Netlify Forms (form detection must be enabled in Netlify > Forms).
@@ -224,7 +224,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
   <section class="card" aria-labelledby="s1">
     <div class="step"><span class="num">1</span><h2 id="s1">Tell us about your business</h2></div>
     <p class="note">About 2 minutes. Not sure about one? Type "not sure" and we'll text you about it.</p>
-    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers, and we just emailed you “Got your info” (from ardeonsystems@gmail.com, check spam). Now pick a time for your setup call in step 2.</div>
+    <div class="thanks hidden" id="thanks" role="status">Got it, thanks! We have your answers, and we just emailed you “Got your info” (from ardeonsystems@gmail.com, check spam). Next: do your setup steps in step 2, then pick a time for your setup call in step 3.</div>
     <form name="setup-info" id="setup-form" method="POST" action="/welcome.html?sent=1" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" novalidate>
       <input type="hidden" name="form-name" value="setup-info">
       <div class="wz-top hidden" id="wz-top"><div class="wz-count" id="wz-count" aria-live="polite"></div><div class="wz-bar"><span id="wz-fill"></span></div></div>
@@ -422,12 +422,18 @@ main.lg .btn:disabled{opacity:.6}
 
       <p class="err hidden" id="form-err" role="alert"></p>
       <div class="wz-nav" id="wz-nav"><button type="button" class="btn ghost" id="wz-back">Back</button><button type="button" class="btn" id="wz-next">Next</button></div>
-      <button class="btn" type="submit" id="send-btn">Send and pick a call time</button>
+      <button class="btn" type="submit" id="send-btn">Send and continue</button>
     </form>
   </section>
 
+  <section class="card hidden" aria-labelledby="s-start" id="step-start">
+    <div class="step"><span class="num">2</span><h2 id="s-start">Do your setup steps</h2></div>
+    <p>Tap the button. A few quick things only you can do, one at a time. About 5 to 10 minutes. Skip anything and we'll do it on the call. A few steps open only after we build your account. That is not instant. We email you when each one is ready.</p>
+    <a class="btn startbtn" id="start-go" aria-disabled="true">Getting your page ready…</a>
+    <p class="note hidden" id="start-later">Check your email. We just sent you the link to your setup steps.</p>
+  </section>
   <section class="card" aria-labelledby="s2" id="step2">
-    <div class="step"><span class="num">2</span><h2 id="s2">Book your setup call</h2></div>
+    <div class="step"><span class="num">3</span><h2 id="s2">Book your setup call</h2></div>
     <p>About 30 minutes by phone. We'll call you. Have your cell phone with you, because we'll put the app on it together.</p>
     <p><b>Also have your driver's license (or other photo ID) handy.</b> The phone company needs a quick ID check with a selfie before we can turn on your new business number. Only you can do it.</p>
     <div class="locked" id="locked">Finish step 1 first. Then you can pick a time here.</div>
@@ -437,12 +443,6 @@ main.lg .btn:disabled{opacity:.6}
     <p class="note">No time that works? Text <a href="sms:+15309997593">(530) 999-7593</a> or email <a href="mailto:chris@ardeonsystems.com">chris@ardeonsystems.com</a> and we'll find one.</p>
   </section>
 
-  <section class="card hidden" aria-labelledby="s-start" id="step-start">
-    <div class="step"><span class="num">3</span><h2 id="s-start">Do your setup steps</h2></div>
-    <p>After you pick a call time above, tap the button. A few quick things only you can do, one at a time. About 5 to 10 minutes. Skip anything and we'll do it on the call. A few steps open only after we build your account. That is not instant. We email you when each one is ready.</p>
-    <a class="btn startbtn" id="start-go" aria-disabled="true">Getting your page ready…</a>
-    <p class="note hidden" id="start-later">Check your email. We just sent you the link to your setup steps.</p>
-  </section>
   <section class="card" aria-labelledby="s3">
     <h2 id="s3">What happens next</h2>
     <ol class="timeline">
@@ -893,9 +893,9 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
       for (var i = 1; i <= MAX; i++) data.delete("photo-" + i);
       photos.forEach(function(f, i){ data.append("photo-" + (i + 1), f); });
       return fetch("/", {method:"POST", body:data});
-    }).then(function(r){ if (!r.ok) throw new Error(r.status); backup(data); markDone(); showBooking(data); getStart(data); $("step2").scrollIntoView({behavior:"smooth"}); })
+    }).then(function(r){ if (!r.ok) throw new Error(r.status); backup(data); markDone(); showBooking(data); getStart(data); $("step-start").scrollIntoView({behavior:"smooth"}); })
       .catch(function(){
-        btn.disabled = false; btn.textContent = "Send and pick a call time";
+        btn.disabled = false; btn.textContent = "Send and continue";
         fail("Something went wrong sending your answers. Please try again" + (photos.length || logo ? ", or try with fewer photos" : "") + ". Still stuck? Text us at (530) 999-7593 or email chris@ardeonsystems.com.");
       });
   });
