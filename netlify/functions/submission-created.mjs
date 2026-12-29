@@ -40,6 +40,7 @@ const FIELDS = [
   ["domain-ideas", "No web address yet: name ideas (owner buys it on the setup call)"],
   ["reviews", "Favorite reviews"],
   ["google-listing", "Google listing (request Manager access)"],
+  ["review-link", "Google review link (from their listing)"],
   ["google-email", "Email that runs their Google listing"],
   ["booking-hours", "Days and hours they take jobs"],
   ["job-length", "Typical job length"],

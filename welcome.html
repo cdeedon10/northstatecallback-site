@@ -121,7 +121,7 @@ main.lg .gq-item b{display:block}
 main.lg .gq-item small{color:var(--muted)}
 main.lg .gq-item.on{border-color:#2dd4bf;background:rgba(45,212,191,.08)}
 main.lg .gq-btns{display:flex;gap:8px;flex-wrap:wrap}
-main.lg .chips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 6px}
+main.lg .chips,main.lg .hchips{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 6px}
 main.lg .chip{font:600 .85rem var(--font);padding:7px 11px;border-radius:99px;border:1px solid #364241;background:transparent;color:#f3f6f5;cursor:pointer}
 main.lg .chip.on{border-color:#2dd4bf;background:rgba(45,212,191,.12)}
 main.lg .filled{outline:2px solid rgba(45,212,191,.35)}
@@ -242,7 +242,7 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         <div class="gq-btns"><button type="button" class="btn ghost" id="gq-none">I'm not on Google</button><button type="button" class="btn ghost hidden" id="gfind">Open Google Maps</button></div>
         <p class="note hidden" id="gfind-help">Find your business on the map. Tap <b>Share</b>, then <b>Copy link</b>, then come back and paste it in the box above.</p>
         <!-- Filled in from Google when they pick their listing. Never asked. -->
-        <div class="hidden"><input name="website" aria-hidden="true" tabindex="-1"><input name="hours" aria-hidden="true" tabindex="-1"><input name="main-number" id="main-number" aria-hidden="true" tabindex="-1"></div>
+        <div class="hidden"><input name="website" aria-hidden="true" tabindex="-1"><input name="review-link" id="review-link" aria-hidden="true" tabindex="-1"><input name="booking-hours" id="booking-hours" aria-hidden="true" tabindex="-1"><input name="main-number" id="main-number" aria-hidden="true" tabindex="-1"></div>
       </div>
 
       <div class="group">
@@ -315,9 +315,18 @@ main.lg .sendbox .linebtns .btn{min-height:50px}
         </fieldset>
       </div>
 
+      <div class="group" id="g-hours">
+        <h3>When are you open?</h3>
+        <p class="note" style="margin:.2rem 0 .4rem">For your Google listing, website and calls. We filled it in from Google if we could. Tap one, or type your own.</p>
+        <label>Your hours <span>Optional.</span><input name="hours" id="hours" placeholder="e.g. Mon-Fri 7 AM-5 PM"></label>
+        <div class="hchips" data-for="hours"><button type="button" class="chip">Mon-Fri 7 AM-5 PM</button><button type="button" class="chip">Mon-Fri 8 AM-5 PM</button><button type="button" class="chip">Mon-Sat 8 AM-5 PM</button><button type="button" class="chip">Every day, 7 AM-7 PM</button><button type="button" class="chip">By appointment only</button></div>
+      </div>
+
       <div class="group web-only" id="g-work">
         <h3>Tell us about your work</h3>
         <p class="note" style="margin:.2rem 0 .4rem">Optional. For your new website. Tap any that fit.</p>
+        <label>Jobs you do <span>Optional. Tap to add, then change it if you like.</span><input name="services" id="services"></label>
+        <div class="chips" id="svc-chips" data-for="services"></div>
         <label>Towns you serve <span>Optional.</span><input name="towns" id="towns" placeholder="e.g. Redding, Anderson, Shasta Lake"></label>
         <label>What makes you different? <span>Optional. Tap to add, then change it if you like.</span><input name="different" id="different"></label>
         <div class="chips" data-for="different"><button type="button" class="chip">Family owned</button><button type="button" class="chip">Fast response</button><button type="button" class="chip">Fair, upfront prices</button><button type="button" class="chip">Licensed and insured</button><button type="button" class="chip">Years in business: </button></div>
@@ -810,6 +819,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
         var got = [];
         [["business-name", d.name, "name"], ["address", d.address, "address"], ["main-number", d.phone, "phone"], ["website", d.website, "website"], ["hours", d.hours, "hours"]]
           .forEach(function(f){ if (setField(f[0], f[1])) got.push(f[2]); });
+        if (/^[A-Za-z0-9_-]{10,300}$/.test(m.id || "")) setField("review-link", "https://search.google.com/local/writereview?placeid=" + m.id, true);
         gTrade = d.trade || ""; setEmergChips(gTrade);
         say(got.length ? "Filled in from Google: " + got.join(", ") + ". Check them on the next screens." : "Got it.");
       });
@@ -852,13 +862,43 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     var bn = form.elements["business-name"], tr = nameTrade(bn && bn.value);
     if (tr !== shownTrade) setEmergChips(tr);
   }
+  // Jobs they do, by kind of shop (same keys as EMERG). Unknown kind: no buttons, they type it.
+  var SVC = {
+    plumbing: ["Leak repair", "Water heaters", "Drain cleaning", "Sewer line repair", "Repiping", "Faucets and fixtures"],
+    septic: ["Septic pumping", "Septic inspections", "Septic repair", "New septic systems", "Drain fields", "Sewer line repair"],
+    "septic-excavation": ["Septic pumping", "Septic repair", "New septic systems", "Excavation", "Grading", "Trenching", "Driveways", "Land clearing"],
+    excavation: ["Excavation", "Grading", "Trenching", "Site prep", "Driveways", "Land clearing"],
+    electrical: ["Panel upgrades", "Wiring and rewiring", "Lighting", "Outlets and switches", "EV chargers", "Generators"],
+    hvac: ["AC repair", "Heating repair", "New systems", "Maintenance", "Duct work", "Thermostats"],
+    roofing: ["Roof repair", "New roofs", "Leak repair", "Inspections", "Gutters"],
+    concrete: ["Driveways", "Patios and slabs", "Foundations", "Walkways", "Retaining walls"],
+    general: ["Remodeling", "Additions", "Kitchens", "Bathrooms", "Repairs", "Decks"]
+  };
+  function setSvcChips(trade){
+    var box = document.getElementById("svc-chips"); if (!box) return;
+    box.innerHTML = "";
+    (SVC[trade] || []).forEach(function(t){ var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t; box.appendChild(b); });
+  }
   function setEmergChips(trade){
+    setSvcChips(trade || "");
     var box = document.getElementById("emerg-chips"); if (!box) return;
     shownTrade = trade || "";
     var list = EMERG[trade] || EMERG[""];
     box.innerHTML = "";
     list.forEach(function(t){ var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t; box.appendChild(b); });
   }
+
+  // Hours: a tap fills the box (replaces), they can still type their own.
+  Array.prototype.forEach.call(form.querySelectorAll(".hchips"), function(c){
+    var inp = $(c.getAttribute("data-for"));
+    c.addEventListener("click", function(e){
+      var b = e.target.closest(".chip"); if (!b) return;
+      inp.value = b.textContent; delete inp.dataset.auto; inp.classList.remove("filled");
+      Array.prototype.forEach.call(c.querySelectorAll(".chip"), function(x){ x.classList.toggle("on", x === b); });
+      inp.dispatchEvent(new Event("input", {bubbles:true}));
+      if (window.ardeonDraftTouch) window.ardeonDraftTouch();
+    });
+  });
 
   // Pro AI questions: tap a ready answer to add it (they can change it after).
   Array.prototype.forEach.call(form.querySelectorAll(".chips"), function(c){
@@ -879,6 +919,7 @@ if (/^website$/i.test(new URLSearchParams(location.search).get("plan") || "")) l
     if (cur < STEPS.length - 1) { next(); return; } // Enter key on an earlier screen = Next
     if (!check(null)) return;
     einPick();
+    $("booking-hours").value = form.elements["hours"].value.trim(); // the job calendar uses the same hours
     $("review-name").value = /^pro/.test(plan) ? (form.elements["owner-name"].value.trim().split(/\s+/)[0] || "") : ""; // Pro only: sign Google review replies with their first name
     if ($("no-ein").value === "yes") $("legal-name").value = form.elements["owner-name"].value.trim(); // sole owner: texting signup uses their own name
     var ringOther = !$("ring-number").required ? "" : $("ring-number").value.trim();
