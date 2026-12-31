@@ -258,7 +258,7 @@ function ownerPanel(d) {
 <h2>Want this site live and bringing you more qualified jobs?</h2>
 <p>Watch this 2-minute video. It shows what you get with the Growth plan: this website, more Google reviews, and all your customers in one app on your phone.</p>
 <video controls playsinline preload="none" poster="/media/growth-poster.jpg"><source src="/media/growth.mp4" type="video/mp4"><track kind="captions" src="/media/growth-captions.vtt" srclang="en" label="English">Your browser can't play this video. <a href="/media/growth.mp4">Open the video</a>.</video>
-<div class="ctas"><a class="btn go" href="/agreement.html?plan=growth">Start my website ${ICON.arrow}</a><a class="btn" href="sms:+15302486884">Text Chris a question</a></div>
+<div class="ctas"><a class="btn go" href="/contact.html">Text or email us ${ICON.arrow}</a><a class="btn" href="sms:+15303773109">Text Chris a question</a></div>
 <small>Growth plan: $297 a month, website included. No setup fee. Cancel with 30 days' notice.</small></div></section>`;
 }
 

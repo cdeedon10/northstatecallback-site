@@ -20,3 +20,11 @@ http://www.northstatecallback.com/*   https://ardeonsystems.com/:splat  301!
 
 # Owner page (Chris only, Dec 21 2026)
 /owner  /owner.html  200
+
+# Signup and payment pages closed Dec 31 2026 (HighLevel closed). Files stay in the repo; delete these 6 lines to reopen.
+/agreement       /contact.html  302!
+/agreement.html  /contact.html  302!
+/welcome         /contact.html  302!
+/welcome.html    /contact.html  302!
+/website-welcome       /contact.html  302!
+/website-welcome.html  /contact.html  302!
