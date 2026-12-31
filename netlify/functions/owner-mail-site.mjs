@@ -6,7 +6,7 @@ import { sendOwnerMail } from "../lib/owner-mail.mjs";
 import { gmailSend } from "../lib/reminders-live.mjs";
 import { startSecret, startLink, planFromTags, SITE_PLANS, sitePreviewFromNotes } from "../lib/start-page.mjs";
 
-export const config = { schedule: "*/2 * * * *" };
+// Schedule turned off Dec 31 2026 (HighLevel closed).
 
 const LOC = () => process.env.GHL_LOCATION_ID || "jj9haAB2A5ORnpbfcrlv";
 const H = () => ({ Authorization: "Bearer " + process.env.GHL_TOKEN, Version: "2021-07-28", "Content-Type": "application/json", Accept: "application/json" });

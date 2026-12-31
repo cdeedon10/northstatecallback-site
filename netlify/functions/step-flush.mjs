@@ -2,7 +2,7 @@
 // Off with BUILD_FIRE_OFF=yes. Sends only the fixed step sentence + contact id, same as the tap itself.
 import { flushPendingStepsLive } from "../lib/build-fire.mjs";
 
-export const config = { schedule: "* * * * *" };
+// Schedule turned off Dec 31 2026 (HighLevel closed).
 
 export default async () => {
   const r = await flushPendingStepsLive();
