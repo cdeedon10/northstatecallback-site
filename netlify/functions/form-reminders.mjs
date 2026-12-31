@@ -2,7 +2,7 @@
 // who haven't sent their welcome form yet. Logic: ../lib/reminders.mjs
 import { runLive } from "../lib/reminders-live.mjs";
 
-export const config = { schedule: "0 17 * * *" };
+// Schedule turned off Dec 31 2026 (HighLevel closed).
 
 export default async () => {
   try { console.log(JSON.stringify(await runLive())); }

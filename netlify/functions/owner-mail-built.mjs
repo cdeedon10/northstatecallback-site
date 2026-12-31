@@ -6,7 +6,7 @@ import { sendOwnerMail } from "../lib/owner-mail.mjs";
 import { gmailSend } from "../lib/reminders-live.mjs";
 import { startSecret, startLink, planFromTags, stepsFor, doneTag, okTag } from "../lib/start-page.mjs";
 
-export const config = { schedule: "*/5 * * * *" };
+// Schedule turned off Dec 31 2026 (HighLevel closed).
 
 const LOC = () => process.env.GHL_LOCATION_ID || "jj9haAB2A5ORnpbfcrlv";
 

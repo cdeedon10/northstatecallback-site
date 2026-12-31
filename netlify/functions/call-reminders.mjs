@@ -2,7 +2,7 @@
 // Logic: ../lib/call-reminder.mjs. Sends only 8 AM-7 PM Pacific, once per booking.
 import { runCallRemindersLive } from "../lib/call-reminder-live.mjs";
 
-export const config = { schedule: "5 * * * *" };
+// Schedule turned off Dec 31 2026 (HighLevel closed).
 
 export default async () => {
   try { const r = await runCallRemindersLive(); if (r.length) console.log("call reminders: " + JSON.stringify(r)); }
