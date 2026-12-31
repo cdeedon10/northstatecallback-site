@@ -24,3 +24,7 @@ export default async (req) => {
   console.log("form emailed: " + form);
   return new Response("ok");
 };
+
+// HighLevel closed: old helpers other files still import. They stop with a clear message.
+const closed = async () => { throw new Error("HighLevel is closed"); };
+export const welcomeToGhl = closed, saveClient = closed, findWelcomeContact = closed;
